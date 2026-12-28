@@ -56,6 +56,8 @@
 
 Для игры через аудиоинтерфейс откройте «Гитара вживую». Сначала проверьте уровень при выключенном выходе. [Подключение, задержка и ограничения](docs/academy/room.md).
 
+[Соберите домашний комплект](https://denispopkov.github.io/double-marker/school/chain/). Отметьте технику и разъёмы, которые у вас есть. Конструктор покажет, какие кабели куда идут, сколько не хватает и с каких настроек начать. Для примера откройте [подключение по методу четырёх кабелей](https://denispopkov.github.io/double-marker/school/chain/?example=stage). [Ограничения и источники](docs/academy/wiring.md).
+
 ## Что меняет звук гитары
 
 [![Сравнение двух путей сигнала в лаборатории импульсов](docs/screenshots/lab.webp)](https://denispopkov.github.io/double-marker/read/impulsy-kabinetov/?chapter=18#impulse)

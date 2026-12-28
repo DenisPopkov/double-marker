@@ -68,6 +68,9 @@ function Kit() {
         Выберите, где и что будете играть. Проследите путь сигнала на схеме, отметьте готовые компоненты и
         сохраните список для следующей репетиции.
       </p>
+      <a className="btn ink" href="/school/chain/">
+        Проверить мою технику и кабели ↗
+      </a>
       <div className="kit-form">
         <label>
           Условия
@@ -246,6 +249,9 @@ export function SoundCourse() {
             </p>
             <a className="btn" href="#kit">
               Подобрать комплект ↓
+            </a>{' '}
+            <a className="btn" href="/school/chain/">
+              Схема подключения ↗
             </a>
           </div>
         </div>

@@ -1,0 +1,11 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Planner } from '../../../school/setup/Planner';
+---
+
+<Site
+  title="Конструктор гитарного оборудования"
+  description="Как подключить гитару к комбику, наушникам, пульту или компьютеру. Подбор по разъёмам, кабели и настройки для семи задач."
+>
+  <Planner client:load />
+</Site>

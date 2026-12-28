@@ -130,6 +130,7 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
       .map(([, href]) => new URL(href).href),
   );
   const schoolSources = new Map([
+    ['/school/chain/', new Set([photoInfo('jack').href, photoInfo('jack').terms])],
     ['/school/score/', new Set(['https://github.com/CoderLine/alphaTab/tree/v1.9.0'])],
     [
       '/school/device/',

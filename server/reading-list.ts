@@ -119,6 +119,13 @@ export const resources = [
     'Свои аккордовые последовательности',
     available(harmonyBooks),
   ),
+  resource(
+    '/school/parts/',
+    'Устройство гитары в 3D',
+    'Разборная электрогитара',
+    available(['guitars', 'p01', 'p24', 'p25', 'p49', 'p79']),
+  ),
+  resource('/school/chain/', 'Конструктор оборудования', 'Проверка схемы и кабелей', available(soundBooks)),
   resource('/school/sound/', 'Практикум гитарного звука', 'Уроки и подбор оборудования', available(soundBooks)),
   resource('/school/strings/', 'Лаборатория струны', 'Физика звука и выбор струн', available(stringBooks)),
   resource('/school/rig/', 'Лаборатория эффектов', 'Педалборд и сравнение тембров', available(rigBooks)),

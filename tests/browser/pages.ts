@@ -62,6 +62,7 @@ export const schoolScreens = new Map([
   ['/school/parts/', '.ax-card'],
   ['/school/strings/', '.sl-body'],
   ['/school/rig/', '.rig-work'],
+  ['/school/chain/', '.wn-sheet'],
   ['/school/sound/', '.sonic-study'],
   ['/school/coach/', '.co-side'],
   ['/school/offline/', '.of-choice select'],

@@ -263,10 +263,13 @@ export function BookTools({ chapter, player }: { chapter: Chapter; player: Playe
           {tunerBooks.includes(chapter.id) && <a href="/school/tuner/">Настроить гитару ↗</a>}
           {drillBooks.includes(chapter.id) && <a href="/school/drills/">Ритм и слух ↗</a>}
           {harmonyBooks.includes(chapter.id) && <a href="/school/harmony/">Мастерская гармонии ↗</a>}
-          {['p01','p24','p25','p26','p39','p40','p49','p50','p79'].includes(chapter.id) && (
+          {['p01', 'p24', 'p25', 'p26', 'p39', 'p40', 'p49', 'p50', 'p79'].includes(chapter.id) && (
             <a href="/school/parts/">Разобрать электрогитару в 3D ↗</a>
           )}
           {stringBooks.includes(chapter.id) && <a href="/school/strings/">Лаборатория струны ↗</a>}
+          {['p44', 'p45', 'p46', 'p48', 'p79', 'p85', 'p97', 'p98'].includes(chapter.id) && (
+            <a href="/school/chain/">Схема подключения ↗</a>
+          )}
           {rigBooks.includes(chapter.id) && <a href="/school/rig/">Сравнить эффекты ↗</a>}
           {bandBooks.includes(chapter.id) && (
             <a href={'/school/band/' + (genre ? '?style=' + genre : '')}>Игра с группой ↗</a>

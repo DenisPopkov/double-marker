@@ -488,7 +488,7 @@ export function Anatomy() {
           <div className="ax-line">
             <a href="/school/strings/">Как колеблется струна ↗</a>
             <a href="/school/rig/?room=1">Собрать цепь эффектов ↗</a>
-            <a href="/gear/">Оборудование ↗</a>
+            <a href="/school/chain/">Подключить гитару ↗</a>
           </div>
         </aside>
       </div>
