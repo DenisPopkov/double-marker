@@ -10,7 +10,7 @@ export function ChapterChart({project,stop}:{project:StudyProject;stop:()=>void}
  stop();alert(!sendScore(c))
  }
  const duet=score.tracks.length>1;
- return <div className="ac-chart" aria-label="Партитура">
+ return <div className="ac-score-link" aria-label="Партитура">
  <strong>{duet?'Мотив, ответ и опора':'Табулатура главы'}</strong>
  <p>Меняйте темп, повторяйте такты и сохраняйте свой вариант.{duet?' Каждую партию можно включить отдельно.':''} В редактор перейдут ноты и ритм без студийной обработки.</p>
  <button type="button" className="btn mini ink" onClick={()=>edit(score)}>Открыть в редакторе ↗</button>

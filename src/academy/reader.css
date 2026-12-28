@@ -1922,7 +1922,7 @@ html:has(.ac-chart dialog[open]) {
   font-weight: 620;
 }
 
-.ac-chart{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin:24px 0;padding:20px 0;border-block:1px solid currentColor}
-.ac-chart strong{font-family:var(--display,inherit);font-size:1.23em}
-.ac-chart p{font-size:.96em;margin:0;max-width:58ch;flex:1 1 310px}
-.ac-chart .ac-text{text-align:left;}
+.ac-score-link{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin:24px 0;padding:20px 0;border-block:1px solid currentColor}
+.ac-score-link strong{font-family:var(--display,inherit);font-size:1.23em}
+.ac-score-link p{font-size:.96em;margin:0;max-width:58ch;flex:1 1 310px}
+.ac-score-link .ac-text{text-align:left;}
