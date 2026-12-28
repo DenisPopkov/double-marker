@@ -1,5 +1,5 @@
 import { readFile, stat } from 'node:fs/promises';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, ParseSpeeds } from 'pdf-lib';
 import { editions, sku } from '../../src/data/catalog';
 import { bookPath, readPath } from '../../src/data/presentation';
 import { levelText } from '../../src/data/shelf';
@@ -20,6 +20,8 @@ function cell(value: Cell) {
   return '"' + raw.replaceAll('"', '""') + '"';
 }
 
+// CLI only. Parse one book at a time without yielding after every hundred objects.
+const pdfOptions = { parseSpeed: ParseSpeeds.Fastest, updateMetadata: false };
 const origin = 'http://localhost:4321';
 export async function ledger() {
   const header = [
@@ -82,7 +84,7 @@ export async function ledger() {
       inStart(id) ? 'public/samples/' + b.id + '.pdf' : 'private/editions/' + id + '.pdf',
     );
     const notebook = await readFile('private/notebooks/' + id + '.pdf');
-    const practice = (await PDFDocument.load(notebook)).getPageCount();
+    const practice = (await PDFDocument.load(notebook, pdfOptions)).getPageCount();
     const videoBytes = (await stat('private/demos/' + id + '.mp4')).size;
     const seconds = Math.round(
       audioIndex(workById(id)!).reduce(
@@ -95,7 +97,7 @@ export async function ledger() {
       .join(':');
     if (
       pdf.length !== f.bytes ||
-      (await PDFDocument.load(pdf)).getPageCount() !== b.pages ||
+      (await PDFDocument.load(pdf, pdfOptions)).getPageCount() !== b.pages ||
       (await stat('private/paper/' + id + '-print.pdf')).size !== f.paperBytes ||
       (await stat('private/audio/' + id + '.zip')).size !== f.audioBytes
     )
@@ -129,7 +131,7 @@ export async function ledger() {
   for (const p of packs) {
     const data = await readFile('private/workbooks/' + p.id + '.pdf');
     const n = workbookPages(p);
-    if ((await PDFDocument.load(data)).getPageCount() !== n) throw Error('Сверьте тетрадь ' + p.id);
+    if ((await PDFDocument.load(data, pdfOptions)).getPageCount() !== n) throw Error('Сверьте тетрадь ' + p.id);
     const skill = Array.from(new Set(p.items.map((i) => i.level)))
       .sort()
       .map((k) => levels[k])

@@ -59,6 +59,7 @@ export const schoolScreens = new Map([
   ['/school/harmony/', '.hy-timeline'],
   ['/school/band/', '.bn-bars'],
   ['/school/studio/', '.st-line'],
+  ['/school/parts/', '.ax-card'],
   ['/school/strings/', '.sl-body'],
   ['/school/rig/', '.rig-work'],
   ['/school/sound/', '.sonic-study'],

@@ -5,7 +5,7 @@
   overflow-wrap: break-word;
   min-width: 0;
 }
-.dm-school button:not(.btn) {
+.dm-school button:not(.btn):not(:where([data-own-controls] *)) {
   background: none;
   border: 0;
   padding: 0;

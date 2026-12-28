@@ -1,0 +1,529 @@
+.ax {
+  color: var(--ink);
+  background: var(--paper);
+  padding-block: clamp(22px, 3vw, 53px) var(--section);
+}
+.ax button,
+.ax input,
+.ax label {
+  cursor: pointer;
+}
+.ax button {
+  font: 570 15px/1.3 var(--body);
+  padding: 11px 14px;
+  border: 1px solid #12141654;
+  border-radius: 5px;
+  min-height: 44px;
+  color: inherit;
+  background: transparent;
+  text-align: center;
+}
+.ax button:disabled {
+  cursor: default;
+}
+.ax :is(button:enabled, a):hover {
+  box-shadow: inset 0 0 0 1px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ax :focus-visible {
+  outline: 3px solid #285cef;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #fff;
+}
+.ax .ax-primary {
+  background: var(--yellow);
+  color: #141519;
+  border-color: transparent;
+  padding: 12px 19px;
+  font-size: 16px;
+}
+.ax .ax-ink {
+  background: #15181c;
+  color: #fffaf2;
+}
+.ax .ax-clear {
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ax .ax-tag,
+.ax .ax-categories button > span,
+.ax .ax-categories small {
+  font: 600 14px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: #2340a1;
+}
+.ax-head,
+.ax-head-actions,
+.ax-line,
+.ax-between,
+.ax-top,
+.ax-top > div,
+.ax-pager,
+.ax-pager > div,
+.ax-turn,
+.ax-lever,
+.ax-head label,
+.ax-deck {
+  display: flex;
+  align-items: center;
+  gap: 9px 16px;
+  flex-wrap: wrap;
+}
+.ax-head,
+.ax-top,
+.ax-between,
+.ax-pager {
+  justify-content: space-between;
+}
+.ax .ax-head h1 {
+  font: 700 clamp(37px, 4.2vw, 72px)/1.1 var(--display);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin: 7px 0 15px;
+}
+.ax .ax-head h1 em {
+  color: var(--blue);
+  font-style: normal;
+}
+.ax .ax-head p:not(.ax-tag) {
+  font-size: clamp(16px, 1.16vw, 19px);
+  max-width: 70ch;
+}
+.ax-head {
+  margin-bottom: clamp(23px, 2.4vw, 46px);
+}
+.ax-head-actions {
+  gap: 12px 28px;
+}
+.ax-head label {
+  font-weight: 520;
+  font-size: 16px;
+  gap: 10px;
+  min-height: 42px;
+}
+.ax-head input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--blue);
+}
+.ax-center {
+  display: grid;
+  grid-template-columns: minmax(0, 2.08fr) minmax(351px, 1fr);
+  border-radius: 10px;
+}
+.ax-table {
+  display: flex;
+  flex-direction: column;
+  background: #171b22;
+  color: var(--paper);
+  border-radius: 11px;
+  min-width: 0;
+}
+.ax .ax-top {
+  padding: 10px 18px;
+  background: #111319;
+  border-radius: 10px 10px 0 0;
+}
+.ax-top > div,
+.ax-pager > div {
+  gap: 5px;
+}
+.ax .ax-top button {
+  padding: 8px 14px;
+  min-height: 41px;
+  border-color: transparent;
+}
+.ax .ax-top button[aria-pressed='true'] {
+  background: var(--paper);
+  color: #181a20;
+}
+.ax .ax-top button.ax-dimensions {
+  border-color: #e3e1d953;
+}
+.ax-canvas {
+  position: relative;
+  aspect-ratio: 1.91;
+  flex: 1 0 auto;
+  min-height: 325px;
+  overflow: hidden;
+  isolation: isolate;
+  contain: layout paint;
+}
+.ax-canvas canvas,
+.ax-canvas svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.ax-canvas canvas {
+  cursor: grab;
+}
+.ax-canvas svg {
+  background: radial-gradient(ellipse at center, #353b45, #15191e);
+  cursor: pointer;
+}
+.ax-canvas [hidden] {
+  display: none;
+}
+.ax-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font: 600 14px/1 var(--mono);
+  transform: translate(-50%, -50%);
+  background: #ffe324;
+  color: #151718;
+  border: 2px solid #141519;
+  border-radius: 50%;
+  width: 33px;
+  height: 33px;
+  pointer-events: none;
+  box-shadow: 0 0 0 5px #fbdf3250;
+}
+.ax-loading {
+  position: absolute;
+  inset: 45% 0 auto;
+  text-align: center;
+}
+.ax .ax-deck {
+  padding: 14px 20px 17px;
+  gap: 13px 22px;
+}
+.ax .ax-deck label {
+  font: 500 14px/1.25 var(--body);
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.ax-deck label > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ax-deck b {
+  font-weight: 600;
+  color: var(--yellow);
+}
+.ax .ax-deck input {
+  accent-color: var(--yellow);
+  width: 100%;
+  margin: 0;
+  min-width: 50px;
+  height: 25px;
+}
+.ax-lever {
+  flex: 1.1 1 311px;
+  gap: 9px 16px;
+}
+.ax-lever button {
+  min-width: 121px;
+}
+.ax-lever label {
+  flex: 1 1 157px;
+}
+.ax-turn {
+  flex: 1 1 309px;
+  gap: 8px 14px;
+}
+.ax-turn label {
+  flex: 1 0 68px;
+}
+.ax-turn button {
+  border-color: #ece9e366;
+  min-width: 110px;
+}
+.ax-muted {
+  font-size: 14px;
+  flex: 1 1 250px;
+}
+.ax-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  background: #fffaf0;
+  border: 1px solid #1c1d233b;
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  padding: clamp(20px, 2.12vw, 38px);
+  font-size: clamp(16px, 1.12vw, 18px);
+  line-height: 1.51;
+}
+.ax-card h2,
+.ax h2 {
+  font: 630 clamp(29px, 2.76vw, 49px)/1.15 var(--display);
+  letter-spacing: -0.035em;
+  margin: 0 0 16px;
+}
+.ax-card .ax-pager {
+  gap: 8px;
+}
+.ax .ax-pager button {
+  font: 600 24px/1 var(--body);
+  padding: 7px;
+  width: 45px;
+}
+.ax .ax-line {
+  gap: 6px 9px;
+}
+.ax-line a {
+  text-decoration: underline;
+  font-weight: 550;
+  text-underline-offset: 4px;
+  color: #213ea3;
+  padding: 8px 4px;
+}
+.ax .ax-practice {
+  border-left: 4px solid var(--orange);
+  padding-left: 16px;
+  margin-top: 20px;
+}
+.ax .ax-practice h3 {
+  font: 610 17px/1.3 var(--body);
+  letter-spacing: 0;
+  margin-bottom: 6px;
+}
+.ax .ax-practice p {
+  font-size: 16px;
+}
+.ax .ax-caption {
+  color: #56544e;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-top: 11px;
+}
+.ax-clue {
+  background: var(--yellow);
+  color: #191c1f;
+  font: 550 clamp(18px, 1.6vw, 25px)/1.41 var(--body);
+  padding: 18px clamp(15px, 2vw, 35px);
+  margin-bottom: 17px;
+  border-radius: 8px;
+}
+.ax-clue b {
+  margin-right: 15px;
+  font: 600 15px/1.41 var(--mono);
+  text-transform: uppercase;
+}
+.ax-card .ax-hint,
+.ax-card .ax-results p {
+  background: #ede9dd;
+  padding: 13px 16px;
+  border-radius: 5px;
+  margin: 15px 0;
+  font-size: 16px;
+}
+.ax-card .ax-tag + h2 {
+  margin-top: 16px;
+}
+.ax-details {
+  margin-top: clamp(36px, 4vw, 70px);
+}
+.ax-between p {
+  font: 500 14px/1.4 var(--mono);
+  padding-bottom: 8px;
+}
+.ax-categories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px clamp(18px, 3vw, 48px);
+  margin-top: 12px;
+}
+.ax-categories h3 {
+  font: 640 clamp(22px, 2vw, 30px)/1.35 var(--display);
+  padding: 0 0 16px;
+}
+.ax .ax-categories button {
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 11px 10px;
+  border-top: 1px solid #15192142;
+  min-height: 52px;
+  border-radius: 0;
+  font-size: clamp(16px, 1.15vw, 19px);
+  text-align: left;
+}
+.ax .ax-categories button[aria-pressed='true'] {
+  background: #ffdf2c;
+  color: var(--ink);
+}
+.ax .ax-categories small {
+  margin-left: auto;
+  letter-spacing: 0;
+}
+.ax-end {
+  padding-top: 32px;
+  border-top: 2px solid var(--ink);
+  margin-top: 42px;
+}
+.ax-end p {
+  max-width: 75ch;
+  margin-bottom: 17px;
+}
+.ax .ax-end .ax-line {
+  gap: 9px 28px;
+}
+@media (max-width: 1080px) {
+  .ax-center {
+    grid-template-columns: 100%;
+  }
+  .ax-head {
+    gap: 18px;
+  }
+  .ax-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid #19191d55;
+    border-radius: 0 0 10px 10px;
+    gap: 13px;
+  }
+  .ax-card > div[aria-live] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 22px;
+  }
+  .ax-card > div[aria-live] h2 {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .ax .ax-card .ax-practice {
+    margin-top: 0;
+  }
+  .ax-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .ax-categories,
+  .ax-card > div[aria-live] {
+    grid-template-columns: 100%;
+  }
+  .ax .ax-head h1 {
+    font-size: clamp(36px, 9.4vw, 57px);
+  }
+  .ax-deck .ax-lever {
+    flex-wrap: nowrap;
+  }
+  .ax .ax-deck {
+    padding: 13px 14px;
+    gap: 12px;
+  }
+  .ax-deck .ax-primary {
+    font-size: 15px;
+    padding: 10px 9px;
+    min-width: 98px;
+  }
+  .ax-canvas {
+    aspect-ratio: 1.21;
+    min-height: 305px;
+  }
+  .ax .ax-top {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .ax .ax-top button {
+    font-size: 14px;
+    padding: 8px 11px;
+  }
+  .ax .ax-top .ax-dimensions {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .ax-turn button {
+    font-size: 14px;
+    min-width: 90px;
+    padding: 8px;
+  }
+  .ax-card {
+    padding: 19px;
+  }
+  .ax .ax-card .ax-practice {
+    margin-top: 8px;
+  }
+  .ax-head-actions {
+    gap: 10px 17px;
+  }
+  .ax .ax-head-actions .ax-primary {
+    padding: 10px 14px;
+  }
+  .ax-pager .ax-tag {
+    font-size: 13px;
+  }
+  .ax .ax-line button {
+    font-size: 14px;
+    padding: 7px 11px;
+  }
+}
+@media (max-width: 530px) {
+  .ax-canvas {
+    aspect-ratio: 1/1.15;
+    min-height: 285px;
+  }
+  .ax .ax-top button {
+    padding: 7px 8px;
+  }
+  .ax .ax-deck label {
+    font-size: 13px;
+  }
+}
+@media (max-width: 397px) {
+  .ax .ax-top button {
+    font-size: 13px;
+    padding: 7px;
+  }
+  .ax .ax-top {
+    padding: 7px;
+  }
+  .ax .ax-top > div,
+  .ax .ax-top {
+    gap: 3px;
+  }
+  .ax .ax-top .ax-dimensions {
+    padding: 6px;
+    font-size: 13px;
+  }
+  .ax-card {
+    padding: 15px 12px;
+  }
+  .ax .ax-line button {
+    padding: 7px;
+  }
+  .ax-head-actions {
+    gap: 7px;
+  }
+  .ax .ax-head-actions .ax-primary {
+    padding: 9px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 354px) {
+  .ax-head-actions {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .ax-head label,
+  .ax .ax-head-actions .ax-primary {
+    font-size: 14px;
+  }
+  .ax .ax-lever,
+  .ax .ax-turn {
+    gap: 8px;
+  }
+  .ax .ax-deck {
+    padding-inline: 10px;
+  }
+  .ax .ax-top {
+    justify-content: center;
+  }
+  .ax .ax-top .ax-dimensions {
+    min-height: 38px;
+  }
+}

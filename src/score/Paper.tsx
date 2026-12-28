@@ -47,6 +47,7 @@ export function Paper({ chart, track, measure }: { chart: Chart; track: number |
         ref={main}
         className="sc-pages"
         role="img"
+        tabIndex={0}
         aria-label={
           measure === undefined
             ? 'Партитура и табулатура. Далее доступна расшифровка.'

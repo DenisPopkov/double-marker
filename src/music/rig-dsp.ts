@@ -2,14 +2,36 @@ import { chain, preamp, type Pedal, type Rig } from './rig';
 import { chamber, measure, peaks, shape, speakerImpulse, speakers, toGain, type Level } from './rig-signal';
 
 export type Rendered = { buffer: AudioBuffer; level: Level; peaks: number[] };
-export async function renderRig(
-  input: AudioBuffer,
+// Shared signal path for microphone monitoring, the A/B player and exported exercises.
+// The caller owns the source and output. Detach a live rack after its level fades out.
+export function connectRig(
+  ctx: BaseAudioContext,
+  input: AudioNode,
   rig: Rig,
-  length: number,
   custom?: AudioBuffer,
-): Promise<Rendered> {
-  const rate = input.sampleRate;
-  const ctx = new OfflineAudioContext(1, length, rate);
+  duration?: number,
+) {
+  const rate = ctx.sampleRate;
+  if (rig.cabinet === 'ir' && !custom)
+    throw Error('Сначала загрузите импульс кабинета или выберите встроенный кабинет.');
+  const oscillators: OscillatorNode[] = [];
+  const delays: DelayNode[] = [];
+  const source = ctx.createGain();
+  input.connect(source);
+  let active = true;
+  function dispose() {
+    if (!active) return;
+    active = false;
+    try {
+      input.disconnect(source);
+    } catch {}
+    source.disconnect();
+    for (const osc of oscillators) {
+      osc.stop();
+      osc.disconnect();
+    }
+    for (const d of delays) d.disconnect();
+  }
   function gain(from: AudioNode, value: number) {
     const node = ctx.createGain();
     node.gain.value = value;
@@ -45,11 +67,13 @@ export async function renderRig(
     osc.frequency.value = speed;
     osc.type = type;
     gain(osc, depth).connect(to);
-    osc.start(0);
-    osc.stop(length / rate);
+    osc.start();
+    oscillators.push(osc);
+    if (duration != null) osc.stop(duration);
   }
   function lag(from: AudioNode, seconds: number) {
     const d = ctx.createDelay(1.1);
+    delays.push(d);
     d.delayTime.value = seconds;
     from.connect(d);
     return d;
@@ -104,6 +128,17 @@ export async function renderRig(
         throw Error(
           'Для выбранного кабинета нужен локальный импульс WAV. Загрузите файл или выберите встроенную модель.',
         );
+      if (custom.sampleRate !== rate) {
+        // An imported IR may have been decoded on a different audio device.
+        const src = custom.getChannelData(0),
+          ratio = custom.sampleRate / rate;
+        const samples = Float32Array.from({ length: Math.max(1, Math.round(src.length / ratio)) }, (_, i) => {
+          const t = i * ratio,
+            left = Math.floor(t);
+          return ratio * ((src[left] ?? 0) * (1 - (t - left)) + (src[left + 1] ?? 0) * (t - left));
+        });
+        return convolve(from, buffer(samples));
+      }
       return convolve(from, custom);
     }
     const speaker = speakers[rig.cabinet];
@@ -191,15 +226,33 @@ export async function renderRig(
       }
     }
   }
+  try {
+    let head: AudioNode = pickup(source);
+    for (const item of chain(rig)) {
+      if (item === preamp) head = pre(head);
+      else if (item.on) head = apply(head, item);
+    }
+    const output = cabinet(power(head));
+    return { output, dispose };
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+}
+export async function renderRig(
+  input: AudioBuffer,
+  rig: Rig,
+  length: number,
+  custom?: AudioBuffer,
+): Promise<Rendered> {
+  const rate = input.sampleRate;
+  const ctx = new OfflineAudioContext(1, length, rate);
   const source = ctx.createBufferSource();
   source.buffer = input;
-  let head: AudioNode = pickup(source);
-  for (const item of chain(rig)) {
-    if (item === preamp) head = pre(head);
-    else if (item.on) head = apply(head, item);
-  }
-  const output = cabinet(power(head));
-  const fade = gain(output, 1);
+  const { output } = connectRig(ctx, source, rig, custom, length / rate);
+  const fade = ctx.createGain();
+  output.connect(fade);
+
   fade.gain.setValueAtTime(0, 0);
   fade.gain.linearRampToValueAtTime(1, 0.001);
   fade.gain.setValueAtTime(1, Math.max(0.001, length / rate - 0.028));

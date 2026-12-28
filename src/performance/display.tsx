@@ -18,8 +18,9 @@ return <div className="pf-tab" ref={chart} tabIndex={0} role="region" aria-label
 <div style={{width:Math.max(470,p.beats*54/interval+66)}}>
 {[1,2,3,4,5,6].map(n=><div key={n} className="pf-wire" style={{top:38+25*(n-1),height:1+n*.15,background:stringTone(n)}}><b>{n}</b></div>)}
 {Array.from({length:Math.ceil(p.beats)},(_,i)=><span key={i} className={'pf-time '+(i%4===0?'pf-first':'')} style={{left:'calc(39px + (100% - 57px) * '+i/p.beats+')'}}>{i%4+1}</span>)}
-{p.aims.map((a,i)=><button key={i} type="button" className="pf-hit" disabled={!onPick} onClick={()=>onPick?.(i)} style={{left:'calc(39px + (100% - 57px) * '+a.at/p.beats+')'}} aria-current={selected===i?'step':undefined} aria-label={'Атака '+(i+1)+', '+a.name+' · '+a.frets.map(([s,f])=>'струна '+s+', лад '+f).join(', ')}>
-{a.frets.map(([s,f])=><i key={s} style={{top:38+(s-1)*25,background:stringTone(s)}}>{f}</i>)}<em>{a.name}</em>
+{p.aims.map((a,i)=><button key={i} type="button" className="pf-hit" disabled={!onPick} onClick={()=>onPick?.(i)} style={{left:'calc(39px + (100% - 57px) * '+a.at/p.beats+')'}} aria-current={selected===i?'step':undefined}>
+{a.frets.map(([s,f])=><i key={s} style={{top:38+(s-1)*25,background:stringTone(s)}}>{f}{' '}</i>)}<em>{a.name}</em>
+<span className="sr-only">{'. Атака '+(i+1)+' · '+a.frets.map(([s,f])=>'струна '+s+', лад '+f).join(', ')}</span>
 </button>)}</div></div>
 }
 export function TakeButtons({ctrl,game=false}:{ctrl:TakeControl;game?:boolean}){

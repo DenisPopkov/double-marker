@@ -385,6 +385,7 @@ export function StringLab() {
               Лаборатория <em>струны</em>
             </h1>
             <p>Меняйте длину и натяжение, слушайте обертоны и подбирайте струны под свой строй.</p>
+            <a className="btn fill" href="/school/parts/">Устройство гитары в 3D ↗</a>
           </div>
           <svg aria-hidden="true" className="sl-mark" viewBox="0 0 320 170">
             <path stroke="#77766d" strokeDasharray="3 6" d="M12 85H308" />

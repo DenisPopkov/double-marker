@@ -44,6 +44,18 @@
 
 [Видеопрактикум без интернета](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Studies.zip) содержит 400 уроков с заданиями и самопроверкой. Распакуйте весь архив и откройте `index.html`.
 
+## Разберите гитару и соберите звук
+
+| [Внутри электрогитары](https://denispopkov.github.io/double-marker/school/parts/?split=1) | [Виртуальная студия](https://denispopkov.github.io/double-marker/school/rig/?room=1) |
+| :---: | :---: |
+| [![Корпус, гриф и звукосниматели на разборной модели](docs/screenshots/parts.webp)](docs/screenshots/parts.webp) | [![Педали овердрайва и реверберации, комбик и регуляторы в репетиционной комнате](docs/screenshots/room.webp)](docs/screenshots/room.webp) |
+
+[Поверните гитару](https://denispopkov.github.io/double-marker/school/parts/) и нажмите «Разобрать». Загляните под накладку, рассмотрите две катушки хамбакера и найдите выходное гнездо. Для каждого из 20 узлов есть объяснение и [задание на модели](docs/academy/anatomy.md). Можно переключиться на схему для левши или работать в 2D.
+
+[Зайдите в 3D-студию](https://denispopkov.github.io/double-marker/school/rig/?room=1). Поставьте реверберацию перед овердрайвом и послушайте, что стало с последней нотой. Теперь перетащите её в петлю за преампом. Сравните A и B, сохраните свой вариант в браузере или скачайте пресет в JSON.
+
+Для игры через аудиоинтерфейс откройте «Гитара вживую». Сначала проверьте уровень при выключенном выходе. [Подключение, задержка и ограничения](docs/academy/room.md).
+
 ## Что меняет звук гитары
 
 [![Сравнение двух путей сигнала в лаборатории импульсов](docs/screenshots/lab.webp)](https://denispopkov.github.io/double-marker/read/impulsy-kabinetov/?chapter=18#impulse)

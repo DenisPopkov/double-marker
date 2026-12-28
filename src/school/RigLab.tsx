@@ -35,6 +35,7 @@ import { useRig, type Player } from './rig-control';
 import { useBank } from './rig-bank';
 import './school.css';
 import './rig.css';
+import { Room } from './room/Room';
 
 const modes = { lab: 'Собрать звук', blind: 'Сравнить вслепую', quiz: 'Угадай эффект' };
 type Mode = keyof typeof modes;
@@ -100,12 +101,14 @@ function Dial({
 function Transport({
   mode,
   player: p,
+  blocked,
   side,
   pick,
   flipped,
 }: {
   mode: Mode;
   player: Player;
+  blocked: string;
   side: Side;
   pick: (side: Side) => void;
   flipped: boolean;
@@ -126,6 +129,7 @@ function Transport({
           <button
             type="button"
             className="rig-play"
+            disabled={!!blocked}
             onClick={p.toggle}
             aria-label={p.playing ? 'Пауза' : p.busy ? 'Отменить обработку' : 'Слушать'}
             title={p.playing ? 'Пауза' : 'Слушать'}
@@ -146,7 +150,7 @@ function Transport({
             onClick={p.restart}
             title="Сначала"
             aria-label="Сначала"
-            disabled={p.busy}
+            disabled={p.busy || !!blocked}
           >
             <svg viewBox="0 0 24 24" width="19" fill="currentColor" aria-hidden="true">
               <path d="M3 4h2.5v16H3zM20 4L7 12l13 8z" />
@@ -196,6 +200,7 @@ function Transport({
           <button
             type="button"
             className="rig-loop"
+            disabled={!!blocked}
             aria-label="Повторять по кругу"
             title="Повторять по кругу"
             aria-pressed={p.loop}
@@ -221,12 +226,22 @@ function Transport({
               min={0}
               max={100}
               value={p.volume}
+              disabled={!!blocked}
               aria-valuetext={p.volume + ' %'}
               onChange={(e) => p.level(Number(e.currentTarget.value))}
             />
           </label>
         </div>
-        {mode === 'lab' && (
+        {blocked && (
+          <div className="rig-level" role="status">
+            <span>
+              {blocked === 'input'
+                ? 'Живой вход · управление уровнем в разделе «Гитара вживую»'
+                : 'Идёт сборка кабелей. Завершите соединение или нажмите «Отменить сборку».'}
+            </span>
+          </div>
+        )}
+        {mode === 'lab' && !blocked && (
           <div className="rig-level">
             <label>
               <input type="checkbox" checked={p.match} onChange={(e) => p.equalize(e.currentTarget.checked)} />{' '}
@@ -1030,6 +1045,29 @@ export function RigLab() {
   );
   const player = useRig(plan, side, mode !== 'lab');
   const bank = useBank();
+  const [room, showRoom] = useState(false);
+  const [blocked, block] = useState('');
+  function enterRoom() {
+    player.reset();
+    block('');
+    changeMode('lab');
+    showRoom(true);
+    if (channels.A.rig === factory[0].rig && channels.B.rig === factory[1].rig) pick('B');
+    const path = new URL(location.href);
+    path.searchParams.set('room', '1');
+    path.hash = '';
+    history.replaceState(null, '', path.href);
+  }
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get('room') === '1') enterRoom();
+  }, []);
+  useEffect(() => {
+    if (!room) return;
+    const frame = requestAnimationFrame(() =>
+      document.querySelector('#room')?.scrollIntoView({ block: 'start' }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [room]);
   const rig = channels[side].rig;
   const alive = useRef(false);
   useEffect(() => {
@@ -1091,6 +1129,15 @@ export function RigLab() {
     player.reset();
   }
   function enter(target: Mode) {
+    if (room) {
+      showRoom(false);
+      block('');
+      const path = new URL(location.href);
+      path.searchParams.delete('room');
+      path.hash = '';
+      history.replaceState(null, '', path.href);
+      if (target === 'lab') return;
+    }
     player.reset();
     solved('');
     fail('');
@@ -1125,17 +1172,30 @@ export function RigLab() {
               Лаборатория <em>звука</em>
             </h1>
             <p>
-              Одна партия, два тракта. Соберите педалборд и проверьте на слух, что изменилось при переключении.
+              Соберите педалборд, подключите комбик и послушайте результат на одной фразе. В 3D-студии можно
+              играть через свой аудиоинтерфейс.
             </p>
             <nav className="rig-modes" aria-label="Режим лаборатории">
+              <button
+                type="button"
+                className="rig-room-entry"
+                disabled={reading}
+                aria-pressed={room}
+                onClick={() => {
+                  if (!room) enterRoom();
+                  else document.querySelector('#room')?.scrollIntoView();
+                }}
+              >
+                3D-студия
+              </button>
               {(Object.keys(modes) as Mode[]).map((k) => (
                 <button
                   key={k}
                   type="button"
-                  aria-pressed={mode === k}
+                  aria-pressed={!room && mode === k}
                   disabled={reading}
                   onClick={() => {
-                    if (mode !== k) enter(k);
+                    if (room || mode !== k) enter(k);
                   }}
                 >
                   {modes[k]}
@@ -1145,7 +1205,7 @@ export function RigLab() {
           </div>
         </div>
       </header>
-      {mode === 'lab' && (
+      {mode === 'lab' && !room && (
         <Source
           phrase={phrase}
           select={select}
@@ -1161,15 +1221,28 @@ export function RigLab() {
           }}
         />
       )}
-      <Transport mode={mode} player={player} side={side} pick={pick} flipped={flipped} />
+      <Transport mode={mode} blocked={blocked} player={player} side={side} pick={pick} flipped={flipped} />
       {mode === 'lab' ? (
         <div className="wrap rig-work">
+          {room && (
+            <Room
+              rig={rig}
+              side={side}
+              label={labels[side]}
+              edit={edit}
+              ir={ir?.audio}
+              block={(v, reason) => {
+                if (v) player.reset();
+                block(v ? reason || 'input' : '');
+              }}
+            />
+          )}
           {(reading || issue) && (
             <p role="status" className="rig-error">
               {issue || 'Открываем локальный файл…'}
             </p>
           )}
-          <div className="rig-heading">
+          <div className="rig-heading" id="room-bank">
             <div>
               <span className="dm-tag">Сейчас настраиваете</span>
               <h2>
@@ -1177,6 +1250,11 @@ export function RigLab() {
               </h2>
             </div>
             <div className="rig-line">
+              {room && (
+                <a className="rig-link" href="#room">
+                  ↑ Вернуться в студию
+                </a>
+              )}
               <button type="button" onClick={copy}>
                 Копировать {side} → {other(side)}
               </button>
@@ -1194,8 +1272,31 @@ export function RigLab() {
             phrase={phrase}
             select={select}
           />
-          <Board key={side} rig={rig} set={edit} />
-          <Amp rig={rig} set={edit} />
+          {room && (
+            <details className="rm-sample">
+              <summary>Поменять пример или загрузить запись</summary>
+              <Source
+                phrase={phrase}
+                select={select}
+                channels={channels}
+                guitar={changeSource}
+                track={track}
+                busy={reading}
+                load={(f) => file(f, false)}
+                clear={() => {
+                  player.forget();
+                  setTrack(undefined);
+                  fail('');
+                }}
+              />
+            </details>
+          )}
+          {!room && (
+            <>
+              <Board key={side} rig={rig} set={edit} />
+              <Amp rig={rig} set={edit} />
+            </>
+          )}
           <Cabinet rig={rig} set={edit} ir={ir} load={(f) => file(f, true)} clear={dropIR} busy={reading} />
           <section className="rig-guide">
             <h3>Три опыта с гитарой</h3>

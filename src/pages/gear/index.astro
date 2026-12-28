@@ -18,6 +18,12 @@ const features = gearTopics.map(topicById);
   <Gear page />
   <section class="paper-print chain section" id="chain">
     <div class="wrap">
+      <a class="btn ink rm-parts" href="/school/parts/">
+        Разобрать гитару в 3D <Icon name="arrow" size={20} />
+      </a>
+      <a class="btn fill rm-gear" href="/school/rig/?room=1">
+        Собрать звук в 3D-студии <Icon name="arrow" size={20} />
+      </a>
       <header>
         <div>
           <p class="eyebrow">Четыре схемы подключения</p>
@@ -183,6 +189,14 @@ const features = gearTopics.map(topicById);
   window.addEventListener('hashchange', init);
 </script>
 <style>
+  .rm-parts {
+    margin: 0 12px 26px 0;
+  }
+  .rm-gear {
+    margin-bottom: 26px;
+    background: var(--yellow);
+    color: var(--ink);
+  }
   header,
   .top {
     display: flex;

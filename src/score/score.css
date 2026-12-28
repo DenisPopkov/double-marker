@@ -43,6 +43,7 @@
 .sc-fret button{min-width:0;padding:0}
 .sc-paper{background:white;overflow:auto;border:1px solid #15151542;border-radius:4px}
 .sc-pages{overflow-x:auto;overscroll-behavior-inline:contain}
+.sc-pages:focus-visible{outline:3px solid #164fc9;outline-offset:-3px}
 .sc-pages svg{margin:auto;height:auto;max-width:100%;min-width:min(610px,100vw + 190px);break-inside:avoid}
 .sc-paper details{padding:14px}
 .sc-output{scroll-margin-top:85px;border-top:2px solid;padding:25px 0}

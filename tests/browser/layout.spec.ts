@@ -1,6 +1,7 @@
 import { stat } from 'node:fs/promises';
 import { bookForProduct, editions, sku } from '../../src/data/catalog';
 import { readPath } from '../../src/data/presentation';
+import { bookPhoto, calendarPhoto, fieldLesson, photoInfo } from '../../src/data/field';
 import { handPhotos, handVideos } from '../../src/school/hand-photos';
 import { stringSources } from '../../src/school/string-sources';
 import { sourceLinks } from '../../src/school/sound-course';
@@ -115,12 +116,29 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
       new URL(item.licenseUrl).href,
     ]),
   );
+  const fieldCredits = new Set(
+    [...Object.values(fieldLesson), ...Object.values(calendarPhoto), ...Object.values(bookPhoto)].flatMap(
+      (code) => {
+        const image = photoInfo(code);
+        return [new URL(image.href).href, new URL(image.terms).href];
+      },
+    ),
+  );
   const manuals = new Set(
     Object.values(references)
       .flat()
       .map(([, href]) => new URL(href).href),
   );
   const schoolSources = new Map([
+    ['/school/score/', new Set(['https://github.com/CoderLine/alphaTab/tree/v1.9.0'])],
+    [
+      '/school/device/',
+      new Set([
+        'https://support.apple.com/en-us/102390',
+        'https://support.apple.com/ru-ru/guide/iphone/iphea86e5236/ios',
+        'https://support.google.com/chrome/answer/9658361?hl=ru&co=GENIE.Platform%3DAndroid',
+      ]),
+    ],
     ['/school/strings/', new Set<string>(Object.values(stringSources))],
     ['/school/sound/', new Set<string>(Object.values(sourceLinks).map(([, href]) => new URL(href).href))],
     [
@@ -158,7 +176,12 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
       const dest = new URL(url);
       if (
         schoolSources.get(route)?.has(url) ||
-        ((route.startsWith('/lessons/') || route.startsWith('/read/') || route === '/school/doctor/') &&
+        ((route.startsWith('/lessons/') || route.startsWith('/read/') || route === '/school/month/') &&
+          fieldCredits.has(url)) ||
+        ((route.startsWith('/lessons/') ||
+          route.startsWith('/read/') ||
+          route === '/school/doctor/' ||
+          route === '/school/month/') &&
           approvedMedia.has(url)) ||
         ((route.startsWith('/read/') || route.startsWith('/lessons/practice-')) && manuals.has(url))
       ) {
@@ -193,6 +216,13 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
       const image = await request.get(route);
       expect(image.ok()).toBe(true);
       expect(image.headers()['content-type']).toMatch(/^image\/webp/);
+      continue;
+    }
+    if (/^\/licenses\/[\w.-]+\.txt$/.test(route)) {
+      const license = await request.get(route);
+      expect(license.status(), route).toBe(200);
+      expect(await license.text(), route).toMatch(/license|copyright/i);
+      expect(Number(license.headers()['content-length']), route).toBe((await stat('public' + route)).size);
       continue;
     }
     if (!found.has(route)) {
