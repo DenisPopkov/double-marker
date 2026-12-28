@@ -9,7 +9,7 @@ test('Уроки по книгам · вход, повтор части, раз�
   await page.goto('/lessons/?topic=p49');
   await expect(page.locator('[data-entry]:visible')).toHaveCount(8);
   await page.locator('[data-entry=practice-101] a').click();
-  await expect(page.locator('[data-etude] h1')).toHaveText(l.title);
+  await expect(page.locator('[data-etude] h1 span:visible')).toHaveText(l.title);
   const video = page.locator('.etude video');
   await expect(video).toHaveAttribute('preload', 'none');
   await page.locator('[data-speed]').selectOption('0.75');
@@ -65,7 +65,7 @@ test('Уроки по книгам · каждая страница содерж
             const doc = new DOMParser().parseFromString(await (await fetch(link!)).text(), 'text/html');
             const text = (s: string) => doc.querySelector(s)?.textContent;
             return [
-              text('h1'),
+              text('h1 span:not([hidden])'),
               text('.et-read>p'),
               text('.et-quiz h2'),
               text('.et-answer p'),
@@ -88,6 +88,7 @@ test('Сначала на слух или с листа, затем сверка
   await page.goto('/lessons/practice-476/');
   await page.locator('[data-ear]').click();
   await expect(page.locator('.et-lead')).toBeHidden();
+  await expect(page.locator('[data-etude] h1 span:visible')).toHaveText('Два такта на слух');
   await expect(page.locator('.et-quiz')).toBeHidden();
   await expect(page.locator('.et-read')).toBeHidden();
   await expect(page.locator('.etude video')).toBeHidden();
