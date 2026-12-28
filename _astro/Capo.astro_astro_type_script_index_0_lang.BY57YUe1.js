@@ -1,0 +1,1 @@
+import{n}from"./capo.Br846gnz.js";for(let t of document.querySelectorAll(`[data-capo]`)){let e=n=>t.querySelector(`[data-`+n+`]`).value,r=()=>{t.querySelector(`output`).value=n(e(`root`),Number(e(`fret`)),!1,e(`spelling`)===`flat`?`flat`:`sharp`)+e(`kind`)};t.addEventListener(`change`,r),r()}

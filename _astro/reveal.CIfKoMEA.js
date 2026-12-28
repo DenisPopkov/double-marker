@@ -1,0 +1,1 @@
+function e(e,t=850){e&&window.matchMedia(`(max-width:`+t+`px)`).matches&&requestAnimationFrame(()=>{e.isConnected&&(e.focus({preventScroll:!0}),e.scrollIntoView({block:`start`,behavior:`instant`}))})}export{e as t};

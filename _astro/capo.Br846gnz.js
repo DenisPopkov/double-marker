@@ -1,0 +1,1 @@
+import{a,f as t}from"./guitar.BQKQSxaN.js";import{g as n}from"./theory.BGSpz1K3.js";function r(r,i,e=!1,o=`sharp`){let s=t(r);if(s===void 0||!Number.isInteger(i)||i<0||i>12)throw RangeError(`Capo`);return a(n(s+(e?-i:i)),`latin`,o)}function i(a,r){let i=t(a),e=t(r);if(i===void 0||e===void 0)throw RangeError(`Pitch`);return n(e-i)}export{r as n,i as t};

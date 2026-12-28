@@ -1,0 +1,1 @@
+var e=`/double-marker/_astro/pdf.worker.min.B5Yc7dP4.mjs`;export{e as t};
