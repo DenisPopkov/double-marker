@@ -1,0 +1,1 @@
+function e(e){return e<1e6?Math.round(e/1e3)+`\xA0КБ`:(e/1e6).toLocaleString(`ru-RU`,{maximumFractionDigits:2})+`\xA0МБ`}export{e as t};
