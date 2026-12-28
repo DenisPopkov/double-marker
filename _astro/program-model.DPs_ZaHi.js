@@ -1,1 +1,0 @@
-import{i as e}from"./local.BXUrFOYA.js";var t=`dm.school.programs.v1`,n=(e,t)=>e+`.`+(t+1);function r(){let n=e(t,[]);return new Set(Array.isArray(n)?n.filter(e=>typeof e==`string`&&/^[a-z]+-set\.[1-9][0-9]?$/.test(e)):[])}export{t as n,n as r,r as t};
