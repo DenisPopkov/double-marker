@@ -33,25 +33,30 @@ export function registerMedia(app: FastifyInstance) {
     if (!preview) throw missing();
     return reply.type('audio/wav').send(playExample(preview.clip, 'both', preview.clip.bpm, 0, preview.timbre));
   });
-  for (const study of [true, false])
+  for (const kind of ['study', 'lesson', 'voice'] as const)
     app.route({
       method: ['GET', 'HEAD'],
-      url: study ? '/api/studies/:id.mp4' : '/api/editions/:id/demo.mp4',
+      url:
+        kind === 'study'
+          ? '/api/studies/:id.mp4'
+          : '/api/editions/:id/' + (kind === 'voice' ? 'speech.mp3' : 'demo.mp4'),
       exposeHeadRoute: false,
       ...throttle(480),
       handler: async (req, reply) => {
         const { id } = z.object({ id: z.string() }).parse(req.params);
         if (
-          study
+          kind === 'study'
             ? !/^[1-5][0-9]{2}$/.test(id) || Number(id) < 101 || Number(id) > 500
             : !Object.hasOwn(demos, id)
         )
           throw missing();
-        const file = await open((study ? 'private/studies/' : 'private/demos/') + id + '.mp4', 'r').catch(
-          () => {
-            throw missing();
-          },
-        );
+        const source =
+          kind === 'voice'
+            ? 'private/voice/' + id + '.mp3'
+            : (kind === 'study' ? 'private/studies/' : 'private/demos/') + id + '.mp4';
+        const file = await open(source, 'r').catch(() => {
+          throw missing();
+        });
         try {
           const { size } = await file.stat();
           const range = byteRange(req.headers.range, size);
@@ -66,7 +71,9 @@ export function registerMedia(app: FastifyInstance) {
           const { start, end } = range;
           if (req.headers.range)
             reply.status(206).header('Content-Range', 'bytes ' + start + '-' + end + '/' + size);
-          reply.type('video/mp4').header('Content-Length', end - start + 1);
+          if (kind === 'voice')
+            reply.header('Content-Disposition', 'inline; filename="DoubleMarker-' + id + '.mp3"');
+          reply.type(kind === 'voice' ? 'audio/mpeg' : 'video/mp4').header('Content-Length', end - start + 1);
           if (req.method === 'HEAD') {
             await file.close();
             return reply.send();

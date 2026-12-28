@@ -1,4 +1,4 @@
-import { paragraphKey,preferencesKey } from './reader/ink';
+import { paragraphKey, preferencesKey } from './reader/ink';
 import { possibleStages } from './stages';
 // Only these local learning records may move between browsers via a JSON file.
 import { z } from 'zod';
@@ -36,6 +36,12 @@ const recent = z
 const editions = 'p(?:0[1-9]|[1-9][0-9]|100)';
 const section = '(?:[1-9]|[1-3][0-9]|40)';
 const exercise = 'q?(?:[1-9]|[1-9]\\d|[12]\\d\\d|300)';
+const listeningKey = new RegExp('^dm\\.listen\\.v1\\.' + editions + '$');
+const listening = z.strictObject({
+  position: int(0, 86400000),
+  rate: z.number().min(0.5).max(3),
+  chapterOnly: z.boolean(),
+});
 const bookmarkKey = new RegExp('^dm\\.edition\\.v1\\.' + editions + '$');
 const noteKey = new RegExp('^dm\\.note\\.v1\\.' + editions + '\\.' + section + '$');
 const savedRef = new RegExp('^(?:' + editions + '\\.' + section + '\\.' + exercise + '|[a-z0-9-]{1,40})$');
@@ -90,8 +96,10 @@ const bookmark = z.strictObject({
   panel: z.enum(['read', 'practice', 'task']),
   finished: yes.optional(),
 });
-const ink=z.enum(['yellow','green','blue','rose']);
-const span = z.union([z.tuple([int(0, 19998),int(1,19999)]),z.tuple([int(0, 19998),int(1,19999),ink])]).refine(([a, b]) => b > a);
+const ink = z.enum(['yellow', 'green', 'blue', 'rose']);
+const span = z
+  .union([z.tuple([int(0, 19998), int(1, 19999)]), z.tuple([int(0, 19998), int(1, 19999), ink])])
+  .refine(([a, b]) => b > a);
 const ranges = z
   .array(span)
   .max(50)
@@ -116,7 +124,7 @@ const note = z.strictObject({
   homework: yes,
   pass: yes,
   checked: numbers(0, 19),
-  highlights: z.record(z.string().regex(paragraphKey),ranges),
+  highlights: z.record(z.string().regex(paragraphKey), ranges),
   updated: date,
 });
 const digits = z.string().regex(/^\d{0,3}$/);
@@ -175,7 +183,15 @@ const records = new Map<string, z.ZodType>([
   ],
   ['dm.month.v1', month],
   ['dm.unbox.v1', numbers(0, 5)],
-  [preferencesKey,z.strictObject({theme:z.enum(['light','dark','paper']),size:int(85,170),leading:int(125,225),ink})],
+  [
+    preferencesKey,
+    z.strictObject({
+      theme: z.enum(['light', 'dark', 'paper']),
+      size: int(85, 170),
+      leading: int(125, 225),
+      ink,
+    }),
+  ],
   ['dm.stand.v1', z.strictObject({ speed: int(3, 85), left: yes })],
   ['dm.monitor.v1', int(-200, 500)],
   [
@@ -242,6 +258,7 @@ const records = new Map<string, z.ZodType>([
   ],
 ]);
 export function kind(key: string) {
+  if (listeningKey.test(key)) return 'listening';
   if (bookmarkKey.test(key)) return 'bookmark';
   if (noteKey.test(key)) return 'note';
   if (journalKey.test(key)) return 'journal';
@@ -251,6 +268,8 @@ export function kind(key: string) {
 }
 function schema(key: string): z.ZodType | undefined {
   switch (kind(key)) {
+    case 'listening':
+      return listening;
     case 'bookmark':
       return bookmark;
     case 'note':

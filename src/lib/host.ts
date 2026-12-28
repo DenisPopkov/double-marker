@@ -1,3 +1,4 @@
+import { releaseAudio } from '../school/reader/listening';
 /** Keep learner data in the same portable, root-relative format on both editions. */
 export const publicBase = import.meta.env?.PUBLIC_PAGES_BASE || '';
 export const publicRelease =
@@ -13,6 +14,8 @@ const downloads: Record<string, string> = {
 };
 export function mapSiteUrl(url: string, base: string, release: string) {
   if (!base || !url?.startsWith('/') || url.startsWith('//') || url.startsWith(base + '/')) return url;
+  const voice = /^\/api\/editions\/(p(?:0[1-9]|[1-9]\d|100))\/speech\.mp3$/.exec(url);
+  if (voice) return releaseAudio + '/' + voice[1] + '.mp3';
   const match = /^\/api\/editions\/([\w-]+)\/(file|audio\.zip)$/.exec(url);
   if (match)
     return match[2] === 'file'

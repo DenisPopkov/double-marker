@@ -1,0 +1,209 @@
+.ac-reader .rd-voice {
+  color: var(--rd-ink);
+  background: var(--rd-paper);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rd-line);
+  font-size: 15px;
+  line-height: 1.42;
+  font-weight: 550;
+  position: relative;
+}
+.rd-voice :is(.rd-transport, .rd-skip, .rd-go, .rd-parts, .rd-speeds, label) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.rd-voice label {
+  gap: 7px;
+}
+.rd-transport input {
+  flex: 1;
+  min-width: 64px;
+  min-height: 36px;
+  accent-color: var(--rd-accent);
+  cursor: pointer;
+}
+.ac-reader .rd-voice button,
+.ac-reader .rd-voice a {
+  background: transparent;
+  color: var(--rd-accent);
+  padding: 7px 12px;
+  min-height: 40px;
+  border-radius: 6px;
+  border: 1px solid var(--rd-line);
+  font: inherit;
+  font-weight: 650;
+  text-align: center;
+}
+.ac-reader .rd-voice button:is(:hover, :focus-visible):not(:disabled),
+.ac-reader .rd-voice a:hover {
+  border-color: var(--rd-accent);
+}
+.ac-reader .rd-voice :is(.rd-play, [aria-current]) {
+  color: var(--rd-paper);
+  background: var(--rd-ink);
+}
+.rd-voice .rd-play span {
+  font-size: 13px;
+  margin-right: 0.5em;
+}
+.rd-clock {
+  font: 500 13px var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.rd-voice p {
+  font-size: 14px;
+  margin: 9px 0 0;
+  font-weight: 450;
+  line-height: 1.5;
+}
+.ac-reader .rd-voice p a {
+  padding: 0;
+  text-decoration: underline;
+  border: none;
+  display: inline;
+}
+.ac-reader .rd-voice .rd-resume {
+  margin-top: 9px;
+  text-align: left;
+}
+#rd-listen-more {
+  padding: 14px 0 4px;
+}
+.rd-skip label {
+  flex: 1;
+}
+.rd-voice .rd-skip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.reading[data-page-theme='dark'] .ac-reader .rd-voice select {
+  color-scheme: dark;
+}
+.ac-reader .rd-voice .rd-skip button {
+  min-width: 40px;
+}
+.reading .ac-reader .rd-voice select {
+  min-height: 40px;
+  padding: 5px;
+  font: inherit;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--rd-ink);
+  background-color: var(--rd-soft);
+  border: 1px solid var(--rd-line);
+}
+.reading .ac-reader .rd-voice .rd-speeds select {
+  min-width: 82px;
+}
+.rd-skip select {
+  width: 0;
+}
+.rd-speeds,
+.rd-go,
+.rd-parts {
+  margin-top: 11px;
+}
+.rd-voice .rd-speeds {
+  gap: 10px 16px;
+}
+.ac-reader .rd-voice input[type='checkbox'] {
+  height: 18px;
+  width: 18px;
+  margin: 0;
+  flex-shrink: 0;
+}
+.rd-voice .rd-speeds label {
+  min-height: 36px;
+  flex-wrap: nowrap;
+}
+.rd-voice .rd-go {
+  padding-top: 12px;
+  border-top: 1px solid var(--rd-line);
+}
+.ac-reader[data-spoken='title'] .ac-heading h2,
+.ac-reader[data-spoken='intro'] [data-passage='intro'],
+.ac-reader[data-spoken='detail'] [data-passage='detail'],
+.ac-reader[data-spoken='example'] [data-passage='example'],
+.ac-reader[data-spoken='action'] [data-passage='action'] {
+  text-decoration: underline;
+  text-decoration-color: var(--rd-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+@media (min-height: 580px) {
+  .dm-focus .ac-reader .rd-voice[data-running] {
+    top: var(--rd-toolbar, 84px);
+  }
+  .ac-reader:has(.rd-voice[data-running]) .ac-visual {
+    top: calc(var(--header) + 84px);
+  }
+  .dm-focus .ac-reader:has(.rd-voice[data-running]) .ac-visual {
+    top: 162px;
+  }
+  .ac-reader .rd-voice[data-running] {
+    position: sticky;
+    z-index: 8;
+    top: var(--header);
+    box-shadow: 0 8px 14px -12px #0005;
+  }
+}
+@container study (max-width:646px) {
+  .ac-reader .rd-voice {
+    font-size: 14px;
+  }
+  .rd-voice .rd-transport {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+  }
+  .ac-reader .rd-voice button,
+  .ac-reader .rd-voice a {
+    padding: 7px 9px;
+  }
+  .rd-transport input {
+    grid-column: 1/-1;
+    grid-row: 2;
+    width: 100%;
+    margin: 0;
+  }
+  .rd-transport :last-child {
+    grid-column: 1/-1;
+  }
+  .rd-voice .rd-speeds {
+    gap: 8px;
+  }
+  .rd-skip label {
+    font-size: 0;
+  }
+  .reading .ac-reader .rd-voice .rd-skip select {
+    font-size: 15px;
+  }
+  .rd-voice .rd-go > * {
+    flex: 1 1 auto;
+  }
+}
+@container study (max-width:365px) {
+  .ac-reader .rd-voice {
+    font-size: 13px;
+  }
+  .ac-reader .rd-voice button {
+    padding: 7px;
+  }
+  .rd-clock {
+    font-size: 12px;
+  }
+  .rd-voice .rd-speeds label {
+    max-width: 100%;
+  }
+}
+@media print {
+  .ac-reader .rd-voice {
+    display: none;
+  }
+}

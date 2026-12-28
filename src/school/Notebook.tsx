@@ -51,6 +51,7 @@ function useNote(chapter: Chapter) {
   return { note, patch, fault };
 }
 function pronounce(term: Term, ctx: AudioContext) {
+  window.dispatchEvent(new Event('dm:practice-sound'));
   const bpm = term.notes.length > 6 ? 0.39 : 0.54;
   term.notes.forEach((midi, i) => {
     if (!midi) return;

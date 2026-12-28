@@ -587,6 +587,9 @@ export function Dashboard() {
         {screen === 2 && (
           <section className="dm-folder">
             <h2>На репетицию</h2>
+            <a href="/school/audiobooks/" className="dm-under">
+              Все аудиокниги ↗
+            </a>{' '}
             <a href="/school/notes/" className="dm-under">
               Все заметки и выделения ↗
             </a>

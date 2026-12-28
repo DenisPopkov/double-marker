@@ -1,4 +1,4 @@
-import {studyFetch} from '../lib/host';
+import { studyFetch } from '../lib/host';
 import { useEffect, useRef, useState } from 'react';
 import { duetGain, type Chapter } from './model';
 
@@ -64,6 +64,7 @@ export function usePlayer(chapter: Chapter) {
     stop();
     setError('');
     if (key === cursor.key) return;
+    window.dispatchEvent(new Event('dm:practice-sound'));
     const signal = new AbortController();
     current.current = signal;
     const url = '/api/editions/' + chapter.id + '/chapters/' + chapter.index + '/audio/' + key + '.wav';
@@ -137,8 +138,10 @@ export function usePlayer(chapter: Chapter) {
     const leave = () => {
       if (document.hidden) stop();
     };
+    window.addEventListener('dm:narration', stop);
     document.addEventListener('visibilitychange', leave);
     return () => {
+      window.removeEventListener('dm:narration', stop);
       document.removeEventListener('visibilitychange', leave);
       stop();
       if (context.current) void context.current.close();

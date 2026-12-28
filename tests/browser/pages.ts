@@ -42,6 +42,7 @@ export const routes = [
   '/404.html',
 ];
 export const schoolScreens = new Map([
+  ['/school/audiobooks/', '.vb-library'],
   ['/school/notes/', '.rd-search'],
   ['/school/device/', '#device-state'],
   ['/academy/', '.jm-task'],

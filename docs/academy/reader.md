@@ -1,6 +1,6 @@
 # Чтение, пометки и конспект
 
-[Открыть первую книгу](https://denispopkov.github.io/double-marker/read/odna-nota/) · [Собрать конспект](https://denispopkov.github.io/double-marker/school/notes/)
+[Открыть первую книгу](https://denispopkov.github.io/double-marker/read/odna-nota/) · [Слушать книгу](voice.md) · [Собрать конспект](https://denispopkov.github.io/double-marker/school/notes/)
 
 В панели «Вид текста» выберите фон и установите размер текста от 85 до 170 процентов, высоту строки от 1,25 до 2,25. Общая настройка действует на теорию и текст практических листов во всех книгах. Схемы сохраняют цвета для чтения аппликатур и нот. У PDF своя фиксированная вёрстка.
 

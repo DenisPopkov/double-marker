@@ -250,7 +250,9 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
         expect(Number(archive.headers()['content-length'])).toBeGreaterThan(1000000);
         continue;
       }
-      const extra = route.match(/^\/api\/editions\/(p(?:\d\d|100))\/(notebook\.pdf|tracks\.zip|demo\.mp4)$/);
+      const extra = route.match(
+        /^\/api\/editions\/(p(?:\d\d|100))\/(notebook\.pdf|tracks\.zip|demo\.mp4|speech\.mp3)$/,
+      );
       if (extra) {
         const [, book, name] = extra;
         expect(bookForProduct(book), route).toBeDefined();
@@ -259,7 +261,9 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
             ? ['notebooks', 'pdf', 'application/pdf']
             : name === 'tracks.zip'
               ? ['tracks', 'zip', 'application/zip']
-              : ['demos', 'mp4', 'video/mp4'];
+              : name === 'speech.mp3'
+                ? ['voice', 'mp3', 'audio/mpeg']
+                : ['demos', 'mp4', 'video/mp4'];
         const bytes = (await stat('private/' + folder + '/' + book + '.' + ext)).size;
         expect(bytes, route).toBeGreaterThan(1000);
         if (name === 'tracks.zip' || ['p01', 'p24', 'p48'].includes(book)) {

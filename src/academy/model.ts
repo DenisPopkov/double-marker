@@ -149,6 +149,7 @@ export type ReaderPage = {
   printOnly?: boolean;
 };
 export type BookDetails = {
+  voice?: import('../school/reader/listening').Voice;
   id: string;
   title: string;
   slug: string;

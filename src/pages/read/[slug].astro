@@ -1,4 +1,5 @@
 ---
+import narration from '../../data/narration.json';
 import { volumes } from '../../data/studies';
 import { chapterLinks } from '../../school/atlas/links';
 import { directory, byBook } from '../../school/atlas/directory';
@@ -18,6 +19,8 @@ interface Props {
 const { book } = Astro.props;
 const series = volumes.find((v) => v.book.id === book.id);
 const id = sku(book);
+const track = narration.find((b) => b.id === id);
+const voice = track ? { size: track.size, offsets: track.offsets, duration: track.duration } : undefined;
 const videoLessons =
   series &&
   Object.fromEntries(
@@ -75,7 +78,7 @@ const next = {
     <div class="wrap">
       <Reader
         client:load
-        book={{ ...book.facts!, ...routes, videoLessons, paper: readerPages(workById(id)!) }}
+        book={{ ...book.facts!, ...routes, voice, videoLessons, paper: readerPages(workById(id)!) }}
         next={next}
       />
     </div>

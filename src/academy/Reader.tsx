@@ -1,3 +1,4 @@
+import { Narration } from '../school/reader/Narration';
 import { Appearance } from '../school/reader/Appearance';
 import { LibraryMap } from '../school/atlas/LibraryMap';
 import { Pocket } from '../school/pocket/Pocket';
@@ -400,7 +401,8 @@ function Section({
   book,
   next,
   arrival,
-}: { chapter: Chapter; mark: Bookmark; write: SetMark; arrival?: Destination } & Props) {
+  narrated,
+}: { narrated?: boolean; chapter: Chapter; mark: Bookmark; write: SetMark; arrival?: Destination } & Props) {
   const { unit, id, index, count } = chapter;
   const lesson = book.videoLessons?.[index];
   const player = usePlayer(chapter);
@@ -428,6 +430,9 @@ function Section({
       (!blindMap && !blindMeter && !(id === 'p15' && index < 3)) ||
       /^#ink-(?:intro|detail|example|action)-/.test(location.hash),
   );
+  useEffect(() => {
+    if (narrated) reveal(true);
+  }, [narrated]);
   const request = useRef<HTMLDivElement>(null);
   const reading = useRef<HTMLDivElement>(null);
   const key = index + '-' + mark.task;
@@ -798,6 +803,7 @@ function Study({ book, next }: Props) {
   const [saved, status] = useState(true);
   const [open, expand] = useState(false);
   const [arrival, land] = useState<Destination>();
+  const [spoken, hear] = useState(0);
   const panel = useRef<HTMLDivElement>(null);
   const latest = useRef<Bookmark | null>(null);
   const position = useRef<number | null>(null);
@@ -892,6 +898,9 @@ function Study({ book, next }: Props) {
       ...patch,
       scroll: top ? 0 : Math.round(scrollY),
     };
+    if (patch.chapter && patch.chapter !== number) hear(0);
+    if (patch.sheet || (patch.panel && patch.panel !== 'read') || patch.finished)
+      window.dispatchEvent(new Event('dm:practice-sound'));
     if (patch.chapter || patch.sheet) land(undefined);
     latest.current = item;
     setMark(item);
@@ -991,6 +1000,26 @@ function Study({ book, next }: Props) {
           </a>
         )}
       </div>
+      {book.voice && number && !mark?.finished && (
+        <Narration
+          id={id}
+          voice={book.voice}
+          chapter={number}
+          contents={book.contents}
+          loaded={chapter?.index === number && !error}
+          hasSheets={!!chapter?.unit.sheets.length}
+          hasAudio={!!chapter?.unit.audio.length}
+          blind={
+            spoken !== number &&
+            ((id === 'p01' && [3, 4].includes(number)) ||
+              (id === 'p15' && number < 3) ||
+              !!chapter?.unit.audio[0]?.grouping)
+          }
+          turn={(n) => write({ chapter: n, task: 1, panel: 'read', finished: false })}
+          reveal={hear}
+          exercise={() => jump(number, 1)}
+        />
+      )}
       {id === 'p20' && <Atlas go={(c) => jump(c.section, c.leaf, c.item + 1)} />}
       {id === 'p21' && (
         <DayPicker
@@ -1045,6 +1074,7 @@ function Study({ book, next }: Props) {
         <Section
           key={number}
           arrival={arrival}
+          narrated={spoken === number}
           chapter={chapter}
           mark={mark}
           write={write}

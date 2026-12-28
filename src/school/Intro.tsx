@@ -73,6 +73,7 @@ export function Intro({ stopChapter, chapterPlaying }: Props) {
     if (chapterPlaying) stopChapter();
     silence();
     if (playing === id) return;
+    window.dispatchEvent(new Event('dm:practice-sound'));
     const ticket = epoch.current;
     if (string) select(string);
     setPlaying(id);
@@ -96,9 +97,11 @@ export function Intro({ stopChapter, chapterPlaying }: Props) {
     function hidden() {
       if (document.hidden) silence();
     }
+    window.addEventListener('dm:narration', silence);
     document.addEventListener('visibilitychange', hidden);
     return () => {
       if (frame !== undefined) cancelAnimationFrame(frame);
+      window.removeEventListener('dm:narration', silence);
       document.removeEventListener('visibilitychange', hidden);
       epoch.current++;
       sound.release();

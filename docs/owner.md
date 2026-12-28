@@ -41,6 +41,7 @@
 | Страниц блокнота, адреса или нумерации глав | `npm run books:notebooks` |
 | Примеров, которые звучат в роликах | `npm run books:demos`, затем `npm run books:demos -- --verify` |
 | Видеоуроков 101–500 | Для новых нот выполните `npm run books:studies -- --refresh`. После обновления текста или видео выполните `npm run books:study-library`, затем `npm run verify:studies` |
+| Теоретических глав и примеров | Сверьте [тексты аудиокниг](academy/voice.md) и обновите запись с метками изменившихся глав |
 | Книг, тетрадей, видео или дорожек | `npm run books:library` для подборок и автономных указателей |
 | Немого фильма в P78 | `npm run books:film`, затем `npm run books:library` |
 | Всей серии или файлов программ | `DM_VERIFY_WAV=all npm run build` для контрольной сверки и подготовки сайта |

@@ -11,6 +11,7 @@
   <a href="https://denispopkov.github.io/double-marker/read/odna-nota/?chapter=1&amp;intro=1">Первое занятие</a> ·
   <a href="https://denispopkov.github.io/double-marker/lessons/">500 уроков</a> ·
   <a href="https://denispopkov.github.io/double-marker/books/">Библиотека</a> ·
+  <a href="https://denispopkov.github.io/double-marker/school/audiobooks/">Аудиокниги</a> ·
   <a href="https://denispopkov.github.io/double-marker/downloads/">Скачать материалы</a>
 </p>
 
@@ -117,6 +118,8 @@
 ### Материалы для самостоятельной работы
 
 - **100 книг** с иллюстрациями, вопросами и разбором ответов. В них 1 858 глав и 10 808 страниц.
+- **[100 аудиокниг](https://denispopkov.github.io/double-marker/school/audiobooks/)** на русском. Слушайте с нужного абзаца, меняйте скорость и переходите к упражнениям. Синтезированную озвучку можно [скачать в MP3](https://github.com/DenisPopkov/double-marker/releases/tag/voice-100).
+- **[Читалка](docs/academy/reader.md)** со светлой, тёмной и бумажной темами. Выделите важные фразы и соберите [конспект из нескольких книг](https://denispopkov.github.io/double-marker/school/notes/).
 - **[500 уроков](https://denispopkov.github.io/double-marker/lessons/)**. Первые 100 собраны в тетрадях, ещё 400 посвящены практике по пятидесяти книгам.
 - **17 163 аудиопримера** и **500 видео** с подсветкой нот и табулатур. В каждой книге есть своя демонстрация, остальные входят в видеопрактикум.
 - **[31 занятие для печати](https://denispopkov.github.io/double-marker/api/downloads/practice.pdf)** с заданиями по нескольким книгам.
@@ -125,6 +128,15 @@
 Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Books.zip) или выберите комплект по номеру аудиопримеров. В [томе A](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Complete-A.zip) записи к книгам P01–P58, в [томе B](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Complete-B.zip) к P59–P100. В каждом томе есть все книги, 100 демонстраций к ним и тетради. Распакуйте нужный ZIP в отдельную папку и откройте `index.html`. Для телефона можно выбрать лишь нужные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/).
 
 <br clear="right">
+
+<details>
+<summary><strong>Посмотреть каталог аудиокниг</strong></summary>
+
+[![Каталог с обложками, поиском по главам и кнопками загрузки MP3](docs/screenshots/audiobooks.webp)](https://denispopkov.github.io/double-marker/school/audiobooks/)
+
+[Выбрать аудиокнигу](https://denispopkov.github.io/double-marker/school/audiobooks/) · [Как устроено прослушивание](docs/academy/voice.md)
+
+</details>
 
 ### Где хранится прогресс
 
@@ -153,6 +165,7 @@ cd double-marker
 npm ci
 npx playwright install chromium
 npm run prepare:library
+npm run voice:fetch
 npm run build
 npm start
 ```
@@ -164,6 +177,7 @@ npm start
 | `npm run check` | Типы и шаблоны Astro |
 | `npm test` | Задания, нотные события, звуковые примеры и учебные данные |
 | `npm run test:api` | Упражнения, ответы, загрузку и возобновление скачиваний |
+| `npm run verify:voice` | [Аудиокниги](docs/academy/voice.md), метки глав и совпадение с рукописями |
 | `npm run verify:studies` | Видео, синхронизацию нот со звуком и автономные уроки |
 | `npm run verify:downloads` | Содержимое готовых архивов |
 | `npm run build:pages` | Статическую версию в `.work/pages` после [подготовки двух томов](docs/pages.md) |

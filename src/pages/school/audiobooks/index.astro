@@ -1,0 +1,29 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Audiobooks } from '../../../school/reader/Audiobooks';
+import { entries } from '../../../school/reader/edition-index';
+import { bookForProduct } from '../../../data/catalog';
+import { coverFor } from '../../../data/presentation';
+import tracks from '../../../data/narration.json';
+const books = tracks.map(({ id, duration, size, offsets }) => {
+  const entry = entries.find((x) => x.id === id)!;
+  const book = bookForProduct(id)!;
+  const { image, colour } = coverFor(book);
+  return {
+    ...entry,
+    duration,
+    size,
+    starts: offsets.map((row) => row[0]),
+    image,
+    colour,
+    series: book.facts!.series,
+  };
+});
+---
+
+<Site
+  title="Аудиокниги о гитаре"
+  description="Слушайте книги целиком или найдите нужную главу. Переходите к нотам и заданиям, скачивайте MP3 без регистрации."
+>
+  <Audiobooks books={books} client:load />
+</Site>

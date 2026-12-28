@@ -83,6 +83,7 @@ it('Работают печатные версии, блокноты, WAV, ви�
     await checkMedia(prefix + 'print.pdf', 'private/paper/' + id + '-print.pdf', 'application/pdf', reader);
     await checkMedia(prefix + 'notebook.pdf', 'private/notebooks/' + id + '.pdf', 'application/pdf', reader);
     await checkMedia(prefix + 'audio.zip', 'private/audio/' + id + '.zip', 'application/zip', reader);
+    await checkMedia(prefix + 'speech.mp3', 'private/voice/' + id + '.mp3', 'audio/mpeg', reader);
     await checkMedia(prefix + 'demo.mp4', 'private/demos/' + id + '.mp4', 'video/mp4', reader);
     if (['p45', 'p46'].includes(id))
       await checkMedia(prefix + 'tracks.zip', 'private/tracks/' + id + '.zip', 'application/zip', reader);
@@ -157,6 +158,8 @@ it('Неизвестные номера и неподходящие формат
     'editions/p24/tracks.zip',
     'editions/guitars/notebook.pdf',
     'editions/p00/demo.mp4',
+    'editions/p101/speech.mp3',
+    'editions/p00/speech.mp3',
     'editions/unknown/file',
     'downloads/storage.zip',
     'school/programs/p03/files.zip',

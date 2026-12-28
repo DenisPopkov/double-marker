@@ -3,6 +3,7 @@
 Сначала соберите материалы по инструкции в [README](../README.md). Блокноты используют `DM_READER_URL` для QR-кодов. В опубликованном комплекте адрес читалки совпадает с публичным адресом проекта.
 
 ```sh
+npx tsx scripts/voice/check.ts --text
 DM_READER_URL=https://denispopkov.github.io/double-marker npm run books:notebooks
 DM_LIBRARY_VOLUMES=1 npm run books:library
 DM_LIBRARY_VOLUMES=1 npm run verify:downloads
