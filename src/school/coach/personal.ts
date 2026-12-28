@@ -24,6 +24,7 @@ export function advice(shelf: StudentShelf) {
   return {
     plan: queue.length ? schedule(settings, queue) : [],
     queue,
+    level: settings.level,
     minutes: settings.minutes,
     focus: goals[settings.goal],
     instrument: schoolInstruments[settings.instrument],

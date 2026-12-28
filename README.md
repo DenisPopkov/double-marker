@@ -29,11 +29,16 @@
 | Хочу | С чего начать |
 | --- | --- |
 | Впервые взять гитару в руки | [Первые 15 минут](https://denispopkov.github.io/double-marker/read/odna-nota/?chapter=1&intro=1) и [план на 30 дней](https://denispopkov.github.io/double-marker/school/month/) |
+| Разобраться в трудной главе | [Помощник по 100 книгам](https://denispopkov.github.io/double-marker/school/coach/) с объяснениями, страницами и упражнениями |
 | Понять, что учить дальше | [Карта из 49 навыков](https://denispopkov.github.io/double-marker/academy/) и [учебные программы](https://denispopkov.github.io/double-marker/programs/) |
 | Проверить строй и чистоту игры | [Тюнер](https://denispopkov.github.io/double-marker/school/tuner/), [проверка исполнения](https://denispopkov.github.io/double-marker/school/listener/) и [разбор ошибок](https://denispopkov.github.io/double-marker/school/doctor/) |
 | Подобрать аккорд и записать идею | [Атлас аккордов](https://denispopkov.github.io/double-marker/school/chords/) и [редактор нот и табулатур](https://denispopkov.github.io/double-marker/school/score/) |
 | Услышать разницу между эффектами | [Сравнение 864 тембров](https://denispopkov.github.io/double-marker/school/compare/) и [лаборатория звука](https://denispopkov.github.io/double-marker/school/rig/) |
 | Сыграть с аккомпанементом | [300 пьес с минусовками](https://denispopkov.github.io/double-marker/school/band/) и [студия](https://denispopkov.github.io/double-marker/school/studio/) |
+
+## Разобрать одну главу
+
+[Как держать медиатор](https://denispopkov.github.io/double-marker/school/coach/?book=p51&chapter=11) — один из 1 858 коротких разборов. Выберите свой уровень. Перейдите к нужной странице, включите озвучку или попробуйте восстановить по памяти выделенное слово. В разделе «Что не получается» можно разобрать конкретную трудность. [Снимок экрана и примеры вопросов](docs/academy/coach.md).
 
 ## Читать и делать пометки
 

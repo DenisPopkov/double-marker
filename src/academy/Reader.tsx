@@ -648,6 +648,13 @@ function Section({
               <button className="btn ink" onClick={() => open('task')}>
                 К заданиям <span aria-hidden="true">↓</span>
               </button>
+              {shown && (
+                <p>
+                  <a className="ac-text" href={'/school/coach/?book=' + chapter.id + '&chapter=' + index}>
+                    Объяснить проще ↗
+                  </a>
+                </p>
+              )}
             </div>
           </div>
           {shown && book.library && <LibraryMap book={book} index={index} open={to} />}

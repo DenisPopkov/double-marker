@@ -50,7 +50,7 @@ function useNote(chapter: Chapter) {
   }
   return { note, patch, fault };
 }
-function pronounce(term: Term, ctx: AudioContext) {
+export function playTermNotes(term: Pick<Term, 'notes' | 'name' | 'tone'>, ctx: AudioContext) {
   window.dispatchEvent(new Event('dm:practice-sound'));
   const bpm = term.notes.length > 6 ? 0.39 : 0.54;
   term.notes.forEach((midi, i) => {
@@ -129,7 +129,7 @@ export function Definition({ term, close }: { term: Term; close: () => void }) {
               const ctx = new AudioContext();
               context.current = ctx;
               await ctx.resume();
-              if (context.current === ctx && ctx.state === 'running') pronounce(term, ctx);
+              if (context.current === ctx && ctx.state === 'running') playTermNotes(term, ctx);
             } catch {
               fail(true);
             }

@@ -1,4 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { publicBase } from '../../lib/host';
+import { Drills, Explanation } from './Tutor';
+import { Trouble } from './Trouble';
+import { levelOf, levels } from './drills';
 import { api, problem } from '../../lib/api';
 import { Definition } from '../Notebook';
 import { toolLinks } from '../tool-report';
@@ -11,6 +15,8 @@ import './coach.css';
 export function Coach() {
   const [shelf, show] = useState<StudentShelf>(),
     [tip, personalize] = useState<ReturnType<typeof advice>>();
+  const [manual, adapt] = useState<number>();
+  const level = manual ?? levelOf(tip?.level ?? 0);
   const [attempt, retry] = useState(0);
   const [message, write] = useState(''),
     [last, save] = useState(''),
@@ -29,7 +35,8 @@ export function Coach() {
   useLayoutEffect(() => {
     if (result && focusAnswer.current) {
       focusAnswer.current = false;
-      reference.current?.focus();
+      reference.current?.focus({ preventScroll: true });
+      reference.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
   }, [result]);
   function reset() {
@@ -56,6 +63,16 @@ export function Coach() {
     try {
       const answer = await api<Answer>('/api/school/coach', { query, context: scope }, ctrl.signal);
       if (ctrl.signal.aborted) return;
+      if (answer.card?.guide) {
+        if (/^(дай (еще |ещё )?упражнение|другое упражнение)/i.test(query)) view(5);
+        else if (/^помоги с трудностью/i.test(query)) view(6);
+        else if (
+          /проще|простыми словами|^не понял|^о ч[её]м (эта|следующая) глава|[pрп]\s*\d+\s*[,·. -]?\s*гл/i.test(
+            query,
+          )
+        )
+          view(4);
+      }
       update(answer);
     } catch (e) {
       if (!ctrl.signal.aborted) fail(problem(e));
@@ -109,6 +126,7 @@ export function Coach() {
   const book = shelf?.books.find((b) => b.id === context?.book);
   const card = result?.card,
     weak = tip?.weak;
+  const guide = card?.guide;
   return (
     <div className="dm-school co-page">
       <header className="dm-band dark grain">
@@ -119,8 +137,8 @@ export function Coach() {
               Разберём <em>вместе</em>
             </h1>
             <p>
-              Опишите, что слышите или что не получается. Помощник подберёт объяснение и упражнение по вашей
-              теме.
+              Задайте вопрос или выберите главу любой из 100 книг. Получите простой разбор, ссылку на страницу и
+              упражнение по своему уровню.
             </p>
           </div>
           <a className="dm-under" href="/school/">
@@ -220,8 +238,11 @@ export function Coach() {
               )}
             </div>
             <p className="dm-caption">
-              Поиск по тексту и словарю сайта. Вопрос отправляется только на этот сервер. Журнал, записи и
-              заметки к вопросу не прикладываются.
+              Попробуйте «P04 глава 2» или «P48 с. 15».{' '}
+              {publicBase
+                ? 'Поиск и подбор заданий работают в браузере.'
+                : 'На сервер этой школы уходят только вопрос и выбранная глава.'}{' '}
+              Записи, оценки и заметки остаются у вас.
             </p>
           </form>
           {error && (
@@ -252,31 +273,87 @@ export function Coach() {
                 <article>
                   <p className="dm-tag">По вопросу «{last}»</p>
                   <h2>{card.title}</h2>
-                  <p>
-                    <a href={card.href}>{card.source} ↗</a>
-                  </p>
-                  <div className="dm-options">
-                    {['Коротко', 'Попробовать', 'Проверить', 'Пример'].map(
-                      (m, k) =>
-                        (k !== 3 || card.example) && (
-                          <button onClick={() => view(k)} aria-pressed={mode === k} key={m}>
-                            {m}
-                          </button>
-                        ),
-                    )}
-                  </div>
-                  <div aria-live="polite" className="co-answer">
+                  {guide?.href !== card.href && (
                     <p>
-                      {mode === 1
-                        ? card.exercise
-                        : mode === 2
-                          ? card.check
-                          : mode === 3 && card.example
-                            ? card.example
-                            : card.body}
+                      <a href={card.href}>{card.source} ↗</a>
+                      {card.paper && card.paper !== guide?.paper && card.paper !== card.href && (
+                        <>
+                          {' '}
+                          · <a href={card.paper}>Эта страница в PDF ↗</a>
+                        </>
+                      )}
                     </p>
+                  )}
+                  {guide && (
+                    <div className="co-reference">
+                      <a href={guide.href}>
+                        {guide.book.toUpperCase()} · {guide.title} · гл. {guide.chapter} · с. {guide.page} ↗
+                      </a>
+                      <div className="co-links">
+                        <a className="dm-under" href={guide.paper}>
+                          PDF · с. {guide.page} ↗
+                        </a>
+                        <a className="dm-under" href={guide.href + '&listen=1#audiobook'}>
+                          Слушать главу ↗
+                        </a>
+                      </div>
+                    </div>
+                  )}
+                  <div className="dm-options co-modes" role="group" aria-label="Подсказки">
+                    {[
+                      ['Коротко', 'Попробовать', 'Проверить', 'Пример'],
+                      ...(guide ? [['Простыми словами', 'Ещё задания', 'Что не получается']] : []),
+                    ].map((options, row) => (
+                      <div className="co-set" key={row}>
+                        {options.map((m, i) => {
+                          const k = 4 * row + i;
+                          return k === 3 && !card.example ? null : (
+                            <button onClick={() => view(k)} aria-pressed={mode === k} key={m}>
+                              {m}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ))}
                   </div>
-                  {card.term && (
+                  {guide && mode === 4 ? (
+                    <Explanation guide={guide} level={level} />
+                  ) : guide && mode === 5 ? (
+                    <Drills guide={guide} level={level} />
+                  ) : guide && mode === 6 ? (
+                    <Trouble guide={guide} issue={card.issue} revise={() => view(5)} />
+                  ) : (
+                    <div aria-live="polite" className="co-answer">
+                      <p>
+                        {mode === 1
+                          ? card.exercise
+                          : mode === 2
+                            ? card.check
+                            : mode === 3 && card.example
+                              ? card.example
+                              : card.body}
+                      </p>
+                    </div>
+                  )}
+                  {guide && (mode === 4 || mode === 5) && (
+                    <div className="co-level">
+                      <span>
+                        {mode === 4 ? 'Уровень разбора' : 'Сложность тренировки на слух'}
+                        {manual === undefined ? ' по профилю' : ''}
+                      </span>
+                      <div className="dm-options" role="group" aria-label="Уровень разбора">
+                        {levels.map((x, n) => (
+                          <button key={x} onClick={() => adapt(n)} aria-pressed={level === n}>
+                            {x}
+                          </button>
+                        ))}
+                        {manual !== undefined && (
+                          <button onClick={() => adapt(undefined)}>Как в профиле</button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                  {card.term && mode < 4 && (
                     <div className="dm-options">
                       <button onClick={() => hear(true)}>Слушать пример</button>
                     </div>
@@ -334,19 +411,27 @@ export function Coach() {
           <div className="co-examples">
             <h3>{book ? 'Вопросы по главе' : 'Часто спрашивают'}</h3>
             <div className="dm-options">
-              {(book ? ['О чём эта глава?', 'Покажи пример', 'Как выполнить упражнение?'] : prompts).map(
-                (t) => (
-                  <button
-                    key={t}
-                    disabled={busy}
-                    onClick={() => {
-                      void ask(t);
-                    }}
-                  >
-                    {t}
-                  </button>
-                ),
-              )}
+              {(book
+                ? [
+                    'О чём эта глава?',
+                    'Объясни проще',
+                    'Покажи пример',
+                    'Как выполнить упражнение?',
+                    'Дай ещё упражнение',
+                    'Помоги с трудностью',
+                  ]
+                : prompts
+              ).map((t) => (
+                <button
+                  key={t}
+                  disabled={busy}
+                  onClick={() => {
+                    void ask(t);
+                  }}
+                >
+                  {t}
+                </button>
+              ))}
             </div>
           </div>
         </div>

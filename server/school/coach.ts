@@ -12,13 +12,23 @@ import { lookUp } from './find';
 import { foundations } from './coach-foundations';
 import { month } from './month';
 import { doctorCases } from './doctor-data';
-import type { Card, Answer, ChapterRef } from '../../src/school/coach/types';
+import plain from './plain.json';
+import {
+  chapterRef,
+  monthReading,
+  issueReading,
+  firstReading,
+  termReading,
+  lessonChapter,
+} from './coach-reading';
+import type { Card, Answer, ChapterRef, Guide } from '../../src/school/coach/types';
 import type { Match } from '../../src/school/results';
 import type { Term } from '../../src/school/notebook-model';
 
 // Use exactly the reader's glossary. The model returns
 // a short extract and a study action. Neither an answer key nor a manuscript
 // object is ever serialized, even when the reader owns the book.
+const abridged: Record<string, Record<string, string>> = plain;
 const documents = works.flatMap((work) => {
   const book = work.id.toLowerCase(),
     b = bookForProduct(book);
@@ -28,12 +38,38 @@ const documents = works.flatMap((work) => {
     const terms = termsFor([...u.prose, u.example, u.tryIt].join(' '));
     const page = 1 + pages.findIndex((p) => p.kind === 'lesson' && p.index === i);
     const link = readPath(b) + '?chapter=' + (i + 1);
-    return { book, chapter: i + 1, work, title: b.title, link, page, u, terms };
+    return { book, chapter: i + 1, work, title: b.title, link, page, u, terms, pages };
   });
 });
 type Document = (typeof documents)[number];
 const findChapter = ({ book, chapter }: ChapterRef) =>
   documents.find((d) => d.book === book && d.chapter === chapter);
+function guideFor(doc: Document): Guide | undefined {
+  const { book, chapter, title, page, u, link } = doc;
+  const marked = abridged[book]?.[u.title];
+  if (!marked) return;
+  const examples = [...u.audio, ...u.sheets.flatMap((s) => s.audio)];
+  const pitches = [
+    ...new Set(
+      examples
+        .flatMap((c) => c.events.flatMap((e) => e[0]))
+        .filter((n) => Number.isInteger(n) && n >= 24 && n <= 94),
+    ),
+  ];
+  return {
+    book,
+    chapter,
+    page,
+    title,
+    name: u.title,
+    href: link,
+    paper: link.split('?')[0] + '?view=print&paper=' + page,
+    marked,
+    detail: u.prose[1],
+    example: u.example,
+    pitches,
+  };
+}
 function normalize(x: string) {
   return x.toLowerCase().replaceAll('ё', 'е').trim();
 }
@@ -150,6 +186,7 @@ function fromHit(hit: Match, q: string): Card | undefined {
     return {
       title,
       source: label,
+      issue: issue.id,
       body: issue.first.instruction,
       example: issue.warning,
       exercise: issue.first.ask,
@@ -187,6 +224,8 @@ function fromHit(hit: Match, q: string): Card | undefined {
             ...card,
             title,
             source: label,
+            paper:
+              d.link.split('?')[0] + '?view=print&paper=' + (1 + d.pages.findIndex((p) => p.sheet === sheet)),
             href,
             practice: href,
             body: trim(sheet.intro),
@@ -195,25 +234,54 @@ function fromHit(hit: Match, q: string): Card | undefined {
           }
         : card;
     }
-    if (params.has('paper'))
+    if (params.has('paper')) {
+      const first = findChapter({ book: id, chapter: 1 });
+      if (!first) return;
+      const leaf = first.pages[Number(params.get('paper')) - 1];
+      if (!leaf) return;
+      const section = findChapter({ book: id, chapter: leaf.index + 1 });
+      if (section && (leaf.kind === 'lesson' || leaf.kind === 'sheet')) {
+        const card = fromChapter(section, q);
+        if (leaf.sheet) {
+          card.title = leaf.title;
+          card.body = trim(leaf.sheet.intro);
+          card.exercise = trim(leaf.sheet.ask);
+          card.example = undefined;
+          card.href = card.practice = section.link + '&sheet=' + (leaf.sub + 1);
+          card.source = label + ' · ' + section.title;
+        }
+        card.paper = href;
+        return card;
+      }
       return {
+        paper: href,
         title,
         source: label,
         href,
-        body: hit.preview,
+        context: {
+          book: id,
+          chapter: leaf.kind === 'quiz' || leaf.kind === 'keys' ? Math.floor(leaf.index / 2) + 1 : 1,
+        },
+        body:
+          'На странице ' +
+          params.get('paper') +
+          ' находится раздел «' +
+          leaf.title +
+          '». Ниже можно выбрать нужную главу книги.',
         exercise: 'Откройте страницу и найдите главную иллюстрацию.',
         check: 'Закройте пример и назовите первый шаг.',
         practice: href,
       };
+    }
   }
 }
-export function answer(question: string, context?: ChapterRef): Answer {
+function selectAnswer(question: string, context?: ChapterRef): Answer {
   const q = normalize(question);
   if (context) {
     const d = findChapter(context);
     if (!d) return { also: [] };
     const general =
-      /^(?:объясни|о чем (?:эта|следующая) глава|покажи пример|как выполнить упражнение|разбери (?:пример|главу))[?!. ]*$/.test(
+      /^(?:объясни(?: проще| простыми словами| эту главу| эту главу проще)?|можно проще|проще|не понял[а]?|дай (?:еще )?упражнение|другое упражнение|помоги с трудностью|о чем (?:эта|следующая) глава|покажи пример|как выполнить упражнение|разбери (?:пример|главу))[?!. ]*$/.test(
         q,
       );
     const term = termsFor(q).find((t) => d.terms.includes(t));
@@ -229,6 +297,10 @@ export function answer(question: string, context?: ChapterRef): Answer {
     !/гитар|музык|струн/.test(q)
   )
     return { also: [] };
+  const explicit = q.match(
+    /^(?:объясни(?: проще)?\s+)?[pрп]\s*0?(100|[1-9]\d?)\s*[,·. -]?\s*(?:гл(?:ава|аву)?[. ]*)0?([1-9]\d?)[?.!]*$/,
+  );
+  if (explicit) return selectAnswer('Объясни проще', chapterRef(explicit[1] + '.' + explicit[2]));
   const hits = lookUp(question, 12).hits;
   let card: Card | undefined;
   const triggers: [RegExp, string][] = [
@@ -238,6 +310,11 @@ export function answer(question: string, context?: ChapterRef): Answer {
     [/барр?[еэ].*(?:глух|не зву|дребез)|(?:глух|не зву|дребез|удержа).*барр?[еэ]/, 'barre'],
     [/опазд.*аккорд|смен.*аккорд.*(?:спот|пауза|опазд)/, 'change'],
     [/дребезж|бряка/, 'buzz'],
+    [/(?:сбива|опазд|спеш|теряю|не попад).*(?:темп|конц|метрон|ритм)|ритм.*(?:сбива|спеш|опазд)/, 'pulse'],
+    [/бенд.*(?:низк|высок|попад|фальш|строи|дотяг|не получ)/, 'bend'],
+    [/эхо.*(?:ритм|темп|дол)|делей.*не попад/, 'delay'],
+    [/триол.*(?:растяг|сбит|не получ|успев|не могу)/, 'triplet'],
+    [/не могу.*(?:одновременно|вместе).*(?:петь|голос)|(?:пою|петь|вокал).*(?:бой|остана|сбива)/, 'sing'],
     [/звук.*(?:отста|с задерж)|задерж.*(?:запис|интерфейс)/, 'latency'],
     [/двои.*звук|в наушниках.*двои/, 'double'],
     [/не слыш.*(?:запис|гитар)|(?:интерфейс|программ).*не слыш/, 'input'],
@@ -311,6 +388,31 @@ export function answer(question: string, context?: ChapterRef): Answer {
   }
   const also = hits.filter((h) => h.href !== card?.href && h.href !== card?.practice).slice(0, 3);
   return { card, also };
+}
+function reading(card: Card, scope?: ChapterRef) {
+  if (scope) return scope;
+  if (card.issue && issueReading[card.issue]) return chapterRef(issueReading[card.issue]);
+  const lesson = card.href.match(/^\/lessons\/([^/]+)\//);
+  if (lesson) return lessonChapter(lesson[1]);
+  const day = card.href.match(/^\/school\/month\/\?day=(\d+)/);
+  const address = day
+    ? monthReading[Number(day[1]) - 1]
+    : card.term
+      ? termReading[card.term.name]
+      : card.href.endsWith('&intro=1')
+        ? firstReading[card.title]
+        : undefined;
+  if (address) return chapterRef(address);
+  return card.context;
+}
+export function answer(question: string, context?: ChapterRef): Answer {
+  const result = selectAnswer(question, context);
+  const card = result.card;
+  if (!card) return result;
+  const ref = reading(card, context);
+  const doc = ref && findChapter(ref);
+  if (doc) card.guide = guideFor(doc);
+  return result;
 }
 export function registerCoach(app: FastifyInstance) {
   app.post('/api/school/coach', throttle(80), async (req) => {

@@ -1,7 +1,21 @@
 import type { Match } from '../results';
 import type { Term } from '../notebook-model';
 export type ChapterRef = { book: string; chapter: number };
+export type Guide = ChapterRef & {
+  title: string;
+  name: string;
+  page: number;
+  href: string;
+  paper: string;
+  marked: string;
+  detail: string;
+  example: string;
+  pitches: number[];
+};
 export type Card = {
+  guide?: Guide;
+  issue?: string;
+  paper?: string;
   title: string;
   source: string;
   href: string;
