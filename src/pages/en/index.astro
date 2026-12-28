@@ -1,0 +1,238 @@
+---
+import Site from '../../components/layout/Site.astro';
+import { formatNote, noteAt, frequency, STRINGS } from '../../music/guitar';
+const tuning = [...STRINGS].reverse().map((s) => noteAt(s, 0));
+---
+
+<Site
+  title="Guitar practice in English"
+  description="A guitar exercise from book P01. Play the six open strings and compare two pitches."
+  lang="en"
+>
+  <article class="paper-print">
+    <div class="wrap">
+      <header>
+        <div>
+          <p class="eyebrow">Guitar basics · P01</p>
+          <h1 class="display">
+            Your first
+            <br />
+            <span>six strings</span>
+          </h1>
+          <p class="lead">
+            Start with the open strings. Find the same pitch in two places and hear what changes when you
+            shorten a string.
+          </p>
+          <a href="#play" class="btn ink">
+            Play the notes ↓
+          </a>
+        </div>
+        <div class="badge grain">
+          <img width="460" height="460" src="/assets/etch-hands.webp" alt="" />
+        </div>
+      </header>
+      <section id="play">
+        <p class="eyebrow">01 · Listen</p>
+        <h2 class="subhead">From low E to high E</h2>
+        <p class="lead">
+          In standard tuning, the thickest string is number six. The thinnest is number one. Play each reference
+          tone below, then pluck the matching open string on your guitar.
+        </p>
+        <div class="strings">
+          {tuning.map((n) => (
+            <button class="string" type="button" aria-pressed="false" data-tone={n.midi}>
+              <span class="label">String {n.string}</span>
+              <b>{formatNote(n.midi)}</b>
+              <span>{frequency(n.midi).toFixed(1)} Hz</span>
+            </button>
+          ))}
+        </div>
+        <p class="status" role="status">
+          Tap a string to hear one note. Tap it again to stop.
+        </p>
+        <div class="listening">
+          <h3>Same note, different string</h3>
+          <p>
+            Press the sixth string at fret five. Compare it with the open fifth string. Both should sound A2 at
+            110 Hz. Their tone colours may differ. If you hear a slow pulse when you play them together, check
+            the tuning and ease your fretting pressure.
+          </p>
+          <details>
+            <summary>Which fret gives A3 on that fifth string?</summary>
+            <p>
+              Fret 12. Halving the vibrating length doubles the frequency to 220 Hz, one octave above A2. Try
+              string three at fret two for another A3.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="more">
+        <h2 class="subhead">Keep playing</h2>
+        <p class="lead">
+          Compare the two notes in a Russian-language exercise or try moving a chord with the English capo
+          calculator.
+        </p>
+        <div>
+          <a class="btn ink" href="/en/capo/">
+            Capo calculator ↗
+          </a>
+          <a class="btn line" href="/read/odna-nota/?chapter=3&amp;practice=1" hreflang="ru">
+            Compare A2 and A3 ↗
+          </a>
+        </div>
+      </section>
+    </div>
+  </article>
+</Site>
+<script>
+  import { createPluck } from '../../music/strings';
+  import { formatNote } from '../../music/guitar';
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-tone]')];
+  const audio = createPluck();
+  const status = document.querySelector<HTMLElement>('.status')!;
+  const idle = status.textContent;
+  function reset() {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    status.textContent = idle;
+  }
+  for (const btn of buttons)
+    btn.addEventListener('click', () => {
+      const midi = Number(btn.dataset.tone);
+      const stop = btn.getAttribute('aria-pressed') === 'true';
+      audio.silence();
+      reset();
+      if (stop) return;
+      const label = formatNote(midi);
+      btn.setAttribute('aria-pressed', 'true');
+      status.textContent = 'Playing ' + label;
+      void audio.play({ midi, label, colour: 'plain' }, reset).catch(() => {
+        reset();
+        status.textContent = 'Audio is unavailable. You can still match the pitch with a tuner.';
+      });
+    });
+  window.addEventListener('pagehide', () => {
+    audio.release();
+    reset();
+  });
+</script>
+<style>
+  article {
+    padding: clamp(44px, 6vw, 110px) 0 var(--section);
+  }
+  .wrap {
+    max-width: 1220px;
+  }
+  header {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 7%;
+    align-items: center;
+  }
+  .display {
+    font-size: clamp(56px, 7.9vw, 138px);
+  }
+  .display span {
+    color: var(--blue);
+  }
+  .lead,
+  .listening {
+    font-size: clamp(18px, 1.5vw, 23px);
+    max-width: 35em;
+    line-height: 1.53;
+    margin: 20px 0 29px;
+  }
+  .badge {
+    background: var(--orange);
+    overflow: hidden;
+    border-radius: 50%;
+    transform: rotate(7deg);
+    padding: 4%;
+  }
+  .badge img {
+    mix-blend-mode: multiply;
+    width: 100%;
+  }
+  section {
+    margin-top: clamp(36px, 6vw, 92px);
+    padding-top: clamp(30px, 4vw, 70px);
+    border-top: 3px solid;
+  }
+  .strings {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 9px;
+  }
+  .string {
+    border: 2px solid;
+    border-radius: 3px;
+    background: var(--lime);
+    display: grid;
+    gap: 15px;
+    justify-items: center;
+    padding: 24px 8px;
+    font-size: 15px;
+    font-weight: 580;
+  }
+  .string b {
+    font: 700 clamp(40px, 5.5vw, 87px)/1 var(--display);
+  }
+  .string:hover {
+    background: var(--yellow);
+  }
+  .string[aria-pressed='true'] {
+    color: var(--paper);
+    background: var(--blue);
+  }
+  .status {
+    font-size: 16px;
+    margin: 16px 0 36px;
+  }
+  h3 {
+    font-size: 1.5em;
+    margin-bottom: 0.4em;
+  }
+  summary {
+    padding: 16px 0;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--blue);
+  }
+  .more > div {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 840px) {
+    .strings {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    header {
+      display: block;
+      position: relative;
+    }
+    .badge {
+      position: absolute;
+      top: -30px;
+      right: 0;
+      width: 18%;
+      padding: 0;
+    }
+    .eyebrow {
+      font-size: 10px;
+      gap: 5px;
+    }
+    .string {
+      padding: 18px 4px;
+      font-size: 14px;
+    }
+    .label {
+      font-size: 10px;
+    }
+    .lead,
+    .listening {
+      font-size: 17px;
+    }
+  }
+</style>

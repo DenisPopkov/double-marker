@@ -1,0 +1,42 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import Capo from '../../../components/tools/Capo.astro';
+---
+
+<Site
+  title="Guitar capo calculator"
+  description="Transpose standard guitar shapes and compare the sounding chord names."
+  lang="en"
+>
+  <article class="paper-print section">
+    <div class="wrap">
+      <a href="/en/">← Your first six strings</a>
+      <section>
+        <p class="eyebrow">P11 · Transpose</p>
+        <h1 class="display">Move the starting line</h1>
+        <p class="lead">
+          A full capo raises all six open strings by one semitone per fret. Keep your hand in the same shape
+          relative to the capo. With a capo at fret two, a G shape sounds like A and an Em shape sounds like
+          F♯m.
+        </p>
+        <Capo en />
+        <p class="lead">
+          Try a C shape at fret three. Choose the flat sign to see E♭. Switch to a minor shape and check which
+          part of the name changes.
+        </p>
+      </section>
+    </div>
+  </article>
+</Site>
+<style>
+  h1 {
+    font-size: clamp(48px, 7vw, 108px);
+  }
+  section,
+  .lead {
+    margin-block: 35px;
+  }
+  .lead {
+    max-width: 42em;
+  }
+</style>

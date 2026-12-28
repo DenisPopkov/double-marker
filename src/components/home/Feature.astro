@@ -1,0 +1,93 @@
+---
+import { bookById, sku } from '../../data/catalog';
+import { bookPath, readPath } from '../../data/presentation';
+import Proof from '../books/Proof.astro';
+import Icon from '../ui/Icon.astro';
+const book = bookById('P12'),
+  id = sku(book);
+---
+
+<section class="feature dark grain" data-edition={id}>
+  <div class="wrap">
+    <div class="info">
+      <p class="eyebrow">
+        Выпуск {book.id.slice(1)} · {book.facts!.series}
+      </p>
+      <h2 class="display">
+        Почему <br />
+        <span>Fmaj7</span> так называется?
+      </h2>
+      <p class="lead">
+        Перенесите один палец и послушайте, как изменится аккорд. Внутри — пять форм от фа и задача на перенос.
+      </p>
+      <div class="actions">
+        <a class="btn" data-continue={id} href={readPath(book)}>
+          <span data-action>Читать</span> <Icon name="arrow" />
+        </a>
+        <a class="text-cta" href={bookPath(book)}>
+          <span>Оглавление</span> <Icon name="book" size={18} />
+        </a>
+      </div>
+    </div>
+    <div class="table">
+      <Proof id={id} title={book.title} file={'/api/editions/' + id + '/file'} />
+    </div>
+  </div>
+</section>
+<style>
+  .feature {
+    overflow: clip;
+    padding: var(--section) 0;
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: 0.84fr 1.16fr;
+    align-items: center;
+    gap: 5.4%;
+  }
+  .eyebrow {
+    color: var(--orange);
+  }
+  .display {
+    font-size: clamp(43px, 5.4vw, 99px);
+  }
+  h2 span {
+    color: var(--yellow);
+    text-transform: none;
+  }
+  .lead {
+    margin: 24px 0 30px;
+    max-width: 24em;
+  }
+  .table {
+    transform: translateY(7%) rotate(2.8deg);
+  }
+  .table:has(dialog[open]) {
+    transform: none;
+  }
+  .actions {
+    gap: 14px 24px;
+  }
+  @media (max-width: 850px) {
+    .wrap {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .table {
+      transform: rotate(0deg);
+    }
+    .eyebrow {
+      margin-bottom: 18px;
+    }
+    .display {
+      font-size: clamp(46px, 10vw, 77px);
+    }
+    h2 br {
+      display: none;
+    }
+    .lead {
+      max-width: 34em;
+      margin: 18px 0 22px;
+    }
+  }
+</style>

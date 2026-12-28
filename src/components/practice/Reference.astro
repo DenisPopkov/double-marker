@@ -1,0 +1,65 @@
+---
+import Site from '../layout/Site.astro';
+import Icon from '../ui/Icon.astro';
+import { referencePage } from '../../data/reference';
+import '../tools/tools.css';
+import './reference.css';
+type Related = { href: string; label: string; title: string };
+interface Props {
+  href: string;
+  accent: string;
+  tag: string;
+  intro: string;
+  symbol?: string;
+  heading?: string;
+  related: Related[];
+}
+const { href, accent, tag, intro, heading, symbol, related } = Astro.props;
+const meta = referencePage(href);
+---
+
+<Site title={meta.title} description={meta.description}>
+  <article class="rf paper-print" style={{ '--accent': accent }}>
+    <div class="wrap">
+      <div class="mt-crumb rf-crumb">
+        <a href="/theory/">
+          <Icon name="left" size={17} /> Справочник
+        </a>
+        <span class="label">{tag}</span>
+      </div>
+      <header class="rf-title">
+        <h1 class="display">
+          {symbol ? (
+            <>
+              Аккорд <span class="rf-symbol">{symbol}</span> на гитаре
+            </>
+          ) : (
+            (heading ?? meta.title)
+          )}
+        </h1>
+        <p class="lead">{intro}</p>
+      </header>
+      <slot />
+      <noscript>
+        <p class="rf-noscript">
+          Для смены схем и ответов на задания нужен JavaScript. Разбор и примеры доступны для чтения.
+        </p>
+      </noscript>
+    </div>
+    <section class="rf-next" aria-label="Связанные упражнения">
+      <div class="wrap">
+        <p class="eyebrow">Что попробовать дальше</p>
+        <nav>
+          {related.map((item) => (
+            <a href={item.href}>
+              <span class="label">{item.label}</span>
+              <strong>
+                {item.title} <Icon name="arrow" size={23} />
+              </strong>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </section>
+  </article>
+</Site>

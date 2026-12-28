@@ -1,0 +1,467 @@
+---
+import Activities from '../../school/Activities.astro';
+import Site from '../../components/layout/Site.astro';
+import Gear from '../../components/home/Gear.astro';
+import { routes, gearTopics } from '../../data/gear';
+import { topicById, topicPath, two, duration } from '../../data/topics';
+import { forTopic, totalMinutes } from '../../data/lessons';
+import TopicArt from '../../components/learn/TopicArt.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { packPath, packByTopic } from '../../data/packs';
+const features = gearTopics.map(topicById);
+---
+
+<Site
+  title="Гитары и оборудование"
+  description="Виды гитар, гитарные кабели и разъёмы, комбики, педали эффектов, процессоры и запись. Четыре способа собрать свою систему."
+>
+  <Gear page />
+  <section class="paper-print chain section" id="chain">
+    <div class="wrap">
+      <header>
+        <div>
+          <p class="eyebrow">Четыре схемы подключения</p>
+          <h2 class="display">
+            Путь <span class="scribble">сигнала</span>
+          </h2>
+        </div>
+        <p class="lead">
+          Выберите, где хотите услышать гитару. Перед подключением убавьте громкость и сверьтесь с инструкциями
+          к своим устройствам.
+        </p>
+      </header>
+      <nav aria-label="Схема подключения" class="switch">
+        {routes.map((route, i) => (
+          <a href={'#setup-' + (i + 1)} data-route={i} aria-current={i === 0 ? 'true' : undefined}>
+            {route.title}
+          </a>
+        ))}
+      </nav>
+      <div class="diagrams">
+        {routes.map((route, i) => (
+          <article class="diagram" data-diagram={i} id={'setup-' + (i + 1)} aria-labelledby={'heading-' + i}>
+            <h3 id={'heading-' + i} class="subhead">
+              {route.label}
+            </h3>
+            <ol style={{ '--length': route.steps.length }}>
+              {route.steps.map(([icon, title, text, lesson], j) => (
+                <li>
+                  <a href={'/lessons/' + lesson + '/'}>
+                    <div class="icon">
+                      {icon === 'phones' ? (
+                        <svg
+                          role="img"
+                          aria-label="Наушники"
+                          viewBox="0 0 120 120"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-linejoin="round"
+                          stroke-linecap="round"
+                        >
+                          <path d="M18 73V55C18 -2 102 -2 102 55V73" stroke-width="11" />
+                          <path
+                            d="M12 64Q0 89 26 103L38 99 25 58Z M108 64Q120 89 94 103L82 99 95 58Z"
+                            fill="currentColor"
+                            stroke-width="5"
+                          />
+                          <path d="m33 57 13 39M87 57 74 96" stroke-width="7" />
+                          <path
+                            d="M5 34 1 25M14 19 7 9M115 34l4-9M106 19l7-10M28 94c28 44 41-5 29-6-17-2-12 38 34 11"
+                            stroke-width="2"
+                          />
+                        </svg>
+                      ) : (
+                        <img
+                          src={'/assets/etch-' + icon + '.webp'}
+                          alt=""
+                          width="144"
+                          height="144"
+                          loading="lazy"
+                        />
+                      )}
+                      {j !== route.steps.length - 1 && (
+                        <Icon name="right" class="connector" size={38} weight={1.8} />
+                      )}
+                    </div>
+                    <div class="words">
+                      <strong>
+                        {title} <Icon name="arrow" size={17} />
+                      </strong>
+                      <p>{text}</p>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <p class="hint">
+              <b class="label">На слух</b>
+              {route.hint}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Activities gear />
+  <section class="guide" id="guide">
+    <div class="wrap">
+      <div class="top">
+        <h2 class="display">Гиды по темам</h2>
+        <a class="text-cta" href="/lessons/">
+          <span>Все уроки</span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+      {features.map((t, i) => (
+        <article id={t.id}>
+          <a href={topicPath(t)} class="badge">
+            <span class="sr-only">{t.title}</span>
+            <TopicArt topic={t} />
+          </a>
+          <div class="topic">
+            <p class="eyebrow">
+              Гид {two(i + 1)} · 10 уроков · {duration(totalMinutes(forTopic(t)))}
+            </p>
+            <h3 class="subhead">
+              <a href={topicPath(t)}>{t.title}</a>
+            </h3>
+            <p>{t.description}</p>
+            <div class="actions">
+              <a href={topicPath(t)} class="btn ink mini">
+                План занятий <Icon name="arrow" size={18} />
+              </a>
+              <a href={packPath(packByTopic(t.id))} class="text-cta">
+                <span>Тетрадь в PDF</span>
+                <Icon name="arrow" size={17} />
+              </a>
+            </div>
+          </div>
+          <div class="related">
+            <p class="label">С чего начать</p>
+            {forTopic(t)
+              .slice(0, 3)
+              .map((l) => (
+                <a href={l.href + '?via=' + t.id}>
+                  {l.title}
+                  <Icon name="right" size={18} />
+                </a>
+              ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Site>
+<script>
+  const switches = [...document.querySelectorAll<HTMLAnchorElement>('[data-route]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-diagram]')];
+  function show(index: number) {
+    panels.forEach((el, i) => {
+      el.hidden = index !== i;
+    });
+    switches.forEach((el, i) => {
+      if (i === index) el.setAttribute('aria-current', 'true');
+      else el.removeAttribute('aria-current');
+    });
+  }
+  switches.forEach((a, i) =>
+    a.addEventListener('click', (ev) => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      show(i);
+      history.replaceState(history.state, '', a.href);
+    }),
+  );
+  const init = () =>
+    show(
+      Math.max(
+        0,
+        switches.findIndex((a) => a.hash === location.hash),
+      ),
+    );
+  init();
+  window.addEventListener('hashchange', init);
+</script>
+<style>
+  header,
+  .top {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px 45px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .scribble {
+    color: var(--blue);
+    display: inline-block;
+    transform: rotate(-8deg);
+    font-size: 1.14em;
+  }
+  header .lead {
+    max-width: min(34em, 43%);
+  }
+  .switch {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 45px 0 0;
+    gap: 2px;
+  }
+  .switch a {
+    background: var(--black);
+    color: var(--paper);
+    text-align: center;
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    padding: 15px 10px;
+    font-size: clamp(16px, 1.37vw, 21px);
+  }
+  .switch a[aria-current],
+  .switch a:hover {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+  .diagram {
+    padding-block: 36px 0;
+    text-align: center;
+  }
+  .diagram h3 {
+    font-size: clamp(28px, 3vw, 46px);
+  }
+  .diagram ol {
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(var(--length), 1fr);
+    gap: clamp(20px, 4vw, 76px);
+    margin: 34px 0 40px;
+  }
+  .diagram li {
+    position: relative;
+  }
+  .diagram a {
+    display: block;
+  }
+  .icon {
+    display: grid;
+    justify-items: center;
+    position: relative;
+    align-items: center;
+    margin-bottom: 22px;
+  }
+  .icon img,
+  .icon > svg[role] {
+    height: clamp(110px, 12vw, 200px);
+    width: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform 0.35s var(--ease-out);
+  }
+  .icon :global(.connector) {
+    position: absolute;
+    right: calc(-2vw - 19px);
+    color: var(--blue);
+  }
+  .diagram a:hover .icon img,
+  .diagram a:hover svg[role] {
+    transform: rotate(-6deg);
+  }
+  .words strong {
+    font-size: clamp(18px, 1.5vw, 26px);
+    line-height: 1.25;
+    display: block;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+  .words :global(svg) {
+    display: inline;
+    color: var(--blue);
+  }
+  .words p,
+  .topic > p:not(.eyebrow) {
+    font-size: clamp(16px, 1.21vw, 20px);
+    line-height: 1.42;
+    letter-spacing: -0.014em;
+  }
+  .words p {
+    max-width: 23em;
+    margin: 11px auto 0;
+  }
+  .hint {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    text-align: left;
+    border-top: 1.5px solid;
+    color: var(--ink);
+    padding: 18px 0 0;
+    font-size: clamp(16px, 1.26vw, 21px);
+  }
+  .hint b {
+    background: var(--blue);
+    padding: 5px 10px;
+    color: white;
+    flex: none;
+    transform: rotate(-3deg);
+  }
+  .guide {
+    padding: var(--section) 0;
+    background: #e5dfcf;
+  }
+  .top {
+    margin-bottom: 45px;
+    align-items: center;
+  }
+  .guide article {
+    border-top: 2px solid;
+    padding: clamp(39px, 4.7vw, 78px) 0;
+    display: grid;
+    grid-template-columns: 21% 39% 1fr;
+    gap: 5%;
+    align-items: center;
+  }
+  .guide article:last-child {
+    padding-bottom: 0;
+  }
+  .guide a:hover:not(.btn),
+  .diagram a:hover strong {
+    color: var(--blue);
+  }
+  .topic h3 {
+    font-size: clamp(35px, 3.25vw, 53px);
+    margin-bottom: 17px;
+  }
+  .topic .eyebrow {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+  .related .label {
+    margin-bottom: 14px;
+    color: var(--blue);
+  }
+  .related a {
+    border-top: 1px solid #18171369;
+    font-size: clamp(16px, 1.17vw, 19px);
+    font-weight: 550;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    letter-spacing: -0.012em;
+    padding: 14px 0;
+    line-height: 1.32;
+  }
+  .actions {
+    margin-top: 20px;
+    gap: 8px 22px;
+  }
+  @media (max-width: 1000px) {
+    header .lead {
+      max-width: 100%;
+    }
+    .guide article {
+      grid-template-columns: 24% 1fr;
+      gap: 22px 5%;
+    }
+    .related {
+      grid-column: 2;
+    }
+    .badge {
+      align-self: start;
+    }
+    .topic .actions {
+      gap: 7px 19px;
+    }
+  }
+  @media (max-width: 800px) {
+    .diagram {
+      text-align: left;
+      padding-top: 28px;
+    }
+    .diagram ol {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin: 30px 0;
+    }
+    .diagram a {
+      display: grid;
+      grid-template-columns: 24% 1fr;
+      align-items: center;
+      gap: 6%;
+    }
+    .icon {
+      margin: 0;
+    }
+    .icon img,
+    .icon > svg[role] {
+      height: min(21vw, 124px);
+    }
+    .icon :global(.connector) {
+      right: auto;
+      bottom: -27px;
+      width: 23px;
+      height: 23px;
+      transform: rotate(90deg);
+    }
+    .words p {
+      max-width: none;
+      margin: 6px 0 0;
+    }
+    .hint {
+      display: block;
+    }
+    .hint b {
+      display: table;
+      margin-bottom: 14px;
+    }
+  }
+  @media (max-width: 590px) {
+    .chain .display,
+    .top .display {
+      font-size: clamp(37px, 10.2vw, 60px);
+    }
+    .switch {
+      grid-template-columns: 1fr 1fr;
+      margin-top: 25px;
+    }
+    .switch a {
+      font-size: 15px;
+      min-height: 49px;
+      padding: 10px 6px;
+    }
+    .top {
+      margin-bottom: 16px;
+      gap: 9px;
+    }
+    .guide article {
+      display: block;
+    }
+    .badge {
+      float: right;
+      width: 28%;
+      margin: 0 0 10px 14px;
+    }
+    .guide h3 {
+      font-size: clamp(29px, 7.5vw, 40px);
+    }
+    .topic .eyebrow {
+      max-width: 67%;
+      font-size: 10px;
+      letter-spacing: 0.035em;
+    }
+    .related {
+      margin-top: 20px;
+    }
+    .topic .actions {
+      gap: 4px 18px;
+    }
+    .btn.mini {
+      font-size: 14px;
+    }
+    .words p {
+      font-size: 15px;
+    }
+  }
+</style>

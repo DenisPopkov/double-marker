@@ -1,0 +1,149 @@
+---
+import Sleeve from '../packs/Sleeve.astro';
+import Icon from '../ui/Icon.astro';
+import { packByTopic, packPath, levelPacks } from '../../data/packs';
+const showcase = [packByTopic('guitars'), packByTopic('pedals'), packByTopic('sound')];
+---
+
+<section class="advert grain section" aria-labelledby="packs-heading">
+  <div class="wrap">
+    <div class="words" data-reveal>
+      <p class="eyebrow">10 тем · 4 уровня сложности</p>
+      <h2 id="packs-heading" class="display">
+        Рабочие <br /> <span>тетради</span>
+      </h2>
+      <p class="lead">
+        Выберите тему или уровень, пройдите уроки на сайте и распечатайте страницы для самостоятельной работы.
+      </p>
+      <div class="actions">
+        <a class="btn ink" href="/packs/">
+          Все тетради <Icon name="arrow" />
+        </a>
+        <a class="text-cta" href={packPath(levelPacks[0])}>
+          <span>Тетрадь «С нуля»</span>
+          <Icon name="arrow" size={18} />
+        </a>
+      </div>
+    </div>
+    <div class="rack" data-reveal="110">
+      {showcase.map((p) => (
+        <a href={packPath(p)} data-tilt>
+          <span class="sr-only">Тетрадь «{p.title}»</span>
+          <Sleeve pack={p} />
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .advert {
+    background: var(--pink);
+    overflow: clip;
+    background-image: radial-gradient(ellipse at 63% 49%, #ff9baf, transparent 74%);
+  }
+  .advert:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side, #160e25 0 48%, transparent 58%) 0 0/7px 7px;
+    mask-image: radial-gradient(ellipse 46% 77% at 76% 55%, #000 22%, transparent 83%);
+    opacity: 0.65;
+    z-index: -1;
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    align-items: center;
+    gap: 16px;
+  }
+  .display {
+    font-size: clamp(61px, 7.5vw, 133px);
+    line-height: 0.98;
+  }
+  .display span {
+    display: inline-block;
+    transform: skewX(-7deg);
+    transform-origin: bottom left;
+  }
+  .lead {
+    max-width: 23.8em;
+    margin: 24px 0 32px;
+  }
+  .actions {
+    gap: 10px 28px;
+  }
+  .rack {
+    position: relative;
+    aspect-ratio: 1.57;
+    isolation: isolate;
+  }
+  .rack a {
+    position: absolute;
+    width: 43%;
+    top: 10%;
+    transition:
+      translate 0.42s var(--ease-out),
+      rotate 0.42s var(--ease-out);
+  }
+  .rack a:first-child {
+    left: 4%;
+    rotate: -14deg;
+  }
+  .rack a:nth-child(2) {
+    right: 3%;
+    rotate: 15deg;
+    top: 13%;
+  }
+  .rack a:last-child {
+    left: 31%;
+    rotate: -4deg;
+    top: 17%;
+  }
+  .rack a:is(:hover, :focus-visible) {
+    translate: 0 -9%;
+    rotate: 0deg;
+    z-index: 3;
+  }
+  @media (max-width: 960px) {
+    .wrap {
+      grid-template-columns: 45% 55%;
+      gap: 0;
+    }
+    .display {
+      font-size: 7.4vw;
+    }
+    .actions {
+      gap: 6px 18px;
+    }
+  }
+  @media (max-width: 760px) {
+    .wrap {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: stretch;
+      max-width: 545px;
+    }
+    .rack {
+      margin: -3% -2% 8%;
+    }
+    .advert:before {
+      mask-image: radial-gradient(ellipse 100% 48% at 52% 23%, #000 22%, transparent 69%);
+    }
+    .display {
+      font-size: clamp(48px, 11.5vw, 76px);
+    }
+    .display br {
+      display: none;
+    }
+    .display span {
+      margin-left: 0.02em;
+    }
+    .lead {
+      margin: 16px 0 24px;
+      max-width: 33em;
+    }
+    .actions {
+      gap: 4px 16px;
+    }
+  }
+</style>

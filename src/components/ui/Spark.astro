@@ -1,0 +1,20 @@
+---
+interface Props {
+  kind?: 'shine' | 'burst' | 'bolt' | 'asterisk';
+  class?: string;
+  size?: number;
+}
+const { kind = 'burst', class: css, size = 32 } = Astro.props;
+const d = {
+  shine: 'M50 0Q55 42 100 50Q55 57 50 100Q45 57 0 50Q45 42 50 0Z',
+  bolt: 'M63 1L5 54H40L21 99L96 34L56 37L78 0Z',
+  asterisk:
+    'M43 0H57L55 34L80 10L90 20L66 45L100 43V57L66 55L90 80L80 90L55 66L57 100H43L45 66L20 90L10 80L34 55L0 57V43L34 45L10 20L20 10L45 34Z',
+  burst:
+    'M50 0 56 25 72 5 66 32 93 19 74 40 100 43 77 54 98 68 70 67 84 90 60 74 60 100 48 77 33 99 36 73 12 87 27 65 0 65 23 52 0 38 27 39 10 16 36 31 29 5 46 25Z',
+};
+---
+
+<svg viewBox="0 0 100 100" width={size} height={size} fill="currentColor" class={css} aria-hidden="true">
+  <path d={d[kind]} />
+</svg>

@@ -1,0 +1,37 @@
+.run-game .pf-head{background:linear-gradient(90deg,#101114 27%,#0c0c13aa 74%,#1113),url(/assets/boss-1536.avif) center 60%/cover}
+.run-stage{padding-block:32px 62px}
+.run-stage>p{margin-block:20px}
+.run-board{padding:16px clamp(12px,2vw,32px) 22px;color:var(--paper);background:#11121b;margin-top:18px;border-radius:8px;scroll-margin-top:14px}
+.run-bar,.run-best{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;font:500 15px var(--mono)}
+.run-bar{padding-bottom:12px;min-height:31px}
+.run-bar span:first-child{color:var(--yellow)}
+.run-highway{position:relative;isolation:isolate;overflow:hidden;--line:50px;height:calc(6 * var(--line) + 56px);background:linear-gradient(120deg,#172555,#141622 60%,#262239);border:1px solid #fff4;border-radius:4px;margin-bottom:16px}
+.run-strings{position:absolute;inset:27px 0 auto}
+.run-stripe{position:relative;height:var(--line);display:flex;align-items:center}
+.run-wire{position:absolute;width:100%;top:50%;background:#aebff2b0}
+.run-stripe button{border-radius:11px;border:1.5px solid;background:#121419;font:600 18px var(--mono);width:49px;height:calc(var(--line) - 3px);position:relative;z-index:4;touch-action:manipulation;margin-left:4px;user-select:none}
+.run-stripe button:disabled{opacity:1!important}
+.run-stripe button:active:not(:disabled){background:#fff7;color:#000!important}
+.run-window,.run-line-notes{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.run-window span{position:absolute;border-left:1px dashed #ffffff47;height:100%}
+.run-window span.one{border-left:2px solid #fff9;color:var(--yellow)}
+.run-window small{display:block;padding:3px 0 3px 7px;font:500 14px var(--mono)}
+.run-past,.run-line{position:absolute;inset:0 auto 0 0;background:#12141b90}
+.run-line{background:var(--yellow);box-shadow:0 0 13px #ffee706b;width:4px;margin-left:-2px}
+.run-chip{position:absolute;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:14px 14px 14px 4px;color:#111;font:600 19px/1 var(--mono);box-shadow:0 0 0 2px #101220;display:grid;place-items:center}
+.run-chip i{position:absolute;top:40%;left:99%;height:21%;opacity:.66;border-radius:0 6px 6px 0}
+.run-chip.now{outline:3px solid white;outline-offset:2px}
+.run-chip.ok{color:#0b2914;background:#d1ec56!important}
+.run-chip.bad{background:#ee522c!important;color:#111}
+.run-count{position:absolute;top:50%;left:49%;color:white;font:700 clamp(70px,10vw,144px)/1 var(--display);transform:translate(-50%,-50%);opacity:.54;pointer-events:none}
+.run-guide{position:absolute;bottom:0;color:var(--yellow);margin-left:-8px}
+.run-alt{margin-top:10px}
+.run-board .pf-controls a{color:var(--yellow)}
+.run-board p{margin-top:8px}
+.run-board p:empty{display:none}
+.run-final{padding:24px;background:var(--lime);margin:18px 0}
+.run-final p{margin:12px 0}
+.run-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;margin:35px 0}
+.run-how h2{font:700 clamp(23px,2vw,38px) var(--display);margin-bottom:12px}
+@media(max-width:760px){.run-how{grid-template-columns:1fr}.run-board{margin-inline:calc(-1 * var(--edge));border-radius:0}.run-highway{--line:47px}.run-bar{font-size:13px}.run-stripe button{width:44px}.run-chip{width:28px;height:28px;font-size:16px}.run-stage{padding-block:24px 36px}.run-game .pf-head{background:linear-gradient(90deg,#101114fa,#1011149c),url(/assets/boss-720.avif) center/cover}}
+@media(orientation:landscape) and (max-height:540px){.run-highway{--line:clamp(30px,9.5dvh,44px);height:calc(6 * var(--line) + 34px);margin-bottom:6px}.run-strings{inset:22px 0 auto}.run-bar{font-size:13px;min-height:22px;padding-bottom:2px}.run-board{padding:4px 10px 6px}.run-board .actions{margin-top:5px}.run-guide{font-size:10px}.run-chip{width:26px;height:26px;font-size:15px}.run-game:has(.run-board.is-playing) .run-board{position:fixed;inset:0;z-index:50000;overflow:auto;padding-inline:max(9px,env(safe-area-inset-left)) max(9px,env(safe-area-inset-right));margin:0}}

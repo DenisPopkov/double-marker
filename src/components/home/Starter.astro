@@ -1,0 +1,428 @@
+---
+import Jacket from '../books/Jacket.astro';
+import Icon from '../ui/Icon.astro';
+import { bookById, sku } from '../../data/catalog';
+import { bookPath, readPath } from '../../data/presentation';
+import { IntroMark } from '../../school/intro-art';
+interface Props {
+  page?: boolean;
+}
+const { page = false } = Astro.props;
+const H = page ? 'h1' : 'h2';
+const pair = [bookById('P01'), bookById('P02')];
+const next = bookById('P04');
+---
+
+<section class:list={['start paper-print', { page }]} id="begin" aria-labelledby="start-heading">
+  <div class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">Старт · С нуля</p>
+        <H class="display" id="start-heading">
+          Первые <span class="scribble">книги</span>
+        </H>
+      </div>
+      <p class="lead">
+        Возьмите гитару или начните на слух. Научитесь находить ноты на разных струнах, отсчитывать доли и
+        читать табы. Слушайте примеры и проверяйте себя после каждой главы.
+      </p>
+    </header>
+    {page && (
+      <>
+        <div class="first-session">
+          <div class="first-session-art">
+            <IntroMark />
+          </div>
+          <div>
+            <p class="label">Вводный урок · P01</p>
+            <h2>Первые 15 минут с гитарой</h2>
+            <p>Посадка, медиатор, настройка и две ля. Можно пройти на слух без инструмента.</p>
+          </div>
+          <a class="first-session-go" href={readPath(bookById('P01')) + '?chapter=1&intro=1'}>
+            Начать с нуля <Icon name="arrow" size={18} />
+          </a>
+        </div>
+        <div class="first-month">
+          <a href="/school/month/">
+            Календарь на 30 дней <Icon name="right" size={18} />
+          </a>
+          <span>Каждый день — новое упражнение с короткой проверкой. Можно начать с любого дня.</span>
+        </div>
+      </>
+    )}
+    <div class="pair">
+      {pair.map((book, i) => (
+        <article data-start={book.id}>
+          <a class="image" href={bookPath(book)}>
+            <span class="sr-only">Об издании «{book.title}»</span>
+            <Jacket book={book} eager={page} />
+          </a>
+          <div class="copy">
+            <span class="label">
+              0{i + 1} / {book.facts!.series}
+            </span>
+            <h3 id={'start-title-' + sku(book)}>
+              <a href={bookPath(book)}>{book.title}</a>
+            </h3>
+            <p>
+              {i
+                ? 'Прочитайте один такт в нотах и табах. Попадите в щелчок после паузы.'
+                : 'Сыграйте две ля. Определите, где звук той же высоты, а где на октаву выше.'}
+            </p>
+            <a
+              class="btn ink"
+              href={readPath(book)}
+              data-continue={sku(book)}
+              aria-describedby={'start-title-' + sku(book)}
+            >
+              <span data-action>Читать</span>
+              <Icon name="arrow" size={18} />
+            </a>
+            <a
+              class="file"
+              href={'/api/editions/' + sku(book) + '/file'}
+              download
+              aria-label={'Скачать PDF · ' + book.title}
+            >
+              <Icon name="download" size={16} />
+              Скачать PDF
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+    {page && (
+      <div class="next">
+        <div>
+          <p class="label">После двух книг</p>
+          <h2 class="subhead">От ля до любой ноты</h2>
+          <p>Если уже отличаете унисон от октавы, попробуйте на слух различить две терции.</p>
+        </div>
+        <a class="text-cta" href={bookPath(next)}>
+          <span>{next.title}</span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    )}
+  </div>
+</section>
+<style>
+  .start {
+    padding: var(--section) 0;
+  }
+  .page {
+    padding-top: clamp(38px, 5vw, 90px);
+  }
+  header,
+  .next {
+    display: flex;
+    gap: 28px;
+    align-items: end;
+    justify-content: space-between;
+  }
+  .eyebrow {
+    color: var(--blue);
+    margin-bottom: 17px;
+  }
+  .start .display {
+    font-size: clamp(56px, 6.1vw, 108px);
+    white-space: nowrap;
+  }
+  .scribble {
+    display: inline-block;
+    color: var(--blue);
+    font-size: 1.23em;
+    transform: rotate(-9deg);
+    margin-left: 0.02em;
+    line-height: 0.85;
+  }
+  .lead {
+    width: 34%;
+    max-width: 30em;
+    padding-bottom: 8px;
+    font-size: clamp(16px, 1.22vw, 22px);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: clamp(30px, 3.6vw, 70px);
+    border-block: 2px solid var(--ink);
+  }
+  .page .pair {
+    margin-top: 0;
+  }
+  .first-session {
+    margin-top: clamp(28px, 3.2vw, 54px);
+    display: grid;
+    grid-template-columns: clamp(90px, 11vw, 165px) 1fr auto;
+    align-items: center;
+    gap: clamp(18px, 2.35vw, 36px);
+    padding: 0 clamp(19px, 3vw, 46px) 0 0;
+    background: #183e9e;
+    color: var(--paper);
+  }
+  .first-session-art {
+    align-self: end;
+  }
+  .first-session-art :global(svg) {
+    width: 100%;
+  }
+  .first-session > div:nth-child(2) {
+    padding-block: 23px;
+  }
+  .first-session h2 {
+    font: 640 clamp(25px, 2.55vw, 42px)/1.1 var(--display);
+    letter-spacing: -0.023em;
+    margin: 6px 0 10px;
+  }
+  .first-session .label {
+    color: var(--yellow);
+  }
+  .first-session-go,
+  .first-month a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    gap: 10px;
+  }
+  .first-session-go {
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 14px 21px;
+    border-radius: 4px;
+    justify-content: center;
+  }
+  .first-session-go:hover {
+    background: var(--paper);
+  }
+  .first-session-go:focus-visible {
+    outline-color: var(--paper);
+    box-shadow: none;
+  }
+  .first-month {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 22px;
+    padding-block: 11px 16px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .first-month a {
+    color: var(--blue);
+    font-size: 16px;
+  }
+  .first-month a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 700px) {
+    .first-session {
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: 8px 2px;
+      font-size: 15px;
+      line-height: 1.42;
+      padding: 20px 0 0 18px;
+    }
+    .first-session-art {
+      grid-column: 2;
+      grid-row: 2;
+    }
+    .first-session > div:nth-child(2) {
+      grid-column: 1 / -1;
+      padding: 0 18px 0 0;
+    }
+    .first-session-go {
+      width: fit-content;
+      margin-bottom: 12px;
+      font-size: 15px;
+      padding: 13px 16px;
+    }
+    .first-month {
+      padding-block: 4px 18px;
+    }
+  }
+  article {
+    display: grid;
+    grid-template-columns: 43% 1fr;
+    align-items: center;
+    gap: 8%;
+    padding: clamp(36px, 4.3vw, 82px) 7% clamp(34px, 4vw, 76px) 4%;
+    position: relative;
+    isolation: isolate;
+  }
+  article + article {
+    border-left: 1px solid #18191866;
+    padding-inline: 9% 2%;
+  }
+  .image {
+    width: 100%;
+    transform: rotate(-7deg);
+    transition: transform 0.4s var(--ease-out);
+  }
+  article + article .image {
+    transform: rotate(5deg);
+  }
+  .image:is(:hover, :focus-visible) {
+    transform: rotate(0) translateY(-6px);
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .copy .label {
+    color: var(--blue);
+  }
+  h3 {
+    font-size: clamp(24px, 2.1vw, 37px);
+    line-height: 1.07;
+    letter-spacing: -0.045em;
+    margin: 13px 0;
+  }
+  h3 a:hover,
+  .file:hover,
+  .text-cta:hover {
+    color: var(--blue);
+  }
+  article p,
+  .next p {
+    font-size: clamp(15px, 1.1vw, 18px);
+    line-height: 1.45;
+  }
+  .btn {
+    margin-top: 24px;
+    padding: 14px 23px;
+    gap: 23px;
+  }
+  .file {
+    display: inline-flex;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 6px;
+  }
+  .next {
+    margin-top: 60px;
+    align-items: center;
+  }
+  .next h2 {
+    margin: 14px 0;
+    font-size: clamp(30px, 3vw, 52px);
+  }
+  .next .text-cta {
+    flex: none;
+  }
+  @media (max-width: 1030px) {
+    .lead {
+      width: 43%;
+    }
+    .start .display {
+      font-size: 5.9vw;
+    }
+    article,
+    article + article {
+      gap: 7%;
+      grid-template-columns: 39% 1fr;
+      padding: 32px 4% 28px 3%;
+    }
+    article + article {
+      padding-inline: 6% 1%;
+    }
+    h3 {
+      font-size: 23px;
+    }
+    .btn {
+      gap: 10px;
+      padding: 12px 18px;
+    }
+    .next {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+  @media (max-width: 830px) {
+    .start .display {
+      font-size: clamp(40px, 8.9vw, 72px);
+    }
+    header {
+      display: block;
+    }
+    .lead {
+      width: auto;
+      max-width: 42em;
+      margin-top: 14px;
+    }
+    .pair {
+      grid-template-columns: 1fr;
+      margin-top: 22px;
+    }
+    article,
+    article + article {
+      grid-template-columns: 34% 1fr;
+      padding: 30px 6% 26px 5%;
+      gap: 10%;
+      border-left: none;
+    }
+    article + article {
+      border-top: 1px solid #171a1d55;
+    }
+    .image {
+      max-width: 195px;
+      margin: auto;
+    }
+    h3 {
+      font-size: 26px;
+    }
+  }
+  @media (max-width: 520px) {
+    .page {
+      padding-top: 32px;
+    }
+    .eyebrow {
+      font-size: 11px;
+    }
+    .start .display {
+      font-size: 10.7vw;
+    }
+    .lead {
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    article,
+    article + article {
+      grid-template-columns: 36% 1fr;
+      padding: 26px 0 14px 2%;
+      gap: 9%;
+    }
+    h3 {
+      font-size: clamp(21px, 5.7vw, 28px);
+      margin-block: 7px 11px;
+    }
+    article p {
+      font-size: 14px;
+    }
+    .copy .label {
+      font-size: 11px;
+    }
+    .btn {
+      gap: 6px;
+      margin-top: 15px;
+      width: 100%;
+      min-height: 45px;
+      padding: 11px 13px;
+      font-size: 15px;
+    }
+    .file {
+      margin: 0 auto;
+      font-size: 13px;
+    }
+    .next {
+      margin-top: 32px;
+    }
+  }
+</style>

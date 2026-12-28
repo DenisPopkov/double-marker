@@ -1,0 +1,132 @@
+---
+import { type Pack, workbookPages } from '../../data/packs';
+interface Props {
+  pack: Pack;
+  opened?: boolean;
+  eager?: boolean;
+}
+const { pack, opened = false, eager = false } = Astro.props;
+const path = '/previews/' + pack.id + '/';
+const thickness = 1.25 + Math.min(6.2, workbookPages(pack) * 0.065);
+---
+
+<div
+  class:list={['workbook', { opened }]}
+  aria-hidden="true"
+  style={{ '--thickness': thickness + 'cqw', '--tint': pack.tint }}
+>
+  {opened && <img class="insert" src={path + '2.webp'} width="1440" height="2038" decoding="async" alt="" />}
+  <div class="volume">
+    <div class="leaves"></div>
+    <img
+      src={path + 'cover.webp'}
+      width="1000"
+      height="1414"
+      alt=""
+      decoding="async"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+    />
+  </div>
+</div>
+<style>
+  .workbook {
+    width: 100%;
+    aspect-ratio: 210/297;
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    user-select: none;
+    perspective: 1200px;
+  }
+  .volume,
+  .insert,
+  .leaves,
+  .volume img,
+  .volume::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 1.1% 0.45% 0.45% 1.1%;
+  }
+  .volume {
+    color: var(--tint);
+    transform: rotateX(calc(4deg + var(--tip, 0deg))) rotateY(calc(-9deg + var(--twist, 0deg)))
+      rotate(var(--angle, -3deg));
+    transform-origin: 45% 65%;
+    transition: transform 0.52s var(--elastic);
+  }
+  .leaves {
+    top: 1.6%;
+    left: 0.6%;
+    width: calc(100% + var(--thickness) * 0.6);
+    height: calc(98.6% + var(--thickness));
+    background:
+      linear-gradient(89deg, #372d208a, transparent 13% 95%, #fffde21c),
+      repeating-linear-gradient(0deg, #f5f0df 0 0.29cqw, #c4b79c 0.36cqw 0.54cqw);
+    box-shadow:
+      0 0.6cqw var(--tint),
+      0.1cqw 0.8cqw 1cqw #110e077a,
+      1.4cqw 3.2cqw 4cqw #110e073d,
+      5cqw 7cqw 9cqw #110e0721;
+    border-right: 0.46cqw solid #e1d7c2;
+  }
+  .volume img {
+    display: block;
+    box-shadow: 0.23cqw 0.2cqw 0.45cqw #1c17083b;
+  }
+  .volume::after {
+    content: '';
+    box-shadow: inset 0.21cqw 0 0.15cqw #19131070;
+    background:
+      linear-gradient(
+        90deg,
+        #0004,
+        transparent 1.2%,
+        #fff4 2%,
+        #0001 3%,
+        #08051236 4%,
+        #ffffff54 4.6%,
+        transparent 6.5% 98%,
+        #fff2
+      ),
+      linear-gradient(116deg, transparent 38%, #fff2 49%, transparent 72%);
+  }
+  .opened {
+    aspect-ratio: 1.04;
+  }
+  .opened .volume,
+  .insert {
+    width: 68%;
+    height: auto;
+    aspect-ratio: 210/297;
+    left: 6%;
+    top: 0;
+  }
+  .opened .volume {
+    --angle: -8deg;
+  }
+  .insert {
+    left: 25%;
+    top: -1%;
+    transform: rotate(11deg);
+    box-shadow:
+      0 1.3cqw 0.9cqw #0006,
+      0.4cqw 0.5cqw #cfbf9c,
+      0 2cqw 5cqw #0006;
+    transition: transform 0.6s var(--elastic);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .workbook:hover .volume {
+      transform: translateY(-2%) rotateX(var(--tip, 0deg)) rotateY(calc(-4deg + var(--twist, 0deg)))
+        rotate(0deg);
+    }
+    .opened:hover .volume {
+      transform: translateX(-3%) rotate(-11deg) rotateY(var(--twist, 0deg));
+    }
+    .opened:hover .insert {
+      transform: translateX(3%) rotate(14deg);
+    }
+  }
+</style>

@@ -1,0 +1,191 @@
+---
+import type { BookBrief } from '../../data/roadmap';
+interface Props {
+  plan: BookBrief;
+}
+const {
+  plan: { title, art, slot },
+} = Astro.props;
+const etch = '/assets/etch-' + art.image + '.webp';
+---
+
+<div class="mock" aria-hidden="true" data-plan-cover={slot}>
+  <div class="linocut">
+    <b>{title}</b>
+    <div class="diagram">
+      {slot === 'P12' ? (
+        <span class="chord">
+          C<span>maj</span>
+          <sup>13</sup>
+        </span>
+      ) : slot === 'P21' ? (
+        <span class="number">90</span>
+      ) : slot === 'P19' ? (
+        <div class="amps">
+          <img alt="" width="320" height="320" src={etch} loading="lazy" />
+          <img alt="" width="320" height="320" src={etch} loading="lazy" />
+        </div>
+      ) : slot === 'P10' ? (
+        <svg viewBox="0 0 180 115" fill="none" stroke="currentColor" stroke-width="3.5">
+          {Array.from({ length: 7 }, (_, i) => (
+            <path
+              d="M0 54C42 54 26 -1 62 0S115 115 138 95S143 54 180 54"
+              transform={'translate(0,' + i * 4 + ') scale(1,.85)'}
+            />
+          ))}
+        </svg>
+      ) : slot === 'P05' || slot === 'P06' || slot === 'P11' || slot === 'P20' ? (
+        <svg class="diagram-frets" viewBox="0 0 180 120">
+          {[15, 45, 75, 105, 135, 165].map((x) => (
+            <path d={'M' + x + ' 10v100'} stroke="currentColor" stroke-width="2.6" />
+          ))}
+          {[10, 30, 50, 70, 90, 110].map((y, i) => (
+            <path d={'M15 ' + y + 'H165'} stroke="currentColor" stroke-width={i * 0.52 + 1.4} />
+          ))}
+          {slot === 'P05' ? (
+            <g fill="currentColor">
+              <circle cx="90" cy="40" r="7" />
+              <circle cx="90" cy="80" r="7" />
+            </g>
+          ) : slot === 'P11' ? (
+            <g fill="currentColor">
+              <rect x="38" y="0" width="16" height="118" rx="5" />
+              <rect x="19" y="0" width="28" height="11" rx="4" />
+            </g>
+          ) : (
+            <g fill="currentColor">
+              <circle cx="30" cy="50" r="8" />
+              <circle cx="90" cy="70" r="8" />
+              <circle cx="120" cy="90" r="8" />
+              {slot === 'P20' && (
+                <>
+                  <circle cx="60" cy="30" r="8" />
+                  <circle cx="90" cy="10" r="8" />
+                  <circle cx="150" cy="110" r="8" />
+                </>
+              )}
+            </g>
+          )}
+        </svg>
+      ) : (
+        <img
+          alt=""
+          width="320"
+          height="320"
+          src={slot === 'P18' ? '/assets/etch-tape.webp' : etch}
+          loading="lazy"
+        />
+      )}
+    </div>
+    <span class="imprint">Эскиз серии</span>
+  </div>
+</div>
+<style>
+  .mock {
+    width: 100%;
+    container-type: inline-size;
+    aspect-ratio: 0.74;
+    color: var(--black);
+    position: relative;
+    perspective: 990px;
+  }
+  .linocut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 7.7cqw 5.5cqw 6cqw;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    transform: rotate(-5deg) rotateY(-11deg);
+    background:
+      linear-gradient(90deg, #0004, transparent 2%, #0002 3%, #fffffb47 3.5%, transparent 5%),
+      var(--color) url('/assets/grain.webp');
+    background-blend-mode: multiply, soft-light;
+    box-shadow:
+      0.6cqw 0.8cqw #d7d0b8,
+      1.1cqw 1.6cqw #aea17e,
+      1.6cqw 2cqw #dfdecf,
+      1.8cqw 2.5cqw var(--color),
+      4cqw 7cqw 5cqw #0005;
+    transition: transform 0.6s var(--elastic);
+  }
+  .linocut b {
+    font: 700 11.2cqw/0.93 var(--poster);
+    text-transform: uppercase;
+    text-wrap: balance;
+    text-align: center;
+    letter-spacing: -0.025em;
+    border-top: 2cqw solid;
+    padding-top: 4.4cqw;
+    word-break: normal;
+  }
+  .diagram {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    flex-grow: 1;
+    min-height: 0;
+    position: relative;
+    overflow: clip;
+  }
+  .diagram img,
+  .diagram svg {
+    object-fit: contain;
+    position: absolute;
+    inset: 4% 3%;
+    width: 94%;
+    height: 92%;
+    mix-blend-mode: multiply;
+  }
+  .diagram-frets {
+    transform: rotate(-15deg) scale(0.91);
+  }
+  .amps {
+    display: flex;
+    transform: rotate(-13deg);
+  }
+  .amps img {
+    position: static;
+    width: 52%;
+  }
+  .amps img + img {
+    transform: translate(-9%, 9%);
+  }
+  .number {
+    font: 900 90cqw/0.86 var(--poster);
+    letter-spacing: -0.065em;
+    transform: rotate(-9deg);
+    background: repeating-linear-gradient(110deg, currentColor 0 1.82cqw, transparent 1.83cqw 2.05cqw);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .chord {
+    font: 700 47cqw/1 var(--display);
+    transform: rotate(-12deg);
+    letter-spacing: -0.04em;
+  }
+  .chord span {
+    font: 700 0.5em/1 var(--hand);
+    letter-spacing: -0.03em;
+  }
+  .chord sup {
+    font-size: 0.52em;
+    vertical-align: top;
+  }
+  .imprint {
+    font: 500 5cqw/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+    border-block: 0.66cqw solid;
+    width: 100%;
+    padding: 2.2cqw 0;
+    text-align: center;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .mock:hover .linocut {
+      transform: rotate(-1deg) rotateY(0deg);
+    }
+  }
+</style>

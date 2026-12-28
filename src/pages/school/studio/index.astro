@@ -1,0 +1,11 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Studio } from '../../../school/studio/Studio';
+---
+
+<Site
+  title="Моя студия"
+  description="Сочините мелодию, соберите аккомпанемент, наложите свои дубли и сохраните авторскую пьесу в WAV и по отдельным дорожкам."
+>
+  <Studio client:load />
+</Site>

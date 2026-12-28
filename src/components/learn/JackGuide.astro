@@ -1,0 +1,63 @@
+---
+import { PlugDrawing, plugs } from './Drawings';
+---
+
+<figure class="connectors">
+  <p class="label">Штекеры · 6,35 мм</p>
+  {plugs.map(([key, title, detail], i) => (
+    <div>
+      <b>{key}</b>
+      <PlugDrawing plug={key} title={title} detail={detail} i={i} />
+      <span>{detail}</span>
+    </div>
+  ))}
+  <figcaption>
+    Считайте тёмные изолирующие полоски на металлическом стержне. По форме штекера нельзя определить назначение
+    кабеля.
+  </figcaption>
+</figure>
+<style>
+  figure {
+    margin-block: 1.7em;
+    border-block: 1.5px solid;
+    padding-block: 20px;
+  }
+  .label {
+    margin-bottom: 12px;
+    color: var(--blue);
+  }
+  div {
+    display: grid;
+    grid-template-columns: 10% 56% 1fr;
+    align-items: center;
+    gap: 4%;
+    line-height: 1.2;
+    margin-top: 16px;
+  }
+  b {
+    font: 700 clamp(18px, 1.68vw, 28px)/1 var(--display);
+  }
+  figure :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  span {
+    font-weight: 600;
+    font-size: 0.89em;
+  }
+  figcaption {
+    font-size: 0.84em;
+    color: #474744;
+    margin-top: 18px;
+    line-height: 1.4;
+  }
+  @media (max-width: 500px) {
+    div {
+      grid-template-columns: 11% 52% 1fr;
+      gap: 5%;
+    }
+    span {
+      font-size: 13px;
+    }
+  }
+</style>

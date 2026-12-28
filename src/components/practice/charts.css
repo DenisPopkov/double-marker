@@ -1,0 +1,202 @@
+.dm-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  grid-template-areas: 'config config' 'table focus';
+  gap: clamp(21px, 2vw, 32px) clamp(28px, 4.5vw, 74px);
+  align-items: start;
+}
+.chart-config {
+  grid-area: config;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 30px;
+  align-items: end;
+  padding: 15px 0;
+  border-block: 1.5px solid;
+}
+.chart-config > .mt-field {
+  flex: 0 1 330px;
+}
+.dm-lengths .chart-config > .mt-field {
+  flex: 1 1 172px;
+  max-width: 275px;
+}
+.dm-lengths .chart-config > .mt-field:first-child {
+  flex: 0 0 112px;
+}
+.chart-table {
+  grid-area: table;
+}
+.chart-table caption {
+  font-weight: 650;
+  text-align: left;
+  font-size: clamp(19px, 1.57vw, 26px);
+  letter-spacing: -0.042em;
+  margin-bottom: 12px;
+}
+.chart-table .rf-table tbody td {
+  padding-block: 1px;
+}
+.chart-table td:not(:first-child) {
+  font: 500 clamp(14px, 1.22vw, 19px)/1.2 var(--mono);
+  white-space: nowrap;
+}
+.chart-table td button {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: 3px 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+.chart-table td button[aria-pressed='true'] {
+  font-weight: 700;
+}
+.chart-table td button svg {
+  flex: none;
+  height: 40px;
+}
+.chart-focus {
+  grid-area: focus;
+}
+.chart-focus .mt-result {
+  min-width: 0;
+}
+.chart-focus .mt-result h2.mt-big {
+  font-size: clamp(40px, 4.24vw, 77px);
+}
+.chart-focus .mt-actions {
+  gap: 7px;
+}
+.chart-focus .mt-listen {
+  padding-inline: 14px;
+}
+.chart-position {
+  margin-top: 24px;
+}
+.chart-position .eyebrow {
+  margin: 20px 0 8px;
+}
+.chart-position .mt-link {
+  margin-top: 10px;
+}
+.chart-tempo {
+  display: grid;
+  gap: 7px;
+  flex: 1 1 170px;
+  font: 500 13px/1.35 var(--mono);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+.chart-tempo input {
+  height: 46px;
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--ink);
+}
+.chart-length {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  border: 1.5px solid;
+  background: var(--paper);
+  width: 100%;
+  padding: 0;
+}
+.chart-length span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--yellow);
+  z-index: -1;
+  border-right: 1px solid;
+}
+.chart-length[data-fits='false'] span {
+  background: repeating-linear-gradient(45deg, var(--paper) 0 6px, var(--yellow) 6px 13px);
+}
+.chart-length b {
+  flex: 1 1 0;
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  font: 500 15px/1 var(--mono);
+}
+.chart-length b + b {
+  border-left: 1px dashed var(--ink);
+}
+@media (hover: hover) {
+  .chart-table button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+@media (min-width: 851px) and (min-height: 830px) {
+  .chart-focus {
+    position: sticky;
+    top: 96px;
+  }
+}
+@media (max-width: 850px) {
+  .dm-chart {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'config' 'focus' 'table';
+  }
+  .chart-config {
+    gap: 12px;
+  }
+  .chart-config > .mt-field {
+    flex: 1 1 240px;
+  }
+  .dm-lengths .chart-config > .mt-field:last-child {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+  .dm-lengths .chart-config > .mt-field:first-child {
+    flex-basis: 95px;
+  }
+  .chart-focus .mt-listen {
+    padding-inline: 12px;
+  }
+  .chart-focus .mt-listen svg {
+    width: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .chart-table td:not(:first-child) {
+    font-size: 12px;
+  }
+  .chart-table .rf-table th {
+    font-size: 11px;
+  }
+  .chart-table td button {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .chart-table td button svg {
+    width: 22px;
+  }
+  .chart-table .rf-table :is(th, td) {
+    padding-inline: 3px;
+  }
+  .dm-chart .chart-tempo {
+    flex: 1 1 132px;
+  }
+}
+
+.chart-focus,
+.chart-table {
+  scroll-margin-top: calc(var(--header) + 14px);
+}
+.chart-focus .chart-back {
+  display: none;
+}
+@media (max-width: 850px) {
+  .chart-focus .chart-back {
+    display: inline-block;
+    margin-top: 18px;
+  }
+}

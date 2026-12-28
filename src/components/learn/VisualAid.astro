@@ -1,0 +1,163 @@
+---
+import {FieldPhoto} from '../../pathway/FieldPhoto';
+import {fieldLesson} from '../../data/field';
+import { photos, tuningExamples, cableExamples } from '../../data/lesson-photos';
+import { FingerDrawing, WindingDrawing } from './Drawings';
+import {labVisuals} from '../../data/lab-plates';
+import { diagrams, octavePairs } from '../../data/study-diagrams';
+import GuitarParts from './GuitarParts.astro';
+import JackGuide from './JackGuide.astro';
+import { OPEN_MIDI, formatNote } from '../../music/guitar';
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+
+const diagram = diagrams[id] ?? octavePairs(id) ?? labVisuals[id];
+const photo = photos[id];
+const [key, alt, caption] = photo || [];
+const [small, large, high] =
+  key === 'macro' ? [780, 1540, 513] : key === 'acoustic' ? [640, 1312, 1199] : [720, 1536, 1024];
+const tuning = tuningExamples.includes(id);
+const cables = cableExamples.includes(id);
+---
+
+{diagram && (
+  <figure class="chart">
+    <p class="label">{diagram.title}</p>
+    <div class="illustration" role="img" aria-label={diagram.description} set:html={diagram.svg} />
+    <figcaption>{diagram.legend}</figcaption>
+  </figure>
+)}
+{id === 'guitars-01' && <GuitarParts />}
+{cables && <JackGuide />}
+{photo && (
+  <figure class="image">
+    <img
+      src={'/assets/' + key + '-' + small + '.avif'}
+      srcset={
+        '/assets/' +
+        key +
+        '-' +
+        small +
+        '.avif ' +
+        small +
+        'w, /assets/' +
+        key +
+        '-' +
+        large +
+        '.avif ' +
+        large +
+        'w'
+      }
+      width={large}
+      height={high}
+      sizes="(max-width:900px) 95vw,55vw"
+      alt={alt}
+      loading="lazy"
+    />
+    <figcaption>{caption}</figcaption>
+  </figure>
+)}
+{tuning && (
+  <figure class="tuning">
+    <p class="label">Стандартный строй</p>
+    <ol aria-label="Шесть открытых струн">
+      {[...OPEN_MIDI].reverse().map((midi, i) => (
+        <li>
+          <span>
+            <span class="sr-only">Струна </span>
+            {6 - i}
+          </span>
+          <b>{formatNote(midi)}</b>
+          <small>{formatNote(midi, 'ru', 'sharp', false)}</small>
+        </li>
+      ))}
+    </ol>
+    <figcaption>
+      Читайте слева направо, от самой толстой струны к самой тонкой. Число возле буквы обозначает октаву.
+    </figcaption>
+  </figure>
+)}
+{['hands-07', 'hands-08'].includes(id) && (
+  <figure class="finger">
+    <p class="label">Прижатие струны · Вид сбоку</p>
+    <FingerDrawing />
+    <figcaption>
+      Поставьте палец рядом с металлической полоской, чуть ближе к головке грифа. Струна должна коснуться
+      металла.
+    </figcaption>
+  </figure>
+)}
+{['sound-07'].includes(id) && (
+  <figure class="wire">
+    <p class="label">Струна с обмоткой</p>
+    <WindingDrawing />
+    <figcaption>
+      Слева показана готовая струна. Справа часть обмотки условно снята, чтобы показать сердечник.
+    </figcaption>
+  </figure>
+)}
+{fieldLesson[id]&&<FieldPhoto code={fieldLesson[id]}/>}
+<style>
+  figure {
+    margin-block: 1.8em;
+  }
+  figcaption {
+    font-size: clamp(14px, 1.12vw, 17px);
+    line-height: 1.4;
+    color: #454541;
+    margin-top: 12px;
+  }
+  img {
+    height: auto;
+    width: 100%;
+  }
+  figure :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .label {
+    margin-bottom: 18px;
+    color: var(--blue);
+  }
+  .illustration :global(svg) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .chart,
+  .tuning,
+  .finger,
+  .wire {
+    padding: 24px 0;
+    border-block: 1px solid #15171566;
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    list-style: none;
+    padding: 0;
+    gap: 2px;
+  }
+  li {
+    display: grid;
+    place-items: center;
+    background: #161719;
+    color: var(--paper);
+    padding: 12px 0;
+    gap: 5px;
+    font-size: clamp(15px, 1.3vw, 22px);
+    line-height: 1.2;
+  }
+  li span:first-child {
+    color: var(--yellow);
+    font: 500 0.92em/1.1 var(--mono);
+  }
+  li b {
+    font: 600 clamp(21px, 2.5vw, 38px)/1.25 var(--display);
+  }
+  li small {
+    font-size: 0.84em;
+  }
+</style>

@@ -1,0 +1,114 @@
+---
+import Site from '../components/layout/Site.astro';
+import Icon from '../components/ui/Icon.astro';
+import Spark from '../components/ui/Spark.astro';
+---
+
+<Site
+  title="Страница не найдена"
+  description="Страница не найдена. Вернитесь к урокам или найдите нужную тему через поиск по сайту."
+>
+  <div class="rest dark grain">
+    <div class="wrap">
+      <div class="art" aria-hidden="true">
+        <b>4</b>
+        <img src="/assets/ink-3.webp" width="543" height="507" alt="" />
+        <b>4</b>
+        <Spark kind="bolt" class="volt v1" />
+        <Spark kind="bolt" class="volt v2" />
+      </div>
+      <div class="message">
+        <p class="eyebrow">Ошибка 404</p>
+        <h1 class="display">Такого лада нет</h1>
+        <p class="lead">Страница не найдена. Вернитесь на главную или поищите материал по названию.</p>
+        <div class="actions">
+          <a class="btn" href="/">
+            На главную <Icon name="arrow" />
+          </a>
+          <a class="text-cta" href="/search/">
+            <Icon name="search" size={18} /> <span>К поиску</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Site>
+<style>
+  .rest {
+    min-height: 72svh;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    padding-block: var(--section);
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    align-items: center;
+    gap: 8%;
+  }
+  .art {
+    display: flex;
+    align-items: center;
+    position: relative;
+    transform: rotate(-9deg);
+    mix-blend-mode: screen;
+  }
+  .art b {
+    font: 700 min(22vw, 366px)/1 var(--display);
+    color: var(--orange);
+  }
+  .art img {
+    width: 48%;
+    filter: invert(1) contrast(1.35);
+    mix-blend-mode: screen;
+    animation: roll 0.79s var(--ease-out);
+  }
+  .art :global(.volt) {
+    color: var(--yellow);
+    width: 14%;
+    height: auto;
+    position: absolute;
+  }
+  .art :global(.v1) {
+    top: -16%;
+    left: 19%;
+    rotate: -21deg;
+  }
+  .art :global(.v2) {
+    bottom: -20%;
+    right: 21%;
+    rotate: 160deg;
+  }
+  .eyebrow {
+    color: var(--orange);
+  }
+  .lead {
+    margin: 22px 0 30px;
+    max-width: 23em;
+  }
+  .actions {
+    gap: 12px 24px;
+  }
+  @keyframes roll {
+    from {
+      transform: rotate(-45deg);
+    }
+  }
+  @media (max-width: 780px) {
+    .wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 65px;
+    }
+    .art {
+      width: min(90%, 430px);
+    }
+    .art b {
+      font-size: min(39vw, 213px);
+    }
+    .display {
+      font-size: clamp(42px, 11vw, 76px);
+    }
+  }
+</style>

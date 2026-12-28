@@ -1,0 +1,134 @@
+---
+import { brand } from '../../config/brand';
+import { navigation, links } from '../../config/navigation';
+import Icon from '../ui/Icon.astro';
+import Logo from './Logo.astro';
+---
+
+<footer id="directory" class="dark imprint">
+  <div class="wrap">
+    <div class="footer-main">
+      <Logo />
+      <nav aria-label="Навигация в подвале">
+        {navigation.map(({ href, label }) => (
+          <a href={href}>{label}</a>
+        ))}
+        <a href="/theory/">Справочник</a>
+        <a href="/about/">О проекте</a>
+        <a href="/en/" lang="en" hreflang="en">
+          Practice in English
+        </a>
+      </nav>
+      <nav aria-label="Быстрый доступ">
+        <a href="/academy/">Карта обучения</a>
+        <a href={links.start}>Первые занятия</a>
+        <a href="/packs/">Рабочие тетради</a>
+        <a href="/learn/">Маршруты обучения</a>
+        <a href="/school/coach/">Спросить по уроку</a>
+        <a href="/guides/">Вопросы гитаристов</a>
+        <a href="/challenges/">Музыкальные челленджи</a>
+        <a href="/diagnostic/">Проверить знания</a>
+        <a href="/search/">Поиск</a>
+      </nav>
+      <nav aria-label="Мои занятия и помощь">
+        <a href="/school/">Кабинет ученика</a>
+        <a href="/school/month/">План на 30 дней</a>
+        <a href="/library/">Моя полка</a>
+        <a href="/downloads/">Скачать материалы</a>
+        <a href="/school/device/">Занятия на телефоне</a>
+        <a href="/school/offline/">Заниматься без сети</a>
+        <a href="/legal/">Как пользоваться</a>
+        <a href="/legal/privacy/">Данные и настройки</a>
+      </nav>
+      <a class="up-link" href="#top" aria-label="Наверх">
+        <Icon name="up" size={25} />
+      </a>
+    </div>
+    <div class="seal label">
+      <span>
+        © {new Date().getFullYear()} {brand.name}
+      </span>
+      <span>Бесплатная гитарная библиотека</span>
+    </div>
+  </div>
+</footer>
+<style>
+  .imprint {
+    padding: clamp(42px, 6vw, 98px) 0 28px;
+    --logo-size: clamp(46px, 5.3vw, 94px);
+  }
+  .footer-main {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1.22fr 1fr auto;
+    align-items: start;
+    gap: 30px;
+    padding-bottom: 52px;
+  }
+  .footer-main nav {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    line-height: 1.4;
+  }
+  .footer-main nav a:hover,
+  .up-link:hover {
+    color: var(--orange);
+  }
+  .up-link {
+    display: grid;
+    place-content: center;
+    width: 54px;
+    height: 54px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+  .seal {
+    border-top: 1px solid #ffffff40;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 30px;
+    justify-content: space-between;
+    align-items: baseline;
+    color: #c0bfb8;
+    padding-top: 24px;
+  }
+  @media (max-width: 1080px) {
+    .footer-main {
+      gap: 22px;
+      font-size: 14px;
+      --logo-size: 42px;
+    }
+  }
+  @media (max-width: 840px) {
+    .footer-main nav:last-of-type {
+      grid-column: 1/-1;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px 12px;
+      padding-top: 20px;
+      border-top: 1px solid #ffffff40;
+    }
+  }
+  @media (max-width: 840px) {
+    .footer-main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px 12px;
+      --logo-size: clamp(39px, 10vw, 62px);
+    }
+    .footer-main nav {
+      font-size: 14px;
+      gap: 13px;
+    }
+    .footer-main > :global(.identity) {
+      grid-row: 1;
+      grid-column: 1/-1;
+    }
+    .up-link {
+      grid-row: 1;
+      grid-column: 2;
+      justify-self: end;
+    }
+    .seal {
+      font-size: 10px;
+    }
+  }
+</style>

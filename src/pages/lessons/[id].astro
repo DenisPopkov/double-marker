@@ -1,0 +1,792 @@
+---
+import '../../styles/lesson-print.css';
+import { SavePractice } from '../../school/SavePractice';
+import { HandView } from '../../school/HandView';
+import { photosFor } from '../../../server/school/hands';
+import { brand } from '../../config/brand';
+import Site from '../../components/layout/Site.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Level from '../../components/learn/Level.astro';
+import VisualAid from '../../components/learn/VisualAid.astro';
+import Workshop from '../../components/learn/Workshop.astro';
+import Listening from '../../components/learn/Listening.astro';
+import TopicArt from '../../components/learn/TopicArt.astro';
+import { guides, guidePath } from '../../data/guides';
+import { neighbours } from '../../data/flows';
+import { lessons, type Lesson } from '../../data/lessons';
+import { duration, two, topicPath } from '../../data/topics';
+import { packByTopic, packPath } from '../../data/packs';
+export const getStaticPaths = () =>
+  lessons.map((lesson, i) => ({ params: { id: lesson.id }, props: { lesson, i } }));
+interface Props {
+  lesson: Lesson;
+  i: number;
+}
+const { lesson, i } = Astro.props;
+const { id, title, lead, level, topic, minutes, body, steps, mistake, question, answer } = lesson;
+const pack = packByTopic(topic.id);
+const hands = photosFor(id);
+// The interactive gallery stays off the paper, with one credited close-up on
+// lessons which lack another diagram. Other hand lessons have a static figure.
+const printTips: Record<string, string> = {
+  'hands-06':
+    'Проверьте, что большой палец может сыграть пятую струну, пока указательный спокойно касается второй. Сначала попробуйте это движение без звука.',
+  'hands-09':
+    'Найдите у струн ребро ладони со стороны мизинца. После щипка мягко коснитесь им струн. Сравните длину звука с предыдущей попыткой.',
+  'hands-10':
+    'Посмотрите, как мало кончика выступает из пальцев. Проведите им над шестой, пятой и четвёртой струнами. Вернитесь на пятую по самой короткой дуге.',
+};
+const handStill = printTips[id] ? hands?.photos[0] : undefined;
+const related = guides.find((g) => g.lesson === id);
+const flows = neighbours(id);
+const initial = flows[0];
+---
+
+<Site title={title} description={lead}>
+  <article
+    class="paper-print"
+    data-study={id}
+    data-flows={JSON.stringify(flows)}
+    style={{ '--tint': topic.tint }}
+  >
+    <div class="wrap">
+      <div class="topbar">
+        <nav aria-label="Хлебные крошки">
+          <a href="/lessons/">
+            <Icon name="left" size={18} />
+            Уроки
+          </a>
+          <span>/</span>
+          <a href={topicPath(topic)}>{topic.title}</a>
+        </nav>
+        <button type="button" data-print aria-label="Распечатать урок" title="Распечатать урок">
+          <Icon name="print" size={19} />
+          <span>Распечатать урок</span>
+        </button>
+      </div>
+      <header class="heading">
+        <div>
+          <p class="eyebrow">
+            {topic.short} · Урок {two(lesson.position)} из {pack.items.length}
+          </p>
+          <h1 class="display">{title}</h1>
+          <p class="lead">{lead}</p>
+          <div class="meta">
+            <Level value={level} />
+            <span>Основа · {duration(minutes)}</span>
+            <span data-finished hidden>
+              Пройдено
+            </span>
+          </div>
+          <a class="work-link" href="#workshop">
+            К примерам и задаче <Icon name="chevron" size={17} />
+          </a>
+        </div>
+        <div class="stamp" data-reveal>
+          <TopicArt topic={topic} />
+        </div>
+      </header>
+      <div class="workspace">
+        <div class="reading">
+          <section class="text">
+            <h2 class="sr-only">Объяснение</h2>
+            {body.map((p) => (
+              <p>{p}</p>
+            ))}
+          </section>
+          <SavePractice item={id} client:load />
+          <VisualAid id={id} />
+          {handStill && (
+            <figure class="image hand-print">
+              <img
+                src={handStill.src}
+                width={handStill.width}
+                height={handStill.height}
+                alt={handStill.alt}
+                loading="eager"
+              />
+              <figcaption>
+                <b>{handStill.caption}</b> {printTips[id]}
+                <small>
+                  <a href={handStill.source}>{handStill.credit}</a> ·{' '}
+                  <a href={handStill.licenseUrl}>{handStill.license}</a>
+                  <span class="dm-mirror"> · Снимок отражён по горизонтали</span>
+                </small>
+              </figcaption>
+            </figure>
+          )}
+          <Listening id={id} />
+          {hands && <HandView set={hands} client:visible />}
+          <section class="practice" id="practice">
+            <p class="label">Практика · Три шага</p>
+            <h2 class="subhead">Попробуйте сами</h2>
+            <ol>
+              {steps.map((step, j) => (
+                <li>
+                  <b aria-hidden="true">{two(j + 1)}</b>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <aside class="hint">
+            <h2 class="eyebrow">Частая ошибка</h2>
+            <p>{mistake}</p>
+          </aside>
+          <section class="quiz">
+            <p class="label">Самопроверка</p>
+            <h2>{question}</h2>
+            <details>
+              <summary>
+                <span class="show">Показать ответ</span>
+                <span class="hide">Скрыть ответ</span>
+                <Icon name="plus" size={20} />
+              </summary>
+              <p>{answer}</p>
+            </details>
+          </section>
+          <Workshop id={id} />
+          <div class="checkline">
+            <button class="btn ink" type="button" aria-pressed="false" data-mark>
+              <Icon name="check" weight={2.6} />
+              <span>Отметить пройденным</span>
+            </button>
+            <span class="save" role="status">
+              Прогресс сохранится в этом браузере.
+            </span>
+          </div>
+        </div>
+        <aside class="toc">
+          <button class="toggle-toc" type="button" aria-controls="contents" aria-expanded="false">
+            Все уроки темы <Icon name="chevron" size={18} />
+          </button>
+          <div class="inside" id="contents">
+            <p class="label">Тема · {topic.title}</p>
+            <ol>
+              {pack.items.map((l) => (
+                <li>
+                  <a
+                    href={l.href + '?via=' + topic.id}
+                    aria-current={id === l.id ? 'page' : undefined}
+                    data-toc={l.id}
+                  >
+                    <b>{two(l.position)}</b>
+                    <Icon name="check" size={16} weight={2.7} />
+                    <span>{l.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            {related && (
+              <div>
+                <a class="text-cta" href={guidePath(related)}>
+                  <span>{related.title}</span>
+                  <Icon name="arrow" size={17} />
+                </a>
+              </div>
+            )}
+            <a class="text-cta" href={packPath(pack)}>
+              <span>Вся тема в PDF</span>
+              <Icon name="arrow" size={17} />
+            </a>
+          </div>
+        </aside>
+      </div>
+      <div aria-hidden="true" class="print-lines"></div>
+      <div aria-hidden="true" class="imprint">
+        <b>● ● {brand.name}</b>
+        <span>
+          {topic.title} · {two(lesson.position)}
+        </span>
+      </div>
+      <nav class="neighbours" aria-label="Навигация по урокам">
+        <div class="location">
+          <a data-origin href={initial.url}>
+            {initial.label}
+          </a>
+          <span data-position>{initial.position}</span>
+        </div>
+        <div class="nav-row">
+          <a class="back" data-prev-lesson href={initial.prev?.href ?? initial.url}>
+            <small class="label">
+              <Icon name="left" size={18} /> <span>{i === 0 ? 'К разделу' : 'Назад'}</span>
+            </small>
+            <strong>{initial.prev?.title ?? initial.label}</strong>
+          </a>
+          <a class="forward" data-next-lesson href={initial.next?.href ?? initial.url}>
+            <small class="label">
+              <span>{initial.next ? 'Дальше' : 'К разделу'}</span> <Icon name="right" size={18} />
+            </small>
+            <strong>{initial.next?.title ?? initial.label}</strong>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </article>
+</Site>
+<script>
+ import {siteUrl} from '../../lib/host';
+
+  import { readProgress, saveProgress, remember, progressKey } from '../../lib/progress';
+  const article = document.querySelector<HTMLElement>('[data-study]')!;
+  const id = article.dataset.study!;
+  const print = article.querySelector<HTMLButtonElement>('[data-print]')!;
+  const done = article.querySelector<HTMLButtonElement>('[data-mark]')!;
+  const msg = article.querySelector<HTMLElement>('.save')!;
+  const tag = article.querySelector<HTMLElement>('[data-finished]')!;
+  const table = [...article.querySelectorAll<HTMLElement>('[data-toc]')];
+  type Link = { title: string; href: string } | null;
+  const flows = JSON.parse(article.dataset.flows!) as {
+    key: string;
+    label: string;
+    url: string;
+    position: string;
+    prev: Link;
+    next: Link;
+  }[];
+  const via = new URL(location.href).searchParams.get('via');
+  const flow = flows.find((x) => x.key === via);
+  if (flow) {
+    const source = article.querySelector<HTMLAnchorElement>('[data-origin]')!;
+    source.href = siteUrl(flow.url);
+    source.textContent = flow.label;
+    article.querySelector('[data-position]')!.textContent = flow.position;
+    for (const [key, link] of [
+      ['prev', flow.prev],
+      ['next', flow.next],
+    ] as const) {
+      const anchor = article.querySelector<HTMLAnchorElement>('[data-' + key + '-lesson]')!;
+      anchor.href = siteUrl(link?.href ?? flow.url);
+      anchor.querySelector('strong')!.textContent = link?.title ?? flow.label;
+      anchor.querySelector('small span')!.textContent = link
+        ? key === 'prev'
+          ? 'Назад'
+          : 'Дальше'
+        : 'К разделу';
+    }
+  }
+  function paint(progress: Set<string>) {
+    const passed = progress.has(id);
+    done.setAttribute('aria-pressed', String(passed));
+    done.querySelector('span')!.textContent = passed ? 'Урок пройден' : 'Отметить пройденным';
+    tag.hidden = !passed;
+    table.forEach((el) => el.classList.toggle('seen', progress.has(el.dataset.toc!)));
+    msg.textContent = passed
+      ? 'Чтобы отменить отметку, нажмите ещё раз.'
+      : 'Прогресс сохранится в этом браузере.';
+  }
+  done.addEventListener('click', () => {
+    const progress = readProgress();
+    if (done.getAttribute('aria-pressed') === 'true') progress.delete(id);
+    else progress.add(id);
+    const saved = saveProgress(progress);
+    if (saved) remember(id, flow?.key);
+    paint(progress);
+    if (!saved) msg.textContent = 'Браузер не разрешил сохранить отметку. Она видна до перезагрузки.';
+  });
+  function init() {
+    paint(readProgress());
+    remember(id, flow?.key);
+  }
+  window.addEventListener('pageshow', init);
+  window.addEventListener('storage', (event) => {
+    if (event.key === progressKey || event.key === null) paint(readProgress());
+  });
+  init();
+  const toggleToc = article.querySelector<HTMLButtonElement>('.toggle-toc')!;
+  toggleToc.addEventListener('click', () =>
+    toggleToc.setAttribute('aria-expanded', String(toggleToc.getAttribute('aria-expanded') !== 'true')),
+  );
+  print.addEventListener('click', async () => {
+    await Promise.allSettled(
+      [...article.querySelectorAll<HTMLImageElement>('.reading img')].map((image) => {
+        image.loading = 'eager';
+        return image.decode();
+      }),
+    );
+    await document.fonts.ready;
+    window.print();
+  });
+  let wasOpen = false;
+  const answer = article.querySelector<HTMLDetailsElement>('.quiz details')!;
+  window.addEventListener('beforeprint', () => {
+    wasOpen = answer.open;
+    answer.open = true;
+  });
+  window.addEventListener('afterprint', () => {
+    answer.open = wasOpen;
+  });
+</script>
+<style>
+  article {
+    padding: clamp(19px, 2.5vw, 47px) 0 clamp(58px, 6vw, 110px);
+  }
+  .wrap {
+    max-width: 1350px;
+  }
+  .topbar,
+  .topbar nav,
+  .topbar a,
+  .topbar button,
+  .meta,
+  .location,
+  .checkline,
+  .neighbours small {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .topbar {
+    justify-content: space-between;
+    font-size: 16px;
+    font-weight: 550;
+  }
+  .topbar nav {
+    gap: 16px;
+  }
+  .topbar a,
+  .topbar button {
+    min-height: 44px;
+    line-height: 1.2;
+  }
+  .topbar a:hover,
+  .topbar button:hover {
+    color: var(--blue);
+  }
+  .topbar nav span {
+    opacity: 0.45;
+  }
+  .heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 30%);
+    align-items: center;
+    gap: 6%;
+    padding: 32px 0 clamp(32px, 4vw, 63px);
+    border-bottom: 2px solid;
+  }
+  .heading h1 {
+    font-size: clamp(54px, 5.84vw, 96px);
+    letter-spacing: -0.028em;
+    line-height: 1.065;
+    overflow-wrap: anywhere;
+  }
+  .eyebrow {
+    margin-bottom: 20px;
+  }
+  .stamp {
+    max-width: 380px;
+    width: 100%;
+    justify-self: center;
+  }
+  .lead {
+    margin: 15px 0 24px;
+    max-width: 33em;
+    font-size: clamp(18px, 1.63vw, 26px);
+  }
+  .work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    margin: 4px 0 -10px;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--blue);
+  }
+  .work-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .meta {
+    flex-wrap: wrap;
+    font-size: 15px;
+    font-weight: 550;
+    gap: 15px;
+  }
+  .meta > span {
+    border-left: 1px solid #15141377;
+    padding-left: 15px;
+  }
+  .meta [data-finished] {
+    color: var(--blue);
+  }
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(275px, 30%);
+    gap: clamp(48px, 8vw, 135px);
+    align-items: start;
+    padding-block: clamp(38px, 5vw, 78px);
+  }
+  .reading {
+    font-size: clamp(18px, 1.45vw, 22px);
+    line-height: 1.63;
+    letter-spacing: -0.012em;
+    max-width: 38em;
+  }
+  .text p + p {
+    margin-top: 1.05em;
+  }
+  .text p:first-of-type::first-letter {
+    float: left;
+    font: 700 3.65em/0.93 var(--display);
+    margin: 0.055em 0.13em 0 0;
+    color: var(--blue);
+  }
+  .toc {
+    width: 100%;
+    position: sticky;
+    top: calc(var(--header) + 16px);
+    align-self: start;
+  }
+  .toggle-toc {
+    display: none;
+  }
+  .inside {
+    border-top: 6px solid var(--ink);
+    padding: 21px 0 0;
+  }
+  .inside .label {
+    margin-bottom: 18px;
+  }
+  .inside ol,
+  .practice ol {
+    list-style: none;
+    padding: 0;
+  }
+  .inside li > a {
+    display: grid;
+    grid-template-columns: 1.4em 1fr;
+    gap: 8px;
+    padding: 10px 8px;
+    font-size: clamp(14px, 1.08vw, 17px);
+    line-height: 1.32;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    border-top: 1px solid #171a1d40;
+    align-items: baseline;
+  }
+  .inside b {
+    font: 500 0.9em/1 var(--mono);
+  }
+  .inside a[aria-current] {
+    background: var(--tint);
+    color: var(--black);
+    font-weight: 650;
+  }
+  .inside li > a:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .inside li > a:not(.seen) :global(svg),
+  .inside .seen b {
+    display: none;
+  }
+  .inside .text-cta {
+    margin-top: 12px;
+  }
+  .practice {
+    margin-block: 2.5em 1.9em;
+    padding: clamp(25px, 3.4vw, 52px);
+    background: #fffdf6;
+    box-shadow:
+      0 6px 13px #33251119,
+      1px 1px 1px #2f241624,
+      2px 4px #fffdf6,
+      2px 5px 1px #392e1f35;
+    position: relative;
+  }
+  .practice::before {
+    content: '';
+    position: absolute;
+    width: 28%;
+    top: -12px;
+    right: 10%;
+    height: 30px;
+    background: #e2cc9ed4 url(/assets/grain.webp);
+    background-blend-mode: soft-light;
+    transform: rotate(4deg);
+  }
+  .practice .label {
+    margin-bottom: 14px;
+    color: var(--blue);
+  }
+  .practice h2 {
+    font-size: clamp(32px, 3.2vw, 52px);
+  }
+  .practice ol {
+    display: grid;
+    gap: 1em;
+    margin-top: 1.4em;
+  }
+  .practice li {
+    display: grid;
+    grid-template-columns: 1.6em 1fr;
+    gap: 12px;
+    font-size: 0.94em;
+    line-height: 1.5;
+  }
+  .practice li b {
+    font: 600 1.22em/1.25 var(--display);
+    color: var(--blue);
+  }
+  .hint {
+    border-left: 5px solid var(--orange);
+    padding-left: 1.35em;
+    font-size: 0.94em;
+  }
+  .hint h2 {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .quiz {
+    margin-top: 2.1em;
+    padding-block: 1.6em 0.95em;
+    border-block: 1px solid var(--ink);
+  }
+  .quiz h2 {
+    font-size: clamp(23px, 2vw, 33px);
+    line-height: 1.19;
+    margin: 14px 0 8px;
+    font-weight: 600;
+    letter-spacing: -0.026em;
+  }
+  .quiz summary {
+    display: inline-flex;
+    color: var(--blue);
+    min-height: 48px;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .quiz summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  details[open] .show,
+  details:not([open]) .hide {
+    display: none;
+  }
+  details[open] summary :global(svg) {
+    rotate: 45deg;
+  }
+  details p {
+    padding: 4px 0 18px;
+    font-size: 0.95em;
+  }
+  .checkline {
+    margin-top: 28px;
+    gap: 12px 22px;
+    flex-wrap: wrap;
+  }
+  .save {
+    font-size: 14px;
+    line-height: 1.36;
+    max-width: 16em;
+    color: #52524e;
+  }
+  [aria-pressed='true'] {
+    background: var(--lime);
+    color: var(--ink);
+  }
+  .neighbours {
+    border-top: 2px solid;
+  }
+  .location {
+    justify-content: space-between;
+    padding: 18px 0;
+    font-weight: 550;
+  }
+  .location a:hover {
+    text-decoration: underline;
+  }
+  .location span {
+    font: 500 14px/1.3 var(--mono);
+    white-space: nowrap;
+  }
+  .nav-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .nav-row a {
+    padding: clamp(24px, 3vw, 50px);
+    background: var(--black);
+    color: var(--paper);
+  }
+  .nav-row a.forward {
+    background: var(--tint);
+    color: var(--black);
+    text-align: right;
+  }
+  .nav-row a:is(:hover, :focus-visible) {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+  .forward small {
+    justify-content: flex-end;
+  }
+  .nav-row strong {
+    display: inline-block;
+    margin-top: 15px;
+    max-width: 23em;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-size: clamp(20px, 1.71vw, 30px);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  @media (max-height: 830px) {
+    .toc {
+      position: static;
+    }
+  }
+  @media (max-width: 900px) {
+    .heading {
+      grid-template-columns: minmax(0, 1fr) minmax(200px, 30%);
+      gap: 3%;
+    }
+    .wrap {
+      max-width: 720px;
+    }
+    .workspace {
+      display: block;
+    }
+    .reading {
+      margin: auto;
+    }
+    .toc {
+      position: static;
+      max-width: 710px;
+      margin: 36px auto 0;
+    }
+    .toggle-toc {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 47px;
+      font-weight: 600;
+      border-block: 1px solid #16151252;
+    }
+    .toggle-toc[aria-expanded='false'] + .inside {
+      display: none;
+    }
+    .toggle-toc[aria-expanded='true'] :global(svg) {
+      rotate: 180deg;
+    }
+    .inside {
+      border: 0;
+    }
+    .inside li > a {
+      min-height: 44px;
+      font-size: 16px;
+    }
+    .heading h1 {
+      font-size: clamp(44px, 6.2vw, 59px);
+    }
+  }
+  @media (max-width: 660px) {
+    .topbar {
+      font-size: 14px;
+    }
+    .topbar nav {
+      gap: 10px;
+    }
+    .topbar button {
+      width: 44px;
+      justify-content: center;
+    }
+    .topbar button span {
+      display: none;
+    }
+    .heading {
+      display: block;
+      position: relative;
+      padding-top: 32px;
+    }
+    .stamp {
+      position: absolute;
+      right: 0;
+      top: -2px;
+      width: 22%;
+      max-width: 76px;
+    }
+    .eyebrow {
+      font-size: 10px;
+      margin-bottom: 35px;
+      letter-spacing: 0.05em;
+    }
+    .heading h1 {
+      font-size: clamp(35px, 9.5vw, 59px);
+    }
+    .meta {
+      font-size: 13px;
+      gap: 10px;
+    }
+    .meta > span {
+      padding-left: 10px;
+    }
+    .lead {
+      margin: 12px 0 17px;
+      font-size: 17px;
+    }
+    .reading {
+      font-size: 17.5px;
+      line-height: 1.55;
+    }
+    .practice {
+      padding: 26px 18px;
+    }
+    .practice li {
+      gap: 8px;
+      font-size: 16px;
+    }
+    .practice h2 {
+      font-size: clamp(26px, 6.5vw, 34px);
+    }
+    .practice:before {
+      height: 24px;
+      top: -10px;
+    }
+    .hint {
+      padding-left: 18px;
+    }
+    .hint h2 {
+      margin-bottom: 11px;
+    }
+    .checkline .btn {
+      width: 100%;
+    }
+    .save {
+      text-align: center;
+      max-width: none;
+      width: 100%;
+      font-size: 13px;
+    }
+    .nav-row {
+      grid-template-columns: 1fr;
+    }
+    .nav-row a.forward {
+      grid-row: 1;
+    }
+    .nav-row a {
+      padding: 21px 22px;
+    }
+    .nav-row strong {
+      font-size: 19px;
+    }
+    .location {
+      font-size: 14px;
+    }
+  }
+  .print-lines,
+  .imprint {
+    display: none;
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+import Site from '../../components/layout/Site.astro';
+import { origin } from '../../config/seo';
+import Icon from '../../components/ui/Icon.astro';
+import Diagnostic from '../../components/tools/Diagnostic';
+import { recommendations } from '../../music/diagnostic';
+import { lessonById } from '../../data/lessons';
+import { bookById } from '../../data/catalog';
+import { bookPath, pageCountText } from '../../data/presentation';
+import { trainerInfo } from '../../data/tools';
+import '../../components/tools/tools.css';
+const current = trainerInfo('diagnostic');
+const lessons = Object.fromEntries(
+  recommendations.map(({ lesson }) => {
+    const { title, href, minutes } = lessonById(lesson);
+    return [lesson, { title, href, minutes }];
+  }),
+);
+const books = Object.fromEntries(
+  recommendations.map(({ book }) => {
+    const item = bookById(book);
+    return [book, { title: item.title, href: bookPath(item), length: pageCountText(item) }];
+  }),
+);
+---
+
+<Site title={current.title + ' по музыкальной теории'} description={current.description}>
+  <section class="mt-main paper-print" style="--accent:#ffda1e">
+    <div class="wrap">
+      <div class="mt-crumb">
+        <a href="/tools/">
+          <Icon name="left" size={17} /> Все инструменты
+        </a>
+        <span class="label">Диагностика · 8 тем</span>
+      </div>
+      <header class="mt-heading">
+        <h1 class="display">Проверка знаний</h1>
+        <p>
+          Ответьте на 16 вопросов о нотах, ритме, аккордах и грифе. После теста вы увидите разбор каждого ответа
+          и план занятий по темам, в которых возникли ошибки.
+        </p>
+      </header>
+      <Diagnostic client:load site={origin} lessons={lessons} books={books} />
+      <noscript>
+        Для прохождения теста нужен JavaScript. Без него доступны <a href="/lessons/">уроки</a>.
+      </noscript>
+    </div>
+  </section>
+</Site>

@@ -1,0 +1,493 @@
+---
+import Site from '../../components/layout/Site.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Diagram from '../../components/practice/Diagram';
+import { referencePage } from '../../data/reference';
+import { chordPages, chordResource } from '../../data/chord-pages';
+import { trainerInfo } from '../../data/tools';
+import { scaleTones } from '../../music/scales';
+const meta = referencePage('/theory/');
+const chords = chordPages.map((item) => ({ ...chordResource(item), accent: item.accent, plain: item.plain }));
+const scales = [
+  {
+    page: referencePage('/scales/a-minor/'),
+    root: 'A',
+    id: 'minor',
+    label: 'Ля минор',
+    accent: 'var(--lime)',
+    tag: 'Натуральный, гармонический и мелодический',
+  },
+  {
+    page: referencePage('/scales/c-major/'),
+    root: 'C',
+    id: 'major',
+    label: 'До мажор',
+    accent: 'var(--yellow)',
+    tag: 'Две позиции и семь трезвучий',
+  },
+];
+const index = [
+  ['01', 'Карта грифа', '/notes/guitar-fretboard/'],
+  ['02', 'Интервалы', '/theory/intervals/'],
+  ['03', 'Длительности', '/theory/note-duration/'],
+  ['04', 'Метроном', '/tools/metronome/'],
+  ['05', 'Каподастр', '/tools/capo-calculator/'],
+  ['06', 'Квинтовый круг', '/tools/circle-of-fifths/'],
+].map(([n, title, href]) => ({ n, title, href, text: referencePage(href).description }));
+const extras = [
+  ['Разобрать табулатуру', '/guides/kak-chitat-taby/'],
+  ['Собрать свой такт', '/tools/rhythm/'],
+  ['Измерить интервал', '/tools/intervals/'],
+  ['Проверить знания', '/diagnostic/'],
+];
+---
+
+<Site title={meta.title} description={meta.description}>
+  <article class="paper-print ref-home">
+    <div class="wrap">
+      <header>
+        <div>
+          <p class="eyebrow">Теория музыки · с гитарой в руках</p>
+          <h1 class="display">
+            Справочник
+            <br />
+            <span class="scribble">гитариста</span>
+          </h1>
+          <p class="lead">
+            Выберите, что хотите сыграть. Сравните аппликатуры, послушайте отдельные звуки или найдите их на
+            струнах.
+          </p>
+        </div>
+        <div class="scene" aria-hidden="true">
+          <img src="/assets/etch-harmony.webp" width="460" height="460" alt="" />
+        </div>
+        <nav aria-label="На этой странице">
+          <a href="#chords">
+            Аккорды <span>↓</span>
+          </a>
+          <a href="#scales">
+            Гаммы <span>↓</span>
+          </a>
+          <a href="#reference">
+            Ноты, ритм и строй <span>↓</span>
+          </a>
+          <a href="/challenges/">
+            Тренировки <Icon name="arrow" size={21} />
+          </a>
+        </nav>
+      </header>
+      <section id="chords">
+        <div class="line">
+          <h2 class="subhead">Аккорды</h2>
+          <a href={trainerInfo('chord-finder').href}>Узнать аккорд по струнам →</a>
+        </div>
+        <div class="chords">
+          {chords.map((sheet) => (
+            <a href={sheet.meta.href} style={{ '--hue': sheet.accent }}>
+              <div class="title">
+                <h3>{sheet.name}</h3>
+                <Icon name="arrow" size={26} />
+              </div>
+              <p>{sheet.plain}</p>
+              <Diagram shape={sheet.forms[0].shape} fingers={sheet.forms[0].fingers} tiny />
+              <p class="label">{sheet.tones.map((t) => t.note).join(' · ')}</p>
+            </a>
+          ))}
+        </div>
+        <p class="foot">
+          Схемы читаются от шестой струны к первой. Крестик означает пропуск, кружок — открытую струну, цифры на
+          точках — пальцы. <a href="/tools/chord-builder/">Другие аккорды в конструкторе →</a>
+        </p>
+      </section>
+      <section id="scales">
+        <div class="line">
+          <h2 class="subhead">Гаммы</h2>
+          <a href="/tools/scales/">Открыть атлас гамм →</a>
+        </div>
+        <div class="duet">
+          {scales.map(({ page, root, id, label, accent, tag }) => (
+            <a href={page.href} style={{ '--hue': accent }}>
+              <div class="title">
+                <h3>{label}</h3>
+                <Icon name="arrow" size={26} />
+              </div>
+              <p>{tag}</p>
+              <div class="octave">
+                {[...scaleTones(root, id).map((t) => t.note), root].map((name, n) => (
+                  <span style={{ '--n': n }}>{name}</span>
+                ))}
+              </div>
+            </a>
+          ))}
+        </div>
+        <p class="foot">
+          В до мажоре и натуральном ля миноре одинаковые ноты. Сыграйте обе гаммы и сравните, к какой ноте
+          хочется вернуться в каждой из них.
+        </p>
+      </section>
+      <section id="reference">
+        <div class="line">
+          <h2 class="subhead">Ноты, ритм и строй</h2>
+          <a href="/tools/">Все инструменты →</a>
+        </div>
+        <nav aria-label="Страницы справочника" class="catalog">
+          {index.map(({ n, title, href, text }) => (
+            <a href={href}>
+              <span class="label">{n}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <Icon name="arrow" size={27} />
+            </a>
+          ))}
+        </nav>
+      </section>
+      <section class="practice">
+        <div>
+          <p class="eyebrow">Проверьте себя</p>
+          <h2 class="subhead">Пять вопросов за раз</h2>
+          <p>
+            Найдите ноту на грифе, угадайте аккорд, посчитайте интервалы или доли. Сохраните результат и
+            передайте другу те же задания по ссылке.
+          </p>
+          <a class="btn ink" href="/challenges/">
+            Выбрать челлендж <Icon name="arrow" size={21} />
+          </a>
+        </div>
+        <nav aria-label="Дополнительные занятия">
+          {extras.map(([title, href]) => (
+            <a href={href}>
+              {title}
+              <Icon name="arrow" size={21} />
+            </a>
+          ))}
+        </nav>
+      </section>
+    </div>
+  </article>
+</Site>
+<style>
+  .ref-home {
+    padding: clamp(32px, 4vw, 75px) 0 var(--section);
+  }
+  header {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr 0.96fr;
+    gap: 4%;
+    align-items: center;
+  }
+  h1.display {
+    font-size: clamp(56px, 6.35vw, 108px);
+    line-height: 0.95;
+  }
+  h1 .scribble {
+    display: inline-block;
+    transform: rotate(-6deg) translate(6%, 0);
+    color: var(--blue);
+    font-size: 1.1em;
+  }
+  header .lead {
+    margin-top: 25px;
+    font-size: clamp(17px, 1.47vw, 24px);
+    max-width: 35em;
+  }
+  .scene {
+    position: relative;
+    isolation: isolate;
+    mix-blend-mode: multiply;
+    display: grid;
+    place-items: center;
+  }
+  .scene::before {
+    content: '';
+    position: absolute;
+    width: 87%;
+    aspect-ratio: 1;
+    background: var(--orange);
+    border: 2px solid;
+    border-radius: 50%;
+    z-index: -2;
+  }
+  .scene::after {
+    content: '';
+    position: absolute;
+    inset: 10% 0 -3% 5%;
+    background: radial-gradient(circle, var(--ink) 0.9px, transparent 1.2px) center/5px 5px;
+    mask: linear-gradient(50deg, black 10%, transparent 62%);
+    z-index: -1;
+  }
+  .scene img {
+    width: 100%;
+    rotate: 9deg;
+    mix-blend-mode: multiply;
+  }
+  header a,
+  .practice nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    letter-spacing: -0.04em;
+    border-top: 1px solid;
+    font-weight: 600;
+    font-size: clamp(17px, 1.5vw, 25px);
+    padding: clamp(13px, 1.46vw, 24px) 0;
+  }
+  header a:last-child,
+  .practice nav a:last-child {
+    border-bottom: 1px solid;
+  }
+  section {
+    margin-top: clamp(46px, 5.4vw, 98px);
+  }
+  .line {
+    border-top: 2px solid;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 22px 0;
+  }
+  .line h2,
+  .practice h2 {
+    font-size: clamp(34px, 3.8vw, 65px);
+    line-height: 1.03;
+  }
+  .line a,
+  .foot a {
+    font-weight: 600;
+    font-size: clamp(16px, 1.34vw, 22px);
+    letter-spacing: -0.035em;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+  }
+  .chords,
+  .duet {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 1.7vw, 32px);
+  }
+  .chords a,
+  .duet a {
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    background: var(--hue);
+    border: 2px solid;
+    padding: clamp(14px, 1.7vw, 32px);
+    box-shadow: 4px 4px;
+    transition: transform 0.2s;
+  }
+  .chords a::before,
+  .duet a::before,
+  .practice::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/assets/grain.webp');
+    mix-blend-mode: soft-light;
+    z-index: -1;
+  }
+  .chords a > p,
+  .duet a > p {
+    font-weight: 500;
+    font-size: clamp(15px, 6.7cqw, 21px);
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .chords a > .label {
+    border-top: 1px solid;
+    padding-top: 12px;
+    font-size: clamp(13px, 5.8cqw, 18px);
+  }
+  .title {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7px;
+  }
+  h3 {
+    font: 650 clamp(22px, 2.6vw, 41px)/1.04 var(--body);
+    letter-spacing: -0.056em;
+  }
+  .chords h3 {
+    font-size: 21cqw;
+  }
+  .chords :global(.dm-diagram) {
+    margin-top: auto;
+    padding: 7% 0 4%;
+  }
+  .foot {
+    margin-top: 21px;
+    font-size: clamp(16px, 1.23vw, 20px);
+    max-width: 62em;
+    line-height: 1.5;
+    letter-spacing: -0.018em;
+  }
+  .duet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .duet h3 {
+    font-size: min(9.8cqw, 64px);
+  }
+  .duet a > p {
+    font-size: clamp(15px, 3.45cqw, 21px);
+  }
+  .octave {
+    display: flex;
+    justify-content: space-between;
+    gap: 1%;
+    margin-top: auto;
+    padding-top: 6%;
+  }
+  .octave span {
+    width: 10.9%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: var(--paper);
+    font: 650 5.4cqw/1 var(--body);
+    border: 1.5px solid;
+    border-radius: 50%;
+    align-self: start;
+    margin-top: calc((7 - var(--n)) * 2.15%);
+  }
+  .octave span:first-child,
+  .octave span:last-child {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .catalog a {
+    display: grid;
+    grid-template-columns: 4% 0.84fr 1.4fr auto;
+    gap: 4%;
+    align-items: center;
+    padding: clamp(20px, 2.1vw, 36px) 0;
+    border-top: 1px solid;
+  }
+  .catalog a:last-child {
+    border-bottom: 1px solid;
+  }
+  .catalog p,
+  .practice p:not(.eyebrow) {
+    font-size: clamp(16px, 1.33vw, 22px);
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+  }
+  .practice {
+    padding: clamp(24px, 3.4vw, 54px);
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 8%;
+    align-items: center;
+    position: relative;
+    isolation: isolate;
+    background: var(--pink);
+    border: 2px solid;
+    box-shadow: 4px 5px;
+  }
+  .practice p:not(.eyebrow) {
+    margin: 18px 0 24px;
+  }
+  @media (hover: hover) {
+    .chords a:hover,
+    .duet a:hover {
+      transform: translate(-2px, -4px);
+      box-shadow: 6px 8px;
+    }
+    .catalog a:hover h3,
+    header a:hover,
+    .practice nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  }
+  @media (max-width: 950px) {
+    header {
+      grid-template-columns: 1.2fr 1fr;
+    }
+    header nav {
+      grid-column: 1/-1;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    header a {
+      border: 0;
+      border-bottom: 1px solid;
+      gap: 4px;
+    }
+    h1.display {
+      font-size: 8.6vw;
+    }
+    .chords {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .catalog a {
+      grid-template-columns: 5% 0.95fr 1.25fr auto;
+      gap: 2%;
+    }
+  }
+  @media (max-width: 680px) {
+    header {
+      display: block;
+      position: relative;
+    }
+    h1.display {
+      font-size: 11.3vw;
+    }
+    .scene {
+      position: absolute;
+      right: 0;
+      top: 10vw;
+      width: 29%;
+      pointer-events: none;
+    }
+    header nav {
+      gap: 0 15px;
+    }
+    .chords {
+      gap: 12px;
+    }
+    .chords a {
+      padding: 10px;
+      box-shadow: 2px 3px;
+    }
+    .chords a > p {
+      font-size: 14px;
+    }
+    .chords a > .label {
+      font-size: 12px;
+    }
+    .title :global(svg) {
+      width: 17px;
+    }
+    .duet,
+    .practice {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .catalog a {
+      grid-template-columns: 26px 1fr 26px;
+      gap: 10px;
+    }
+    .catalog h3 {
+      font-size: 24px;
+    }
+    .catalog p {
+      grid-column: 2/-1;
+      grid-row: 2;
+    }
+    .practice .btn {
+      width: 100%;
+    }
+  }
+</style>

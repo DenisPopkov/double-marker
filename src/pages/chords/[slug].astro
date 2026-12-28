@@ -1,0 +1,151 @@
+---
+import { chordPages, chordResource, type ChordPage } from '../../data/chord-pages';
+import Reference from '../../components/practice/Reference.astro';
+import ChordSheet from '../../components/practice/ChordSheet';
+import { practicePath } from '../../music/practice';
+import { noteAt, formatNote } from '../../music/guitar';
+export function getStaticPaths() {
+  return chordPages.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+interface Props {
+  entry: ChordPage;
+}
+const { entry } = Astro.props;
+const sheet = chordResource(entry);
+const lesson = entry.slug === 'am' ? '/lessons/notes-08/' : '/lessons/harmony-04/';
+const related = [
+  {
+    label: 'К схеме',
+    title: 'Другие формы ' + sheet.name,
+    href: practicePath('/tools/chord-builder/', { root: entry.root, type: entry.type }),
+  },
+  { label: 'По теме', title: entry.more.text, href: entry.more.href },
+  { label: 'Тренировка', title: 'Угадать аккорд по струнам', href: '/challenges/?mode=chords' },
+];
+---
+
+<Reference
+  href={sheet.meta.href}
+  symbol={sheet.name}
+  tag="Аккорды · гитара"
+  accent={entry.accent}
+  intro={entry.intro}
+  related={related}
+>
+  <ChordSheet sheet={sheet} plain={entry.plain} focus={entry.focus} compare={entry.compare} client:load />
+  <section class="rf-block rf-text">
+    <div>
+      <p class="eyebrow">Разбор обозначения</p>
+      <h2 class="subhead">
+        Как устроен <span class="rf-symbol">{sheet.name}</span>
+      </h2>
+      <p>{entry.principle}</p>
+      <p>
+        <a href={lesson}>
+          {entry.slug === 'am' ? 'Из чего складываются ля мажор и ля минор' : 'Как строить аккорды по ступеням'}{' '}
+          →
+        </a>
+      </p>
+    </div>
+    <div>
+      <p class="eyebrow">Частый вопрос</p>
+      <h2 class="subhead">
+        <span class="rf-symbol">{entry.question}</span>
+      </h2>
+      <p>{entry.answer}</p>
+    </div>
+  </section>
+  <details class="rf-explain ch-summary">
+    <summary>Все три аппликатуры на одной странице</summary>
+    <p>
+      Слева шестая струна. В каждой ячейке указаны лад и звучащая высота. Ноль означает открытую струну, крестик
+      — пропуск.
+    </p>
+    <table class="rf-table">
+      <thead>
+        <tr>
+          <th scope="col">Форма</th>
+          {[6, 5, 4, 3, 2, 1].map((n) => (
+            <th scope="col">{n}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {sheet.forms.map((form) => (
+          <tr>
+            <th scope="row">{form.label}</th>
+            {form.shape.map((f, i) => (
+              <td>
+                {f === null ? (
+                  '×'
+                ) : (
+                  <>
+                    <b>{f}</b>
+                    <small>{formatNote(noteAt(6 - i, f).midi)}</small>
+                  </>
+                )}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+  <section class="rf-block rf-text">
+    <div>
+      <p class="eyebrow">Если звук не получается</p>
+      <h2 class="subhead">
+        Ошибки в <span class="rf-symbol">{sheet.name}</span>
+      </h2>
+    </div>
+    <ol class="rf-checks">
+      {entry.errors.map(([title, body], i) => (
+        <li>
+          <span>0{i + 1}</span>
+          <div>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="rf-task">
+    <h2>Ваша очередь</h2>
+    <p>{entry.exercise}</p>
+    <a class="btn line" href={practicePath('/school/chords/',{root:entry.root,type:entry.type})}>Все формы и переходы ↗</a>
+    <a class="btn ink" href={'/tools/chord-finder/?shape=' + entry.forms[0].code}>
+      Проверить →
+    </a>
+  </section>
+</Reference>
+
+<style>
+  .ch-summary table {
+    margin-top: 18px;
+  }
+  .ch-summary .rf-table th,
+  .ch-summary .rf-table td {
+    text-align: center;
+  }
+  .ch-summary .rf-table th:first-child {
+    width: 23%;
+    text-align: left;
+  }
+  .ch-summary small {
+    display: block;
+    font: 500 13px/1.3 var(--mono);
+    margin-top: 4px;
+  }
+  @media (max-width: 500px) {
+    .ch-summary small {
+      font-size: 11px;
+    }
+    .ch-summary .rf-table th {
+      font-size: 11px;
+    }
+    .ch-summary .rf-table th:first-child {
+      width: 28%;
+    }
+  }
+</style>

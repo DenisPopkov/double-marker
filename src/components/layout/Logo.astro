@@ -1,0 +1,65 @@
+---
+import { brand } from '../../config/brand';
+const [first, ...rest] = brand.name.split(' ');
+---
+
+<a class="identity" href="/" aria-label={brand.name + ' — на главную'}>
+  <svg aria-hidden="true" viewBox="0 0 52 56" width="52" height="56">
+    <path fill="currentColor" d="M26 1C44 1 52 7 51 19 50 32 35 55 26 55 16 55 2 31 1 19 0 7 8 1 26 1Z" />
+    <g fill="#111">
+      <circle cx="18" cy="23" r="5" />
+      <circle cx="34" cy="23" r="5" />
+    </g>
+  </svg>
+  <span class="lettering">
+    <span>
+      {first}
+      {rest.length ? '\u00a0' : ''}
+    </span>
+    <span>{rest.join(' ')}</span>
+  </span>
+</a>
+<style>
+  .identity {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.31em;
+    font-size: var(--logo-size, 30px);
+    width: max-content;
+    flex: none;
+  }
+  .identity svg {
+    color: var(--logo-ink, var(--orange));
+    height: 1.56em;
+    width: auto;
+    transform: rotate(-13deg);
+    transition: transform 0.45s var(--elastic);
+  }
+  .lettering {
+    display: grid;
+    font-family: var(--poster);
+    font-weight: 900;
+    line-height: 0.689;
+    letter-spacing: -0.022em;
+    text-transform: uppercase;
+    transform: skew(-11deg) rotate(-3deg);
+    transform-origin: 50% 50%;
+    -webkit-text-stroke: 0.014em;
+  }
+  .lettering span:last-child {
+    position: relative;
+    width: fit-content;
+  }
+  .lettering span:last-child:not(:empty)::after {
+    content: '';
+    display: inline-block;
+    width: 0.82em;
+    background: var(--logo-ink, var(--orange));
+    height: 0.45em;
+    clip-path: polygon(0 10%, 100% 40%, 35% 100%, 40% 66%, 0 80%);
+    margin-left: 0.05em;
+  }
+  .identity:hover svg {
+    transform: rotate(13deg) scale(1.08);
+  }
+</style>

@@ -1,0 +1,11 @@
+---
+import Site from '../../components/layout/Site.astro';
+import { Dashboard } from '../../school/Dashboard';
+---
+
+<Site
+  title="Кабинет ученика"
+  description="План на 5, 15, 30 или 60 минут, ваша практика, закладки и возвращение к занятиям на другом устройстве."
+>
+  <Dashboard client:load />
+</Site>

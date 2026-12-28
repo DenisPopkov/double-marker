@@ -1,0 +1,275 @@
+---
+import { roadmap } from '../../data/roadmap';
+import { editions } from '../../data/catalog';
+import { bookPath } from '../../data/presentation';
+import { two } from '../../data/topics';
+import PlanCover from './PlanCover.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<section id="roadmap" class="dark section plans" aria-labelledby="plans-title">
+  <div class="wrap">
+    <div class="plan-intro">
+      <div>
+        <p class="eyebrow">Издательский план · {roadmap.length} тем</p>
+        <h2 class="display" id="plans-title">
+          В <span class="scribble">редакции</span>
+        </h2>
+      </div>
+      <p class="lead">
+        Здесь собраны замыслы будущих книг. Часть тем войдёт в уже знакомые издания. Откройте название, чтобы
+        увидеть эскиз обложки, план глав и итоговое задание.
+      </p>
+    </div>
+    {roadmap.map((plan, i) => {
+      const edition = editions.find((book) => book.id === plan.slot);
+      return (
+        <details id={'project-' + plan.slot} style={{ '--color': plan.art.ink }} data-plan={plan.slot}>
+          <summary>
+            <span class="stamp" aria-hidden="true">
+              {two(i + 1)}
+            </span>
+            <span class="name">{plan.title}</span>
+            <span class="kind">{plan.format}</span>
+            <Icon name="plus" size={23} />
+          </summary>
+          <div class="overview">
+            <div class="sketch">
+              <PlanCover plan={plan} />
+            </div>
+            <div class="about">
+              <p class="label">{plan.format}</p>
+              <p>{plan.audience}</p>
+              <p>{plan.summary}</p>
+              {edition && (
+                <a href={bookPath(edition)}>
+                  Войдёт в издание «{edition.title}» <Icon name="arrow" size={16} />
+                </a>
+              )}
+            </div>
+            <div class="schedule">
+              <h3 class="label">План глав</h3>
+              <ol>
+                {plan.contents.map((text) => (
+                  <li>{text}</li>
+                ))}
+              </ol>
+              <h3 class="label">Итоговое задание</h3>
+              <p>{plan.project}</p>
+            </div>
+          </div>
+        </details>
+      );
+    })}
+    <div class="next">
+      <a class="text-cta" href="/packs/">
+        <span>Готовые тетради</span>
+        <Icon name="arrow" size={18} />
+      </a>
+      <a class="text-cta" href="#top">
+        <span>К изданиям</span>
+        <Icon name="up" size={18} />
+      </a>
+    </div>
+  </div>
+</section>
+<script>
+  function activate() {
+    const item = document.getElementById(location.hash.slice(1));
+    if (item instanceof HTMLDetailsElement && item.hasAttribute('data-plan')) item.open = true;
+  }
+  window.addEventListener('hashchange', activate);
+  activate();
+</script>
+<style>
+  .plans {
+    background: var(--black) url('/assets/grain.webp');
+    background-blend-mode: soft-light;
+  }
+  .plan-intro,
+  .next {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 7%;
+    flex-wrap: wrap;
+  }
+  .plan-intro {
+    margin-bottom: clamp(38px, 4.3vw, 72px);
+  }
+  .lead {
+    max-width: min(35em, 46%);
+  }
+  .eyebrow {
+    margin-bottom: 15px;
+    color: var(--yellow);
+  }
+  .scribble {
+    color: var(--yellow);
+    display: inline-block;
+    font-size: 1.22em;
+    transform: rotate(-6deg);
+  }
+  details {
+    border-top: 1px solid #f6f1e54a;
+  }
+  details:last-of-type {
+    border-bottom: 1px solid #f6f1e54a;
+  }
+  summary {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr) 23% auto;
+    gap: 2.8%;
+    align-items: center;
+    cursor: pointer;
+    padding-block: clamp(17px, 1.8vw, 32px);
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .stamp {
+    display: grid;
+    place-items: center;
+    color: var(--black);
+    background: var(--color);
+    width: 46px;
+    aspect-ratio: 0.98;
+    clip-path: polygon(0 0, 100% 0, 100% 87%, 88% 100%, 0 100%);
+    font: 700 22px/1 var(--display);
+    transform: rotate(-5deg);
+    transition: transform 0.36s var(--elastic);
+  }
+  details:nth-of-type(even) .stamp {
+    transform: rotate(4deg);
+  }
+  summary .name {
+    font-size: clamp(21px, 2vw, 35px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+  }
+  .kind {
+    font-size: clamp(15px, 1.1vw, 19px);
+    line-height: 1.4;
+    color: #e2dccf;
+  }
+  summary :global(svg) {
+    transition: transform 0.32s var(--ease-out);
+    color: var(--color);
+  }
+  summary:hover,
+  .label,
+  details[open] summary {
+    color: var(--color);
+  }
+  details[open] summary :global(svg) {
+    transform: rotate(45deg);
+  }
+  details[open] summary .stamp,
+  details summary:hover .stamp {
+    transform: rotate(0deg) scale(1.06);
+  }
+  .overview {
+    display: grid;
+    grid-template-columns: 21% 1fr 1.08fr;
+    gap: 5%;
+    font-size: clamp(16px, 1.21vw, 20px);
+    line-height: 1.5;
+    padding: 22px 0 clamp(45px, 5vw, 80px);
+  }
+  .sketch {
+    width: 88%;
+    margin: 8px auto 0;
+  }
+  .label {
+    margin-bottom: 14px;
+  }
+  .about p + p {
+    margin-bottom: 16px;
+  }
+  .about a {
+    color: var(--color);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .about :global(svg) {
+    display: inline;
+    vertical-align: middle;
+  }
+  ol {
+    padding-left: 1.45em;
+    margin-bottom: 26px;
+  }
+  li {
+    padding-left: 0.3em;
+    margin-bottom: 6px;
+  }
+  li::marker {
+    font: 500 0.83em var(--mono);
+    color: var(--color);
+  }
+  .next {
+    margin-top: 30px;
+  }
+  @media (max-width: 940px) {
+    summary {
+      grid-template-columns: 45px 1fr auto;
+    }
+    .kind {
+      display: none;
+    }
+    .overview {
+      grid-template-columns: 37% 1fr;
+      gap: 30px 6%;
+    }
+    .schedule {
+      grid-column: 1/-1;
+    }
+    .plan-intro {
+      display: block;
+    }
+    .lead {
+      max-width: 40em;
+      margin-top: 30px;
+    }
+  }
+  @media (max-width: 600px) {
+    .stamp {
+      width: 35px;
+      font-size: 18px;
+    }
+    .name {
+      font-size: 19px;
+    }
+    summary .name {
+      font-size: clamp(17px, 4.6vw, 21px);
+    }
+    summary {
+      grid-template-columns: 36px 1fr auto;
+      gap: 13px;
+    }
+    summary :global(svg) {
+      width: 18px;
+    }
+    .overview {
+      display: block;
+      padding-top: 0;
+      font-size: 15px;
+    }
+    .sketch {
+      width: min(56%, 218px);
+      margin: 20px auto 39px;
+    }
+    .schedule {
+      margin-top: 22px;
+    }
+    .next a {
+      font-size: 14px;
+      gap: 5px;
+    }
+    .next {
+      gap: 4px 9px;
+    }
+  }
+</style>

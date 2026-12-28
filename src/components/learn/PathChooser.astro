@@ -1,0 +1,265 @@
+---
+import Icon from '../ui/Icon.astro';
+import PracticePass from '../home/PracticePass.astro';
+import Vinyl from '../ui/Vinyl.astro';
+import { paths } from '../../data/paths';
+interface Props {
+  page?: boolean;
+}
+const { page = false } = Astro.props;
+const Heading = page ? 'h1' : 'h2';
+const sleeves = ['#ff632e', '#85b7ec', '#ffd600', '#d1ec56', '#ff77ac'];
+---
+
+<section class:list={['play-list', 'paper-print', 'section', { page }]} id="learn" aria-labelledby="choose">
+  <div class="wrap">
+    <div class="heading" data-reveal>
+      <p class="eyebrow">Учебные маршруты</p>
+      <Heading class="display" id="choose">
+        С чего начать?
+      </Heading>
+      {page && (
+        <p class="lead">
+          Выберите цель. В каждом маршруте есть порядок занятий и первое упражнение для гитары.
+        </p>
+      )}
+    </div>
+    <div class="sleeve">
+      <Vinyl />
+    </div>
+    <nav class="tracks" aria-label="Цель обучения">
+      {paths.map((path, i) => (
+        <a
+          href={'/learn/' + path.slug + '/'}
+          data-track={i}
+          data-slug={path.slug}
+          data-ids={path.steps.map((step) => step.lessonId).join(' ')}
+          data-ink={sleeves[i]}
+        >
+          <span class="number">{String(i + 1).padStart(2, '0')}</span>
+          <span class="track-name">
+            {path.title}
+            <small data-completed></small>
+          </span>
+          <Icon name="arrow" weight={1.85} size={30} class="nav-arrow" />
+        </a>
+      ))}
+    </nav>
+  </div>
+</section>
+{page && <PracticePass />}
+<script>
+  import { readProgress } from '../../lib/progress';
+  const record = document.querySelector<HTMLElement>('[data-record]')!;
+  const label = record.querySelector('[data-track-label]')!;
+  const tracks = document.querySelectorAll<HTMLAnchorElement>('[data-track]');
+  const media = matchMedia('(prefers-reduced-motion:reduce)');
+  let spin: Animation | undefined;
+  tracks.forEach((link) => {
+    const play = () => {
+      const i = Number(link.dataset.track);
+      if (Number(label.textContent) === i + 1) return;
+      record.style.setProperty('--index', String(i));
+      record.style.setProperty('--disc', link.dataset.ink!);
+      label.textContent = String(i + 1).padStart(2, '0');
+      if (!media.matches) {
+        spin?.cancel();
+        spin = record
+          .querySelector('.sticker')!
+          .animate([{ transform: 'rotate(-30deg)' }, { transform: 'rotate(0deg)' }], {
+            duration: 490,
+            easing: 'cubic-bezier(.18,.84,.25,1)',
+          });
+      }
+    };
+    link.addEventListener('pointerenter', play);
+    link.addEventListener('focus', play);
+  });
+  const restore = () => {
+    const completed = readProgress();
+    for (const link of tracks) {
+      const ids = link.dataset.ids!.split(' ');
+      const count = ids.filter((id) => completed.has(id)).length;
+      link.querySelector('small')!.textContent = count ? 'Пройдено ' + count + ' из ' + ids.length : '';
+    }
+  };
+  window.addEventListener('pageshow', restore);
+  window.addEventListener('storage', restore);
+  restore();
+</script>
+<style>
+  .play-list {
+    padding-bottom: clamp(65px, 6vw, 104px);
+    overflow: clip;
+    position: relative;
+    padding-block: calc(var(--section) * 0.94) var(--section);
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: 45fr 55fr;
+    position: relative;
+    column-gap: 5%;
+  }
+  .heading {
+    z-index: 1;
+    position: relative;
+    align-self: start;
+  }
+  .heading h1,
+  .heading h2 {
+    font-size: clamp(49px, 6.1vw, 104px);
+    width: 110%;
+    line-height: 1.04;
+  }
+  .sleeve {
+    position: absolute;
+    top: 41%;
+    width: 54%;
+    left: -11%;
+    rotate: -8deg;
+  }
+  .page .sleeve {
+    top: 52%;
+    width: 45%;
+    left: -6%;
+  }
+  .tracks {
+    display: grid;
+    align-self: start;
+    border-bottom: 1.5px solid;
+  }
+  .tracks a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: clamp(18px, 2vw, 38px);
+    min-height: clamp(88px, 7.66vw, 136px);
+    padding-block: 20px;
+    border-top: 1.5px solid;
+    transition: color 0.22s;
+  }
+  .number {
+    font: 700 clamp(28px, 2.75vw, 43px)/1 var(--display);
+    letter-spacing: -0.065em;
+    color: var(--blue);
+  }
+  .track-name {
+    font: 600 clamp(20px, 2vw, 34px)/1.1 var(--body);
+    letter-spacing: -0.04em;
+  }
+  .tracks a:hover,
+  .tracks a:focus-visible {
+    color: var(--blue);
+  }
+  .tracks a:hover .number {
+    color: #bd360c;
+  }
+  .track-name small:not(:empty) {
+    display: block;
+    margin-top: 8px;
+    font: 500 12px/1.35 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.035em;
+  }
+  .lead {
+    max-width: 23em;
+    margin-top: 24px;
+  }
+  @media (max-width: 1060px) {
+    .sleeve {
+      top: 35%;
+      width: 59%;
+      left: -17%;
+    }
+    .page .sleeve {
+      top: 63%;
+      width: 46%;
+      left: -7%;
+    }
+    .page .lead {
+      font-size: 16px;
+    }
+    .tracks :global(svg) {
+      width: 22px;
+    }
+  }
+  @media (max-width: 800px) {
+    .play-list {
+      padding-bottom: var(--section);
+    }
+    .wrap {
+      display: block;
+    }
+    .sleeve,
+    .page .sleeve {
+      width: min(64vw, 450px);
+      top: max(-28vw, -200px);
+      left: 65%;
+    }
+    .heading {
+      min-height: clamp(194px, 40vw, 315px);
+      width: 60%;
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .heading h1,
+    .heading h2 {
+      font-size: clamp(48px, 11vw, 82px);
+      line-height: 0.99;
+      width: 100%;
+      max-width: 4.35em;
+    }
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.03em;
+    }
+    .page .lead {
+      font-size: 15.5px;
+      width: 164%;
+      max-width: 32em;
+      margin: clamp(32px, 6vw, 48px) 0 34px;
+    }
+    .page .sleeve {
+      top: max(-28vw, -225px);
+    }
+    .tracks a {
+      padding-block: 19px;
+      min-height: 75px;
+      gap: 16px;
+    }
+  }
+  @media (max-width: 480px) {
+    .track-name {
+      font-size: 19px;
+    }
+    .sleeve,
+    .page .sleeve {
+      width: 72vw;
+      top: -29vw;
+      left: 62%;
+    }
+    .heading h1,
+    .heading h2 {
+      font-size: 12vw;
+    }
+    .page .lead {
+      margin-top: 50px;
+    }
+    .tracks :global(svg) {
+      width: 21px;
+    }
+  }
+  @media (max-width: 360px) {
+    .eyebrow:before {
+      display: none;
+    }
+    .track-name {
+      font-size: 17px;
+    }
+    .heading {
+      min-height: 157px;
+    }
+  }
+</style>

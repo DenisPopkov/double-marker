@@ -1,0 +1,179 @@
+---
+import Icon from '../ui/Icon.astro';
+import Workbook from './Workbook.astro';
+import { type Pack, packs, packPath, workbookPages } from '../../data/packs';
+import { lessonCount } from '../../data/topics';
+import { guideFor } from './guide';
+interface Props {
+  pack: Pack;
+}
+const { pack } = Astro.props;
+const related = guideFor(pack).related.map((id) => packs.find((p) => p.id === id)!);
+const alternative = related.find((item) => item.kind !== pack.kind) ?? related[0];
+---
+
+<div class="wrap end">
+  <section class="faq">
+    <p class="eyebrow">Практика с тетрадью</p>
+    <h2 class="subhead">Частые вопросы</h2>
+    <details>
+      <summary>
+        С какого урока начать? <Icon name="plus" />
+      </summary>
+      <p>
+        Начните с <a href={'#section-' + pack.items[0].topic.id}>первой темы</a>. Если вы уже знакомы с
+        материалом, выберите в оглавлении задачу, которую ещё не можете выполнить уверенно.
+      </p>
+    </details>
+    <details>
+      <summary>
+        Как вернуться к заданию? <Icon name="plus" />
+      </summary>
+      <p>
+        Нажмите «На полку» вверху страницы и отмечайте выполненные уроки. Откройте{' '}
+        <a href="/library/">свою полку</a> в том же браузере, чтобы продолжить занятие.
+      </p>
+    </details>
+    <details>
+      <summary>
+        Как заниматься без интернета? <Icon name="plus" />
+      </summary>
+      <p>
+        <a href={'/api/editions/' + pack.id + '/file'} download>
+          Скачайте PDF
+        </a>{' '}
+        на устройство. Для работы на бумаге выберите в оглавлении страницы нужного урока и распечатайте их на
+        листах А4.
+      </p>
+    </details>
+    <details>
+      <summary>
+        Чем отличаются тетради по темам и по уровню? <Icon name="plus" />
+      </summary>
+      <p>
+        В тематической тетради вы углубляетесь в одну тему. В сборнике по уровню вы пробуете разные приёмы
+        одинаковой сложности.{' '}
+        <a href={'/packs/?left=' + pack.id + '&right=' + alternative.id + '#compare'}>Сравните уроки</a>, чтобы
+        увидеть совпадения.
+      </p>
+    </details>
+  </section>
+  <aside>
+    <p class="eyebrow">Смежные темы и уровни</p>
+    <h2 class="subhead">С чем сочетать</h2>
+    {related.map((p) => (
+      <a class="neighbor" data-edition={p.id} href={packPath(p)} data-tilt>
+        <div>
+          <Workbook pack={p} />
+        </div>
+        <div>
+          <h3>{p.title}</h3>
+          <p>
+            {lessonCount(p.items.length)} · <span data-workbook-pages={p.id}>{workbookPages(p)}</span> стр.
+          </p>
+        </div>
+        <Icon name="arrow" class="nav-arrow" />
+      </a>
+    ))}
+    <a class="text-cta" href={'/packs/?left=' + pack.id + '&right=' + alternative.id + '#compare'}>
+      <span>Сравнить тетради</span>
+      <Icon name="right" />
+    </a>
+  </aside>
+</div>
+<style>
+  .end {
+    display: grid;
+    grid-template-columns: 52% 38%;
+    justify-content: space-between;
+    padding-block: clamp(48px, 5vw, 90px) var(--section);
+    border-top: 2px solid;
+  }
+  .eyebrow {
+    margin-bottom: 12px;
+    color: var(--blue);
+  }
+  .subhead {
+    margin: 0 0 clamp(25px, 2.6vw, 41px);
+  }
+  details {
+    border-top: 1px solid #171a1d7a;
+  }
+  details:last-child {
+    border-bottom: 1px solid #171a1d7a;
+  }
+  summary {
+    font-weight: 600;
+    font-size: clamp(17px, 1.33vw, 22px);
+    letter-spacing: -0.025em;
+    line-height: 1.28;
+    display: flex;
+    list-style: none;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    gap: 15px;
+    padding: 21px 0;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(svg) {
+    transition: transform 0.32s var(--ease-out);
+  }
+  details[open] :global(svg) {
+    transform: rotate(45deg);
+  }
+  summary:hover,
+  details a,
+  .text-cta,
+  .neighbor:hover h3 {
+    color: var(--blue);
+  }
+  details a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  details p {
+    max-width: 41em;
+    letter-spacing: -0.01em;
+    font-size: clamp(15px, 1.12vw, 19px);
+    margin: 0 5% 15px 0;
+  }
+  details p:last-of-type {
+    margin-bottom: 23px;
+  }
+  .neighbor {
+    display: grid;
+    grid-template-columns: 23% 1fr auto;
+    gap: 7%;
+    align-items: center;
+    padding: 24px 2%;
+    border-top: 1px solid #171a1d7a;
+  }
+  .neighbor h3 {
+    font-size: clamp(19px, 1.65vw, 29px);
+    line-height: 1.13;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+  .neighbor p {
+    margin: 0.5em 0 0.3em;
+    font-size: clamp(14px, 1.08vw, 18px);
+  }
+  .text-cta {
+    margin-top: 10px;
+  }
+  @media (max-width: 830px) {
+    .end {
+      grid-template-columns: 1fr;
+      gap: var(--section);
+    }
+    .neighbor {
+      grid-template-columns: min(24%, 115px) 1fr auto;
+    }
+    .neighbor h3 {
+      font-size: clamp(20px, 4.6vw, 30px);
+    }
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+import { listeningSample } from '../../../server/school/audition';
+const { id } = Astro.props as { id: string };
+const trial = listeningSample(id);
+---
+
+{trial && (
+  <section aria-label="Задание на слух" class="taste">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">
+          Задание на слух ·{' '}
+          {trial.timbre === 'model'
+            ? 'Модель струны'
+            : trial.timbre === 'direct'
+              ? 'Прямой сигнал'
+              : trial.timbre === 'electric'
+                ? 'Электрогитара'
+                : 'Нейлон'}
+        </p>
+        <h2>{trial.prompt}</h2>
+      </div>
+      <div>
+        <audio
+          preload="none"
+          controls
+          src={'/api/school/sample/' + id + '.wav'}
+          aria-label="Послушать пример"
+        ></audio>
+        <details>
+          <summary>Сверить свой ответ</summary>
+          <p>{trial.explanation}</p>
+        </details>
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .taste {
+    background: #1a1a1a;
+    color: var(--paper);
+    border-block: 1px solid #ffffff33;
+  }
+  .taste .wrap {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 22px 6vw;
+    padding-block: clamp(28px, 4vw, 70px);
+    align-items: center;
+  }
+  .taste h2 {
+    font: 600 clamp(26px, 3vw, 56px)/1.14 var(--display);
+    max-width: 29ch;
+    letter-spacing: -0.015em;
+  }
+  .taste .eyebrow {
+    color: var(--yellow);
+    margin-bottom: 16px;
+  }
+  .taste .wrap div {
+    min-width: 0;
+  }
+  audio {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 14px;
+  }
+  .taste summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .taste details p {
+    font-size: clamp(16px, 1.25vw, 19px);
+    margin-top: 10px;
+    max-width: 44ch;
+  }
+  @media (max-width: 740px) {
+    .taste .wrap {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

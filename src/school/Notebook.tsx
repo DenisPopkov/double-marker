@@ -1,0 +1,482 @@
+import { useEffect, useRef, useState } from 'react';
+import { Handed } from './HandView';
+import type { Player } from '../academy/usePlayer';
+import type { Chapter } from '../academy/model';
+import { renderPluck } from '../music/strings';
+import { readNote, noteKey, mergeMark } from './notes';
+import { storeLocal, today } from './local';
+import type { Note, Term } from './notebook-model';
+import {
+  bandBooks,
+  allBandBooks,
+  styleBooks,
+  studioBooks,
+  harmonyBooks,
+  drillBooks,
+  stringBooks,
+  rigBooks,
+  tunerBooks,
+} from './related';
+import './notebook.css';
+
+function useNote(chapter: Chapter) {
+  const key = noteKey(chapter.id, chapter.index);
+  const [note, set] = useState(() => readNote(key));
+  const [fault, fail] = useState(false);
+  useEffect(() => {
+    const sync = (event: Event) => {
+      if (event instanceof StorageEvent && event.key === key) set(readNote(key));
+      if (event instanceof CustomEvent && event.detail.key === key) {
+        set(event.detail.next);
+        fail(event.detail.fault);
+      }
+    };
+    set(readNote(key));
+    window.addEventListener('dm:note', sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener('dm:note', sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, [key]);
+  function patch(change: Partial<Note>) {
+    const next = { ...note, ...change, updated: today() };
+    const fault = !storeLocal(key, next);
+    set(next);
+    fail(fault);
+    window.dispatchEvent(new CustomEvent('dm:note', { detail: { key, next, fault } }));
+  }
+  return { note, patch, fault };
+}
+function pronounce(term: Term, ctx: AudioContext) {
+  const bpm = term.notes.length > 6 ? 0.39 : 0.54;
+  term.notes.forEach((midi, i) => {
+    if (!midi) return;
+    const signal = renderPluck({ midi, colour: term.tone || 'plain', label: term.name }, ctx.sampleRate);
+    const sound = ctx.createBuffer(1, signal.length, ctx.sampleRate);
+    sound.copyToChannel(signal, 0);
+    const out = ctx.createBufferSource(),
+      amp = ctx.createGain();
+    out.buffer = sound;
+    const at = ctx.currentTime + 0.05 + i * bpm;
+    amp.gain.setValueAtTime(0.68, at);
+    if (i + 1 !== term.notes.length) amp.gain.setTargetAtTime(0, at + bpm * 0.76, 0.03);
+    out.connect(amp).connect(ctx.destination);
+    out.start(at);
+  });
+}
+export function Definition({ term, close }: { term: Term; close: () => void }) {
+  const modal = useRef<HTMLDialogElement>(null),
+    context = useRef<AudioContext | null>(null);
+  const [failed, fail] = useState(false);
+  useEffect(() => {
+    modal.current?.showModal();
+    return () => {
+      void context.current?.close();
+    };
+  }, []);
+  const tones = term.notes.filter(Boolean),
+    low = Math.min(...tones),
+    range = Math.max(3, Math.max(...tones) - low);
+  return (
+    <dialog
+      className="dm-definition"
+      ref={modal}
+      onClose={close}
+      aria-label={term.name}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+    >
+      <div>
+        <button className="dm-done" type="button" onClick={close} aria-label="Закрыть словарь">
+          ×
+        </button>
+        <p className="eyebrow">Словарь гитариста</p>
+        <h3>{term.name}</h3>
+        <p>{term.brief}</p>
+        <svg viewBox="0 0 300 85" aria-label="Контур высоты звуков" role="img">
+          {[12, 32, 52, 72].map((y) => (
+            <path key={y} d={'M0 ' + y + 'h300'} stroke="currentColor" opacity=".2" />
+          ))}
+          {term.notes.map((n, i) => {
+            const w = 300 / term.notes.length;
+            return n ? (
+              <rect
+                key={i}
+                x={w * i + 5}
+                width={w - 10}
+                height={9}
+                y={64 - ((n - low) * 52) / range}
+                rx="4"
+                fill="#2142b2"
+              />
+            ) : (
+              <path key={i} stroke="#333" d={'M' + (w * i + w / 2 - 6) + ' 42h12'} />
+            );
+          })}
+        </svg>
+        <p>{term.listen}</p>
+        <button
+          className="btn ink"
+          type="button"
+          onClick={async () => {
+            try {
+              void context.current?.close();
+              const ctx = new AudioContext();
+              context.current = ctx;
+              await ctx.resume();
+              if (context.current === ctx && ctx.state === 'running') pronounce(term, ctx);
+            } catch {
+              fail(true);
+            }
+          }}
+        >
+          ▶ Послушать пример
+        </button>
+        {failed && <p role="alert">Звук недоступен в этом браузере.</p>}
+      </div>
+    </dialog>
+  );
+}
+function annotated(text: string, terms: Term[], select: (term: Term) => void) {
+  return text.split(/([а-яё]+)/gi).map((word, i) => {
+    if (!word || i % 2 === 0) return word;
+    const lower = word.toLowerCase();
+    const term = terms.find((t) =>
+      t.words.some((w) => (t.words.length > 1 ? lower === w : lower.startsWith(w))),
+    );
+    return term ? (
+      <button
+        key={i}
+        className="dm-word"
+        title={'Словарь · ' + term.name}
+        type="button"
+        onClick={() => {
+          if (!window.getSelection()?.toString()) select(term);
+        }}
+      >
+        {word}
+      </button>
+    ) : (
+      word
+    );
+  });
+}
+export function StudyText({ chapter, section, text }: { chapter: Chapter; section: string; text: string }) {
+  const { note, patch } = useNote(chapter);
+  const [selection, select] = useState<[number, number]>();
+  const [term, explain] = useState<Term>();
+  const box = useRef<HTMLSpanElement>(null);
+  const ranges = note.highlights[section] ?? [];
+  const terms = chapter.unit.project?.terms ?? [];
+  const elements: React.ReactNode[] = [];
+  let p = 0;
+  for (const [start, end] of ranges) {
+    if (start < p || end > text.length) continue;
+    elements.push(
+      <span key={p + 'text'}>{annotated(text.slice(p, start), terms, explain)}</span>,
+      <mark key={p + 'mark'}>{annotated(text.slice(start, end), terms, explain)}</mark>,
+    );
+    p = end;
+  }
+  elements.push(<span key={p + 'text'}>{annotated(text.slice(p), terms, explain)}</span>);
+  function capture() {
+    const s = window.getSelection();
+    if (
+      !box.current ||
+      !s ||
+      !s.rangeCount ||
+      s.isCollapsed ||
+      !box.current.contains(s.anchorNode) ||
+      !box.current.contains(s.focusNode)
+    ) {
+      select(undefined);
+      return;
+    }
+    const range = s.getRangeAt(0);
+    const before = document.createRange();
+    before.selectNodeContents(box.current);
+    before.setEnd(range.startContainer, range.startOffset);
+    const left = before.toString().length,
+      right = left + range.toString().length;
+    if (right > left && right <= text.length) select([left, right]);
+  }
+  useEffect(() => {
+    document.addEventListener('selectionchange', capture);
+    return () => document.removeEventListener('selectionchange', capture);
+  }, [text]);
+  function change(value: [number, number][]) {
+    patch({ highlights: { ...note.highlights, [section]: value } });
+    window.getSelection()?.removeAllRanges();
+    select(undefined);
+  }
+  return (
+    <>
+      <span className="dm-bodytext" ref={box}>
+        {elements}
+      </span>
+      {selection && (
+        <button
+          className="dm-marker"
+          type="button"
+          onPointerDown={(e) => e.preventDefault()}
+          onClick={() => change(mergeMark(ranges, selection))}
+        >
+          Выделить маркером
+        </button>
+      )}
+      {ranges.length > 0 && (
+        <button className="dm-marker dm-undo" type="button" onClick={() => change([])}>
+          Снять выделение в абзаце
+        </button>
+      )}
+      {term && <Definition term={term} close={() => explain(undefined)} />}
+    </>
+  );
+}
+
+export function BookTools({ chapter, player }: { chapter: Chapter; player: Player }) {
+  const genre =
+    !allBandBooks.includes(chapter.id) &&
+    Object.entries(styleBooks).find(([, ids]) => ids.includes(chapter.id))?.[0];
+  const trackSession = ['p45', 'p46'].includes(chapter.id);
+  const { note, patch, fault } = useNote(chapter);
+  const [term, explain] = useState<Term>();
+  const terms = chapter.unit.project?.terms ?? [];
+  const notes = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (location.hash === '#my-note' && notes.current) {
+      notes.current.open = true;
+      requestAnimationFrame(() => notes.current?.scrollIntoView());
+    }
+  }, []);
+  return (
+    <div className="dm-book-tools">
+      <Handed />
+      <details>
+        <summary>Заняться практикой</summary>
+        <div className="dm-book-practices">
+          <a href={'/school/practice/?book=' + chapter.id + '&chapter=' + chapter.index}>Репетиция по TAB ↗</a>
+          <a href={'/school/coach/?book=' + chapter.id + '&chapter=' + chapter.index}>Спросить по главе ↗</a>
+          <a href="/school/doctor/">Разобрать ошибку ↗</a>
+          {tunerBooks.includes(chapter.id) && <a href="/school/tuner/">Настроить гитару ↗</a>}
+          {drillBooks.includes(chapter.id) && <a href="/school/drills/">Ритм и слух ↗</a>}
+          {harmonyBooks.includes(chapter.id) && <a href="/school/harmony/">Мастерская гармонии ↗</a>}
+          {stringBooks.includes(chapter.id) && <a href="/school/strings/">Лаборатория струны ↗</a>}
+          {rigBooks.includes(chapter.id) && <a href="/school/rig/">Сравнить эффекты ↗</a>}
+          {bandBooks.includes(chapter.id) && (
+            <a href={'/school/band/' + (genre ? '?style=' + genre : '')}>Игра с группой ↗</a>
+          )}
+          {studioBooks.includes(chapter.id) && (
+            <a href={'/school/studio/' + (trackSession ? '?source=' + chapter.id : '')}>Моя студия ↗</a>
+          )}
+          <a href={'/school/offline/?book=' + chapter.id}>Сохранить без сети ↗</a>
+          <a href="/tools/">Все тренажёры ↗</a>
+        </div>
+      </details>
+      <label className="dm-timbre">
+        Тембр{' '}
+        <select value={player.timbre} onChange={(e) => player.tone(e.target.value as typeof player.timbre)}>
+          <option value="model">Учебный синтез</option>
+          <option value="nylon">Нейлон · сэмплы</option>
+          <option value="electric">Электрогитара · сэмплы</option>
+        </select>
+      </label>
+      <button
+        className="dm-save"
+        type="button"
+        aria-pressed={note.saved}
+        onClick={() => patch({ saved: !note.saved })}
+      >
+        {note.saved ? '★ В избранном' : '☆ Сохранить раздел'}
+      </button>
+      <details id="my-note" ref={notes}>
+        <summary>{note.body ? 'Моя заметка' : 'Добавить заметку'}</summary>
+        <div>
+          <label>
+            Заметка к разделу {chapter.index}
+            <textarea
+              rows={4}
+              placeholder="На какой струне сложнее? С какого темпа продолжить?"
+              maxLength={3000}
+              value={note.body}
+              onChange={(e) => patch({ body: e.target.value })}
+            />
+          </label>
+          <small>
+            Заметки сохраняются в этом браузере. Выделите фразу в разборе, чтобы отметить её цветом.
+          </small>
+        </div>
+      </details>
+      {!!terms.length && (
+        <details>
+          <summary>Словарь · {terms.length}</summary>
+          <div>
+            {terms.map((t) => (
+              <button type="button" className="dm-gloss" key={t.name} onClick={() => explain(t)}>
+                {t.name}
+              </button>
+            ))}
+          </div>
+        </details>
+      )}
+      {fault && <p role="alert">Браузер не сохранил изменения. Скопируйте заметку перед выходом.</p>}
+      {term && <Definition term={term} close={() => explain(undefined)} />}
+    </div>
+  );
+}
+export function Notebook({ chapter, expanded = false }: { chapter: Chapter; expanded?: boolean }) {
+  const { note, patch, fault } = useNote(chapter);
+  const ref = useRef<HTMLDetailsElement>(null);
+  const project = chapter.unit.project;
+  useEffect(() => {
+    if (ref.current && project?.exam && new URLSearchParams(location.search).get('exam') === '1') {
+      ref.current.open = true;
+      const timer = window.setTimeout(() => {
+        ref.current?.querySelector('summary')?.focus({ preventScroll: true });
+        ref.current?.scrollIntoView({ block: 'start' });
+      }, 160);
+      return () => clearTimeout(timer);
+    }
+  }, [chapter.index]);
+  if (!project) return null;
+  const { exam, check, next } = project;
+  return (
+    <section className="dm-tasks" aria-label="Практика к главе">
+      <details>
+        <summary>Домашнее задание {note.homework ? '✓' : ''}</summary>
+        <div className="dm-work">
+          <p>{project.assignment}</p>
+          <h4>Контрольная попытка</h4>
+          <p>{project.repeat}</p>
+          <label>
+            <input
+              type="checkbox"
+              checked={note.homework}
+              onChange={(e) => patch({ homework: e.target.checked })}
+            />
+            Выполнил самостоятельно
+          </label>
+          <a href={'/api/editions/' + chapter.id + '/notebook.pdf'} download>
+            Скачать рабочую тетрадь · лист {chapter.index} ↓
+          </a>
+        </div>
+      </details>
+      {['p45', 'p46'].includes(chapter.id) && (
+        <details>
+          <summary>Дорожки для работы в студии · {chapter.id === 'p45' ? '4' : '8'} WAV</summary>
+          <div className="dm-work">
+            <h4>{chapter.id === 'p45' ? 'Два движения навстречу' : 'Переулок'}</h4>
+            <p>
+              {chapter.id === 'p45'
+                ? 'Бас, ответы, счёт и контрольная смесь к главе 24.'
+                : 'Два дубля мелодии, три партии сопровождения, повторы, счёт и контрольная смесь.'}{' '}
+              Импортируйте от нуля без растяжения. Включайте REF отдельно для сверки.
+            </p>
+            <small>
+              80 BPM · 4/4 · 27 секунд · PCM 24 кГц, 16 бит. Авторское упражнение из записанных отдельных нот.
+            </small>
+            <a href={'/school/studio/?source=' + chapter.id}>Открыть дорожки в студии ↗</a>
+            <a href={'/api/editions/' + chapter.id + '/tracks.zip'} download>
+              Скачать дорожки и инструкцию · ZIP ↓
+            </a>
+          </div>
+        </details>
+      )}
+      {!!project.sources?.length && (
+        <details>
+          <summary>Источники и инструкции · {project.sources.length}</summary>
+          <div className="dm-work">
+            <small>
+              Дополнительные материалы к книге на сайтах производителей и организаций. Откроются в новой
+              вкладке.
+            </small>
+            {project.sources.map(([name, href]) => (
+              <p key={href}>
+                <a rel="noopener noreferrer" target="_blank" href={href}>
+                  {name} ↗
+                </a>
+              </p>
+            ))}
+          </div>
+        </details>
+      )}
+      {check && (
+        <details>
+          <summary>Промежуточная проверка {note.pass ? '✓' : ''}</summary>
+          <div className="dm-work">
+            <p>{check.task}</p>
+            <details>
+              <summary>Проверить результат</summary>
+              <p>{check.pass}</p>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={note.pass}
+                  onChange={(e) => patch({ pass: e.target.checked })}
+                />
+                Получилось без подсказки
+              </label>
+            </details>
+          </div>
+        </details>
+      )}
+      {exam && (
+        <details className="dm-final" ref={ref} open={expanded || undefined}>
+          <summary>
+            Итоговая работа · {exam.title} {exam.criteria.every((_, i) => note.checked.includes(i)) ? '✓' : ''}
+          </summary>
+          <div className="dm-work">
+            <p>{exam.setup}</p>
+            <h4>{exam.task}</h4>
+            <ol>
+              {exam.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            <details>
+              <summary>
+                Как проверить себя · {exam.criteria.filter((_, i) => note.checked.includes(i)).length} из{' '}
+                {exam.criteria.length}
+              </summary>
+              {exam.criteria.map((rule, i) => (
+                <label key={i}>
+                  <input
+                    type="checkbox"
+                    checked={note.checked.includes(i)}
+                    onChange={(e) =>
+                      patch({
+                        checked: e.target.checked ? [...note.checked, i] : note.checked.filter((k) => k !== i),
+                      })
+                    }
+                  />
+                  {rule}
+                </label>
+              ))}
+              <small>Отметки отражают вашу оценку исполнения.</small>
+            </details>
+            {exam.errors.map((e) => (
+              <details key={e.symptom}>
+                <summary>{e.symptom}</summary>
+                <p>{e.fix}</p>
+              </details>
+            ))}
+            <h4>Сыграйте в новых условиях</h4>
+            <p>{exam.transfer}</p>
+            {next && (
+              <>
+                <h4>Связь с другой книгой</h4>
+                <p>{exam.related.why}</p>
+                <a href={next.href}>
+                  {next.title} · гл. {exam.related.chapter} ↗
+                </a>
+              </>
+            )}
+          </div>
+        </details>
+      )}
+      {fault && <p role="alert">Отметки действуют до перезагрузки.</p>}
+    </section>
+  );
+}

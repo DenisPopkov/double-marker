@@ -1,0 +1,132 @@
+---
+import Site from '../layout/Site.astro';
+import Icon from '../ui/Icon.astro';
+import { trainerIds, trainerInfo, type Trainer } from '../../data/tools';
+import { lessonById } from '../../data/lessons';
+import { bookById, sku, type BookId } from '../../data/catalog';
+import { bookPath, pageCountText } from '../../data/presentation';
+import './tools.css';
+interface Props {
+  id: Trainer;
+}
+const { id } = Astro.props;
+const current = trainerInfo(id);
+const idx = trainerIds.indexOf(id);
+const info: Record<
+  Trainer,
+  { lesson: string; book: BookId; topic: string; text: string; tint: string; next: Trainer }
+> = {
+  'chord-finder': {
+    lesson: 'notes-08',
+    book: 'P06',
+    topic: 'Почему у аккорда два имени?',
+    text: 'Один набор нот допускает разные прочтения. Например, до, ми, соль и ля образуют C6. Если слышать ля как основной тон, те же ноты дают Am7. Сравните, какая нота звучит внизу и куда идёт следующий аккорд.',
+    tint: '#ff8155',
+    next: 'chord-builder',
+  },
+  'chord-builder': {
+    lesson: 'notes-10',
+    book: 'P06',
+    topic: 'Что меняет обращение?',
+    text: 'Сыграйте до мажор сначала от до, затем от ми. Во втором варианте нижним звуком стала терция, поэтому перед вами первое обращение C/E. Основной тон по-прежнему до. Попробуйте оставить два пальца на месте, меняя только бас.',
+    tint: '#fdd52a',
+    next: 'chord-finder',
+  },
+  scales: {
+    lesson: 'harmony-01',
+    book: 'P03',
+    topic: 'Что меняется при смене лада?',
+    text: 'Выберите тонику ля и найдите шестую ступень натурального минора. Теперь включите дорийский лад. Вместо фа прозвучит фа-диез, а остальные звуки останутся на месте. Проверьте разницу на одной струне.',
+    tint: '#c0dc62',
+    next: 'intervals',
+  },
+  rhythm: {
+    lesson: 'rhythm-07',
+    book: 'P02',
+    topic: 'Как читать три строки вместе?',
+    text: 'На верхней строке видна длительность, в табулатуре под ней указан лад, а цветная полоса показывает время. Одна и та же двойка на третьей струне может длиться четверть или восьмую. При паузе струна молчит, а метроном продолжает отсчёт.',
+    tint: '#ff88b8',
+    next: 'intervals',
+  },
+  intervals: {
+    lesson: 'notes-06',
+    book: 'P04',
+    topic: 'Почему шести полутонов недостаточно для названия?',
+    text: 'Сравните до и фа-диез с парой до и соль-бемоль. Струны и лады могут совпадать. В первом случае между нотами четыре буквенных имени, во втором пять. Поэтому увеличенная кварта и уменьшённая квинта имеют разную запись.',
+    tint: '#8acbf7',
+    next: 'scales',
+  },
+};
+const reference: Record<Trainer, [string, string]> = {
+  'chord-finder': ['/chords/am7/', 'Почему Am7 и C6 используют одни ноты'],
+  'chord-builder': ['/chords/fmaj7/', 'Разобрать три формы Fmaj7'],
+  scales: ['/scales/a-minor/', 'Сравнить три вида ля минора'],
+  rhythm: ['/theory/note-duration/', 'Длительности в долях и секундах'],
+  intervals: ['/theory/intervals/', 'Сравнить интервалы в таблице'],
+};
+const card = info[id];
+const lesson = lessonById(card.lesson);
+const book = bookById(card.book);
+const next = trainerInfo(card.next);
+---
+
+<Site title={current.title + ' для гитары'} description={current.description}>
+  <section class="mt-main paper-print" style={{ '--accent': card.tint }}>
+    <div class="wrap">
+      <div class="mt-crumb">
+        <a href="/tools/">
+          <Icon name="left" size={17} /> Все инструменты
+        </a>
+        <span class="label">Практикум · 0{idx + 1} / 05</span>
+      </div>
+      <header class="mt-heading">
+        <h1 class="display">{current.title}</h1>
+        <p>{current.description}</p>
+      </header>
+      <slot />
+      <noscript>
+        <p>
+          Чтобы пользоваться инструментом, включите JavaScript. Объяснение и ссылки на уроки доступны и без
+          него.
+        </p>
+      </noscript>
+    </div>
+  </section>
+  <section class="mt-guide" style={{ '--accent': card.tint }}>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Теория на практике</p>
+        <h2 class="subhead">{card.topic}</h2>
+        <p class="lead">{card.text}</p>
+        <a class="mt-link" href={reference[id][0]}>
+          {reference[id][1]} →
+        </a>
+      </div>
+      <nav aria-label="Что изучить дальше">
+        <a href={lesson.href}>
+          <span>
+            <small>Урок в тетради</small>
+            {lesson.title}
+          </span>
+          <Icon name="arrow" />
+        </a>
+        <a href={bookPath(book)} data-edition={sku(book)}>
+          <span>
+            <small>
+              {book.format} · {pageCountText(book)}
+            </small>
+            {book.title}
+          </span>
+          <Icon name="arrow" />
+        </a>
+        <a href={next.href}>
+          <span>
+            <small>Другой инструмент</small>
+            {next.title}
+          </span>
+          <Icon name="arrow" />
+        </a>
+      </nav>
+    </div>
+  </section>
+</Site>

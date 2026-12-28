@@ -1,0 +1,174 @@
+---
+import { brand } from '../../config/brand';
+import Icon from '../ui/Icon.astro';
+interface Props {
+  page?: boolean;
+}
+const { page = false } = Astro.props;
+const Heading = page ? 'h1' : 'h2';
+---
+
+<section class="room" id="about" aria-labelledby="story-title">
+  <figure class="photo">
+    <img
+      src="/assets/acoustic-1312.avif"
+      srcset="/assets/acoustic-640.avif 640w, /assets/acoustic-1312.avif 1312w"
+      sizes="(max-width:760px) 100vw, 55vw"
+      width="1312"
+      height="1199"
+      loading={page ? 'eager' : 'lazy'}
+      alt="Деревянная дека акустической гитары и новый чёрный комбик в тёплом свете из окна"
+    />
+    <div class="rule" aria-hidden="true"></div>
+  </figure>
+  <div class="room-copy section">
+    <div data-reveal>
+      <p class="eyebrow">{page ? 'Об издательстве' : 'О проекте'}</p>
+      <Heading class="display" id="story-title">
+        Почему
+        <br />
+        две метки<span>?</span>
+      </Heading>
+      <p>
+        Дёрните открытую струну. Теперь прижмите её на двенадцатом ладу и сыграйте ещё раз. Та же нота, только
+        на октаву выше.
+      </p>
+      <p>
+        На многих гитарах этот лад отмечен двумя точками. Отсюда и название нашего издательства — «{brand.name}
+        ».
+      </p>
+      <p>
+        В каждом выпуске есть пример, который можно сыграть, и задача для проверки. В дороге читайте с экрана.
+        Рядом с гитарой удобно положить распечатанный разворот.
+      </p>
+      {page ? (
+        <a class="text-cta" href="#method">
+          <span>Как устроены занятия</span>
+          <Icon name="down" size={18} />
+        </a>
+      ) : (
+        <a class="text-cta" href="/about/">
+          <span>Больше об издательстве</span>
+          <Icon name="arrow" size={18} />
+        </a>
+      )}
+    </div>
+  </div>
+</section>
+<style>
+  .room {
+    display: grid;
+    grid-template-columns: 51fr 49fr;
+    background: #171513;
+    color: var(--paper);
+  }
+  .photo {
+    min-width: 0;
+    min-height: 100%;
+    position: relative;
+    isolation: isolate;
+  }
+  .photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 46% center;
+  }
+  .rule {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 3.2%;
+    background: #171513;
+    clip-path: polygon(
+      100% 0,
+      100% 100%,
+      76% 100%,
+      42% 94%,
+      69% 91%,
+      18% 86%,
+      49% 83%,
+      33% 80%,
+      79% 74%,
+      57% 72%,
+      75% 70%,
+      39% 64%,
+      57% 60%,
+      23% 56%,
+      40% 53%,
+      20% 50%,
+      67% 48%,
+      47% 46%,
+      59% 41%,
+      12% 34%,
+      42% 32%,
+      38% 29%,
+      54% 28%,
+      70% 21%,
+      34% 18%,
+      53% 14%,
+      28% 10%,
+      69% 7%,
+      49% 0
+    );
+  }
+  .room-copy {
+    align-self: center;
+    padding-inline: clamp(47px, 5vw, 106px) var(--edge);
+  }
+  .room-copy > div {
+    max-width: 615px;
+  }
+  .eyebrow {
+    color: #ffa575;
+  }
+  .display {
+    font-size: clamp(59px, 7.5vw, 133px);
+    margin-left: -0.03em;
+    line-height: 1;
+  }
+  .display span {
+    color: var(--orange);
+  }
+  .room-copy p:not(.eyebrow) {
+    margin-top: 1em;
+    font-size: clamp(16px, 1.3vw, 21.5px);
+    line-height: 1.5;
+    color: #ebe1d3;
+    letter-spacing: -0.013em;
+  }
+  .room-copy a {
+    margin-top: 26px;
+    font-size: clamp(16px, 1.2vw, 20px);
+  }
+  .room-copy a :global(svg) {
+    color: var(--orange);
+  }
+  @media (max-width: 1040px) {
+    .room {
+      grid-template-columns: 45fr 55fr;
+    }
+  }
+  @media (max-width: 760px) {
+    .room {
+      display: block;
+    }
+    .room-copy {
+      padding: 43px var(--edge) var(--section);
+    }
+    .photo {
+      height: 74vw;
+      max-height: 500px;
+    }
+    .photo img {
+      object-position: 50% 64%;
+    }
+    .rule {
+      display: none;
+    }
+    .display {
+      font-size: clamp(55px, 13.35vw, 83px);
+    }
+  }
+</style>

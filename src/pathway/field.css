@@ -1,0 +1,9 @@
+.field-fold{border-block:1px solid #898578;padding-block:14px;margin-block:25px}
+.field-fold summary{cursor:pointer;font-weight:600}
+figure.field-photo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:center;margin:24px 0}
+.field-photo img{max-height:440px;width:100%;object-fit:contain;background:#131313}
+.field-photo figcaption{font:400 16px/1.55 var(--body)}
+.field-photo small{display:block;margin-top:12px;font-size:13px;overflow-wrap:anywhere}
+.field-photo a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){figure.field-photo{grid-template-columns:1fr}}
+@media print{.field-photo,.field-fold{display:none!important}}

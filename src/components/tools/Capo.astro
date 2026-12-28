@@ -1,0 +1,135 @@
+---
+import { PITCH_CLASSES, formatPitchClass } from '../../music/guitar';
+interface Props {
+  en?: boolean;
+}
+const { en = false } = Astro.props;
+const t = (ru: string, english: string) => (en ? english : ru);
+---
+
+<section class="capo grain" data-capo lang={en ? 'en' : 'ru'}>
+  <p class="eyebrow">{t('Каподастр', 'Capo')}</p>
+  <h2 class="subhead">{t('Что услышит зал?', 'What will they hear?')}</h2>
+  <div class="fields">
+    <label>
+      {t('Форма', 'Shape')}
+      <select data-root>
+        {PITCH_CLASSES.map((p) => {
+          const label = formatPitchClass(p);
+          return (
+            <option value={label} selected={label === 'G'}>
+              {label}
+              {label.length > 1 ? ' / ' + formatPitchClass(p, 'latin', 'flat') : ''}
+            </option>
+          );
+        })}
+      </select>
+    </label>
+    <label>
+      {t('Аккорд', 'Chord')}
+      <select data-kind>
+        <option value="">{t('Мажор', 'Major')}</option>
+        <option value="m">{t('Минор', 'Minor')}</option>
+        <option value="7">7</option>
+        <option value="maj7">maj7</option>
+        <option value="m7">m7</option>
+      </select>
+    </label>
+    <label>
+      {t('Лад', 'Fret')}
+      <select data-fret>
+        {Array.from({ length: 13 }, (_, f) => (
+          <option value={f} selected={f === 2}>
+            {f}
+          </option>
+        ))}
+      </select>
+    </label>
+    <label>
+      {t('Знак', 'Sign')}
+      <select data-spelling>
+        <option value="sharp">♯</option>
+        <option value="flat">♭</option>
+      </select>
+    </label>
+  </div>
+  <div class="readout">
+    <span>{t('Звучит', 'Sounds like')}</span>
+    <output aria-live="polite">A</output>
+  </div>
+  <p class="hint">
+    {t(
+      'Полный каподастр в стандартном строе. Ноль снимает зажим, двенадцатый лад поднимает звук на октаву.',
+      'For a full capo in standard tuning. Use 0 to remove it and 12 to move one octave higher.',
+    )}
+  </p>
+</section>
+<script>
+  import { transposeCapo } from '../../music/capo';
+  for (const box of document.querySelectorAll('[data-capo]')) {
+    const item = (key: string) => box.querySelector<HTMLSelectElement>('[data-' + key + ']')!.value;
+    const show = () => {
+      box.querySelector('output')!.value =
+        transposeCapo(
+          item('root'),
+          Number(item('fret')),
+          false,
+          item('spelling') === 'flat' ? 'flat' : 'sharp',
+        ) + item('kind');
+    };
+    box.addEventListener('change', show);
+    show();
+  }
+</script>
+<style>
+  .capo {
+    padding: clamp(22px, 3vw, 50px);
+    background: var(--yellow);
+    color: var(--ink);
+    margin: 1.8em 0;
+    max-width: 860px;
+  }
+  .fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0 10px;
+  }
+  label {
+    display: grid;
+    gap: 4px;
+    flex: 1 1 110px;
+    font-weight: 550;
+    font-size: 15px;
+  }
+  select {
+    min-height: 48px;
+    background: var(--paper);
+    padding: 7px 10px;
+    font-weight: 600;
+    font-size: 18px;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+  }
+  select:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .readout {
+    border-block: 2px solid;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0 18px;
+    margin: 22px 0 13px;
+    font-weight: 550;
+  }
+  output {
+    font: 700 clamp(38px, 5vw, 70px)/1 var(--display);
+  }
+  .hint {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+</style>

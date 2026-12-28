@@ -1,0 +1,208 @@
+---
+import Icon from '../ui/Icon.astro';
+import { topics, topicPath } from '../../data/topics';
+interface Props {
+  page?: boolean;
+}
+const { page = false } = Astro.props;
+const items = topics.filter((t) => t.id === 'guitars' || t.group === 2);
+const Heading = page ? 'h1' : 'h2';
+---
+
+<section id="gear" class:list={['gear dark grain', { page }]} aria-labelledby="gear-head">
+  <div class="wrap">
+    <div class="copy" data-reveal>
+      <p class="eyebrow">Оборудование · 50 уроков</p>
+      <Heading id="gear-head" class="display">
+        От гитары <br /> <span>до динамика</span>
+      </Heading>
+      <p class="lead">
+        Какой кабель нужен для электрогитары? Куда включить педаль? Разберите путь сигнала и узнайте, за что
+        отвечает каждая ручка.
+      </p>
+      <div class="actions">
+        <a class="btn" href={page ? '#chain' : '/gear/'}>
+          {page ? 'Как всё подключить' : 'Всё об оборудовании'} <Icon name={page ? 'down' : 'arrow'} />
+        </a>
+        {page && (
+          <a class="text-cta" href="#guide">
+            <span>Выбрать тему</span>
+            <Icon name="down" size={17} />
+          </a>
+        )}
+      </div>
+    </div>
+    <picture>
+      <img
+        src="/assets/boss-720.avif"
+        srcset="/assets/boss-720.avif 720w, /assets/boss-1536.avif 1536w"
+        sizes="(max-width:760px) 100vw,60vw"
+        width="1536"
+        height="1024"
+        alt="Новые жёлтая и оранжевая педали BOSS перед чёрным гитарным комбиком Katana"
+        loading={page ? 'eager' : 'lazy'}
+      />
+    </picture>
+  </div>
+  <nav aria-label="Разделы об оборудовании" class="wrap lineup">
+    {items.map((t) => (
+      <a href={topicPath(t)}>
+        {t.id === 'pedals' ? 'Педали и эффекты' : t.short}
+        <Icon name="arrow" class="nav-arrow" size={20} />
+      </a>
+    ))}
+  </nav>
+</section>
+<style>
+  .gear {
+    position: relative;
+    overflow: clip;
+  }
+  .gear > .wrap:first-child {
+    position: relative;
+  }
+  .gear::after {
+    opacity: 0.17;
+  }
+  .copy {
+    position: relative;
+    width: 50%;
+    padding: clamp(74px, 8vw, 142px) 0;
+    z-index: 1;
+  }
+  .eyebrow {
+    color: var(--orange);
+  }
+  .display {
+    font-size: clamp(53px, 6.24vw, 107px);
+    line-height: 1.03;
+  }
+  .display span {
+    color: var(--yellow);
+    white-space: nowrap;
+  }
+  .lead {
+    max-width: 24em;
+    margin: 24px 0 32px;
+  }
+  .actions {
+    gap: 10px 28px;
+  }
+  picture {
+    position: absolute;
+    inset: 0 min(-1 * var(--edge), -2vw) 0 39%;
+    max-width: 1250px;
+    isolation: isolate;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 82% 58%;
+    mask-image: linear-gradient(90deg, transparent 0, #000 32%);
+  }
+  .lineup {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    gap: 20px;
+    border-block: 1px solid #fff5;
+    padding: 25px 0;
+  }
+  .lineup a {
+    font: 600 clamp(22px, 2.1vw, 38px)/1.2 var(--display);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-transform: uppercase;
+    letter-spacing: -0.012em;
+    min-height: 52px;
+  }
+  .lineup a :global(svg),
+  .lineup a:hover {
+    color: var(--orange);
+  }
+  @media (min-width: 2200px) {
+    img {
+      mask-image: linear-gradient(90deg, transparent 0, #000 32% 84%, transparent 99%);
+    }
+  }
+  @media (max-width: 1050px) {
+    .display {
+      font-size: 5.8vw;
+    }
+    .lead {
+      max-width: 93%;
+    }
+    .lineup a {
+      font-size: 20px;
+      gap: 6px;
+    }
+    .actions .text-cta {
+      font-size: 14px;
+    }
+    .actions {
+      gap: 8px 14px;
+    }
+    .copy {
+      padding: 62px 0;
+    }
+  }
+  @media (max-width: 760px) {
+    .gear > .wrap:first-child {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    picture {
+      position: relative;
+      inset: auto;
+      margin-inline: calc(-1 * var(--edge));
+      max-width: none;
+      aspect-ratio: 1.5;
+    }
+    img {
+      mask-image: linear-gradient(180deg, #000 0 82%, transparent);
+      object-position: center 64%;
+    }
+    .copy {
+      width: auto;
+      padding: 0 0 38px;
+      margin-top: -1%;
+      align-self: stretch;
+    }
+    .eyebrow {
+      color: var(--paper);
+    }
+    .display {
+      font-size: clamp(45px, 11.9vw, 78px);
+    }
+    .lead {
+      margin: 14px 0 23px;
+      max-width: 33em;
+    }
+    .lineup {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 0 10px;
+      padding-block: 13px;
+    }
+    .lineup a {
+      font-size: clamp(16px, 4vw, 23px);
+      gap: 7px;
+      min-height: 45px;
+    }
+    .lineup a :global(svg) {
+      width: 16px;
+    }
+  }
+  @media (max-width: 470px) {
+    .page .btn {
+      width: 100%;
+    }
+    .page .actions {
+      justify-content: center;
+      gap: 0;
+    }
+  }
+</style>

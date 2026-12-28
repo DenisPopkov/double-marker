@@ -1,0 +1,135 @@
+.co-page {
+  overflow-wrap: anywhere;
+}
+.co-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+  gap: var(--gap);
+  align-items: start;
+  padding-block: var(--gap) 65px;
+}
+.co-grid :is(h2, h3) {
+  margin-block: 12px 14px;
+}
+.co-grid h2 {
+  font-size: clamp(31px, 3.3vw, 54px);
+}
+.co-grid :is(p, .dm-options) + .dm-options {
+  margin-top: 18px;
+}
+.co-grid label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.co-grid form {
+  display: grid;
+  gap: 17px;
+}
+.co-page :is(textarea, select) {
+  font: 430 17px/1.4 var(--body);
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  min-height: 48px;
+  background: #fffaf2;
+  color: var(--ink);
+}
+.co-page textarea {
+  padding: 17px;
+  resize: vertical;
+  min-height: 104px;
+  font-size: clamp(18px, 1.6vw, 23px);
+}
+.co-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.co-scope label {
+  flex: 1 0 min(100%, 245px);
+}
+.co-examples,
+.co-result {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 26px;
+  scroll-margin-top: 110px;
+}
+.co-result:focus {
+  outline: none;
+}
+.co-answer {
+  border-left: 5px solid var(--orange);
+  padding: 5px 0 5px 20px;
+  margin: 24px 0;
+}
+.co-answer p:first-child {
+  font-size: clamp(19px, 1.5vw, 25px);
+}
+.co-answer p + p,
+.co-result article p + p {
+  margin-top: 12px;
+}
+.co-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 25px;
+  margin: 21px 0;
+}
+.co-side {
+  background: #2824190b;
+  border-top: 5px solid var(--ink);
+  padding: clamp(18px, 2.15vw, 35px);
+  border-radius: 2px;
+}
+.co-side > p:not(.dm-tag) {
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+.co-side h2 {
+  font-size: clamp(32px, 2.85vw, 50px);
+}
+.co-side .co-step,
+.co-related a {
+  display: grid;
+  gap: 5px;
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+.co-side .co-step small,
+.co-related small {
+  font: 500 13px var(--mono);
+  color: #514c45;
+}
+.co-step span {
+  font: 400 16px/1.46 var(--body);
+}
+.co-related {
+  padding-top: 8px;
+}
+.co-retry {
+  padding: 14px;
+  background: var(--yellow);
+  font-size: 16px;
+  margin-bottom: 13px;
+}
+.co-retry p {
+  margin-block: 7px;
+}
+.co-grid .dm-fault {
+  margin-top: 20px;
+}
+@media (max-width: 880px) {
+  .co-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .co-grid .co-examples .dm-options button:not(.btn) {
+    text-align: left;
+  }
+}

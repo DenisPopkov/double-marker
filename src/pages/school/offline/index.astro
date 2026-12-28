@@ -1,0 +1,11 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Offline } from '../../../school/offline/Offline';
+---
+
+<Site
+  title="Занятия без интернета"
+  description="Подготовьте на устройстве личную полку. Читайте свои книги и рабочие тетради, слушайте упражнения без подключения к сети."
+>
+  <Offline client:load />
+</Site>

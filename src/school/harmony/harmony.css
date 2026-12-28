@@ -1,0 +1,840 @@
+.hy-lab {
+  --hy-small: clamp(14px, 1.06vw, 16px);
+  --hy-pad: clamp(17px, 2vw, 30px);
+  --hy-soft: #eae5d8;
+  --hy-light: #fffaf1;
+  --hy-gap: clamp(22px, 3.4vw, 46px);
+}
+.hy-lab .dm-band > .wrap {
+  padding-block: clamp(34px, 3.1vw, 54px);
+  flex-wrap: nowrap;
+}
+.hy-lab .dm-band h1 {
+  font-size: clamp(52px, 5.3vw, 82px);
+  margin-block: 12px 14px;
+}
+.hy-lab .dm-band p:not(.dm-tag) {
+  max-width: 63ch;
+}
+.hy-emblem {
+  width: min(22vw, 300px);
+  margin-inline-end: 2vw;
+}
+.hy-desk {
+  padding-block: clamp(20px, 2.45vw, 40px) clamp(64px, 7vw, 112px);
+}
+.hy-lab h2 {
+  font-size: clamp(30px, 2.6vw, 44px);
+}
+.hy-lab .dm-caption {
+  font-size: var(--hy-small);
+}
+.hy-lab :is(section, div, ol, li, select, label, button) {
+  min-width: 0;
+}
+.hy-lab .dm-options button {
+  min-height: 44px;
+}
+.hy-lab .dm-options button:not(.btn) {
+  border-color: #a39d90;
+  line-height: 1.3;
+}
+.hy-lab .dm-options button[aria-pressed='true'] {
+  border-color: var(--ink);
+}
+.hy-lab :is(button, select, input):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--paper);
+}
+.hy-lab .dark :is(button, select, input):focus-visible {
+  outline-color: var(--yellow);
+  box-shadow: 0 0 0 3px var(--black);
+}
+.hy-label {
+  display: block;
+  font-size: var(--hy-small);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.hy-key {
+  display: grid;
+  grid-template-columns: 1.05fr 1.24fr 1fr 0.5fr;
+  gap: 14px clamp(14px, 1.5vw, 24px);
+  align-items: end;
+}
+.hy-key select,
+.hy-bass select,
+.hy-name input {
+  width: 100%;
+  min-height: 48px;
+}
+.hy-transpose > div {
+  display: flex;
+  align-items: center;
+  border: 1px solid #77746e;
+  border-radius: 4px;
+  background: var(--hy-light);
+}
+.hy-lab .hy-transpose button {
+  flex: none;
+  min-width: 44px;
+  min-height: 46px;
+  text-align: center;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1;
+}
+.hy-lab .hy-transpose button:hover {
+  background: var(--hy-soft);
+}
+.hy-lab .hy-transpose select {
+  min-height: 46px;
+  padding: 6px;
+  border: none;
+  border-inline: 1px solid var(--line);
+  border-radius: 0;
+  text-align: center;
+  flex: 1;
+}
+.hy-head,
+.hy-time,
+.hy-actions,
+.hy-controls,
+.hy-examples > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+}
+.hy-head,
+.hy-time,
+.hy-actions {
+  justify-content: space-between;
+}
+.hy-timeline {
+  padding: var(--hy-pad);
+  border-radius: 9px;
+  margin: clamp(18px, 1.7vw, 25px) 0 14px;
+}
+.hy-timeline h2 {
+  font-size: clamp(26px, 2.15vw, 36px);
+  scroll-margin-top: 90px;
+}
+.hy-timeline .dm-tag {
+  color: #e2decf;
+}
+.hy-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(128px, 100%), 1fr));
+  gap: 9px;
+  margin-block: 20px;
+}
+.hy-lab .hy-bars .hy-bar,
+.hy-lab .hy-bars .hy-more {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+  line-height: 1.2;
+  min-height: 110px;
+  border-radius: 5px;
+  background: #262829;
+  color: var(--paper);
+  border: 1px solid #727370;
+  padding: 13px;
+}
+.hy-lab .hy-bars .hy-bar:hover,
+.hy-lab .hy-bars .hy-more:hover {
+  border-color: var(--yellow);
+}
+.hy-bar > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  align-items: center;
+}
+.hy-bar small {
+  font: 500 clamp(12px, 1vw, 14px)/1.25 var(--mono);
+}
+.hy-bar strong {
+  font: 600 clamp(21px, 2.2vw, 34px)/1.1 var(--display);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.hy-bar i {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+.hy-bar i b {
+  display: block;
+  flex: 1;
+  background: currentColor;
+  height: 4px;
+  border-radius: 2px;
+  opacity: 0.24;
+}
+.hy-bar i b[data-beat] {
+  opacity: 1;
+}
+.hy-lab .hy-bars .hy-bar[aria-pressed='true'] {
+  background: var(--yellow);
+  color: var(--black);
+  border-color: var(--yellow);
+}
+.hy-lab .hy-bars .hy-bar[data-playing] {
+  box-shadow: 0 0 0 3px var(--orange);
+  border-color: var(--black);
+}
+.hy-lab .hy-bars .hy-more {
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-style: dashed;
+  font-weight: 600;
+  font-size: var(--hy-small);
+}
+.hy-more span {
+  font-size: 32px;
+  line-height: 0.94;
+}
+.hy-controls {
+  gap: 14px 20px;
+  border-block-start: 1px solid #555650;
+  padding-top: 20px;
+}
+.hy-controls .hy-play {
+  min-width: 146px;
+}
+.hy-controls .hy-play span {
+  font-size: 17px;
+  line-height: 1;
+}
+.hy-lab .hy-controls select {
+  font-size: 16px;
+  background: #212224;
+  color: var(--paper);
+  min-height: 48px;
+}
+.hy-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+.hy-lab .hy-controls input[type='checkbox'],
+.hy-lab .hy-level input[type='range'] {
+  accent-color: var(--yellow);
+}
+.hy-level input {
+  max-width: 100%;
+  min-width: 64px;
+  width: 95px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.hy-tempo {
+  display: flex;
+  border: 1px solid #85817a;
+  border-radius: 4px;
+  height: 48px;
+  align-items: stretch;
+}
+.hy-lab .hy-tempo button {
+  font-size: 23px;
+  line-height: 1;
+  min-width: 40px;
+  text-align: center;
+}
+.hy-tempo button:enabled:hover {
+  background: #343536;
+}
+.hy-tempo label {
+  gap: 3px;
+  justify-content: center;
+}
+.hy-tempo span {
+  color: #d2cdbc;
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.04em;
+}
+.hy-lab .hy-timeline .hy-tempo input[type='number'] {
+  background: none;
+  font: 600 18px/1 var(--body);
+  appearance: textfield;
+  min-width: 36px;
+  width: 38px;
+  padding: 0;
+  border: 0;
+  text-align: right;
+}
+.hy-tempo input::-webkit-inner-spin-button,
+.hy-tempo input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+.hy-time {
+  font-size: var(--hy-small);
+  color: #d9d6ca;
+  gap: 6px;
+  margin-top: 15px;
+}
+.hy-sound-error {
+  color: #ffb9a5;
+  margin-top: 10px;
+}
+.hy-actions {
+  margin-bottom: var(--hy-gap);
+  font-size: 16px;
+}
+.hy-actions strong {
+  margin-right: 7px;
+}
+.hy-actions button[aria-label] {
+  min-width: 44px;
+  font-size: 20px;
+  padding: 8px;
+}
+.hy-editor,
+.hy-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(410px, 1fr);
+  gap: var(--hy-gap);
+  align-items: start;
+}
+.hy-build .hy-head {
+  margin-bottom: 17px;
+}
+.hy-palette {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.hy-lab .hy-palette button {
+  background: var(--hy-light);
+  border: 1px solid #968e7f;
+  border-radius: 5px;
+  text-align: center;
+  padding: 9px 3px 12px;
+  min-height: 80px;
+}
+.hy-lab .hy-palette button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.hy-lab .hy-palette button:hover {
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.hy-palette small,
+.hy-tones small {
+  display: block;
+  font: 500 13px/1.2 var(--mono);
+  margin-bottom: 6px;
+}
+.hy-palette strong {
+  display: block;
+  font: 600 clamp(18px, 1.45vw, 23px)/1.15 var(--display);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.hy-tones {
+  margin-top: 17px;
+  background: var(--hy-soft);
+  padding: 15px 18px 16px;
+  border-radius: 6px;
+}
+.hy-tones .hy-head {
+  gap: 5px;
+  font-size: 16px;
+}
+.hy-tones .hy-head span {
+  font: 500 14px/1.45 var(--mono);
+}
+.hy-tones ol {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 0;
+  list-style: none;
+  gap: 5px;
+  margin: 14px 0;
+}
+.hy-tones li {
+  text-align: center;
+  padding: 8px 3px;
+  border-radius: 4px;
+  color: #58574f;
+  line-height: 1.18;
+}
+.hy-tones small {
+  margin-bottom: 4px;
+}
+.hy-tones li b {
+  font: 600 19px/1.1 var(--body);
+}
+.hy-tones li[data-active] {
+  background: var(--yellow);
+  color: var(--black);
+}
+.hy-tones p,
+.hy-desc,
+.hy-guide p,
+.hy-help,
+.hy-examples p {
+  font-size: clamp(16px, 1.14vw, 18px);
+  line-height: 1.5;
+}
+.hy-bass {
+  display: block;
+  margin: 18px 0 14px;
+}
+.hy-desc + .hy-desc {
+  margin-top: 10px;
+}
+.hy-shape {
+  background: var(--hy-light);
+  border: 1px solid #b8b0a2;
+  border-radius: 8px;
+  padding: var(--hy-pad);
+}
+.hy-shape .hy-head {
+  min-height: 80px;
+}
+.hy-shape h2 {
+  font-size: clamp(38px, 3.4vw, 58px);
+  overflow-wrap: anywhere;
+}
+.hy-grip {
+  display: grid;
+  grid-template-columns: minmax(175px, 1.15fr) minmax(0, 1fr);
+  gap: clamp(10px, 1.2vw, 19px);
+  align-items: center;
+  margin: 16px 0 19px;
+  padding-block: 14px;
+  border-block: 1px solid var(--line);
+}
+.hy-grip .hy-label {
+  font-size: 17px;
+}
+.hy-grip .dm-caption + .dm-caption {
+  margin-top: 5px;
+}
+.hy-chord {
+  width: 100%;
+  max-width: 294px;
+  margin: auto;
+}
+.hy-code {
+  font: 500 clamp(16px, 1.22vw, 19px)/1.35 var(--mono);
+  margin: 0 0 9px;
+}
+.hy-lab .hy-grip button {
+  min-height: 40px;
+  font-size: 14px;
+}
+.hy-lab .hy-variants {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 12px;
+}
+.hy-lab .hy-variants button:not(.btn) {
+  display: grid;
+  gap: 5px;
+  padding: 9px 4px;
+  justify-items: center;
+}
+.hy-variants span {
+  font: 500 clamp(12px, 0.95vw, 15px)/1.4 var(--mono);
+}
+.hy-guide {
+  grid-template-columns: 1fr 1.35fr;
+  padding-top: var(--hy-gap);
+  margin-top: var(--hy-gap);
+  border-top: 2px solid var(--ink);
+}
+.hy-guide h3 {
+  margin: 4px 0 16px;
+}
+.hy-guide .dm-tag {
+  color: var(--blue);
+}
+.hy-guide p + p,
+.hy-examples p + p {
+  margin-top: 10px;
+}
+.hy-guide .dm-options {
+  margin: 16px 0 10px;
+}
+.hy-guide .dm-options button {
+  display: grid;
+  gap: 5px;
+}
+.hy-guide button span {
+  font-weight: 400;
+  font-size: 14px;
+}
+.hy-relation dl {
+  border-block: 1px solid var(--line);
+  margin: 0 0 15px;
+  padding: 8px 0;
+}
+.hy-relation dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 16px;
+  margin: 4px 0;
+}
+.hy-relation dd {
+  font-weight: 600;
+}
+.hy-help {
+  margin: var(--hy-gap) 0;
+}
+.hy-lab details.hy-help {
+  border-bottom: 1px solid var(--line);
+}
+.hy-help summary {
+  font-size: clamp(17px, 1.3vw, 20px);
+}
+.hy-help p {
+  max-width: 85ch;
+}
+.hy-project {
+  padding: var(--hy-pad);
+  border-radius: 8px;
+  background: var(--hy-soft);
+}
+.hy-project .dm-options {
+  margin-top: 14px;
+}
+.hy-project .dm-options button {
+  min-height: 48px;
+}
+.hy-project .hy-name {
+  display: block;
+  max-width: 620px;
+  margin-top: 18px;
+}
+.hy-project .dm-caption,
+.hy-project .dm-fault {
+  margin-top: 14px;
+}
+.hy-notice:not(:empty) {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+.hy-examples {
+  margin-top: var(--hy-gap);
+}
+.hy-examples > div {
+  margin-block: 16px;
+}
+.hy-examples p {
+  max-width: 75ch;
+}
+.hy-paper {
+  display: none;
+}
+@media (max-width: 1160px) {
+  .hy-lab .hy-editor {
+    grid-template-columns: minmax(0, 1.16fr) minmax(380px, 1fr);
+  }
+  .hy-lab .hy-key {
+    grid-template-columns: 1.1fr 1.2fr 1fr 0.52fr;
+  }
+  .hy-lab .hy-variants button:not(.btn) {
+    padding-inline: 3px;
+  }
+  .hy-palette {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 950px) {
+  .hy-lab .hy-editor {
+    grid-template-columns: 1fr;
+  }
+  .hy-palette {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .hy-key,
+  .hy-lab .hy-key {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hy-guide {
+    grid-template-columns: 1fr;
+  }
+  .hy-lab .dm-band h1 {
+    font-size: clamp(42px, 6vw, 56px);
+  }
+  .hy-lab .dm-band p:not(.dm-tag) {
+    max-width: 48ch;
+  }
+  .hy-bars {
+    grid-template-columns: repeat(auto-fit, minmax(min(109px, 100%), 1fr));
+  }
+  .hy-grip {
+    grid-template-columns: minmax(195px, 0.85fr) minmax(0, 1fr);
+  }
+  .hy-lab .hy-variants span {
+    font-size: 15px;
+  }
+}
+@media (max-width: 700px) {
+  .hy-emblem {
+    display: none;
+  }
+  .hy-lab .dm-band h1 {
+    font-size: clamp(37px, 9.4vw, 56px);
+  }
+  .hy-lab .dm-band > .wrap {
+    padding-block: 29px;
+  }
+  .hy-lab .hy-key {
+    grid-template-columns: 1.25fr 0.8fr;
+    gap: 12px;
+  }
+  .hy-transpose,
+  .hy-key > label:first-of-type {
+    grid-column: 1/-1;
+  }
+  .hy-palette {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .hy-lab .hy-palette button {
+    min-height: 70px;
+  }
+  .hy-bars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 15px 0;
+  }
+  .hy-lab .hy-bars .hy-bar,
+  .hy-lab .hy-bars .hy-more {
+    padding: 10px 8px;
+    gap: 6px;
+    min-height: 93px;
+  }
+  .hy-bar strong {
+    font-size: 20px;
+  }
+  .hy-lab .hy-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 12px;
+    padding-top: 15px;
+  }
+  .hy-lab .hy-controls .hy-play {
+    padding-inline: 10px;
+    min-width: 0;
+  }
+  .hy-lab .hy-controls select,
+  .hy-level {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .hy-level input {
+    flex: 1;
+  }
+  .hy-lab .hy-tempo button {
+    min-width: 30px;
+    flex: 1;
+  }
+  .hy-lab .hy-actions strong {
+    margin-right: 0;
+  }
+  .hy-lab .hy-grip {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .hy-chord {
+    width: min(100%, 246px);
+  }
+  .hy-lab .hy-variants {
+    grid-template-columns: 1fr;
+  }
+  .hy-lab .hy-variants button:not(.btn) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+  }
+  .hy-lab .hy-tones {
+    padding: 14px 11px;
+  }
+  .hy-lab .hy-tones li b {
+    font-size: 16px;
+  }
+  .hy-tones ol {
+    gap: 3px;
+  }
+  .hy-lab .hy-shape .btn {
+    padding-inline: 12px;
+  }
+  .hy-lab .hy-project .dm-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hy-lab .hy-project .dm-options button {
+    padding-inline: 7px;
+  }
+  .hy-lab .hy-project .dm-options .btn {
+    grid-column: 1/-1;
+  }
+  .hy-examples > div {
+    gap: 10px;
+  }
+}
+@media (max-width: 410px) {
+  .hy-lab .hy-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hy-lab .hy-controls .hy-play,
+  .hy-lab .hy-tempo {
+    grid-column: 1/-1;
+  }
+  .hy-bars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hy-bar strong {
+    font-size: 22px;
+  }
+  .hy-lab .hy-bass select,
+  .hy-lab .hy-key select {
+    padding-inline: 7px;
+  }
+  .hy-lab .hy-key {
+    gap: 9px;
+  }
+  .hy-palette {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hy-lab .hy-tones li {
+    padding-inline: 0;
+  }
+  .hy-lab .hy-tones li b {
+    font-size: 14px;
+  }
+}
+@media print {
+  body:has(.hy-lab) > :not(main),
+  body:has(.hy-lab) main > :not(:has(.hy-lab)):not(.hy-lab),
+  .hy-lab > :not(.hy-paper) {
+    display: none !important;
+  }
+  html:has(.hy-lab),
+  body:has(.hy-lab),
+  .hy-paper {
+    background: white;
+    color: black;
+  }
+  .hy-paper {
+    display: block;
+    font: 400 10pt/1.45 var(--body);
+  }
+  .hy-paper h2 {
+    font-size: 23pt;
+    margin-block: 8pt;
+  }
+  .hy-paper p {
+    margin-bottom: 7pt;
+  }
+  .hy-paper table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    margin-block: 10pt;
+  }
+  .hy-paper th,
+  .hy-paper td {
+    text-align: left;
+    border-bottom: 0.5pt solid #777;
+    padding: 4pt 2pt;
+  }
+  .hy-paper td:nth-last-child(-n + 2) {
+    font: 500 8.5pt/1.2 var(--mono);
+    white-space: nowrap;
+  }
+  .hy-paper tr {
+    break-inside: avoid;
+  }
+  .hy-paper thead {
+    display: table-header-group;
+  }
+}
+.hy-lab .hy-quick {
+  display: none;
+}
+.hy-palette[data-wide] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 700px) {
+  .hy-lab .hy-quick {
+    display: inline-block;
+  }
+  .hy-lab .hy-bars .hy-more {
+    display: none;
+  }
+  .hy-lab .hy-bars {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    margin: 9px -5px 12px;
+    padding: 6px 5px 9px;
+    scroll-padding-inline: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: #97978d transparent;
+  }
+  .hy-lab .hy-bars .hy-bar {
+    flex: 0 0 clamp(106px, 33%, 170px);
+  }
+  .hy-bar strong {
+    font-size: 21px;
+  }
+  .hy-timeline .hy-head {
+    gap: 6px;
+  }
+  .hy-lab .dm-band > .wrap {
+    padding-block: 23px;
+  }
+  .hy-lab .hy-project .dm-options .btn {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 410px) {
+  .hy-lab .hy-palette[data-wide] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 350px) {
+  .hy-lab .hy-palette[data-wide] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.hy-lab .hy-sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.hy-low {
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .hy-lab .hy-bars .hy-bar {
+    flex-basis: clamp(123px, 35%, 172px);
+  }
+}
+.hy-alternative {
+  border-left: 3px solid var(--blue);
+  padding: 2px 0 2px 15px;
+  margin-top: 16px;
+}
+.hy-alternative .btn {
+  margin-top: 10px;
+}

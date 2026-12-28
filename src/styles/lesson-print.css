@@ -1,0 +1,282 @@
+/* A printed lesson is a study sheet. Keep figures and the answer visible. */
+@media screen {
+  .hand-print {
+    display: none;
+  }
+}
+@media print {
+  .hand-print :is(b, small) {
+    display: block;
+  }
+  .hand-print small {
+    font-size: 8.5pt;
+    margin-top: 4pt;
+  }
+  .hand-print a {
+    text-decoration: underline;
+  }
+  [data-dm-hand='left'] .hand-print img {
+    transform: scaleX(-1);
+  }
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+  html,
+  body,
+  #content,
+  #content [data-study] {
+    background: white !important;
+    padding: 0;
+    margin: 0;
+    color: #161616;
+  }
+  body > :is(#mobile-nav, .mast, footer, .skip),
+  #content
+    :is(
+      .topbar,
+      .neighbours,
+      .toc,
+      .checkline,
+      .stamp,
+      .quiz summary,
+      .listen,
+      [data-finished],
+      .work-link,
+      [data-fieldwork]
+    ) {
+    display: none !important;
+  }
+  #content .practice::before,
+  #content .eyebrow::before {
+    display: none !important;
+  }
+  #content [data-study] {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    font-size: 11pt;
+    line-height: 1.34;
+  }
+  #content [data-study] :is(.wrap, .heading, .workspace, .reading) {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  #content [data-study] :is(.wrap, .heading, .workspace) {
+    display: block;
+  }
+  #content [data-study] .heading {
+    position: relative;
+    margin: 0 0 9pt;
+    border-top: 3pt solid;
+    border-bottom: 1.5pt solid;
+    padding: 8pt 0 9pt;
+    break-inside: avoid;
+  }
+  #content .heading .eyebrow,
+  #content .heading .meta {
+    font-size: 9.5pt;
+    line-height: 1.24;
+    margin: 0;
+    color: var(--blue);
+  }
+  #content .heading .meta {
+    position: absolute;
+    top: 8pt;
+    right: 0;
+  }
+  #content .heading .meta > span:first-child {
+    border: 0;
+  }
+  #content .heading h1 {
+    font-size: 23pt;
+    line-height: 1.11;
+    margin: 9pt 0 5pt;
+  }
+  #content .heading .lead {
+    font-weight: 570;
+    font-size: 11.7pt;
+    line-height: 1.32;
+    max-width: none;
+    margin: 0;
+  }
+  #content [data-study] .reading {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 10pt 15pt;
+    font-size: 11pt;
+    line-height: 1.35;
+    letter-spacing: -0.013em;
+  }
+  #content .reading :is(.text, figure, .practice) {
+    grid-column: 1/-1;
+  }
+  #content .text p + p {
+    margin-top: 5pt;
+  }
+  #content .text p:first-of-type::first-letter {
+    float: none;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+  }
+  #content .reading :is(.practice, .hint, .quiz, figure) {
+    break-inside: avoid;
+    padding: 0;
+    margin: 0;
+    background: none;
+    box-shadow: none;
+    border: 0;
+  }
+  #content .reading .practice {
+    border-block: 1.5pt solid;
+    padding: 7pt 0;
+  }
+  #content .practice h2 {
+    display: none;
+  }
+  #content :is(.practice, .quiz, .hint) :is(.eyebrow, .label),
+  #content .reading figure .label {
+    color: var(--blue);
+    font-size: 9pt;
+    line-height: 1.25;
+    margin: 0 0 5pt;
+  }
+  #content .practice ol {
+    margin: 0;
+    gap: 5pt;
+  }
+  #content .practice li {
+    font-size: 10.8pt;
+    line-height: 1.3;
+    gap: 5pt;
+    align-items: baseline;
+  }
+  #content .practice li b {
+    line-height: 1;
+  }
+  #content .reading .hint,
+  #content .reading .quiz,
+  #content .quiz h2,
+  #content .quiz p,
+  #content .quiz details {
+    font-size: 10.5pt;
+    line-height: 1.31;
+  }
+  #content .reading .quiz {
+    border-left: 1px solid #bdbdbd;
+    padding-left: 13pt;
+  }
+  #content .quiz h2 {
+    margin: 0 0 4pt;
+  }
+  #content .quiz details p {
+    padding: 0;
+  }
+  #content .reading figure:not(.listen) {
+    display: grid;
+    grid-template-columns: 55% 1fr;
+    gap: 0 12pt;
+    align-items: center;
+    align-content: center;
+    border-top: 1px solid #bbb;
+    padding-top: 8pt;
+  }
+  #content .reading .chart ~ figure.image {
+    display: none !important;
+  }
+  #content .reading figure > :is(.illustration, svg, img, ol) {
+    grid-column: 1;
+    grid-row: 1/3;
+    margin: 0;
+  }
+  #content .reading figure svg {
+    display: block;
+    width: 100%;
+    max-height: 114pt;
+  }
+  #content .reading figure.image {
+    grid-template-columns: auto 1fr;
+  }
+  #content .reading figure img {
+    height: auto;
+    width: auto;
+    max-height: 111pt;
+    max-width: 97mm;
+    object-fit: contain;
+  }
+  #content .reading figure .label {
+    grid-column: 2;
+    align-self: end;
+  }
+  #content .reading figure figcaption {
+    grid-column: 2;
+    margin: 0;
+    font-size: 10pt;
+    line-height: 1.27;
+    gap: 4pt 9pt;
+    letter-spacing: -0.005em;
+    color: #1c1c1c;
+  }
+  #content .reading figure:is(.image, .instrument) figcaption {
+    grid-row: 1/3;
+  }
+  #content .reading figure:has(.label) figcaption {
+    align-self: start;
+  }
+  #content .reading .instrument figcaption {
+    grid-template-columns: 1fr;
+    gap: 1pt;
+  }
+  #content .reading figure.connectors > div {
+    grid-column: 1;
+    grid-row: auto;
+    margin: 0;
+    gap: 7pt;
+    grid-template-columns: 25pt 1fr 62pt;
+  }
+  #content .reading .connectors > div span {
+    font-size: 9pt;
+  }
+  #content .reading figure.connectors .label {
+    grid-row: 1;
+  }
+  #content .reading figure.connectors figcaption {
+    grid-row: 2;
+  }
+  #content .reading .tuning li {
+    font-size: 10.5pt;
+    background: #f1eee5;
+    color: var(--ink);
+    padding: 4pt 0;
+  }
+  #content .tuning li span:first-child {
+    color: var(--blue);
+  }
+  #content .tuning b {
+    font-size: 16pt;
+  }
+  #content [data-study] > .wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 260mm;
+  }
+  #content .print-lines {
+    display: block;
+    flex: auto;
+    margin-top: 8pt;
+    background: repeating-linear-gradient(transparent 0 19.3pt, #bfc0bf 19.3pt 20pt);
+  }
+  #content [data-study] .imprint {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16pt;
+    margin-top: 10pt;
+    padding: 6pt 0;
+    border-top: 1pt solid;
+    font: 500 8pt/1.2 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+}

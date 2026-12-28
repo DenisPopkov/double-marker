@@ -1,0 +1,35 @@
+@font-face {
+  font-family: Golos;
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/golos.woff2') format('woff2');
+}
+@font-face {
+  font-family: Oswald;
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url('/fonts/oswald.woff2') format('woff2');
+}
+@font-face {
+  font-family: Plex;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/plex-mono.woff2') format('woff2');
+}
+@font-face {
+  font-family: Caveat;
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/caveat.woff2') format('woff2');
+}
+@font-face {
+  font-family: Alumni;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/alumni.woff2') format('woff2');
+}

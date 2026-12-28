@@ -1,0 +1,197 @@
+.dm-metronome {
+  display: grid;
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(30px, 5vw, 90px);
+  border-top: 2px solid;
+  padding-top: clamp(23px, 2.2vw, 36px);
+}
+.mn-deck {
+  container-type: inline-size;
+}
+.mn-deck.mt-result > :not(:first-child) {
+  margin-top: clamp(12px, 3cqw, 22px);
+}
+.mn-sign,
+.mn-tempo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mn-sign > .label {
+  margin: 0;
+  font-size: 14px;
+}
+.mn-sign span:last-child {
+  font: 550 22px/1.15 var(--mono);
+}
+.mn-tempo {
+  gap: 8px;
+  min-height: clamp(100px, 30cqw, 225px);
+}
+.mn-tempo strong {
+  font: 850 clamp(105px, 43cqw, 300px)/0.75 var(--poster);
+  letter-spacing: -0.047em;
+  padding-right: 0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.mn-tempo button {
+  width: clamp(43px, 12cqw, 90px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  font: 450 clamp(29px, 6.7cqw, 52px)/1 var(--body);
+  background: var(--paper);
+}
+.dm-metronome input[type='range'] {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  height: 34px;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+.mn-beats {
+  display: flex;
+  gap: clamp(5px, 1.55cqw, 11px);
+}
+.mn-beats button {
+  flex: 1 1 0;
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: clamp(6px, 1.4cqw, 12px);
+  padding: clamp(10px, 2cqw, 16px) 3px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+.mn-beats button::before {
+  content: '';
+  height: 5px;
+  width: 37%;
+  background: transparent;
+}
+.mn-beats button[aria-pressed='true']::before {
+  background: var(--ink);
+}
+.mn-beats button[data-current] {
+  box-shadow: inset 0 0 0 3px var(--ink);
+  background: var(--yellow);
+}
+.mn-beats button > span:first-child {
+  font-size: clamp(24px, 6.1cqw, 45px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+.mn-beats button > span:last-child {
+  display: flex;
+  gap: clamp(3px, 1cqw, 9px);
+}
+.mn-beats i {
+  display: block;
+  width: clamp(7px, 1.9cqw, 14px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid;
+}
+.mn-beats i[data-now] {
+  background: var(--ink);
+}
+.mn-transport {
+  display: flex;
+  gap: clamp(8px, 1.5cqw, 16px);
+}
+.mn-transport button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: clamp(52px, 11cqw, 75px);
+  flex: 1;
+  font-size: clamp(14px, 3.7cqw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.032em;
+  border: 1.5px solid var(--ink);
+  padding-inline: 5px;
+  background: var(--paper);
+}
+.mn-transport button.mn-start {
+  background: var(--ink);
+  color: var(--paper);
+}
+.mn-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.mn-cols input[type='number'] {
+  display: block;
+  height: 46px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1.5px solid;
+  background: var(--paper);
+  font: 500 18px/1 var(--mono);
+}
+.mn-controls .mt-hint {
+  font-size: clamp(15px, 1.17vw, 19px);
+  letter-spacing: -0.018em;
+}
+.mn-division,
+.mn-volume {
+  border-top: 1.5px solid;
+  margin-top: clamp(20px, 2vw, 32px);
+  padding-top: clamp(15px, 1.5vw, 24px);
+}
+.mn-division .label,
+.mn-volume .label {
+  display: block;
+  margin-bottom: 13px;
+}
+.mn-volume button.mt-link,
+.mn-controls > a.mt-link {
+  margin-top: 10px;
+}
+@media (hover: hover) {
+  .mn-transport button:hover,
+  .mn-tempo button:hover:not(:disabled) {
+    background: var(--blue);
+    color: var(--paper);
+  }
+  .mn-beats button:hover {
+    outline: 1.5px solid;
+  }
+}
+@media (max-width: 830px) {
+  .dm-metronome {
+    grid-template-columns: 1fr;
+  }
+  .mn-deck,
+  .mn-controls {
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 440px) {
+  .mn-cols {
+    gap: 9px;
+  }
+  .mn-transport button:last-child {
+    flex: 1.34;
+  }
+  .mn-deck .mt-hint {
+    font-size: 13px;
+  }
+  .mn-division .rf-choice {
+    gap: 5px;
+  }
+  .mn-division .rf-choice button {
+    flex: 1 0 auto;
+    padding-inline: 7px;
+  }
+}

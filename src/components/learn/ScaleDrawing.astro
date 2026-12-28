@@ -1,0 +1,100 @@
+---
+import { STRINGS, MAX_FRET, fretBoundary, inlaysAt, formatNote, noteAt } from '../../music/guitar';
+const left = 79,
+  scale = 800;
+const wire = (f: number) => left + fretBoundary(f) * scale;
+const center = (f: number) => (wire(f - 1) + wire(f)) / 2;
+const open = noteAt(6, 0),
+  octave = noteAt(6, 12);
+---
+
+<figure class="blueprint">
+  <svg
+    viewBox="0 0 945 318"
+    width="945"
+    height="318"
+    role="img"
+    aria-label="Порожек, двенадцатый лад и подставка. На двенадцатом ладу звучит половина длины струны."
+  >
+    <g stroke="currentColor" fill="none" stroke-width="1.35">
+      <path d="M79 85H661V239H79Z M869 85H892V239H869Z M725 87H761V236H725Z" />
+      <path stroke-dasharray="4 6" d="M79 18V292M479 18V292M879 18V292" />
+      <path d="M79 41H878M79 41l13-6m-13 6 13 6M879 41l-13-6m13 6-13 6M479 263H878M479 263l13-6m-13 6 13 6M879 263l-13-6m13 6-13 6" />
+      {Array.from({ length: MAX_FRET + 1 }, (_, i) => (
+        <line x1={wire(i)} x2={wire(i)} y1="85" y2="239" stroke-width={i === 0 ? 6 : i === 12 ? 4 : 1.2} />
+      ))}
+      {STRINGS.map((_, i) => (
+        <g>
+          <line x1="30" x2="879" y1={102 + i * 24} y2={102 + i * 24} stroke-width={1 + i * 0.24} />
+          <circle cx="743" cy={102 + i * 24} r="7" />
+          <rect x="873" y={94 + i * 24} width="12" height="16" />
+        </g>
+      ))}
+    </g>
+    <g fill="currentColor">
+      {Array.from({ length: MAX_FRET }, (_, i) => i + 1).map((f) =>
+        inlaysAt(f) === 2 ? (
+          <>
+            <circle cx={center(f)} cy="138" r="8" fill="var(--yellow)" />
+            <circle cx={center(f)} cy="186" r="8" fill="var(--yellow)" />
+          </>
+        ) : inlaysAt(f) === 1 ? (
+          <circle cx={center(f)} cy="162" r="5" />
+        ) : null,
+      )}
+    </g>
+    <g text-anchor="middle" fill="currentColor">
+      <text x="479" y="29">
+        ОТКРЫТАЯ СТРУНА · {formatNote(open.midi)}
+      </text>
+      <text x="679" y="291">
+        ½ ДЛИНЫ · {formatNote(octave.midi)}
+      </text>
+      <text x="79" y="63">
+        0
+      </text>
+      <text x="479" y="63">
+        12
+      </text>
+      <text x="879" y="63">
+        ПОДСТАВКА
+      </text>
+    </g>
+    <path stroke="var(--yellow)" stroke-width="5" d="M479 222H879" />
+  </svg>
+</figure>
+<style>
+  .blueprint {
+    width: 100%;
+    isolation: isolate;
+    background: #1c3c91 url('/assets/grain.webp');
+    background-blend-mode: soft-light;
+    position: relative;
+    color: #fff4df;
+  }
+  .blueprint::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to right, #ffffff13 1px, transparent 1px), linear-gradient(#ffffff13 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .blueprint svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font: 500 16px/1 var(--mono);
+    padding: 3% 1%;
+  }
+  @media (max-width: 750px) {
+    .blueprint svg {
+      font-size: 19px;
+      padding: 4% 0;
+    }
+    .blueprint text:last-child {
+      font-size: 14px;
+    }
+  }
+</style>

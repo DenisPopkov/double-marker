@@ -1,0 +1,17 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Month } from '../../../school/Month';
+import { bookById } from '../../../data/catalog';
+import { readPath } from '../../../data/presentation';
+---
+
+<Site
+  title="Первые 30 дней с гитарой"
+  description="Занятия с первой ноты до собственного исполнения. Отдельные подсказки для акустической, классической и электрогитары."
+>
+  <Month
+    client:load
+    diary={readPath(bookById('P21'))}
+    intro={readPath(bookById('P01')) + '?chapter=1&intro=1'}
+  />
+</Site>

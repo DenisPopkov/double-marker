@@ -1,0 +1,54 @@
+.performance{overflow-wrap:anywhere}
+.pf-head{padding-block:clamp(30px,4vw,72px)}
+.pf-head h1{font-size:clamp(45px,6vw,108px)}
+.pf-head em{font-style:normal;color:var(--yellow)}
+.pf-head .eyebrow{color:var(--orange)}
+.pf-head .lead{margin-top:20px;max-width:680px}
+.pf-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(255px,1fr);gap:5vw;padding-block:45px}
+.pf-layout aside,.pf-desk,.pf-feedback{min-width:0}
+.pf-desk>*+*,.pf-controls .actions,.pf-delay label,.pf-feedback>*+*{margin-top:18px}
+.pf-desk{font-size:clamp(16px,1.35vw,20px)}
+.performance .pf-options{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+.pf-options label,.pf-delay label{display:grid;flex:1 1 212px;min-width:0;gap:6px;font-weight:600;font-size:16px}
+.pf-options select,.pf-options input,.pf-delay input{min-height:46px;min-width:0;width:100%;accent-color:var(--blue)}
+.pf-options select{padding:8px;background:white;border:1px solid;border-radius:3px;max-width:100%;min-width:0;color:var(--ink)}
+.pf-controls p,.pf-demo{font-size:16px}
+.pf-tab{overflow:auto;overscroll-behavior-inline:contain;border:1.5px solid var(--ink);border-radius:5px;background:#fffdf5}
+.pf-tab>div{height:217px;position:relative;min-width:100%;font:500 15px var(--mono);color:#131417}
+.pf-wire{position:absolute;left:3px;right:8px}
+.pf-wire b{position:absolute;top:-10px;width:22px;text-align:center;background:#fffdf5}
+.pf-time{position:absolute;top:0;height:176px;padding:1px 4px;border-left:1px dashed #1e1e1e38}
+.pf-first{border-left:1.5px solid;color:var(--blue)}
+button.pf-hit{position:absolute;top:0;bottom:0;width:42px;margin-left:-21px;border-radius:2px;display:flex;align-items:end;justify-content:center;padding-bottom:6px;opacity:1}
+.pf-hit i{width:23px;height:22px;line-height:22px;position:absolute;transform:translateY(-50%);color:white;font-style:normal;border-radius:5px;font-size:15px;text-align:center}
+.pf-hit em{font-size:14px;font-weight:600;font-style:normal}
+.pf-hit[aria-current]{background:#ffdf0088;outline:2px solid #925600;outline-offset:-2px}
+.pf-monitor{display:block;min-height:34px;font:500 14px/1.5 var(--mono);color:var(--blue)}
+.pf-layout aside ol{padding-left:18px}
+.pf-layout aside li{margin:12px 0}
+.performance aside a,.performance .pf-controls a{text-decoration:underline;text-underline-offset:4px;color:var(--blue);display:inline-flex;min-height:46px;align-items:center;margin-right:13px}
+.performance summary{cursor:pointer;font-weight:600;min-height:44px;padding:9px 0}
+.performance details{border-block:1px solid #939082}
+.performance details+details{border-top:none}
+.performance details p{margin-block:12px}
+.performance button:disabled:not(.pf-hit){opacity:.65}
+.pf-demo{border-top:1px dashed #959592;padding-top:16px}
+.pf-demo .actions{margin-top:10px}
+.pf-results{padding-bottom:40px}
+.pf-feedback{border-top:3px solid;padding-block:28px;scroll-margin-top:18px}
+.pf-score,.pf-feedback dl{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.pf-score h2{margin-top:8px;color:var(--blue)}
+.pf-feedback dl{margin-block:22px;color:white;background:var(--blue);padding:20px}
+.pf-feedback dt{font-size:14px}
+.pf-feedback dd{font:700 30px/1.5 var(--display)}
+.pf-table{overflow:auto}
+.pf-table table{border-collapse:collapse;text-align:left;width:100%;min-width:485px;overflow-wrap:normal}
+.pf-table td,.pf-table th{border-bottom:1px solid #1212124d;padding:11px 7px}
+.pf-table tr.good td:last-child{color:#12513b;font-weight:600}
+.pf-table tr.fix td:last-child{color:#9d310e;font-weight:600;background:#ffdcc6}
+.pf-feedback small{display:block;font-size:15px}
+@media(max-width:900px){.pf-layout{grid-template-columns:minmax(0,1fr);padding-block:26px}.pf-layout aside{padding-top:22px;border-top:1px solid}.pf-layout aside h2{font-size:28px}.performance:has(.pf-feedback) .pf-layout aside{display:none}.pf-table{font-size:14px}}
+@media(max-width:540px){.performance .actions{gap:9px}.performance .actions button{padding-inline:12px;flex-grow:1;font-size:14px}.pf-feedback dl>div{flex:1 1 85px}}
+.performance .pf-tab button.pf-hit:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:currentColor}
+.performance .pf-tab button.pf-hit:disabled i{-webkit-text-fill-color:white}
+.pf-hit em{white-space:nowrap}

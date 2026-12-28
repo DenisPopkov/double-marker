@@ -1,0 +1,197 @@
+.dm-school {
+  --line: color-mix(in srgb, currentColor 21%, transparent);
+  --gap: clamp(20px, 3.4vw, 56px);
+  font: 400 clamp(16px, 1.23vw, 19px)/1.55 var(--body);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.dm-school button:not(.btn) {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.dm-school button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.dm-school :is(h1, h2, h3) {
+  font-family: var(--display);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.dm-school h1 {
+  font-size: clamp(46px, 6vw, 103px);
+  text-transform: uppercase;
+}
+.dm-school h2 {
+  font-size: clamp(29px, 3.6vw, 58px);
+}
+.dm-school h3 {
+  font-size: clamp(23px, 2.1vw, 34px);
+}
+.dm-school h1 em {
+  font-style: normal;
+  color: var(--yellow);
+}
+.dm-school .dm-tag,
+.dm-tag {
+  font: 500 13px/1.45 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.dm-school .dm-caption {
+  font: 400 14px/1.45 var(--body);
+  color: #55534f;
+}
+.dm-school .dm-band {
+  position: relative;
+  isolation: isolate;
+  background: var(--black);
+  color: var(--paper);
+}
+.dm-band > .wrap,
+.dm-school .dm-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px 22px;
+  flex-wrap: wrap;
+}
+.dm-band > .wrap {
+  padding-block: clamp(36px, 5.4vw, 86px);
+}
+.dm-band .dm-tag {
+  color: var(--orange);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.dm-band .dm-tag:before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  box-shadow: 13px 0 currentColor;
+  border-radius: 50%;
+  margin-right: 13px;
+}
+.dm-band h1 {
+  margin-block: 17px 24px;
+}
+.dm-band p:not(.dm-tag) {
+  max-width: 51ch;
+  line-height: 1.5;
+}
+.dm-band p + .btn {
+  margin-top: 28px;
+}
+.dm-school :is(.dm-under, p a, .dm-row > a:not(.btn), details a, .dm-variant a) {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.dm-school :is(.dm-under, a:not(.btn)):hover {
+  color: var(--blue);
+}
+.dm-school .dark a:not(.btn):hover {
+  color: var(--yellow);
+}
+.dm-school .dm-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dm-school .dm-options button {
+  padding: 10px 13px;
+  font: 600 15px/1.4 var(--body);
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.dm-school .dm-options button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.dm-school .dm-options button:not(:disabled):hover {
+  box-shadow: inset 0 0 0 1px;
+}
+.dm-school details {
+  border-block-start: 1px solid var(--line);
+  padding-block: 15px;
+}
+.dm-school summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.dm-school details[open] summary {
+  margin-bottom: 12px;
+}
+.dm-school details p {
+  margin-block: 10px;
+}
+.dm-school .dm-fault {
+  background: #ffe6cf;
+  padding: 22px;
+  border-inline-start: 4px solid var(--orange);
+}
+.dm-school .dm-fault button {
+  text-decoration: underline;
+}
+.dm-school input:is([type='checkbox'], [type='radio']) {
+  width: 22px;
+  height: 22px;
+  margin: 3px 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.dm-school input:not([type='checkbox'], [type='radio'], [type='range']),
+.dm-school select,
+.dm-school textarea {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #77746e;
+  border-radius: 4px;
+  padding: 10px 12px;
+  min-width: 0;
+  max-width: 100%;
+  background: #fffaf1;
+}
+.dm-school .btn {
+  max-width: 100%;
+  height: auto;
+  min-height: 48px;
+  white-space: normal;
+  text-align: center;
+  justify-content: center;
+  line-height: 1.25;
+  padding: 14px 20px;
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dm-school :is(button, a) {
+    transition:
+      background-color 0.16s,
+      color 0.16s;
+  }
+}
+@media (max-width: 700px) {
+  .dm-school .dm-band > .wrap {
+    row-gap: 28px;
+  }
+  .dm-school .dm-options button {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .dm-school .dm-tag {
+    font-size: 12px;
+  }
+  .dm-school h1 {
+    font-size: clamp(39px, 10.8vw, 63px);
+  }
+}

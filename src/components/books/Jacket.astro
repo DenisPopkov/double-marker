@@ -1,0 +1,392 @@
+---
+import { brand } from '../../config/brand';
+import type { Book } from '../../data/catalog';
+import { coverFor } from '../../data/presentation';
+import Spark from '../ui/Spark.astro';
+interface Props {
+  book: Book;
+  eager?: boolean;
+}
+const { book, eager = false } = Astro.props;
+const art = coverFor(book);
+const thick = Math.min(4, 1.6 + book.pages * 0.038);
+const subtitleWidth = art.subtitle;
+---
+
+<div
+  class="binding"
+  aria-hidden="true"
+  data-cover={book.id}
+  data-tint={['P01', 'P04'].includes(book.id) ? 'dark' : 'light'}
+  style={{ '--card-stock': art.colour, '--weight': thick + 'cqw' }}
+>
+  <div class="board">
+    <div class="papers"></div>
+    <div class="face">
+      <div class="edge">
+        <div class="editorial">
+          <span class="issue">№ {book.id.slice(1)}</span>
+          <div class="press">
+            <svg viewBox="0 0 54 48">
+              <path d="M27 1C54 1 61 9 42 34Q27 58 12 34C-7 9 0 1 27 1Z" fill="currentColor" />
+              <g fill="var(--card-stock)">
+                <circle cx="19" cy="18" r="5" />
+                <circle cx="35" cy="18" r="5" />
+              </g>
+            </svg>
+            {brand.name}
+          </div>
+          <span class="page-count">{book.pages} с.</span>
+        </div>
+        <svg class="title" viewBox="0 0 400 147" fill="currentColor" text-anchor="middle" aria-hidden="true">
+          <text x="200" y="90" textLength="377" lengthAdjust="spacingAndGlyphs" class="main">
+            {art.top}
+          </text>
+          <text x="200" y="142" textLength={subtitleWidth} lengthAdjust="spacingAndGlyphs" class="sub">
+            {art.bottom}
+          </text>
+          <g stroke="currentColor" stroke-width="3">
+            <path
+              d={`M12 121H${186 - subtitleWidth / 2} M12 130H${186 - subtitleWidth / 2} M388 121H${214 + subtitleWidth / 2} M388 130H${214 + subtitleWidth / 2}`}
+            />
+          </g>
+        </svg>
+        <div class="emblem">
+          <div class="sun"></div>
+          <img
+            alt=""
+            src={art.image}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+            width={art.width}
+            height={art.height}
+          />
+          <Spark kind="shine" class="spark s1" />
+          <Spark kind="shine" class="spark s2" />
+        </div>
+        <div class="ribbon">
+          <Spark kind="asterisk" />
+          <b>{book.format}</b>
+          <Spark kind="asterisk" />
+        </div>
+        <div class="index">
+          <i></i>Теория для гитаристов<i></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .binding {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 0.742;
+    --print: #171513;
+    --ink-edge: #171513;
+    --burst: #fbefd5;
+    --angle: 0deg;
+  }
+  .binding[data-tint='dark'] {
+    --print: #fff2ce;
+    --burst: #fbe2ad;
+  }
+  .binding[data-cover='P02'] {
+    --burst: #fbea9e;
+  }
+  .binding[data-cover='P03'] {
+    --burst: #f7f3cf;
+  }
+  .binding[data-cover='P04'] {
+    --burst: #ffbe4e;
+  }
+  .binding[data-cover='P05'] {
+    --burst: #f4d873;
+  }
+  .binding[data-cover='P06'] {
+    --burst: #fff1c9;
+  }
+  .board,
+  .face,
+  .edge,
+  .papers {
+    position: absolute;
+    inset: 0;
+  }
+  .board {
+    transform: perspective(1700px) rotate(var(--turn, 0deg))
+      rotateY(calc(var(--yaw, -7deg) + var(--twist, 0deg)))
+      rotateX(calc(var(--incline, 4deg) + var(--tip, 0deg)));
+    transition: transform 0.46s var(--ease-out);
+    color: var(--print);
+  }
+  .papers {
+    top: 1.2%;
+    left: 1.2%;
+    bottom: calc(-1 * var(--weight));
+    right: calc(0cqw - var(--weight) * 0.48);
+    border-radius: 1.1cqw 0.2cqw 0.55cqw 1.2cqw;
+    background: repeating-linear-gradient(#f7f0db 0 0.24cqw, #c5bcaa 0.26cqw 0.47cqw);
+    box-shadow:
+      0.25cqw 0.32cqw 0.32cqw #191509,
+      0 0.75cqw 0 var(--card-stock),
+      0 1.1cqw 1.1cqw #110f0b85,
+      1cqw 3cqw 3.6cqw #0c070745,
+      2.8cqw 5.5cqw 7cqw #0f0b072f;
+  }
+  .papers::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.04cqw;
+    height: 98%;
+    background: linear-gradient(95deg, #42311dc7, transparent 10%, transparent 90%, #fff5d25e);
+    border-right: 0.4cqw solid #efe7d7;
+  }
+  .face {
+    background: var(--card-stock) url('/assets/grain.webp');
+    background-blend-mode: soft-light;
+    overflow: hidden;
+    border-radius: 1.25cqw 0.5cqw 0.28cqw 0.98cqw;
+    box-shadow:
+      inset 0 0 0 0.18cqw #0005,
+      0.2cqw 0.25cqw 0.48cqw #0008;
+    isolation: isolate;
+  }
+  .face::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        #17100495,
+        #fff4 1.2%,
+        #fff1 2%,
+        #0001 3.5%,
+        #0003 4%,
+        #fffcf230 5.3%,
+        #fff0 7%,
+        #fff0 92%,
+        #fff1 98%,
+        #0002
+      ),
+      linear-gradient(166deg, #fff2 0%, transparent 19% 68%, #5c260510 98%);
+  }
+  .face::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: url(/assets/press.webp);
+    mix-blend-mode: multiply;
+    opacity: 0.68;
+    z-index: 2;
+  }
+  .edge {
+    inset: 3.5% 4.25% 3.25% 7.6%;
+    border: 0.51cqw solid currentColor;
+    outline: 0.15cqw solid currentColor;
+    outline-offset: 0.88cqw;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-transform: uppercase;
+  }
+  .editorial {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    text-align: center;
+    align-items: center;
+    font: 500 3.08cqw/1 var(--mono);
+    letter-spacing: -0.07em;
+    height: 10%;
+    border-bottom: 0.52cqw solid currentColor;
+  }
+  .press {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.4cqw;
+    border-inline: 0.4cqw solid currentColor;
+    padding-inline: 2.6cqw;
+    font: 900 6.1cqw/0.94 var(--poster);
+    letter-spacing: -0.035em;
+    transform: skew(-8deg);
+  }
+  .press svg {
+    width: 5.15cqw;
+    rotate: -10deg;
+  }
+  .title {
+    width: 100%;
+    height: 28%;
+    overflow: visible;
+  }
+  .main {
+    font: 700 100px var(--display);
+    letter-spacing: -3px;
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
+  .sub {
+    font: 900 58px var(--poster);
+    letter-spacing: 0.8px;
+  }
+  .emblem {
+    position: relative;
+    width: 95%;
+    height: 44%;
+    display: grid;
+    place-content: center;
+  }
+  .sun {
+    position: absolute;
+    inset: 2.5% 1%;
+    border-radius: 50%;
+    background: var(--burst);
+    border: 0.64cqw solid var(--print);
+    outline: 0.26cqw solid var(--print);
+    outline-offset: 0.65cqw;
+  }
+  .emblem img {
+    position: absolute;
+    inset: 3% 0 0;
+    width: 100%;
+    height: 94%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    filter: contrast(1.23);
+  }
+  .emblem :global(.spark) {
+    position: absolute;
+    top: 12%;
+    left: 4%;
+    width: 6.8cqw;
+    height: auto;
+  }
+  .emblem :global(.s2) {
+    left: auto;
+    right: 4%;
+    top: auto;
+    bottom: 10%;
+  }
+  [data-cover='P02'] .sun {
+    inset: 9% 20%;
+    background: transparent;
+    border: 0;
+    outline: 0.9cqw solid;
+    box-shadow:
+      0 0 0 2.8cqw var(--card-stock),
+      0 0 0 3.35cqw;
+    transform: skewX(-11deg);
+  }
+  [data-cover='P02'] .emblem img {
+    top: -1%;
+    height: 100%;
+  }
+  [data-cover='P02'] .title {
+    transform: rotate(-3deg) skew(-9deg);
+    width: 95%;
+  }
+  [data-cover='P03'] .main {
+    font-size: 90px;
+  }
+  [data-cover='P03'] .sun {
+    inset: 12% 25%;
+    border: 0;
+    outline: 0;
+    background: var(--burst);
+  }
+  [data-cover='P03'] .emblem img {
+    inset: -1% 0 0;
+    height: 101%;
+  }
+  [data-cover='P04'] .sun {
+    inset: 4% 16%;
+    border: none;
+    outline: 0;
+    border-radius: 0;
+    background: repeating-conic-gradient(from 2deg, var(--burst) 0deg 5deg, transparent 5.5deg 12deg);
+    mask-image: radial-gradient(ellipse closest-side, black 94%, transparent 97%);
+  }
+  [data-cover='P04'] .emblem img {
+    inset: 0;
+    height: 100%;
+  }
+  [data-cover='P04'] .emblem :global(.spark) {
+    top: 5%;
+    bottom: auto;
+  }
+  [data-cover='P05'] .sun {
+    inset: 8% 28%;
+  }
+  [data-cover='P05'] .emblem img {
+    inset: -1% 0 0;
+    height: 101%;
+  }
+  [data-cover='P06'] .sun {
+    inset: 5% 12%;
+    outline-offset: 1.2cqw;
+  }
+  [data-cover='P06'] .emblem :global(.s2) {
+    top: 12%;
+    bottom: auto;
+  }
+  .ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 95%;
+    gap: 1cqw;
+    margin-top: auto;
+    border-block: 0.29cqw solid var(--print);
+    background: var(--print);
+    box-shadow:
+      0 -0.52cqw 0 var(--card-stock),
+      0 -0.85cqw 0 var(--print),
+      0 0.52cqw 0 var(--card-stock),
+      0 0.85cqw 0 var(--print);
+    color: var(--card-stock);
+    padding: 1.25cqw 3cqw;
+  }
+  .ribbon b {
+    font: 900 6cqw/1 var(--poster);
+    letter-spacing: 0.045em;
+  }
+  .ribbon :global(svg) {
+    width: 3.6cqw;
+    height: auto;
+  }
+  .index {
+    font: 500 3cqw/1 var(--mono);
+    height: 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2cqw;
+  }
+  .index i {
+    width: 10cqw;
+    height: 0.3cqw;
+    background: currentColor;
+  }
+  @media (hover: hover) {
+    :global([data-tilt]:hover) .board {
+      transform: perspective(1450px) translateY(-3%) rotate(calc(var(--turn, 0deg) * 0.26))
+        rotateY(calc(-9deg + var(--twist, 0deg))) rotateX(var(--tip, 3deg));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .board {
+      transition: none;
+    }
+    :global([data-tilt]:hover) .board {
+      transform: perspective(1700px) rotate(var(--turn, 0deg)) rotateY(var(--yaw, -7deg))
+        rotateX(var(--incline, 4deg));
+    }
+  }
+</style>

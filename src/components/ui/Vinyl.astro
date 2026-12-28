@@ -1,0 +1,148 @@
+---
+import { brand } from '../../config/brand';
+---
+
+<div class="record" aria-hidden="true" data-record>
+  <div class="grooves"></div>
+  <div class="shine"></div>
+  <div class="sticker">
+    <svg viewBox="0 0 320 320" fill="currentColor">
+      <defs>
+        <path id="upper" d="M30 158A130 130 0 0 1 290 158" />
+        <path id="lower" d="M12 159A148 148 0 0 0 308 159" />
+      </defs>
+      <g stroke="currentColor" fill="none">
+        <circle cx="160" cy="160" r="154" stroke-width="2" />
+        <circle cx="160" cy="160" r="119" stroke-width="1.5" />
+        <path d="M18 161h20m244 0h19M55 147h72m66 0h72M55 175h72m66 0h72" stroke-width="2" />
+      </g>
+      <text class="rim">
+        <textPath href="#upper" startOffset="50%" text-anchor="middle">
+          ТЕОРИЯ ДЛЯ ГИТАРИСТОВ
+        </textPath>
+      </text>
+      <text class="rim">
+        <textPath href="#lower" startOffset="50%" text-anchor="middle">
+          УЧЕБНЫЕ МАРШРУТЫ
+        </textPath>
+      </text>
+      <text x="160" y="102" class="mark" textLength="193" lengthAdjust="spacingAndGlyphs" text-anchor="middle">
+        {brand.name.toUpperCase()}
+      </text>
+      <text x="91" y="168" class="speed" text-anchor="middle">
+        33 ⅓
+      </text>
+      <text x="229" y="168" class="speed" text-anchor="middle">
+        СТ. А
+      </text>
+      <text data-track-label x="160" y="249" class="no" text-anchor="middle">
+        01
+      </text>
+    </svg>
+  </div>
+</div>
+<style>
+  .record {
+    position: relative;
+    width: 100%;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    isolation: isolate;
+    background: repeating-radial-gradient(closest-side, #121213 0% 1%, #333435 1.2%, #1e1e20 1.3% 2.3%);
+    box-shadow:
+      0 1px 0 1px #59544e,
+      2px 5px 0 #191816,
+      5px 12px 18px #160c0557,
+      1px 38px 45px #44271444;
+    color: #111;
+  }
+  .grooves,
+  .shine {
+    position: absolute;
+    inset: 4%;
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        closest-side,
+        #161616 38.5%,
+        #303033 39%,
+        #121212 39.6% 44%,
+        transparent 44.2% 52%,
+        #121212 52% 53.7%,
+        transparent 53.8% 63.5%,
+        #101010 64% 65%,
+        transparent 65.3% 77.5%,
+        #111 77.7% 79%,
+        transparent 79.2% 86%,
+        #111 86.5% 87.6%,
+        transparent 88%
+      ),
+      repeating-radial-gradient(closest-side, #0f0f0f 0 0.38%, #464649 0.51%, #101010 0.66%, #323232 0.78%);
+    box-shadow:
+      inset 0 0 0 1px #040406,
+      0 0 0 1px #4e4e4e;
+  }
+  .shine {
+    inset: 0;
+    background: repeating-conic-gradient(
+      from 26deg,
+      #0008,
+      #0000 13deg,
+      #ffffff24 26deg,
+      #fff1 36deg,
+      #ffffff34 48deg,
+      #fff1 56deg,
+      #fff0 69deg,
+      #0005 90deg,
+      #0000 118deg,
+      #fff2 135deg,
+      #0005 153deg,
+      #0008 180deg
+    );
+    transform: rotate(calc(var(--index, 0) * 6deg));
+    transition: transform 0.9s var(--ease-out);
+    box-shadow: inset 0 0 0 3px #141416;
+  }
+  .sticker {
+    position: absolute;
+    inset: 31.5%;
+    background: var(--disc, var(--orange)) url('/assets/grain.webp');
+    background-blend-mode: soft-light;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #050301;
+    rotate: calc(-12deg + var(--index, 0) * 7deg);
+    transition:
+      rotate 0.68s var(--ease-out),
+      background-color 0.34s;
+  }
+  .sticker::before {
+    position: absolute;
+    content: '';
+    inset: 46.7%;
+    border-radius: 50%;
+    background: #e9dec9;
+    box-shadow:
+      inset 1px 3px 1px #191513,
+      0 -1px 0 #fff9,
+      0 0 0 1px #1c1c1c44;
+  }
+  .sticker svg {
+    width: 100%;
+    height: 100%;
+  }
+  .rim {
+    font: 600 18px var(--mono);
+    letter-spacing: 3px;
+  }
+  .no {
+    font: 700 73px var(--display);
+    letter-spacing: -3px;
+  }
+  .mark {
+    font: 900 44px var(--poster);
+  }
+  .speed {
+    font: 600 19px var(--mono);
+  }
+</style>

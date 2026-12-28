@@ -1,0 +1,295 @@
+.st-page .rp-main {
+  max-width: 1240px;
+}
+.st-page :is(.st-nav, .st-line, .st-session, .st-final) {
+  padding: clamp(18px, 2.35vw, 34px);
+  background: #251b0d09;
+  border-radius: 8px;
+  margin-bottom: 26px;
+}
+.st-page .st-nav h2 {
+  font-size: clamp(31px, 3vw, 50px);
+  margin-top: 8px;
+}
+.st-nav .dm-options,
+.st-page .bn-result .dm-options,
+.st-final .dm-options {
+  gap: 9px 12px;
+}
+.st-choices,
+.st-nav :is([role='status']:not(:empty), .dm-fault) {
+  margin-top: 19px;
+}
+.st-page .dm-options button.st-save {
+  background: var(--ink);
+  color: var(--paper);
+}
+.st-page .st-composer,
+.st-page .st-edit fieldset {
+  border: 0;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+}
+.st-page .st-composer legend,
+.st-page .st-sub {
+  font: 600 clamp(32px, 3.2vw, 55px)/1.13 var(--display);
+  letter-spacing: -0.02em;
+  padding: 8px 0 17px;
+}
+.st-page .st-sub {
+  margin-top: 32px;
+}
+.st-page .st-fields {
+  grid-template-columns: 1.4fr 1fr 1fr 0.65fr;
+}
+.st-page :is(.st-fields, .st-chords, .st-line) input[type='text'] {
+  min-height: 47px;
+  font: 450 16px/1.4 var(--body);
+  width: 100%;
+}
+.st-page .st-time,
+.st-page .st-chords {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px 32px;
+  margin: 20px 0;
+}
+.st-time label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+}
+.st-time label:first-child {
+  flex: 1;
+  min-width: min(260px, 100%);
+  max-width: 600px;
+  flex-wrap: wrap;
+}
+.st-time input[type='range'] {
+  flex: 1;
+  min-width: 120px;
+  accent-color: var(--ink);
+  height: 36px;
+}
+.st-page .st-chords {
+  align-items: end;
+  gap: 12px;
+}
+.st-page .st-chords label,
+.st-line details label {
+  display: grid;
+  gap: 5px;
+  font-size: 15px;
+  min-width: min(360px, 100%);
+  flex: 1;
+}
+.st-line details label {
+  margin-block: 14px;
+  min-width: 0;
+}
+.st-page .st-chords input[type='text'] {
+  font-family: var(--mono);
+}
+.st-cells,
+.st-grid,
+.st-notes {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr));
+  margin: 16px 0;
+}
+.st-page :is(.st-cells, .st-grid, .st-notes) button:not(.btn) {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff9ed;
+  text-align: center;
+  padding: 9px 4px;
+  min-width: 0;
+  min-height: 44px;
+  font: 550 15px var(--body);
+}
+.st-page :is(.st-cells, .st-grid, .st-notes) button:not(.btn):hover {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.st-cells button b,
+.st-grid button b {
+  display: block;
+  margin: 3px 0;
+}
+.st-cells button b {
+  font: 610 22px var(--body);
+}
+.st-page :is(.st-cells, .st-grid) button:not(.btn)[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.st-page .st-line {
+  margin-top: 22px;
+}
+.st-line .st-bar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 16px 0;
+}
+.st-page :is(.st-line, .st-session) p,
+.st-page .st-sub + p {
+  max-width: 76ch;
+  margin-block: 12px;
+}
+.st-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(50px, 100%), 1fr));
+}
+.st-page .st-grid button:not(.btn)[data-on='true'] {
+  border-top: 4px solid var(--orange);
+}
+.st-notes {
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+}
+.st-page .st-notes button:not(.btn)[data-chord='true'] {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.st-page .st-help {
+  white-space: pre-line;
+  font-size: 16px;
+  max-width: 75ch;
+}
+.st-session details {
+  margin-block: 16px;
+}
+.st-page .rp-panel {
+  margin-top: 21px;
+}
+.st-page .rp-panel .rp-controls button:not(.rp-cell)[aria-pressed='true'] {
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+.st-page .bn-desk .st-edit {
+  grid-column: 1/-1;
+  padding: 2px 0;
+  border: 0;
+  font-size: 15px;
+}
+.st-page .st-edit summary {
+  color: #bcdfd4;
+  font-size: 14px;
+  font-weight: 500;
+}
+.st-page .st-edit fieldset {
+  margin-bottom: 14px;
+}
+.st-cut {
+  display: flex;
+  gap: 15px 30px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.st-page .bn-strip .st-cut label {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-width: min(180px, 100%);
+}
+.st-page .bn-strip .st-cut label:last-child {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+}
+.st-page .bn-strip .st-cut input:not([type='checkbox']) {
+  min-height: 44px;
+  font-size: 16px;
+  max-width: 100%;
+  color: var(--paper);
+  background: #303234;
+  border-color: #ffffff5e;
+}
+.st-page .st-cut input::placeholder {
+  color: #f5f1dcbe;
+}
+.st-edit .bn-bars {
+  margin-top: 10px;
+}
+.st-page .st-edit .bn-bars button:not(.rp-cell) {
+  justify-content: center;
+}
+.st-final {
+  margin-top: 35px;
+}
+.st-final h2 {
+  margin-block: 12px 21px;
+}
+.st-final label {
+  display: flex;
+  align-items: start;
+  gap: 15px;
+  max-width: 76ch;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  cursor: pointer;
+}
+.st-final input[type='checkbox'] {
+  flex-shrink: 0;
+}
+.st-final label.st-note {
+  display: grid;
+  cursor: auto;
+  gap: 8px;
+}
+.st-final .dm-options {
+  margin-top: 14px;
+}
+.st-page .st-version {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-block: 16px;
+}
+.st-page .st-final [role='status']:not(:empty) {
+  margin-top: 20px;
+}
+@media (max-width: 980px) {
+  .st-page .st-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .st-page .st-notes {
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .st-page .st-line .st-bar,
+  .st-page .st-fields {
+    grid-template-columns: 1fr;
+  }
+  .st-page .st-notes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .st-page .st-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .st-page .st-grid button:not(.btn) {
+    padding: 5px;
+  }
+  .st-page .st-cells {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .st-page .st-cells button b {
+    font-size: 18px;
+  }
+  .st-page .bn-strip .st-cut label {
+    max-width: 100%;
+    width: 100%;
+  }
+  .st-page .rp-main > .st-nav,
+  .st-page .rp-main .st-line,
+  .st-page .st-final {
+    margin-inline: -9px;
+  }
+  .st-page .st-composer legend {
+    font-size: 29px;
+  }
+}

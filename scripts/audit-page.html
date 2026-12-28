@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Двойная метка · Обзор страниц</title>
+<link rel="icon" href="../../public/mark.svg">
+<style>
+@font-face{font-family:Golos;src:url(../../public/fonts/golos.woff2);font-weight:400 900}
+@font-face{font-family:Oswald;src:url(../../public/fonts/oswald.woff2);font-weight:200 700}
+*{box-sizing:border-box}
+body{margin:0;color:#151515;background:#f6f1e5 url(../../public/assets/paper.webp);font:16px/1.5 Golos,Arial}
+header{background:#121212;color:#f6f1e5;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:25px 4vw;border-bottom:6px solid #ff632e}
+.head{display:flex;align-items:center;gap:18px}
+h1{margin:0;font:700 clamp(28px,3.3vw,52px)/1.05 Oswald,Arial;letter-spacing:-.04em;text-transform:uppercase}
+.head img{width:52px;transform:rotate(-12deg)}
+h1 span{color:#ffd600}
+header p{margin:5px 0 0;font-size:14px}
+a{color:inherit;text-underline-offset:4px}
+main{padding:22px 4vw 45px}
+button,input,select{min-width:0;font:inherit;color:inherit;border:1.6px solid;border-radius:3px;padding:10px 14px;min-height:44px;background:#fffdf5}
+button,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{color:#171615;background:#ffd600}
+button:disabled{opacity:.45;cursor:default}
+button,img{vertical-align:middle}
+:focus-visible{outline:3px solid #2451ac;outline-offset:3px}
+.tools,.strip,.rig,.setup{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tools{display:grid;grid-template-columns:1fr minmax(16em,2fr) auto}
+.strip{margin:20px 0 14px;justify-content:space-between}
+.link{font-family:monospace;overflow-wrap:anywhere;font-size:14px}
+#counter{min-width:6em;text-align:center}
+.viewport{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,25%);gap:20px;align-items:start}
+article{background:#e1dacd;border:2px solid;min-width:0}
+.stamp{padding:10px 14px;margin:0;background:#181818;color:#f6f1e5;display:flex;gap:15px;flex-wrap:wrap;justify-content:space-between;font-size:15px}
+#phone .stamp{background:#d1ec56;color:#121212}
+.stamp span{font-family:monospace}
+article img{display:block;max-width:100%;width:100%;margin:auto;height:auto}
+body:is(.mobile,.desktop) .viewport{grid-template-columns:100%}body.mobile article{width:min(100%,395px);margin:auto}body.desktop article{width:min(100%,1442px);margin:auto}article[hidden]{display:none}
+article>p{padding:8vw 2em;text-align:center;margin:0}
+.hint{font-size:14px;margin:10px 0 18px;color:#575449}
+h2{margin:.3em 0;font-size:clamp(23px,2.3vw,36px);line-height:1.12;font-weight:620;letter-spacing:-.04em;overflow-wrap:anywhere}
+@media(max-width:970px){.tools{grid-template-columns:1fr 1fr}.tools select{grid-row:2;grid-column:1/-1}}
+@media(max-width:700px){.viewport{grid-template-columns:100%}.tools{display:flex}.tools>*{width:100%}.rig{gap:7px}.rig>*{font-size:14px;padding:8px 10px}header p{font-size:13px}.head img{width:39px}.strip{gap:9px}.link{font-size:12px}.hint{font-size:13px}.stamp{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="head"><img src="../../public/mark.svg" alt=""><div><h1>Двойная метка <span>Обзор страниц</span></h1><p>@@after@@ снимков · компьютер и телефон</p></div></div>
+ <a href="../../site-review/index.html">Сценарии и крупные планы ↗</a>
+</header>
+<main>
+ <div class="tools">
+  <input type="search" id="q" aria-label="Поиск по названию и адресу" placeholder="Страница или адрес">
+  <select id="pages" aria-label="Страница"></select>
+  <button id="clear">Сбросить</button>
+ </div>
+ <div class="strip">
+  <div class="rig"><button id="prev" aria-label="Назад">←</button><strong id="counter"></strong><button id="next" aria-label="Дальше">→</button></div>
+  <div class="rig"><button id="both" aria-pressed="true">Рядом</button><button id="desktop" aria-pressed="false">Экран 1440</button><button id="mobile" aria-pressed="false">Телефон 393</button></div>
+ </div>
+ <h2 id="name" aria-live="polite"></h2>
+ <div class="link" id="path"></div>
+ <p class="hint">Листайте стрелками или выберите страницу из списка. Клавиша M меняет вид. Нажмите на снимок, чтобы открыть его в исходном размере.</p>
+ <div class="viewport"><article id="monitor"></article><article id="phone"></article></div>
+</main>
+<script>
+ const all=@@data@@
+ const byId=id=>document.getElementById(id)
+ const menu=byId('pages')
+ let chosen=all.find(r=>r.route===location.hash.slice(1))||all[0]
+ let view=all, mode='both'
+ function paint(){
+  const p=view.indexOf(chosen)
+  menu.value=chosen?.route||''
+  byId('name').textContent=chosen?.title||'Нет совпадений'
+  byId('path').textContent=chosen?.route||''
+  byId('counter').textContent=(p+1)+' из '+view.length
+  byId('next').disabled=p<0||p===view.length-1
+  byId('prev').disabled=p<=0
+  for(const id of ['both','desktop','mobile'])byId(id).setAttribute('aria-pressed',id===mode)
+  document.body.className=mode
+  for(const [key,id,label] of [['desktop','monitor','Компьютер'],['mobile','phone','Телефон']]){
+   const box=byId(id)
+   box.replaceChildren()
+   box.hidden=!chosen || (mode!=='both'&&key!==mode)
+   if(box.hidden)continue
+   const item=chosen[key]
+   const header=document.createElement('div')
+   header.className='stamp'
+   const name=document.createElement('b')
+   name.textContent=label
+   const size=document.createElement('span')
+   size.textContent=(key==='desktop'?1440:393)+' × '+item.height+' px'
+   header.append(name,size)
+   const link=document.createElement('a')
+   link.href='after/'+item.file
+   link.target='_blank'
+   link.rel='noopener'
+   const img=new Image()
+   img.alt=label+' · '+chosen.title
+   img.src=link.href
+   link.append(img)
+   box.append(header,link)
+  }
+  if(chosen)try{history.replaceState(null,'','#'+chosen.route)}catch{}
+ }
+ function filter(){
+  const q=byId('q').value.trim().toLowerCase().replaceAll('ё','е')
+  view=all.filter(row=>(row.title+' '+row.route).toLowerCase().replaceAll('ё','е').includes(q))
+  menu.replaceChildren(...view.map(row=>new Option(row.title,row.route)))
+  if(!view.includes(chosen))chosen=view[0]
+  paint()
+ }
+ function move(n){const i=view.indexOf(chosen);if(view[i+n]){chosen=view[i+n];paint();window.scrollTo(0,0)}}
+ menu.onchange=()=>{chosen=view[menu.selectedIndex];paint()}
+ byId('q').oninput=filter
+ byId('prev').onclick=()=>move(-1)
+ byId('next').onclick=()=>move(1)
+ byId('clear').onclick=()=>{byId('q').value='';filter();byId('q').focus()}
+ for(const id of ['both','desktop','mobile'])byId(id).onclick=()=>{mode=id;paint()}
+ document.addEventListener('keydown',e=>{
+  if(['INPUT','SELECT'].includes(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return
+  if(e.key==='ArrowLeft')move(-1)
+  if(e.key==='ArrowRight')move(1)
+  if(e.code==='KeyM'){mode=mode==='both'?'mobile':mode==='mobile'?'desktop':'both';paint()}
+ })
+ filter()
+</script>
+</body></html>

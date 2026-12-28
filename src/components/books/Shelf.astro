@@ -1,0 +1,392 @@
+---
+import { skills, type Publication } from '../../data/shelf';
+import SaveTitle from './SaveTitle.astro';
+import Sleeve from '../packs/Sleeve.astro';
+import Jacket from './Jacket.astro';
+import Icon from '../ui/Icon.astro';
+interface Props {
+  items: Publication[];
+  front?: boolean;
+}
+const { items, front } = Astro.props;
+---
+
+<div class:list={['shelf', { front }]} id="shelf">
+  {items.map((item, i) => (
+    <article
+      data-edition={item.id}
+      data-entry-book
+      data-topic={item.topic}
+      data-level={item.level}
+      data-through={item.through}
+      data-format={item.pack ? 'workbook' : 'book'}
+      data-search={
+        front
+          ? undefined
+          : [
+              item.id,
+              item.series,
+              item.topic,
+              skills[item.level],
+              item.book?.summary ?? item.pack?.description,
+            ].join(' ')
+      }
+    >
+      <SaveTitle id={item.id} title={item.title} compact />
+      <a class="book" href={item.href}>
+        <div class="cover">
+          <div class:list={['shape', { workbook: !!item.pack }]}>
+            {item.book ? (
+              <Jacket book={item.book} eager={!front && i < 4} />
+            ) : (
+              item.pack && <Sleeve pack={item.pack} />
+            )}
+          </div>
+        </div>
+        <p class="label">
+          <span>
+            {item.series !== skills[item.level] && (
+              <>
+                {item.series} <span aria-hidden="true">/</span>{' '}
+              </>
+            )}
+            {skills[item.level]}
+            {item.through !== item.level && ' – ' + skills[item.through]}
+          </span>
+          <span class="pages" data-actual-pages>
+            {item.pages} стр.
+          </span>
+        </p>
+        <h3 id={'shelf-title-' + item.id}>{item.title}</h3>
+      </a>
+      {!front && (
+        <button
+          type="button"
+          data-listen={item.id}
+          hidden
+          aria-pressed="false"
+          aria-describedby={'shelf-title-' + item.id}
+          class="dm-quick-listen"
+        >
+          <span aria-hidden="true">▶</span>
+          <span data-audio-caption>Послушать пример</span>
+        </button>
+      )}
+      <div class="foot">
+        <a
+          data-continue={item.id}
+          data-lesson-ids={item.pack?.items.map((l) => l.id).join(',')}
+          href={item.read}
+          aria-describedby={'shelf-title-' + item.id}
+        >
+          <span data-action>Читать</span> <Icon name="arrow" size={16} />
+        </a>
+        <a
+          class="file-link"
+          href={'/api/editions/' + item.id + '/file'}
+          download
+          aria-label={'Скачать PDF · ' + item.title}
+        >
+          <Icon name="download" size={16} />
+          <span>
+            <span class="full">Скачать </span>PDF
+          </span>
+        </a>
+      </div>
+    </article>
+  ))}
+</div>
+<script>
+ import {siteUrl} from '../../lib/host';
+
+  let current: HTMLAudioElement | undefined;
+  let button: HTMLButtonElement | undefined;
+  function caption(b: HTMLButtonElement, icon: string, label: string) {
+    b.querySelector('[aria-hidden]')!.textContent = icon;
+    b.querySelector('[data-audio-caption]')!.textContent = label;
+  }
+  function stop() {
+    current?.pause();
+    if (button) {
+      button.setAttribute('aria-pressed', 'false');
+      caption(button, '▶', 'Послушать пример');
+    }
+    button = undefined;
+    current = undefined;
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-listen]').forEach((b) => {
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      const same = button === b;
+      stop();
+      if (same) return;
+      const audio = new Audio(siteUrl('/api/school/sample/' + b.dataset.listen + '.wav'));
+      current = audio;
+      button = b;
+      b.setAttribute('aria-pressed', 'true');
+      caption(b, '■', 'Остановить');
+      audio.onended = () => {
+        if (current === audio) stop();
+      };
+      try {
+        await audio.play();
+      } catch {
+        if (current === audio) {
+          stop();
+          caption(b, '↻', 'Повторить загрузку');
+        }
+      }
+    });
+  });
+  const shelf = document.querySelector('#shelf');
+  if (shelf)
+    new MutationObserver(() => {
+      if (button && button.closest('article[hidden]')) stop();
+    }).observe(shelf, { subtree: true, attributeFilter: ['hidden'] });
+  window.addEventListener('pagehide', stop);
+</script>
+<style>
+  .dm-quick-listen {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font: 500 14px/1.3 var(--body);
+    color: var(--blue);
+    text-align: left;
+    min-height: 44px;
+  }
+  .dm-quick-listen span[aria-hidden] {
+    display: inline-grid;
+    flex: 0 0 24px;
+    place-items: center;
+    width: 24px;
+    aspect-ratio: 1;
+    background: var(--ink);
+    border-radius: 50%;
+    color: var(--paper);
+    font-size: 10px;
+  }
+  .dm-quick-listen[aria-pressed='true'] span[aria-hidden] {
+    background: var(--orange);
+    color: var(--ink);
+  }
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(48px, 5vw, 90px) clamp(22px, 3.4vw, 68px);
+  }
+  article {
+    position: relative;
+  }
+  article,
+  .book {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .book {
+    flex: 1;
+  }
+  .cover {
+    width: 100%;
+    aspect-ratio: 0.89;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    padding-top: 1.5%;
+  }
+  .shape {
+    width: 78%;
+    transform: perspective(1400px) rotateY(-6deg) rotate(-2deg);
+    transition: transform 0.4s var(--ease-out);
+  }
+  .workbook {
+    width: 92%;
+  }
+  .front article:nth-child(even) .shape {
+    rotate: 5deg;
+  }
+  .book:is(:hover, :focus-visible) .shape {
+    transform: translateY(-6px) scale(1.03);
+  }
+  .book:is(:hover, :focus-visible) h3 {
+    color: var(--blue);
+  }
+  .book .label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 3px 0.65em;
+    margin: clamp(20px, 2vw, 34px) 0 8px;
+    letter-spacing: 0.045em;
+    color: #554c44;
+    font-size: clamp(11px, 0.85vw, 14px);
+  }
+  .label .pages {
+    white-space: nowrap;
+    color: var(--blue);
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .label span[aria-hidden] {
+    opacity: 0.55;
+    margin-inline: 3px;
+  }
+  h3 {
+    font-family: var(--body);
+    font-size: clamp(20px, 1.66vw, 29px);
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .foot {
+    /* Leave the row subgrid on article free of layout containment. */
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    min-height: 48px;
+    border-top: 1px solid #29252155;
+    margin-top: 20px;
+    font-size: 16px;
+  }
+  .foot a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 45px;
+    gap: 5px;
+    font-weight: 600;
+  }
+  .foot a:first-child {
+    color: var(--blue);
+  }
+  .foot a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .file-link {
+    font-size: 14px;
+  }
+  @container (max-width: 235px) {
+    .foot .full {
+      display: none;
+    }
+  }
+  @container (max-width: 169px) {
+    .foot a:first-child :global(svg) {
+      display: none;
+    }
+    .file-link {
+      font-size: 13px;
+    }
+  }
+  @container (max-width: 145px) {
+    .foot a.file-link :global(svg) {
+      display: none;
+    }
+  }
+  @media (max-width: 1030px) {
+    .shelf {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .shelf.front {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 7%;
+    }
+    .front .shape {
+      max-width: 224px;
+    }
+  }
+  @media (max-width: 775px) {
+    .shelf {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 6%;
+    }
+  }
+  @media (max-width: 560px) {
+    .shelf,
+    .shelf.front {
+      column-gap: 19px;
+      row-gap: 32px;
+    }
+    .book .label {
+      font-size: 10px;
+      letter-spacing: 0;
+      line-height: 1.35;
+      margin-block: 16px 7px;
+    }
+    .shape {
+      width: 83%;
+    }
+    .foot {
+      font-size: 13px;
+      gap: 0 4px;
+      min-height: 46px;
+      margin-top: 13px;
+    }
+    .foot a {
+      gap: 3px;
+      min-height: 43px;
+    }
+    h3 {
+      font-size: clamp(16px, 4.55vw, 21px);
+      line-height: 1.14;
+    }
+    .dm-quick-listen {
+      font-size: 13px;
+      gap: 6px;
+    }
+    .foot .full {
+      display: none;
+    }
+  }
+  @media (max-width: 365px) {
+    .foot {
+      font-size: 12px;
+    }
+    .shelf,
+    .shelf.front {
+      column-gap: 15px;
+    }
+    .foot a {
+      letter-spacing: -0.035em;
+    }
+  }
+  .shelf:not(.front) .foot {
+    margin-top: 0;
+  }
+  @supports (grid-template-rows: subgrid) {
+    .shelf article {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      grid-row: span 4;
+      row-gap: 0;
+    }
+    /* The full shelf has one extra row for the audio control. */
+    .shelf:not(.front) article {
+      grid-row: span 5;
+    }
+    .shelf .book {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      grid-row: span 3;
+      row-gap: 0;
+    }
+    .shelf article[hidden] {
+      display: none;
+    }
+    .shelf .foot {
+      align-self: start;
+    }
+  }
+</style>

@@ -1,0 +1,161 @@
+---
+import { guides, guidePath } from '../../data/guides';
+import { two } from '../../data/topics';
+import Site from '../../components/layout/Site.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<Site
+  title="Вопросы гитаристов"
+  description="Десять разборов с примерами на струнах, заданиями и тренажёрами. Разберитесь в аккордах, табулатуре, нотах и ритме."
+>
+  <section class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">10 разборов · в составе изданий</p>
+        <h1 class="display">
+          Вопросы
+          <br />
+          <span>гитаристов</span>
+        </h1>
+        <p class="lead">
+          Выберите вопрос, попробуйте сыграть пример и проверьте себя. В каждом разборе вас ждёт тренажёр с
+          готовыми настройками.
+        </p>
+      </div>
+      <div class="cut grain">
+        <img width="460" height="460" alt="" src="/assets/etch-tape.webp" />
+        <span class="scribble">Почему так?</span>
+      </div>
+    </header>
+    <ol>
+      {guides.map((g, i) => (
+        <li>
+          <a href={guidePath(g)}>
+            <b class="label">{two(i + 1)}</b>
+            <span class="title">{g.title}</span>
+            <span class="label">{g.tag}</span>
+            <Icon name="arrow" size={29} />
+          </a>
+        </li>
+      ))}
+    </ol>
+    <a class="btn ink" href="/diagnostic/">
+      Пройти проверку знаний <Icon name="arrow" />
+    </a>
+  </section>
+</Site>
+<style>
+  section {
+    padding-block: clamp(44px, 5vw, 82px) var(--section);
+  }
+  header {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: center;
+    gap: 6%;
+    padding-bottom: clamp(42px, 5vw, 90px);
+  }
+  h1 span {
+    color: var(--blue);
+  }
+  .lead {
+    max-width: 33em;
+    margin-top: 22px;
+  }
+  .cut {
+    position: relative;
+    text-align: center;
+    background: var(--yellow);
+    border-radius: 50%;
+    width: 82%;
+    max-width: 420px;
+    justify-self: center;
+    transform: rotate(6deg);
+  }
+  .cut {
+    overflow: hidden;
+  }
+  .cut img {
+    width: 100%;
+    mix-blend-mode: multiply;
+  }
+  .scribble {
+    position: absolute;
+    bottom: 16%;
+    left: 14%;
+    font-size: clamp(32px, 3.35vw, 54px);
+    background: var(--orange);
+    padding: 3px 18px 10px;
+    transform: rotate(-12deg);
+    white-space: nowrap;
+  }
+  ol {
+    list-style: none;
+    margin: 0 0 38px;
+    padding: 0;
+    border-block: 3px solid;
+  }
+  li + li {
+    border-top: 1px solid;
+  }
+  li a {
+    display: grid;
+    grid-template-columns: 2em 1fr auto auto;
+    align-items: center;
+    gap: 2.4vw;
+    padding: clamp(19px, 2.1vw, 34px) 8px;
+    transition:
+      background 0.22s,
+      padding 0.22s;
+  }
+  li a:hover {
+    background: var(--yellow);
+    padding-inline: 18px;
+  }
+  li b {
+    color: var(--blue);
+    font-size: 16px;
+  }
+  .title {
+    font-size: clamp(22px, 2.15vw, 36px);
+    font-weight: 580;
+    letter-spacing: -0.036em;
+    line-height: 1.19;
+  }
+  @media (max-width: 700px) {
+    header {
+      display: block;
+      position: relative;
+      padding-top: 36px;
+    }
+    .cut {
+      position: absolute;
+      top: -27px;
+      right: 0;
+      width: 20%;
+    }
+    .scribble,
+    li span.label {
+      display: none;
+    }
+    .display {
+      font-size: clamp(40px, 11vw, 76px);
+    }
+    li a,
+    li a:hover {
+      grid-template-columns: 22px 1fr auto;
+      padding-inline: 0;
+      gap: 12px;
+    }
+    .title {
+      font-size: 20px;
+    }
+    li b {
+      font-size: 13px;
+    }
+    .eyebrow {
+      font-size: 11px;
+    }
+  }
+</style>

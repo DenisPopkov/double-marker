@@ -1,0 +1,40 @@
+---
+import Reference from '../../components/practice/Reference.astro';
+import Challenges from '../../components/practice/Challenges';
+import { origin } from '../../config/seo';
+const related = [
+  { label: 'Гриф', title: 'Повторить ноты по струнам', href: '/notes/guitar-fretboard/' },
+  { label: 'Аккорды', title: 'Проверить свою аппликатуру', href: '/tools/chord-finder/' },
+  { label: 'Ритм', title: 'Собрать такт с паузами', href: '/tools/rhythm/' },
+];
+---
+
+<Reference
+  href="/challenges/"
+  heading="Музыкальные челленджи"
+  tag="Практика · задания"
+  accent="var(--lime)"
+  intro="Выберите тест и ответьте на пять или десять вопросов. Сравните свои попытки, сохраните карточку или предложите другу те же задания."
+  related={related}
+>
+  <Challenges site={origin} client:load />
+  <section class="rf-block rf-text">
+    <div>
+      <p class="eyebrow">Своим темпом</p>
+      <h2 class="subhead">Как считается результат</h2>
+      <p>
+        Здесь нет таймера. На каждый вопрос даётся одна попытка. После выбора вы увидите объяснение, а в конце —
+        общий счёт и ссылки на разборы. Правильные ответы подряд отмечаются во время тренировки.
+      </p>
+    </div>
+    <div>
+      <p class="eyebrow">Для двоих</p>
+      <h2 class="subhead">Одни и те же вопросы</h2>
+      <p>
+        Скопируйте ссылку на задания до старта или после завершения. У друга откроются те же вопросы в том же
+        порядке. Если хотите сравнить баллы, выберите ссылку с результатом. Переслать её или сохранить картинку
+        можно самостоятельно.
+      </p>
+    </div>
+  </section>
+</Reference>

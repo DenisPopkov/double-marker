@@ -1,0 +1,147 @@
+---
+import Site from '../../components/layout/Site.astro';
+import Icon from '../../components/ui/Icon.astro';
+import SaveTitle from '../../components/books/SaveTitle.astro';
+import { workById } from '../../../server/press';
+import { readerPages } from '../../../server/press/pagination';
+import { Reader } from '../../academy/Reader';
+import { editions, bookById, sku, type Book } from '../../data/catalog';
+import { bookPath, readPath, fileSize } from '../../data/presentation';
+import { inStart } from '../../academy/model';
+export const getStaticPaths = () => editions.map((book) => ({ params: { slug: book.slug }, props: { book } }));
+interface Props {
+  book: Book;
+}
+const { book } = Astro.props;
+const id = sku(book);
+const follow =
+  id === 'p01'
+    ? bookById('P02')
+    : id === 'p02'
+      ? bookById('P04')
+      : (book.related.map(bookById).find((b) => b.facts && !inStart(b.id)) ?? bookById('P04'));
+const next = {
+  id: sku(follow),
+  title: follow.title,
+  chapters: follow.contents.length,
+  read: readPath(follow),
+};
+---
+
+<Site title={book.title + ' · Читать онлайн'} description={'Практикум на сайте. ' + book.summary}>
+  <article class="paper-print reading">
+    <header class="dark">
+      <div class="wrap">
+        <div class="name">
+          <a class="back" href={bookPath(book)}>
+            <Icon name="left" size={15} />
+            Об издании
+          </a>
+          <h1>{book.title}</h1>
+        </div>
+        <div class="reading-actions">
+          <SaveTitle id={id} title={book.title} />
+          <a href={'/api/editions/' + id + '/file'} class="file" download>
+            <Icon name="download" size={18} />
+            <span>
+              Скачать PDF<small>{fileSize(book.facts!.bytes)}</small>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+    <div class="wrap">
+      <Reader client:load book={{ ...book.facts!, paper: readerPages(workById(id)!) }} next={next} />
+    </div>
+    <noscript>
+      Включите JavaScript, чтобы слушать примеры и проверять ответы. Книгу можно скачать в PDF по ссылке выше.
+    </noscript>
+  </article>
+</Site>
+<style>
+  .reading {
+    min-height: 82vh;
+    padding-bottom: var(--section);
+  }
+  header {
+    border-top: 1px solid #fff2;
+  }
+  header .wrap,
+  .reading-actions,
+  .file,
+  .back {
+    display: flex;
+    align-items: center;
+  }
+  header .wrap {
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 19px 25px;
+  }
+  .back {
+    font-size: 13px;
+    color: #eee9da;
+    gap: 4px;
+    min-height: 32px;
+    width: max-content;
+  }
+  .reading-actions {
+    gap: clamp(18px, 2.6vw, 46px);
+    flex-shrink: 0;
+  }
+  .reading-actions :global(.shelf-toggle) {
+    color: var(--paper);
+  }
+  .reading-actions :global(.shelf-toggle:is([aria-pressed='true'], :hover)) {
+    color: var(--yellow);
+  }
+  .file {
+    min-height: 44px;
+    font-weight: 600;
+    gap: 12px;
+    flex: none;
+  }
+  .file small {
+    display: block;
+    font: 400 12px/1.2 var(--mono);
+    color: #dad4c6;
+    margin-top: 2px;
+  }
+  a:hover {
+    color: var(--yellow);
+  }
+  h1 {
+    font: 600 clamp(25px, 2.3vw, 42px)/1.2 var(--display);
+    letter-spacing: -0.02em;
+  }
+  @media (max-width: 650px) {
+    header .wrap {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-block: 7px 12px;
+      gap: 10px;
+    }
+    .reading-actions {
+      width: 100%;
+      justify-content: space-between;
+      border-top: 1px solid #fff3;
+      padding-top: 5px;
+    }
+    .file {
+      font-size: 13px;
+      gap: 6px;
+    }
+    .file small {
+      font-size: 11px;
+    }
+    h1 {
+      font-size: 21px;
+    }
+    .back {
+      font-size: 12px;
+    }
+    .file :global(svg) {
+      width: 15px;
+    }
+  }
+</style>

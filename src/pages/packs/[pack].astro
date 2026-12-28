@@ -1,0 +1,605 @@
+---
+import { statSync } from 'node:fs';
+import { fileSize } from '../../data/presentation';
+import Taste from '../../components/books/Taste.astro';
+import Site from '../../components/layout/Site.astro';
+import Icon from '../../components/ui/Icon.astro';
+import SaveTitle from '../../components/books/SaveTitle.astro';
+import Workbook from '../../components/packs/Workbook.astro';
+import Preview from '../../components/packs/Preview.astro';
+import PackFooter from '../../components/packs/PackFooter.astro';
+import { difficulty, guideFor } from '../../components/packs/guide';
+import LessonList from '../../components/learn/LessonList.astro';
+import Syllabus from '../../components/learn/Syllabus.astro';
+import { packs, packType, packFlow, packPdf, workbookPages, type Pack } from '../../data/packs';
+import { lessonCount, duration, topics, topicPath } from '../../data/topics';
+import { totalMinutes } from '../../data/lessons';
+export const getStaticPaths = () => packs.map((p) => ({ params: { pack: p.id }, props: { pack: p } }));
+interface Props {
+  pack: Pack;
+}
+const { pack } = Astro.props;
+const { title, items, kind, tint, id } = pack;
+const { requires, kit, results, practice } = guideFor(pack);
+const grouped = topics
+  .map((t) => ({
+    topic: t,
+    items: items.filter((l) => l.topic.id === t.id),
+    offset: items.findIndex((l) => l.topic.id === t.id),
+  }))
+  .filter((g) => g.items.length);
+---
+
+<Site
+  title={'Тетрадь «' + title + '»'}
+  description={
+    'Рабочая тетрадь «' +
+    title +
+    '» в PDF. ' +
+    pack.description +
+    ' Выберите урок или скачайте тетрадь для печати.'
+  }
+>
+  <article data-edition={id} class="paper-print" style={{ '--tint': tint }}>
+    <section class="intro">
+      <div class="wrap">
+        <a class="back" href={'/packs/' + (kind === 'level' ? '?view=levels' : '')}>
+          <Icon name="left" size={18} /> Все тетради
+        </a>
+        <div class="summary">
+          <a class="art" data-tilt href="#preview" aria-label="Листать страницы тетради">
+            <Workbook pack={pack} opened eager />
+            <span class="tag" aria-hidden="true">
+              <Icon name="book" size={17} /> Листать
+            </span>
+          </a>
+          <div class="heading">
+            <p class="eyebrow">
+              Тетрадь {pack.number} · {kind === 'topic' && packType(pack) + ' · '}
+              {difficulty(pack)}
+            </p>
+            <h1 class:list={['display', { long: title.length > 26, longest: title.length > 40 }]}>{title}</h1>
+            <p class="lead">{pack.description}</p>
+            <ul>
+              <li>{lessonCount(items.length)}</li>
+              <li>Основа · {duration(totalMinutes(items))}</li>
+              <li>
+                PDF · <span data-workbook-pages={pack.id}>{workbookPages(pack)}</span> стр. ·{' '}
+                <span data-file-size>{fileSize(statSync('private/workbooks/' + id + '.pdf').size)}</span>
+              </li>
+            </ul>
+            <div class="actions reading">
+              <a
+                class="btn ink"
+                data-continue={id}
+                data-lesson-ids={items.map((l) => l.id).join(',')}
+                href={items[0].href + '?via=' + packFlow(pack)}
+              >
+                <span data-action>Читать</span> <Icon name="arrow" />
+              </a>
+              <a class="btn line" data-pdf href={packPdf(pack)} download>
+                <Icon name="download" size={18} />
+                <span>Скачать PDF</span>
+              </a>
+              <SaveTitle id={id} title={title} />
+            </div>
+            <p class="info">В каждом уроке два примера и задача с разбором. Для печати выберите формат А4.</p>
+            <div class="actions">
+              <a href="#contents" class="text-cta">
+                <span>Оглавление</span>
+                <Icon name="down" size={17} />
+              </a>
+              <a href="#preview" class="text-cta">
+                <Icon name="book" size={19} />
+                <span>Смотреть разворот</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <Taste id={id} />
+    <Preview pack={pack} />
+    <section class="wrap brief" aria-label="Об этой тетради">
+      <div>
+        <h2 class="subhead">С чего начать</h2>
+        <p>{requires}</p>
+        <p>
+          <b>Подготовьте к занятиям</b>
+        </p>
+        <p>{kit}</p>
+      </div>
+      <div>
+        <h2 class="subhead">Что освоите</h2>
+        <ol>
+          {results.map((text, i) => (
+            <li>
+              <b class="label">0{i + 1}</b>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="try">
+        <h2 class="subhead">Попробуйте</h2>
+        <p>{practice[0]}</p>
+        <a class="text-cta" href={practice[2]}>
+          <span>{practice[1]}</span>
+          <Icon name="arrow" size={17} />
+        </a>
+      </div>
+    </section>
+    <section id="contents" class="wrap section">
+      <div class="top">
+        <h2 class="display">Уроки в тетради</h2>
+        <a class="btn ink" data-play href={items[0].href + '?via=' + packFlow(pack)}>
+          <span>Первый урок</span> <Icon name="right" />
+        </a>
+      </div>
+      <div class="context">
+        <p class="lead">
+          <span data-workbook-format>
+            На первой странице урока — объяснение и практика. На второй — два примера и таблица. На третьей —
+            задача и ответ. Время указано для первой страницы.
+          </span>
+          Выберите название, чтобы открыть урок.
+        </p>
+        <Syllabus items={items} />
+      </div>
+      {grouped.length > 4 && (
+        <nav class="shortcuts" aria-label="Перейти к теме">
+          {grouped.map((g) => (
+            <a href={'#section-' + g.topic.id}>
+              {g.topic.short} <sup>{g.items.length}</sup>
+            </a>
+          ))}
+        </nav>
+      )}
+      {grouped.map((g) => (
+        <div class="chunk" id={'section-' + g.topic.id}>
+          {kind === 'level' && (
+            <h3 class="subhead">
+              <a href={topicPath(g.topic)}>
+                {g.topic.title} <Icon name="arrow" size={24} />
+              </a>
+            </h3>
+          )}
+          <LessonList items={g.items} via={packFlow(pack)} offset={g.offset} compact={kind === 'level'} />
+        </div>
+      ))}
+      <div class="actions bottom">
+        <a class="text-cta" href="#preview">
+          <Icon name="book" />
+          <span>К развороту</span>
+        </a>
+        <a href={packPdf(pack)} class="text-cta" download>
+          <Icon name="download" />
+          <span>Скачать PDF</span>
+        </a>
+      </div>
+    </section>
+    <PackFooter pack={pack} />
+  </article>
+</Site>
+<script>
+  import { readProgress } from '../../lib/progress';
+  function update() {
+    const done = readProgress();
+    const list = [...document.querySelectorAll<HTMLElement>('[data-entry]')];
+    const button = document.querySelector<HTMLAnchorElement>('[data-play]')!;
+    const next = list.find((el) => !done.has(el.dataset.entry!));
+    button.href = (next || list[0]).querySelector('a')!.href;
+    button.querySelector('span')!.textContent = !next
+      ? 'Повторить'
+      : next === list[0]
+        ? 'Первый урок'
+        : 'Продолжить';
+  }
+  update();
+  window.addEventListener('pageshow', update);
+  window.addEventListener('storage', update);
+</script>
+<style>
+  [hidden] {
+    display: none !important;
+  }
+  .intro {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(20px, 2vw, 32px) 0 clamp(55px, 6vw, 96px);
+    background: linear-gradient(90deg, #101012 0 44%, transparent 44%);
+  }
+  .intro:before {
+    content: '';
+    position: absolute;
+    inset: 0 56% 0 0;
+    opacity: 0.68;
+    background: radial-gradient(closest-side, var(--tint) 0 41%, transparent 64%) 0 0/7px 7px;
+    mask-image: radial-gradient(ellipse 76% 63% at 26% 92%, #000, transparent);
+    z-index: -1;
+  }
+  .back {
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 500;
+    min-height: 44px;
+    width: fit-content;
+  }
+  .back:hover {
+    color: var(--yellow);
+  }
+  .summary {
+    display: grid;
+    grid-template-columns: 37% minmax(0, 1fr);
+    gap: 12%;
+    align-items: center;
+    padding-top: clamp(12px, 1vw, 22px);
+  }
+  .art {
+    position: relative;
+    display: block;
+    width: 93%;
+    justify-self: center;
+    margin: 14px 0 0 -3%;
+  }
+  .tag {
+    position: absolute;
+    right: -2%;
+    bottom: 1%;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 17px;
+    transform: rotate(-6deg);
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.15;
+    background: var(--paper);
+    border: 2px solid;
+    box-shadow: 3px 4px var(--black);
+    transition: transform 0.4s var(--elastic);
+  }
+  .art:hover .tag {
+    transform: rotate(3deg);
+    background: var(--tint);
+  }
+  .heading .lead {
+    overflow-wrap: anywhere;
+  }
+  h1.long {
+    font-size: clamp(39px, 4.4vw, 76px);
+    hyphens: auto;
+  }
+  h1.longest {
+    font-size: clamp(33px, 3.6vw, 62px);
+  }
+  .heading .eyebrow {
+    color: var(--blue);
+    margin-bottom: 18px;
+  }
+  .lead {
+    max-width: 34em;
+    margin-top: 12px;
+  }
+  h1 {
+    font-size: clamp(48px, 5.85vw, 101px);
+    overflow-wrap: anywhere;
+  }
+  .heading ul {
+    list-style: none;
+    padding: 17px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 17px;
+    border-block: 1px solid #19181766;
+    margin: 22px 0;
+    font-size: clamp(14px, 1.2vw, 19px);
+    letter-spacing: -0.02em;
+    font-weight: 550;
+  }
+  .heading li + li::before {
+    content: '•';
+    padding-right: 17px;
+    color: var(--blue);
+  }
+  .heading .reading {
+    gap: 10px 20px;
+  }
+  .info {
+    margin: 17px 0 3px;
+    color: #393833;
+    line-height: 1.45;
+    font-size: clamp(14px, 1.03vw, 17px);
+  }
+  .actions .text-cta,
+  h3 a:hover,
+  .shortcuts a:hover {
+    color: var(--blue);
+  }
+  .actions {
+    gap: 5px 28px;
+  }
+  .brief {
+    display: grid;
+    grid-template-columns: 0.95fr 1.1fr 1fr;
+    align-items: start;
+    gap: 5%;
+    padding: clamp(58px, 6vw, 100px) 0;
+    border-bottom: 2px solid;
+  }
+  .brief h2 {
+    font-size: clamp(30px, 2.9vw, 51px);
+    margin-bottom: 23px;
+  }
+  .brief p {
+    font-size: clamp(16px, 1.2vw, 19px);
+    line-height: 1.48;
+  }
+  .brief p b {
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 5px;
+  }
+  .brief ol {
+    list-style: none;
+    padding: 0;
+  }
+  .brief li {
+    display: flex;
+    gap: 15px;
+  }
+  .brief li + li {
+    margin-top: 17px;
+  }
+  .brief .label {
+    margin-top: 0.22em;
+    font-size: 14px;
+    color: var(--blue);
+  }
+  .try {
+    background: var(--tint) url('/assets/grain.webp');
+    background-blend-mode: soft-light;
+    padding: clamp(23px, 2.3vw, 37px);
+    border: 1.5px solid;
+    box-shadow: 5px 6px currentColor;
+    transform: rotate(1.25deg);
+    margin: -15px 7px 7px 0;
+  }
+  .try a {
+    margin-top: 12px;
+    text-align: left;
+  }
+  .top,
+  .context {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 50px;
+  }
+  #contents {
+    padding-block: clamp(54px, 6vw, 105px);
+  }
+  .top h2 {
+    font-size: clamp(46px, 5.4vw, 96px);
+  }
+  .context {
+    margin: 24px 0 40px;
+  }
+  .context p {
+    max-width: 55%;
+  }
+  .context :global(.track) {
+    width: 33%;
+  }
+  .shortcuts {
+    display: flex;
+    gap: 2px 18px;
+    flex-wrap: wrap;
+    margin: 0 0 34px;
+  }
+  .shortcuts a {
+    border-bottom: 1px solid;
+    padding: 8px 0;
+    line-height: 1.2;
+    font-weight: 550;
+  }
+  .shortcuts sup {
+    color: var(--blue);
+    font: 500 0.72em var(--mono);
+  }
+  .chunk + .chunk {
+    margin-top: 45px;
+  }
+  h3 {
+    margin-bottom: 18px;
+    font-size: clamp(31px, 2.85vw, 47px);
+  }
+  h3 :global(svg) {
+    display: inline;
+    height: 0.7em;
+    width: 0.7em;
+  }
+  .bottom {
+    margin-top: 30px;
+  }
+  @media (max-width: 1090px) {
+    .intro {
+      background: linear-gradient(90deg, #101012 0 40%, transparent 40%);
+    }
+    .intro::before {
+      right: 60%;
+    }
+    .summary {
+      grid-template-columns: 34% minmax(0, 1fr);
+      gap: 10%;
+    }
+    .art {
+      width: 98%;
+    }
+    .reading .btn {
+      min-width: 0;
+      padding: 15px 14px;
+      min-height: 50px;
+      font-size: 15px;
+      gap: 7px;
+    }
+    .brief {
+      gap: 4%;
+    }
+  }
+  @media (max-width: 920px) {
+    .brief {
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+    .try {
+      grid-column: 1/-1;
+      margin-top: 0;
+      transform: rotate(0.4deg);
+    }
+    .reading .btn {
+      padding: 14px 11px;
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 760px) {
+    .intro {
+      background: none;
+      padding: 12px 0 31px;
+      isolation: auto;
+    }
+    .intro::before {
+      inset: 0 0 auto;
+      opacity: 1;
+      mask-image: none;
+      background:
+        radial-gradient(closest-side, color-mix(in srgb, var(--tint) 34%, transparent) 0 35%, transparent 62%)
+          center/6px 6px,
+        #111;
+      height: calc(min(58vw, 298px) + 78px);
+      z-index: 0;
+    }
+    .back,
+    .heading {
+      position: relative;
+    }
+    .back {
+      font-size: 14px;
+    }
+    .summary {
+      display: block;
+      padding-top: 11px;
+    }
+    .art {
+      width: min(56vw, 289px);
+      margin: 0 auto 43px;
+    }
+    .tag {
+      right: -11%;
+      bottom: -3px;
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+    .heading .eyebrow {
+      margin-bottom: 11px;
+    }
+    h1 {
+      font-size: clamp(39px, 10.6vw, 68px);
+    }
+    h1.long {
+      font-size: clamp(34px, 8.5vw, 60px);
+    }
+    h1.longest {
+      font-size: clamp(30px, 7.8vw, 49px);
+    }
+    .heading .lead {
+      margin-top: 9px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .heading ul {
+      gap: 5px 12px;
+      padding: 13px 0;
+      margin: 16px 0;
+    }
+    .heading li + li::before {
+      padding-right: 12px;
+    }
+    .heading .reading {
+      gap: 4px 12px;
+    }
+    .reading .btn {
+      flex: 1 1 auto;
+      padding-inline: 10px;
+      font-size: 15px;
+    }
+    .actions {
+      gap: 0 14px;
+    }
+    .actions .text-cta {
+      gap: 6px;
+    }
+    .info {
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .brief {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      padding-block: 42px;
+    }
+    .brief h2 {
+      margin-bottom: 15px;
+      font-size: 34px;
+    }
+    .try {
+      width: calc(100% - 8px);
+    }
+    .context,
+    .top {
+      display: block;
+    }
+    .top .btn {
+      margin-top: 16px;
+    }
+    .context :global(.track),
+    .context p {
+      width: auto;
+      max-width: none;
+    }
+    .context p {
+      font-size: 16px;
+      margin: 0 0 22px;
+    }
+  }
+  @media (max-width: 405px) {
+    .actions {
+      justify-content: space-between;
+      gap: 0 6px;
+    }
+    .actions .text-cta {
+      font-size: 14px;
+    }
+    .heading ul {
+      font-size: 13px;
+      gap: 5px 9px;
+    }
+    .heading li + li::before {
+      padding-right: 9px;
+    }
+  }
+  @media (max-width: 355px) {
+    .actions .text-cta {
+      font-size: 13px;
+    }
+    .actions :global(svg) {
+      display: none;
+    }
+    .heading .eyebrow {
+      font-size: 10px;
+    }
+  }
+</style>

@@ -1,0 +1,86 @@
+.dm-card-maker {
+  margin: clamp(34px, 3.5vw, 60px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(34px, 6vw, 88px);
+  padding: clamp(20px, 2.2vw, 36px) 0;
+  border-block: 1.5px solid;
+}
+.dm-card-maker > div {
+  min-width: 0;
+}
+.dm-card-maker h2 + p {
+  margin-top: 13px;
+  max-width: 58ch;
+  font-size: clamp(16px, 1.21vw, 19px);
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+.dm-card-maker .mt-actions {
+  margin-top: 18px;
+  gap: 12px;
+}
+.dm-card-maker .mt-actions > span {
+  font: 500 14px/1.2 var(--mono);
+}
+.dm-card-maker .mt-actions + p:not(:empty) {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.dm-card-maker .dm-copy + .dm-copy {
+  margin-top: 0;
+}
+.rc-paper,
+.rc-preview {
+  justify-self: center;
+  max-width: 350px;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px var(--ink);
+  aspect-ratio: 4/5;
+}
+.rc-paper {
+  max-width: 258px;
+  rotate: 4deg;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+}
+.rc-paper::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: url('/assets/grain.webp');
+  mix-blend-mode: soft-light;
+  z-index: -1;
+}
+.rc-paper img {
+  width: 84%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.rc-paper span {
+  font: 700 15cqw/1 var(--hand);
+  letter-spacing: -0.035em;
+  rotate: -7deg;
+}
+@media (max-width: 800px) {
+  .dm-card-maker {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .rc-paper {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  .dm-card-maker .btn {
+    width: 100%;
+  }
+}

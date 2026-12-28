@@ -1,0 +1,234 @@
+---
+import Site from '../../components/layout/Site.astro';
+import Icon from '../../components/ui/Icon.astro';
+import LessonList from '../../components/learn/LessonList.astro';
+import TopicArt from '../../components/learn/TopicArt.astro';
+import Syllabus from '../../components/learn/Syllabus.astro';
+import { topics, groups, topicPath, type Topic } from '../../data/topics';
+import { forTopic } from '../../data/lessons';
+import { packPath, packByTopic } from '../../data/packs';
+export const getStaticPaths = () =>
+  topics.map((topic, i) => ({ params: { topic: topic.id }, props: { topic, i } }));
+interface Props {
+  topic: Topic;
+  i: number;
+}
+const { topic, i } = Astro.props;
+const items = forTopic(topic);
+const next = topics[i + 1];
+const related = packByTopic(topic.id);
+---
+
+<Site title={topic.title} description={topic.description}>
+  <article class="paper-print">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="/lessons/">
+          <Icon name="left" size={19} />
+          Все уроки
+        </a>
+        {(topic.group === 2 || topic.id === 'guitars') && (
+          <a href="/gear/">
+            Оборудование <Icon name="arrow" size={16} />
+          </a>
+        )}
+      </nav>
+      <div class="headline">
+        <div class="name">
+          <p class="eyebrow">{groups[topic.group]}</p>
+          <h1 class="display">{topic.title}</h1>
+          <p class="lead">{topic.description}</p>
+        </div>
+        <div class="visual" data-reveal>
+          <TopicArt topic={topic} />
+        </div>
+        <div class="actions">
+          <a class="btn ink" data-go href={items[0].href + '?via=' + topic.id}>
+            <span>К первому уроку</span> <Icon name="right" />
+          </a>
+          <a class="text-cta" href={packPath(related)}>
+            <span>Рабочая тетрадь в PDF</span>
+            <Icon name="arrow" size={17} />
+          </a>
+        </div>
+      </div>
+      <div class="program">
+        <aside>
+          <h2 class="subhead">План занятий</h2>
+          <Syllabus items={items} />
+          <div class="kit">
+            <h3 class="label">Что пригодится</h3>
+            <p>{topic.kit}</p>
+          </div>
+        </aside>
+        <div class="index">
+          <LessonList items={items} via={topic.id} />
+          <div class="tail">
+            <a class="text-cta" href="/lessons/">
+              <Icon name="left" size={18} />
+              <span>Все темы</span>
+            </a>
+            {next ? (
+              <a class="btn ink" href={topicPath(next)}>
+                {next.title}
+                <Icon name="right" />
+              </a>
+            ) : (
+              <a class="btn ink" href="/learn/">
+                Маршруты
+                <Icon name="arrow" />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</Site>
+<script>
+  import { readProgress } from '../../lib/progress';
+  function start() {
+    const completed = readProgress();
+    const go = document.querySelector<HTMLAnchorElement>('[data-go]')!;
+    const rows = [...document.querySelectorAll<HTMLElement>('[data-entry]')];
+    const next = rows.find((r) => !completed.has(r.dataset.entry!));
+    const started = rows.some((r) => completed.has(r.dataset.entry!));
+    go.href = (next || rows[0]).querySelector('a')!.href;
+    go.querySelector('span')!.textContent = !next
+      ? 'Повторить тему'
+      : started
+        ? 'Продолжить тему'
+        : 'Начать тему';
+  }
+  start();
+  window.addEventListener('storage', start);
+  window.addEventListener('pageshow', start);
+</script>
+<style>
+  article {
+    padding: clamp(25px, 2.8vw, 46px) 0 var(--section);
+  }
+  .crumbs,
+  .crumbs a,
+  .tail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: 550;
+  }
+  .crumbs a {
+    min-height: 44px;
+  }
+  .crumbs a:hover {
+    color: var(--blue);
+  }
+  .headline {
+    display: grid;
+    grid-template-columns: 1fr 33%;
+    grid-template-areas: 'n a' 'b a';
+    gap: 27px 6%;
+    padding: clamp(24px, 3.6vw, 58px) 0 clamp(50px, 5.8vw, 94px);
+  }
+  .name {
+    grid-area: n;
+    align-self: end;
+  }
+  .name h1 {
+    font-size: clamp(60px, 7vw, 113px);
+  }
+  .visual {
+    grid-area: a;
+    align-self: center;
+  }
+  .lead {
+    max-width: 36em;
+    margin-top: 15px;
+  }
+  .actions {
+    grid-area: b;
+    align-self: start;
+    gap: 10px 26px;
+  }
+  .program {
+    display: grid;
+    grid-template-columns: minmax(0, 26%) 1fr;
+    gap: 6%;
+    align-items: start;
+  }
+  aside {
+    position: sticky;
+    top: calc(var(--header) + 23px);
+  }
+  aside h2 {
+    margin-bottom: 24px;
+    font-size: clamp(31px, 3vw, 51px);
+  }
+  .kit {
+    margin-top: 28px;
+  }
+  h3 {
+    color: var(--blue);
+    margin-bottom: 9px;
+  }
+  .kit p {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .tail {
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 1060px) {
+    .program {
+      display: block;
+    }
+    aside {
+      position: static;
+      margin-bottom: 28px;
+    }
+    .kit {
+      margin-top: 20px;
+    }
+  }
+  @media (max-width: 760px) {
+    .headline {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 15px;
+      padding-top: 30px;
+    }
+    .name {
+      align-self: stretch;
+    }
+    .name h1 {
+      font-size: clamp(44px, 11.7vw, 74px);
+    }
+    .visual {
+      width: min(66vw, 295px);
+    }
+    .actions {
+      gap: 4px 23px;
+      align-self: stretch;
+      justify-content: center;
+    }
+    .crumbs {
+      font-size: 14px;
+    }
+    .crumbs a {
+      gap: 5px;
+    }
+  }
+  @media (max-width: 495px) {
+    .btn {
+      width: 100%;
+    }
+    .tail {
+      flex-direction: column-reverse;
+    }
+    .kit p {
+      font-size: 16px;
+    }
+  }
+</style>

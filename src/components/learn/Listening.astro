@@ -1,0 +1,215 @@
+---
+import type { SoundOption } from '../../music/strings';
+import { renderPluck } from '../../music/strings';
+import { listening } from '../../data/listening';
+import Icon from '../ui/Icon.astro';
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const examples = listening[id];
+// A display of the peak envelope, not an artist's approximation of the wave.
+function peaks(option: SoundOption) {
+  const buffer = renderPluck(option);
+  const slots = 75;
+  const size = Math.floor(buffer.length / slots);
+  return Array.from({ length: slots }, (_, b) => {
+    let max = 0;
+    for (let i = 0; i < size; i++) max = Math.max(max, Math.abs(buffer[size * b + i]));
+    const height = Math.max(0.75, max * 58);
+    return 'M' + (2 + b * 4) + ' ' + (26 - height).toFixed(1) + 'v' + (2 * height).toFixed(1);
+  }).join(' ');
+}
+---
+
+{examples && (
+  <figure class="listen" data-listening>
+    <figcaption>
+      <h2 class="eyebrow">Проверка на слух</h2>
+      <p>{examples.task}</p>
+    </figcaption>
+    <div class="samples">
+      {examples.options.map((opt) => (
+        <button
+          type="button"
+          aria-pressed="false"
+          aria-label={'Послушать — ' + opt.label}
+          data-tone={JSON.stringify(opt)}
+        >
+          <div class="toggle">
+            <Icon name="play" size={16} />
+            <span aria-hidden="true"></span>
+          </div>
+          <span>{opt.label}</span>
+          <svg viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true">
+            <path d={peaks(opt)} fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+        </button>
+      ))}
+    </div>
+    <p class="note">Учебный синтез звука. Повторное нажатие остановит пример.</p>
+    <span class="sr-only" role="status"></span>
+  </figure>
+)}
+<script>
+  import { createPluck, type SoundOption } from '../../music/strings';
+  const desk = document.querySelector<HTMLElement>('[data-listening]');
+  if (desk) {
+    const player = createPluck();
+    const controls = [...desk.querySelectorAll<HTMLButtonElement>('[data-tone]')];
+    const msg = desk.querySelector<HTMLElement>('[role=status]')!;
+    const paint = (chosen?: HTMLButtonElement) => {
+      for (const control of controls) {
+        const selected = control === chosen;
+        const tone = JSON.parse(control.dataset.tone!) as SoundOption;
+        control.setAttribute('aria-pressed', String(selected));
+        control.setAttribute('aria-label', (selected ? 'Остановить — ' : 'Послушать — ') + tone.label);
+      }
+    };
+    const stop = () => {
+      player.silence();
+      paint();
+      msg.textContent = '';
+    };
+    for (const btn of controls)
+      btn.addEventListener('click', async () => {
+        if (btn.getAttribute('aria-pressed') === 'true') {
+          stop();
+          return;
+        }
+        const tone = JSON.parse(btn.dataset.tone!) as SoundOption;
+        paint(btn);
+        try {
+          msg.textContent = 'Звучит пример «' + tone.label + '»';
+          await player.play(tone, () => {
+            paint();
+            msg.textContent = '';
+          });
+        } catch {
+          paint();
+          const error = desk.querySelector<HTMLElement>('.note')!;
+          error.textContent = 'Браузер не смог включить звук. Проверьте настройки воспроизведения.';
+          msg.textContent = error.textContent;
+        }
+      });
+    window.addEventListener('pagehide', () => {
+      stop();
+      player.release();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+    });
+  }
+</script>
+<style>
+  .listen {
+    margin: 2em 0;
+    padding: clamp(22px, 2.4vw, 40px);
+    background: var(--black);
+    color: var(--paper);
+  }
+  .eyebrow {
+    color: var(--tint);
+    margin-bottom: 14px;
+  }
+  figcaption p {
+    font-size: 0.95em;
+    line-height: 1.46;
+  }
+  .samples {
+    display: grid;
+    gap: 8px;
+    margin: 22px 0 13px;
+  }
+  button {
+    display: grid;
+    grid-template-columns: auto auto minmax(40px, 1fr);
+    align-items: center;
+    text-align: left;
+    gap: 14px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff40;
+    padding: 11px 18px 11px 12px;
+    line-height: 1.2;
+    font-size: clamp(15px, 1.26vw, 19px);
+    font-weight: 550;
+    letter-spacing: -0.02em;
+    border-radius: 3px;
+  }
+  button:hover {
+    border-color: var(--tint);
+  }
+  .toggle {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    color: var(--black);
+    background: var(--tint);
+  }
+  .toggle span {
+    width: 12px;
+    height: 12px;
+    display: none;
+    background: var(--black);
+  }
+  .toggle :global(svg) {
+    fill: var(--black);
+    margin-left: 2px;
+  }
+  button > svg {
+    width: min(100%, 340px);
+    height: 38px;
+    justify-self: end;
+    color: var(--tint);
+    opacity: 0.84;
+  }
+  button[aria-pressed='true'] {
+    background: var(--tint);
+    color: var(--black);
+  }
+  button[aria-pressed='true'] > svg {
+    color: var(--black);
+  }
+  button[aria-pressed='true'] .toggle :global(svg) {
+    display: none;
+  }
+  button[aria-pressed='true'] .toggle {
+    border: 2px solid;
+  }
+  button[aria-pressed='true'] .toggle span {
+    display: block;
+  }
+  .note {
+    font-size: 13px;
+    color: #d3cfc7;
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+  @media (max-width: 560px) {
+    .listen {
+      padding: 22px 17px;
+    }
+    button {
+      font-size: 14px;
+      gap: 10px;
+      padding: 9px 10px;
+    }
+    .toggle {
+      width: 31px;
+      height: 31px;
+    }
+    button > svg {
+      height: 30px;
+    }
+    .note {
+      font-size: 12px;
+    }
+  }
+  @media print {
+    .listen {
+      display: none;
+    }
+  }
+</style>

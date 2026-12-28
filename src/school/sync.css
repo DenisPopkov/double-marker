@@ -1,0 +1,130 @@
+.dm-sync {
+  min-width: 0;
+  display: grid;
+  gap: 15px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  text-align: left;
+}
+.dm-sync > p {
+  max-width: 76ch;
+}
+.dm-sync .dm-sync-opt {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+}
+.dm-sync .dm-sync-opt input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin: 2px 0 0;
+  accent-color: var(--blue);
+}
+.dm-sync .dm-sync-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 23px;
+}
+.dm-sync .dm-sync-controls button:not(.btn),
+.dm-sync a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font: 600 15px/1.4 var(--body);
+  padding: 10px 0;
+  min-height: 44px;
+}
+.dm-sync-review {
+  display: grid;
+  gap: 13px;
+  padding: clamp(14px, 2vw, 23px);
+  background: #fffcf2;
+  border: 1px solid #1e20264a;
+  border-radius: 4px;
+  min-width: 0;
+  font-size: 16px;
+}
+.dm-sync .dm-sync-warn,
+.dm-sync .dm-sync-ok {
+  padding: 12px 15px;
+  background: #ffe6ce;
+  color: #50250d;
+  border-left: 4px solid var(--orange);
+  font-size: 15px;
+}
+.dm-sync .dm-sync-ok {
+  background: #e3efd6;
+  color: #284328;
+  border-color: #548643;
+}
+.dm-sync-record {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 21px;
+  justify-content: space-between;
+  border-top: 1px solid #1e20262a;
+  padding: 16px 0;
+}
+.dm-sync-record > div {
+  flex: 1 0 min(100%, 240px);
+  min-width: 0;
+}
+.dm-sync-record .dm-sync-badge {
+  display: block;
+  color: #802f12;
+  font: 500 12px/1.6 var(--mono);
+  text-transform: uppercase;
+}
+.dm-sync .dm-sync-record details {
+  border: 0;
+  padding: 0;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.dm-sync .dm-sync-record details summary {
+  color: var(--blue);
+}
+.dm-sync .dm-sync-record details p {
+  white-space: pre-wrap;
+  max-height: 200px;
+  overflow-y: auto;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.dm-sync-record > label {
+  min-width: 0;
+  max-width: 100%;
+}
+.dm-sync .dm-sync-record select {
+  width: 100%;
+  max-width: 100%;
+  padding: 11px 7px;
+  font: 500 14px/1.45 var(--body);
+  text-overflow: ellipsis;
+}
+.dm-sync-list {
+  min-width: 0;
+  max-height: min(60vh, 650px);
+  overflow-y: auto;
+  scroll-padding: 7px;
+  overscroll-behavior: contain;
+  padding-inline: 4px;
+}
+@media (max-width: 700px) {
+  .dm-sync .dm-sync-controls {
+    gap: 5px 18px;
+  }
+  .dm-sync .dm-sync-controls .btn,
+  .dm-sync-record > label {
+    width: 100%;
+  }
+  .dm-sync .dm-sync-controls button:not(.btn) {
+    font-size: 14px;
+  }
+}

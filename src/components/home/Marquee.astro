@@ -1,0 +1,112 @@
+---
+import Icon from '../ui/Icon.astro';
+import Spark from '../ui/Spark.astro';
+const subjects = ['Звук', 'Струны', 'Техника', 'Ритм', 'Ноты', 'Аккорды', 'Комбики', 'Эффекты'];
+---
+
+<div class="ticker grain paused" data-ticker>
+  <div class="ticker-window">
+    <div class="ticker-loop">
+      {[0, 1, 2].map((n) => (
+        <div class="ticker-run" aria-hidden={n > 0 ? 'true' : undefined}>
+          {subjects.map((subject, i) => (
+            <span>
+              {subject}
+              <Spark kind={i % 2 === 0 ? 'asterisk' : 'bolt'} />
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+  <button aria-label="Запустить бегущую строку">
+    <Icon name="pause" size={16} weight={3} />
+    <Icon name="play" size={16} weight={2.4} />
+  </button>
+</div>
+<script>
+  const banner = document.querySelector<HTMLElement>('[data-ticker]')!;
+  const playback = banner.querySelector('button')!;
+  const sync = (paused: boolean) => {
+    banner.classList.toggle('paused', paused);
+    playback.setAttribute('aria-label', paused ? 'Запустить бегущую строку' : 'Остановить бегущую строку');
+  };
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  sync(motion.matches);
+  motion.addEventListener('change', (e) => sync(e.matches));
+  playback.addEventListener('click', () => sync(!banner.classList.contains('paused')));
+</script>
+<style>
+  .ticker {
+    --width: clamp(56px, 5.15vw, 92px);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    height: var(--width);
+    background: var(--orange);
+    color: var(--black);
+  }
+  .ticker-window {
+    flex: 1;
+    overflow: hidden;
+  }
+  .ticker-loop,
+  .ticker-run,
+  .ticker-run span {
+    display: flex;
+    align-items: center;
+    flex: none;
+    width: max-content;
+    white-space: nowrap;
+  }
+  .ticker-loop {
+    animation: slide 36s linear infinite;
+  }
+  .ticker-run span {
+    font: 900 clamp(37px, 3.5vw, 62px)/1 var(--poster);
+    letter-spacing: -0.006em;
+    text-transform: uppercase;
+  }
+  .ticker-run span :global(svg) {
+    margin-inline: clamp(26px, 2.8vw, 60px);
+    width: 0.64em;
+    height: auto;
+  }
+  .ticker button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--width);
+    height: 100%;
+    border-left: 1.5px solid currentColor;
+    transition: background-color 0.2s;
+  }
+  .ticker button:hover {
+    background: var(--yellow);
+  }
+  .ticker button:focus-visible {
+    outline-offset: -6px;
+  }
+  .ticker.paused :global(.pause),
+  .ticker:not(.paused) :global(.play) {
+    display: none;
+  }
+  .paused .ticker-loop {
+    animation-play-state: paused;
+  }
+  @keyframes slide {
+    to {
+      transform: translate3d(calc(-100% / 3), 0, 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker .ticker-loop {
+      animation-duration: 36s !important;
+      animation-iteration-count: infinite !important;
+    }
+    .ticker:not(.paused) .ticker-loop {
+      animation-play-state: running;
+    }
+  }
+</style>

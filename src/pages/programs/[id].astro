@@ -1,0 +1,680 @@
+---
+import Thumbnail from '../../components/books/Thumbnail.astro';
+import Site from '../../components/layout/Site.astro';
+import Icon from '../../components/ui/Icon.astro';
+import SaveTitle from '../../components/books/SaveTitle.astro';
+import { academySets, type AcademySet } from '../../data/academy-sets';
+import { programArt } from '../../data/program-art';
+import { programFor } from '../../../server/school/programs';
+import { countText } from '../../data/topics';
+import { publication } from '../../data/shelf';
+export const getStaticPaths = () => academySets.map((plan) => ({ params: { id: plan.id }, props: { plan } }));
+interface Props {
+  plan: AcademySet;
+}
+const { plan } = Astro.props;
+const art = programArt[plan.id];
+const card = programFor(plan.id);
+const materials = plan.parts.map(publication);
+const count = card.stages.length;
+---
+
+<Site title={plan.title + ' · Программа занятий'} description={plan.description + ' ' + card.result}>
+  <article class="paper-print course" data-program={plan.id} style={{ '--tone': art.tone }}>
+    <header class="dark grain">
+      <div class="wrap opening">
+        <div class="intro">
+          <a href="/programs/" class="back">
+            <Icon name="left" size={17} />
+            Все программы
+          </a>
+          <p class="eyebrow">
+            {plan.level} · {countText(card.weeks, 'неделя', 'недели', 'недель')}
+          </p>
+          <h1 class="display">{plan.title}</h1>
+          <p class="lead">{plan.description}</p>
+          <div class="actions">
+            <a class="btn" href="#program">
+              <span data-cta>Начать занятия</span>
+              <Icon name="down" size={19} />
+            </a>
+            <a class="text-cta" href="#materials">
+              <span>Книги и тетради</span>
+              <Icon name="down" size={17} />
+            </a>
+          </div>
+        </div>
+        <div class="stamp" aria-hidden="true">
+          <img width="410" height="410" src={art.art} alt="" />
+        </div>
+      </div>
+    </header>
+    <section class="wrap pr-program" id="program" aria-labelledby="pr-heading">
+      <div class="pr-description">
+        <p class="eyebrow">{countText(count, 'этап', 'этапа', 'этапов')}</p>
+        <h2 id="pr-heading" class="subhead">
+          План занятий
+        </h2>
+        <p>{card.forWhom}</p>
+        <h3>К концу программы</h3>
+        <p>{card.result}</p>
+        <a class="get-zip text-cta" download href={'/api/school/programs/' + plan.id + '/files.zip'}>
+          <Icon name="download" size={19} />
+          <span>План и все PDF в ZIP</span>
+        </a>
+        <div class="pr-meter" hidden>
+          <strong>
+            Выполнено <span data-done>0</span> из {count}
+          </strong>
+          <progress value="0" max={count} aria-label="Пройдено этапов"></progress>
+          <p>
+            Отметки сохраняются в браузере. <a href="/school/#sync">Перенести прогресс</a>
+          </p>
+          <p role="status" data-plan-status></p>
+        </div>
+      </div>
+      <ol class="pr-stages">
+        {card.stages.map((stage, i) => (
+          <li>
+            <details name="stage" open={i === 0} data-stage>
+              <summary id={'pr-row-' + i}>
+                <span class="step" aria-hidden="true" data-step>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span>
+                  <span class="label">
+                    {stage.period}
+                    <span data-passed hidden>
+                      {' '}
+                      · Выполнено
+                    </span>
+                  </span>
+                  <strong>{stage.unit}</strong>
+                </span>
+                <Icon name="chevron" size={24} />
+              </summary>
+              <div class="pr-work" id={'pr-body-' + i}>
+                <p class="pr-ref">
+                  {stage.id.toUpperCase()} · {stage.book} · Глава {stage.chapter}
+                </p>
+                <p>{stage.work!.task}</p>
+                <div class="pr-pass">
+                  <h3>Самопроверка</h3>
+                  <p>{stage.work!.pass}</p>
+                </div>
+                <div class="actions">
+                  <a class="text-cta" href={stage.url}>
+                    <span>Открыть главу</span>
+                    <Icon name="arrow" size={17} />
+                  </a>
+                  <button type="button" aria-pressed="false" hidden data-toggle-stage class="btn ink mini">
+                    Этап пройден
+                  </button>
+                </div>
+              </div>
+            </details>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section id="materials" class="wrap pr-all-files" aria-labelledby="pr-books">
+      <div class="files-head">
+        <div>
+          <p class="eyebrow">Для самостоятельной работы</p>
+          <h2 id="pr-books" class="subhead">
+            Книги и тетради
+          </h2>
+        </div>
+        <label hidden data-find>
+          <Icon name="search" size={20} />
+          <input type="search" placeholder="Название или номер" aria-label="Найти материалы программы" />
+        </label>
+      </div>
+      <p role="status" class="status" hidden data-result></p>
+      <ul>
+        {materials.map((item) => (
+          <li data-title-ref={item.id} data-code={item.book?.id || item.pack!.number}>
+            <a class="name" href={item.href}>
+              <Thumbnail id={item.id} />
+              <span>
+                <span class="label">
+                  {item.book?.id || item.pack!.number} · {item.pages} стр.
+                </span>
+                <strong>{item.title}</strong>
+              </span>
+            </a>
+            <div class="actions">
+              <a
+                class="text-cta"
+                href={item.read}
+                data-continue={item.id}
+                data-lesson-ids={item.pack?.items.map((l) => l.id).join(',')}
+              >
+                <span data-action>Читать</span>
+                <Icon name="arrow" size={17} />
+              </a>
+              <a
+                class="text-cta"
+                href={'/api/editions/' + item.id + '/file'}
+                download
+                aria-label={'Скачать PDF · ' + item.title}
+              >
+                <Icon name="download" size={18} /> <span>PDF</span>
+              </a>
+              <SaveTitle title={item.title} id={item.id} />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="actions outro">
+        <a class="btn ink" href="/programs/">
+          <Icon name="left" size={17} /> Все программы
+        </a>
+        <a class="text-cta" href="/downloads/">
+          <span>Скачать архивы</span>
+          <Icon name="download" size={18} />
+        </a>
+      </div>
+    </section>
+  </article>
+</Site>
+
+<script>
+  import { completedStages, programKey, stageRef } from '../../school/program-model';
+  import { storeLocal } from '../../school/local';
+  const root = document.querySelector<HTMLElement>('[data-program]')!;
+  const plan = root.dataset.program!;
+  const stages = Array.from(root.querySelectorAll<HTMLDetailsElement>('[data-stage]'));
+  const meter = root.querySelector<HTMLElement>('.pr-meter')!;
+  const status = meter.querySelector<HTMLElement>('[data-plan-status]')!;
+  const ref = (i: number) => stageRef(plan, i);
+  const remaining = (done: Set<string>) => stages.findIndex((_, i) => !done.has(ref(i)));
+  function select(index: number, focus = false) {
+    stages.forEach((s, i) => {
+      s.open = i === index;
+    });
+    if (focus) {
+      const target = stages[index].querySelector('summary')!;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  function render(focus = false) {
+    const done = completedStages();
+    const next = remaining(done);
+    let count = 0;
+    stages.forEach((s, i) => {
+      const passed = done.has(ref(i));
+      if (passed) count++;
+      s.classList.toggle('pr-done', passed);
+      s.querySelector<HTMLElement>('[data-step]')!.textContent = passed ? '✓' : String(i + 1).padStart(2, '0');
+      s.querySelector<HTMLElement>('[data-passed]')!.hidden = !passed;
+      const b = s.querySelector<HTMLButtonElement>('[data-toggle-stage]')!;
+      b.setAttribute('aria-pressed', String(passed));
+      b.textContent = passed ? 'Снять отметку' : 'Этап пройден';
+      b.hidden = false;
+    });
+    meter.querySelector('[data-done]')!.textContent = String(count);
+    meter.querySelector('progress')!.value = count;
+    meter.hidden = false;
+    root.querySelector('[data-cta]')!.textContent =
+      next < 0 ? 'Повторить программу' : count ? 'Продолжить занятия' : 'Начать занятия';
+    status.textContent = next < 0 ? 'Программа пройдена. Сравните первую запись с итоговой.' : '';
+    if (focus) select(next < 0 ? 0 : next);
+  }
+  stages.forEach((s, i) => {
+    s.querySelector<HTMLButtonElement>('[data-toggle-stage]')!.addEventListener('click', () => {
+      const done = completedStages();
+      const removing = done.has(ref(i));
+      if (removing) done.delete(ref(i));
+      else done.add(ref(i));
+      if (!storeLocal(programKey, [...done])) {
+        status.textContent = 'Браузер не сохранил отметку. Проверьте доступ к данным сайта.';
+        return;
+      }
+      render();
+      const next = remaining(done);
+      if (next >= 0 && !removing) select(next, true);
+    });
+  });
+  window.addEventListener('storage', (e) => {
+    if (e.key === programKey || !e.key) render();
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) render();
+  });
+  render(true);
+  const items = Array.from(root.querySelectorAll<HTMLElement>('[data-title-ref]'));
+  const results = root.querySelector<HTMLElement>('[data-result]')!;
+  const field = root.querySelector<HTMLElement>('[data-find]')!;
+  const input = field.querySelector('input')!;
+  function norm(x: string) {
+    return x
+      .trim()
+      .toLowerCase()
+      .replaceAll('ё', 'е')
+      .replace(/[^a-zа-я0-9]+/gu, ' ');
+  }
+  const text = items.map((item) =>
+    norm(
+      item.dataset.titleRef + ' ' + item.dataset.code + ' ' + item.querySelector('.name strong')!.textContent,
+    ),
+  );
+  function filter() {
+    const words = norm(
+      input.value
+        .trim()
+        .replace(/^[рп](?=\d)/i, 'p')
+        .replace(/^t(?=\d)/i, 'т'),
+    )
+      .split(' ')
+      .filter(Boolean);
+    let total = 0;
+    items.forEach((item, i) => {
+      item.hidden = !words.every((word) => text[i].includes(word));
+      if (!item.hidden) total++;
+    });
+    results.hidden = !words.length;
+    results.textContent = total
+      ? 'Показано ' + total + ' из ' + items.length
+      : 'Совпадений нет. Введите часть названия или номер книги.';
+  }
+  field.hidden = false;
+  input.addEventListener('input', filter);
+  filter();
+</script>
+
+<style>
+  .opening {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 5vw;
+    padding-block: clamp(34px, 4.4vw, 83px);
+  }
+  .intro {
+    min-width: 0;
+  }
+  .back,
+  .text-cta,
+  .files-head label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .back {
+    font-size: 15px;
+    font-weight: 550;
+    min-height: 42px;
+    margin-bottom: clamp(24px, 2.4vw, 44px);
+  }
+  .intro .eyebrow {
+    color: var(--tone);
+    margin-bottom: 18px;
+  }
+  .intro .display {
+    font-size: clamp(47px, 5.8vw, 104px);
+    text-wrap: balance;
+  }
+  .intro .lead {
+    max-width: 46ch;
+    margin-top: 22px;
+  }
+  .intro .actions {
+    margin-top: 28px;
+    gap: 8px 27px;
+  }
+  .intro .btn {
+    background: var(--tone);
+  }
+  .stamp {
+    aspect-ratio: 1;
+    width: min(100%, 397px);
+    background: var(--tone);
+    border-radius: 50%;
+    margin-inline: auto;
+    display: grid;
+    place-items: center;
+    outline: 1px solid var(--tone);
+    outline-offset: 9px;
+  }
+  .stamp img {
+    width: 79%;
+    height: 79%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transform: rotate(6deg);
+  }
+  .pr-program {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 6vw;
+    align-items: start;
+    padding-block: clamp(52px, 6vw, 112px);
+  }
+  .pr-description {
+    line-height: 1.55;
+    font-size: clamp(16px, 1.22vw, 19px);
+  }
+  .pr-description .eyebrow,
+  .pr-all-files .eyebrow {
+    color: var(--blue);
+    margin-bottom: 16px;
+  }
+  h2 {
+    margin-bottom: 24px;
+  }
+  h3 {
+    font: 700 1em/1.3 var(--body);
+    margin-bottom: 5px;
+  }
+  .pr-description h3 {
+    margin-top: 22px;
+  }
+  .get-zip {
+    margin-top: 16px;
+    color: var(--blue);
+  }
+  .pr-meter {
+    margin-top: 29px;
+  }
+  .pr-meter p {
+    font-size: 15px;
+  }
+  .pr-meter a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  progress {
+    display: block;
+    width: 100%;
+    height: 9px;
+    margin: 11px 0 16px;
+    appearance: none;
+    accent-color: var(--blue);
+    background: #171a1d23;
+    border: 0;
+  }
+  progress::-webkit-progress-bar {
+    background: transparent;
+  }
+  progress::-webkit-progress-value {
+    background: var(--blue);
+  }
+  [data-plan-status]:not(:empty) {
+    color: var(--blue);
+    margin-top: 12px;
+  }
+  ul,
+  ol {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .pr-stages {
+    border-top: 2px solid var(--ink);
+  }
+  .pr-stages li,
+  .pr-all-files li {
+    border-bottom: 1px solid #171a1d59;
+  }
+  summary {
+    display: grid;
+    grid-template-columns: 47px 1fr 30px;
+    align-items: center;
+    gap: 20px;
+    padding: 23px 0;
+    cursor: pointer;
+    list-style: none;
+    touch-action: manipulation;
+    scroll-margin-top: 15px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary .label {
+    display: block;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  summary strong {
+    font: 650 clamp(19px, 1.58vw, 28px)/1.18 var(--body);
+    letter-spacing: -0.03em;
+  }
+  .step {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    font: 600 16px/1 var(--mono);
+    border-radius: 50%;
+    border: 1px solid #171a1d55;
+  }
+  details[open] .step {
+    background: var(--tone);
+    border-color: transparent;
+  }
+  .pr-done .step,
+  .pr-done[open] .step {
+    background: var(--blue);
+    color: var(--paper);
+    border-color: transparent;
+  }
+  details[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+  .pr-work {
+    padding: 0 1.2vw 29px 67px;
+    max-width: 800px;
+    font-size: clamp(16px, 1.25vw, 20px);
+    line-height: 1.55;
+  }
+  .pr-work .pr-ref {
+    font-size: 0.88em;
+    margin-bottom: 12px;
+    color: #494941;
+  }
+  .pr-pass {
+    margin-block: 22px;
+    background: #0000000a;
+    border-left: 4px solid var(--blue);
+    padding: 17px 22px;
+  }
+  .pr-work .actions,
+  .outro {
+    gap: 12px 29px;
+  }
+  .pr-all-files {
+    padding-bottom: var(--section);
+  }
+  .files-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 23px;
+    margin-bottom: 35px;
+  }
+  .files-head h2 {
+    margin: 0;
+  }
+  .files-head label {
+    max-width: 100%;
+    flex: 1 1 230px;
+    min-width: 0;
+    max-width: min(340px, 100%);
+    border-bottom: 1px solid var(--ink);
+  }
+  .files-head input {
+    width: 100%;
+    min-width: 0;
+    height: 51px;
+    background: none;
+    border: 0;
+    font-size: 16px;
+  }
+  .status {
+    margin-bottom: 19px;
+  }
+  .pr-all-files li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 28px;
+    padding: 16px 0;
+  }
+  .pr-all-files ul {
+    border-top: 2px solid var(--ink);
+  }
+  .name {
+    --miniature-width: clamp(48px, 5vw, 76px);
+    display: flex;
+    align-items: center;
+    gap: 21px;
+  }
+  .name strong {
+    display: block;
+    font: 650 clamp(18px, 1.56vw, 26px)/1.22 var(--body);
+    letter-spacing: -0.036em;
+    margin-top: 5px;
+  }
+  .pr-all-files .actions {
+    gap: 6px clamp(14px, 2vw, 36px);
+    flex-shrink: 0;
+  }
+  .outro {
+    margin-top: 40px;
+  }
+  @media (hover: hover) {
+    .pr-card:hover,
+    summary:hover strong,
+    .name:hover strong {
+      color: var(--blue);
+    }
+    .back:hover {
+      text-decoration: underline;
+    }
+    .intro .btn:hover {
+      background: var(--paper);
+    }
+  }
+  @media (min-width: 1000px) and (min-height: 820px) {
+    .pr-description {
+      position: sticky;
+      top: calc(var(--header) + 32px);
+    }
+  }
+  @media (max-width: 975px) {
+    .pr-program {
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+    .pr-description {
+      max-width: 68ch;
+    }
+    .intro .display {
+      font-size: clamp(42px, 5.8vw, 61px);
+    }
+    .opening {
+      grid-template-columns: 1.55fr 1fr;
+    }
+  }
+  @media (max-width: 800px) {
+    .pr-all-files li {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .pr-all-files li .actions {
+      width: 100%;
+      gap: 5px 24px;
+    }
+  }
+  @media (max-width: 675px) {
+    .opening {
+      display: block;
+      position: relative;
+      padding: 22px 0 37px;
+    }
+    .stamp {
+      position: absolute;
+      width: 74px;
+      top: 24px;
+      right: 5px;
+      outline-offset: 3px;
+    }
+    .intro .eyebrow {
+      font-size: 11px;
+      margin: 19px 0 13px;
+    }
+    .intro .display {
+      font-size: clamp(36px, 9vw, 54px);
+    }
+    .intro .lead {
+      margin-top: 17px;
+    }
+    .intro .actions {
+      margin-top: 21px;
+    }
+    .pr-program {
+      padding-block: 42px;
+    }
+    .pr-description {
+      font-size: 16px;
+    }
+    .pr-description .subhead {
+      margin-bottom: 17px;
+    }
+    .pr-meter {
+      margin-top: 20px;
+    }
+    summary {
+      grid-template-columns: 35px minmax(0, 1fr) 24px;
+      gap: 11px;
+      padding: 18px 0;
+    }
+    summary .step {
+      font-size: 14px;
+    }
+    summary .label {
+      font-size: 10px;
+    }
+    .pr-work {
+      padding: 0 0 19px;
+    }
+    .pr-pass {
+      padding: 14px 16px;
+      margin-block: 17px;
+    }
+    .files-head {
+      gap: 10px;
+      margin-bottom: 19px;
+    }
+    .name {
+      gap: 16px;
+    }
+    .pr-all-files li .actions {
+      justify-content: space-between;
+      gap: 3px 11px;
+    }
+    .pr-all-files li .actions .text-cta {
+      font-size: 15px;
+    }
+    .pr-all-files .eyebrow {
+      font-size: 11px;
+    }
+    .outro {
+      margin-top: 29px;
+    }
+    .pr-all-files .outro {
+      gap: 7px 22px;
+    }
+  }
+  @media (max-width: 385px) {
+    .stamp {
+      width: 60px;
+    }
+    .intro .display {
+      font-size: clamp(30px, 9.6vw, 37px);
+    }
+  }
+</style>

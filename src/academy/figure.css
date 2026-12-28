@@ -1,0 +1,132 @@
+.press-plate {
+  --chart: #fffdf7;
+  background: var(--chart);
+  border: 1.6px solid #28251f;
+  margin: 0;
+  color: #191c21;
+  overflow: hidden;
+  border-radius: 3px;
+  break-inside: avoid;
+  font: 500 1rem/1.4 var(--body);
+}
+.press-plate figcaption {
+  background: #191c21;
+  color: white;
+  padding: 0.72em 1em;
+  font-size: 0.9em;
+  font-weight: 650;
+  letter-spacing: 0.005em;
+}
+.press-plate svg {
+  width: 100%;
+  max-width: none;
+  text-anchor: middle;
+  display: block;
+  font-family: var(--body);
+  font-weight: 650;
+}
+.press-plate .study-drawing {
+  min-width: 450px;
+  margin: 0 0 10px;
+}
+.chart-pan {
+  overflow-x: auto;
+  padding: 14px;
+  overscroll-behavior-inline: contain;
+}
+.press-plate table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 0.94em;
+  line-height: 1.4;
+}
+.press-plate th,
+.press-plate td {
+  padding: 0.75em 0.58em;
+  border-bottom: 1px solid #c5c0b5;
+}
+.press-plate th {
+  font-weight: 700;
+  background: #eee9df;
+}
+.press-plate tr.on {
+  background: #ffe171;
+}
+.press-plate tr:last-child td {
+  border-bottom: 0;
+}
+.press-plate td:first-child {
+  font-weight: 650;
+  color: #1a3e9a;
+}
+.press-plate .cycle {
+  width: min(100%, 360px);
+  margin: 12px auto;
+  padding: 0 10px;
+}
+.press-plate .grips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 5px;
+}
+.press-plate .grips > div {
+  display: grid;
+  justify-items: center;
+  flex: 1;
+  min-width: 136px;
+  max-width: 236px;
+  border: 2px solid transparent;
+  transition: background 0.23s;
+}
+.press-plate .grips > div.live {
+  background: #ffe474;
+  border-color: #191c21;
+}
+.press-plate .grips b {
+  font: 650 1.4em var(--display);
+}
+.press-plate code {
+  font: 500 1.1em var(--mono);
+  letter-spacing: 0.1em;
+  margin: 0.25em 0;
+}
+.press-plate em {
+  font-style: normal;
+  font-weight: 600;
+}
+.press-plate .change {
+  color: #ab3200;
+  border-bottom: 2px solid;
+}
+.press-plate .grips span {
+  padding-bottom: 0.36em;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .press-plate {
+    font-size: 15px;
+  }
+  .chart-pan {
+    padding: 8px;
+  }
+  .press-plate td,
+  .press-plate th {
+    padding: 0.62em 0.46em;
+    min-width: 58px;
+  }
+  .press-plate .grips > div {
+    min-width: 125px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .press-plate .grips > div {
+    transition: none;
+  }
+}
+
+.board-split {
+  display: none;
+}

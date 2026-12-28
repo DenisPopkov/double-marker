@@ -1,0 +1,183 @@
+.dm-keys {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(34px, 6.5vw, 115px);
+  border-top: 2px solid;
+  padding-top: clamp(22px, 2.4vw, 46px);
+}
+.dm-wheel {
+  position: relative;
+  width: min(100%, 650px);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+.dm-wheel > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(2px 3px 0 var(--ink));
+}
+.dm-wheel button {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  translate: -50% -50%;
+  font: 650 6.25cqw/1 var(--body);
+  letter-spacing: -0.06em;
+  border: 0;
+  background: none;
+  padding: 0;
+  min-height: 0;
+  width: 14%;
+  height: 12.6%;
+  border-radius: 50%;
+}
+.dm-wheel button,
+.dm-wheel .kw-minor {
+  align-items: center;
+}
+.dm-wheel button:focus-visible,
+.rf .mt .dm-wheel button:focus-visible {
+  position: absolute;
+  outline-offset: 0;
+}
+.dm-wheel button.kw-minor {
+  width: 12.3%;
+  height: 11%;
+  font-size: 4.62cqw;
+  font-weight: 600;
+}
+.dm-wheel button.kw-minor span {
+  font-size: 80%;
+  align-self: center;
+  padding-top: 0.4cqw;
+}
+.dm-wheel button[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 0.55cqw;
+  text-decoration-thickness: 0.44cqw;
+}
+.kw-center {
+  position: absolute;
+  inset: 34%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 1cqw;
+  color: var(--paper);
+  pointer-events: none;
+}
+.kw-center strong {
+  font: 650 10cqw/1.1 var(--body);
+  letter-spacing: -0.07em;
+}
+.kw-center small {
+  font: 500 2.45cqw/1.2 var(--mono);
+  letter-spacing: 0.1em;
+}
+.kw-center span {
+  font: 500 3.35cqw/1 var(--mono);
+  color: var(--yellow);
+}
+.kw-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  line-height: 1.25;
+  margin-top: 15px;
+}
+.kw-config {
+  display: flex;
+  align-items: end;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.kw-config .mt-field {
+  flex-basis: 162px;
+}
+.kw-info .mt-big {
+  font-size: clamp(35px, 3.8vw, 65px);
+}
+.kw-signs {
+  font: 500 clamp(21px, 2vw, 33px)/1.2 var(--mono);
+  letter-spacing: -0.04em;
+  margin-top: 10px;
+}
+.kw-tones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-block: 1px solid;
+  margin-top: 18px;
+  padding: 14px 0;
+  gap: 5px;
+}
+.kw-tones b {
+  font-size: clamp(20px, 2vw, 34px);
+  letter-spacing: -0.06em;
+  line-height: 1.2;
+}
+.kw-neighbours {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+.kw-neighbours button {
+  min-height: 44px;
+  min-width: 70px;
+  font-size: 21px;
+}
+@media (hover: hover) {
+  .dm-wheel button:hover,
+  .kw-neighbours button:hover {
+    color: var(--blue);
+  }
+  .dm-wheel button:hover {
+    text-decoration: underline;
+  }
+}
+@media (max-width: 870px) {
+  .dm-keys {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .dm-wheel {
+    max-width: 485px;
+  }
+  .kw-config {
+    margin-bottom: 17px;
+  }
+  .kw-config .mt-field {
+    flex-basis: 185px;
+  }
+}
+@media (max-width: 460px) {
+  .kw-switch {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .kw-switch .mt-link {
+    font-size: 14px;
+  }
+  .kw-config .rf-choice {
+    width: 100%;
+  }
+  .kw-config .rf-choice button {
+    flex: 1;
+  }
+  .dm-keys {
+    gap: 20px;
+  }
+  .kw-tones b {
+    font-size: 18px;
+  }
+}

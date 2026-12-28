@@ -1,0 +1,84 @@
+---
+import Site from '../../../components/layout/Site.astro';
+---
+<Site title="Занятия на телефоне" description="Проверьте режим подключения, добавьте школу на домашний экран и включите пюпитр во время игры.">
+<header class="dark grain"><div class="wrap">
+<p class="eyebrow">Школа в кармане</p>
+<h1 class="display">Занятия <span>на телефоне</span></h1>
+<p class="lead">Микрофон включается только по вашему нажатию в тренажёре. Эта проверка ничего не записывает.</p>
+</div></header>
+<div class="wrap devices">
+<section>
+<h2>Что доступно сейчас</h2>
+<dl id="device-state"></dl>
+<p>Чтобы проверить сам звук, откройте <a href="/school/tuner/">тюнер</a> и разрешите использование микрофона. Для занятия без разрешений подойдут готовые примеры и файлы.</p>
+<div class="device-host" hidden><h3>В домашней сети</h3><p>Подключитесь к той же сети Wi-Fi, что и компьютер школы. Сначала проверьте сертификат у владельца компьютера. Если браузер показывает предупреждение, остановитесь и проверьте адрес.</p>
+<div id="local-addresses"></div><img class="local-qr" hidden width="230" height="230" alt="QR-код основной защищённой ссылки на эту страницу"/><p id="expiry"></p>
+<details><summary>Как проверить сертификат</summary>
+<p>Корневой сертификат даёт особые полномочия. Доверяйте ему только на личном устройстве, если знаете владельца школы и сверили отпечаток на самом компьютере. Получите у него только файл DoubleMarker-LAN.cer.</p>
+<p>Сверьте SHA-256 с выводом команды владельца. Значение на странице по обычному HTTP можно подменить, поэтому одной этой страницы недостаточно.</p><code id="seal"></code>
+<p>На iPhone после установки профиля откройте «Настройки» → «Основные» → «Об этом устройстве» → «Доверие сертификатам». Включите доверие только для проверенного Double Marker Local Practice Only. Когда доступ больше не нужен, удалите профиль.</p>
+<a rel="noreferrer" target="_blank" href="https://support.apple.com/en-us/102390">Инструкция Apple ↗</a></details>
+</div>
+<p>Отметки и библиотека зависят от браузера и адреса сайта. Перед переходом с HTTP на HTTPS сохраните <a href="/school/#sync">файл прогресса</a> и откройте его по новому адресу.</p>
+</section>
+<section>
+<h2>На главный экран</h2>
+<h3>iPhone и iPad</h3><p>В Safari откройте меню «Поделиться», выберите «На экран „Домой“», подтвердите добавление. Если доступен вариант веб-приложения, включите его. <a target="_blank" rel="noreferrer" href="https://support.apple.com/ru-ru/guide/iphone/iphea86e5236/ios">Помощь Apple ↗</a></p>
+<h3>Android</h3><p>В меню Chrome выберите добавление на главный экран и подтвердите установку. Варианты зависят от браузера и адреса. <a target="_blank" rel="noreferrer" href="https://support.google.com/chrome/answer/9658361?hl=ru&amp;co=GENIE.Platform%3DAndroid">Помощь Google ↗</a></p>
+<button class="btn" type="button" id="install-now" hidden>Установить приложение ↗</button>
+<p>Значок открывает школу. Чтобы заниматься в дороге, заранее сохраните материалы <a href="/school/offline/">для работы без сети</a>.</p>
+<h2>Обе руки на гитаре</h2>
+<ol><li>Откройте «Пюпитр» над занятием. Поверните телефон горизонтально для длинной строки табулатуры.</li>
+<li>В меню «Экран» выберите скорость и сторону для кнопок. Здесь же можно попросить устройство не выключать экран.</li>
+<li>Нажмите «Прокрутка». Коснитесь страницы вне панели, чтобы остановиться. Стрелки переводят на пол-экрана.</li></ol>
+<a class="btn ink" href="/school/month/">Открыть первое занятие ↗</a>
+</section>
+</div>
+</Site>
+<script>
+ type Installer=Event&{prompt():Promise<void>};
+ const app=document.getElementById('install-now')!;
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();app.hidden=false;app.onclick=()=>{app.hidden=true;void(e as Installer).prompt()}});
+ const list=document.getElementById('device-state')!;
+ function show(a:string,b:string){const key=document.createElement('dt'),value=document.createElement('dd');key.textContent=a;value.textContent=b;list.append(key,value)}
+ show('Соединение',location.protocol==='https:'?'HTTPS':window.isSecureContext?'Локальный компьютер':'HTTP в сети');
+ show('Запрос микрофона',window.isSecureContext&&typeof navigator.mediaDevices?.getUserMedia==='function'?'Поддерживается в тренажёрах':'Откройте по HTTPS или на localhost');
+ show('Удержание экрана','wakeLock' in navigator?'Есть поддержка браузера':'Недоступно на этом адресе или устройстве');
+ show('Установка без сети','serviceWorker' in navigator&&'indexedDB' in window?'Можно подготовить офлайн-полку':'Можно скачать файлы');
+ if(!import.meta.env.PUBLIC_PAGES_BASE) fetch('/api/lan/device',{cache:'no-store'}).then(async r=>{
+ if(!r.ok)return;
+ const data=await r.json();
+ if(!data.urls?.length)return;
+ const addresses=document.getElementById('local-addresses')!;
+ for(const value of data.urls){
+  const url=new URL(value);
+  if(url.protocol!=='https:'||url.username||url.password||!/^([a-z0-9-]+\.local|[0-9.]+)$/.test(url.hostname))continue;
+  const link=document.createElement('a');link.textContent=url.host;link.href=url.origin+'/school/device/';addresses.append(link);
+ }
+ if(!addresses.children.length)return;
+ document.querySelector<HTMLElement>('.device-host')!.hidden=false;
+ document.querySelector('#seal')!.textContent=data.fingerprint;
+ document.querySelector('#expiry')!.textContent='Сертификат сайта действителен до '+new Date(data.until).toLocaleDateString('ru-RU')+'.';
+ const qr=document.querySelector<HTMLImageElement>('.local-qr')!;
+ if(typeof data.qr==='string'&&data.qr.startsWith('data:image/png;base64,')){qr.src=data.qr;qr.hidden=false}
+ }).catch(()=>{});
+</script>
+<style>
+header{padding-block:clamp(40px,6vw,96px)}header span{color:var(--yellow)}header .lead{margin-top:15px;max-width:620px}
+header h1{font-size:clamp(41px,5.7vw,102px)}
+.devices{display:grid;grid-template-columns:1fr 1fr;gap:40px 7%;font-size:clamp(16px,1.3vw,20px);padding-block:50px 85px}
+section{min-width:0}
+h2{font:700 clamp(32px,3vw,51px)/1.13 var(--display);text-transform:uppercase;letter-spacing:-.03em}
+section>*+h2{margin-top:36px}h3{margin-block:26px 14px}
+p{margin-block:16px}a:not(.btn),#local-addresses :global(a){color:var(--blue);text-decoration:underline;text-underline-offset:4px;font-weight:600;overflow-wrap:anywhere}
+#local-addresses :global(a){display:block;padding-block:12px}
+.devices dl{display:grid;grid-template-columns:1fr 1fr;margin-block:24px}
+.devices dl :global(*){border-bottom:1px solid #aaa299;padding:16px 4px}
+.devices dl :global(dd){color:var(--blue);font-weight:600}
+ol{padding-inline-start:20px}li{margin-block:18px}
+details{padding-block:14px}summary{cursor:pointer;font-weight:600}
+code{font:500 14px/1.45 var(--mono);overflow-wrap:anywhere}
+.device-host{border:1px solid;padding:0 20px 20px}.device-host img{margin-block:15px}
+@media(max-width:800px){.devices{grid-template-columns:1fr}}
+</style>

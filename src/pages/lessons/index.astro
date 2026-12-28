@@ -1,0 +1,674 @@
+---
+import Site from '../../components/layout/Site.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Spark from '../../components/ui/Spark.astro';
+import LessonList from '../../components/learn/LessonList.astro';
+import Syllabus from '../../components/learn/Syllabus.astro';
+import { lessons, forTopic } from '../../data/lessons';
+import { topics, topicPath, groups, levels, lessonCount, two } from '../../data/topics';
+import { flowOrders } from '../../data/flows';
+import { links } from '../../config/navigation';
+---
+
+<Site
+  title="100 уроков гитары"
+  description="Звук и струны, выбор гитары, посадка, практика, музыкальная теория и оборудование. Найдите урок по теме и уровню подготовки."
+>
+  <section class="hero dark grain">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">В тетрадях · {topics.length} тем</p>
+        <h1 class="huge">
+          <span>{lessons.length}</span> уроков
+          <Spark kind="asterisk" size={53} />
+        </h1>
+      </div>
+      <div class="resume">
+        <p class="label" data-context>
+          Начните здесь
+        </p>
+        <a href={links.start} data-resume data-sequences={JSON.stringify(flowOrders)}>
+          <strong>Первые занятия</strong>
+          <Icon name="arrow" size={27} class="nav-arrow" />
+        </a>
+        <a href="/school/month/" class="more">
+          Первые 30 дней <Icon name="right" size={16} />
+        </a>
+        <a href="/learn/" class="more">
+          Выбрать маршрут <Icon name="right" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+  <div class="paper-print sheet">
+    <div class="wrap">
+      <div class="toolbar">
+        <label class="search" for="lesson-search">
+          <span class="sr-only">Искать урок</span>
+          <Icon name="search" size={22} />
+          <input
+            id="lesson-search"
+            maxlength="90"
+            type="search"
+            autocomplete="off"
+            placeholder="Например, как держать медиатор"
+          />
+        </label>
+        <label class="pick mobile">
+          <span class="sr-only">Тема</span>
+          <select name="topic" data-topic-select>
+            <option value="">Все темы</option>
+            {topics.map((t) => (
+              <option value={t.id}>{t.title}</option>
+            ))}
+          </select>
+          <Icon name="chevron" size={17} />
+        </label>
+        <label class="pick">
+          <span class="sr-only">Уровень сложности</span>
+          <select name="level" data-level-select>
+            <option value="">Все уровни</option>
+            {levels.map((s, i) => (
+              <option value={i}>{s}</option>
+            ))}
+          </select>
+          <Icon name="chevron" size={17} />
+        </label>
+        <label class="pick">
+          <span class="sr-only">Статус прохождения</span>
+          <select name="status" data-status>
+            <option value="">Весь список</option>
+            <option value="new">Не пройдены</option>
+            <option value="done">Пройдены</option>
+          </select>
+          <Icon name="chevron" size={17} />
+        </label>
+      </div>
+      <div class="outline">
+        <aside>
+          <Syllabus items={lessons} />
+          <nav aria-label="Фильтр по теме" class="topic-choices">
+            <button type="button" data-choice="" aria-pressed="true">
+              <span>Все темы</span>
+              <b>100</b>
+            </button>
+            {groups.map((group, idx) => (
+              <div>
+                <h2 class="label">{group}</h2>
+                {topics
+                  .filter((t) => t.group === idx)
+                  .map((t) => (
+                    <button type="button" data-choice={t.id} aria-pressed="false">
+                      <i style={{ background: t.tint }}></i>
+                      <span>{t.title}</span>
+                      <b>{forTopic(t).length}</b>
+                    </button>
+                  ))}
+              </div>
+            ))}
+          </nav>
+          <a class="text-cta" href="/packs/">
+            <span>Рабочие тетради в PDF</span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </aside>
+        <div class="catalog">
+          <div class="result">
+            <output aria-live="polite" data-count>
+              {lessonCount(lessons.length)}
+            </output>
+            <button type="button" data-reset hidden>
+              Сбросить фильтры <Icon name="close" size={16} />
+            </button>
+          </div>
+          {topics.map((t, i) => (
+            <section class="topic" data-group={t.id} id={t.id}>
+              <div class="top">
+                <span class="stamp" style={{ '--tint': t.tint }}>
+                  <img src={'/assets/etch-' + t.id + '.webp'} alt="" width="80" height="80" loading="lazy" />
+                </span>
+                <div>
+                  <p class="label">Тема {two(i + 1)}</p>
+                  <h2 class="subhead">
+                    <a href={topicPath(t)}>
+                      {t.title} <Icon name="arrow" size={26} class="nav-arrow" />
+                    </a>
+                  </h2>
+                </div>
+              </div>
+              <LessonList items={forTopic(t)} compact filter via={t.id} />
+              <a href={'/packs/' + t.id + '/'} class="text-cta">
+                <span>Тетрадь по теме в PDF</span>
+                <Icon name="arrow" size={17} />
+              </a>
+            </section>
+          ))}
+          <div class="empty" hidden>
+            <h2 class="subhead">Уроков не найдено</h2>
+            <p class="lead">Попробуйте другое слово, выберите все уровни или уберите фильтр прохождения.</p>
+            <button type="button" class="btn ink" data-clear>
+              Показать все уроки
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Site>
+<script>
+  import { readProgress, recent, continuation, type Order } from '../../lib/progress';
+  import { searchable, matchScore } from '../../lib/find';
+  import { lessonCount } from '../../data/topics';
+  const term = document.querySelector<HTMLInputElement>('#lesson-search')!;
+  const topic = document.querySelector<HTMLSelectElement>('[data-topic-select]')!;
+  const level = document.querySelector<HTMLSelectElement>('[data-level-select]')!;
+  const status = document.querySelector<HTMLSelectElement>('[data-status]')!;
+  const count = document.querySelector<HTMLOutputElement>('[data-count]')!;
+  const reset = document.querySelector<HTMLButtonElement>('[data-reset]')!;
+  const empty = document.querySelector<HTMLElement>('.empty')!;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')].map((el) => ({
+    el,
+    score: 0,
+    items: [...el.querySelectorAll<HTMLElement>('[data-entry]')].map((row) => ({
+      row,
+      score: 0,
+      index: searchable(row.querySelector('strong')!.textContent, row.dataset.terms || '', row.dataset.aliases),
+    })),
+  }));
+  const resume = document.querySelector<HTMLAnchorElement>('[data-resume]')!;
+  const orders: Order[] = JSON.parse(resume.dataset.sequences!);
+  const entries = new Map(groups.flatMap((g) => g.items.map(({ row }) => [row.dataset.entry!, row] as const)));
+  const initialUrl = resume.href;
+  const initialTitle = resume.querySelector('strong')!.textContent;
+  const heading = document.querySelector<HTMLElement>('[data-context]')!;
+  let previousQuery = '';
+  function apply(updateUrl = true) {
+    const done = readProgress();
+    const query = term.value.trim();
+    let shown = 0;
+    const filter = topic.value;
+    for (const group of groups) {
+      let visible = 0;
+      group.score = 0;
+      for (const item of group.items) {
+        const { row, index } = item;
+        item.score = query ? matchScore(query, index) : 1;
+        const seen = done.has(row.dataset.entry!);
+        const matches =
+          (!filter || filter === group.el.dataset.group) &&
+          (!level.value || row.dataset.level === level.value) &&
+          (!status.value || (status.value === 'done') === seen) &&
+          item.score > 0;
+        row.hidden = !matches;
+        if (matches) {
+          group.score = Math.max(group.score, item.score);
+          visible++;
+        }
+      }
+      group.el.hidden = visible === 0;
+      shown += visible;
+    }
+    if (query || previousQuery) {
+      // Match keyboard and screen-reader order to visible relevance. The
+      // initial arrays retain the teaching order when the query is cleared.
+      for (const group of [...groups].sort((a, b) => b.score - a.score)) {
+        const list = group.el.querySelector('ol')!;
+        for (const { row } of [...group.items].sort((a, b) => b.score - a.score)) list.append(row);
+        empty.before(group.el);
+      }
+      previousQuery = query;
+    }
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.choice === topic.value)));
+    empty.hidden = shown > 0;
+    count.value = lessonCount(shown);
+    reset.hidden = !(topic.value || level.value || status.value || query);
+    if (updateUrl) {
+      const url = new URL(location.href);
+      for (const [key, val] of Object.entries({
+        q: query,
+        topic: topic.value,
+        level: level.value,
+        status: status.value,
+      })) {
+        if (val) url.searchParams.set(key, val);
+        else url.searchParams.delete(key);
+      }
+      url.hash = '';
+      history.replaceState(history.state, '', url);
+    }
+  }
+  function init() {
+    const params = new URL(location.href).searchParams;
+    term.value = (params.get('q') || '').slice(0, term.maxLength);
+    for (const select of [topic, level, status]) {
+      select.value = params.get(select.name) || '';
+      if (select.selectedIndex < 0) select.selectedIndex = 0;
+    }
+    const saved = continuation(recent(), readProgress(), [...entries.keys()], orders);
+    const target = saved && entries.get(saved.id);
+    const href = target?.querySelector('a')?.href;
+    if (href && saved) {
+      const url = new URL(href);
+      url.search = saved.via ? '?via=' + saved.via : '';
+      resume.href = url.href;
+    } else resume.href = initialUrl;
+    resume.querySelector('strong')!.textContent = target?.querySelector('strong')?.textContent || initialTitle;
+    heading.textContent = !target ? 'Начните здесь' : saved?.repeat ? 'Повторить урок' : 'Продолжить занятия';
+    apply(false);
+  }
+  function showStart() {
+    const anchor = matchMedia('(max-width:940px)').matches
+      ? document.querySelector('.result')!
+      : document.querySelector('.toolbar')!;
+    if (anchor.getBoundingClientRect().top < 80) anchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      topic.value = btn.dataset.choice!;
+      apply();
+      showStart();
+    }),
+  );
+  function clear() {
+    term.value = topic.value = level.value = status.value = '';
+    apply();
+    showStart();
+    term.focus({ preventScroll: true });
+  }
+  term.addEventListener('input', () => apply());
+  for (const select of [topic, level, status]) select.addEventListener('change', () => apply());
+  reset.addEventListener('click', clear);
+  document.querySelector('[data-clear]')?.addEventListener('click', clear);
+  window.addEventListener('pageshow', init);
+  window.addEventListener('storage', init);
+  init();
+</script>
+<style>
+  .hero {
+    overflow: hidden;
+    background: var(--blue);
+    padding: clamp(45px, 5.5vw, 93px) 0;
+    isolation: isolate;
+  }
+  .hero:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side, #131411 0 36%, transparent 68%) 0 0/7px 7px;
+    mask-image: linear-gradient(28deg, #000, transparent 45%);
+    opacity: 0.58;
+    z-index: -1;
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 6%;
+    align-items: center;
+  }
+  h1 {
+    position: relative;
+    display: inline-flex;
+    gap: 0.19em;
+    font-size: clamp(63px, 8.8vw, 153px);
+    white-space: nowrap;
+  }
+  h1 span {
+    color: var(--yellow);
+    transform: skew(-7deg);
+  }
+  h1 :global(svg) {
+    color: var(--yellow);
+    position: absolute;
+    width: 0.49em;
+    height: 0.49em;
+    right: -0.59em;
+    top: -0.05em;
+    rotate: 12deg;
+  }
+  .resume {
+    border-block: 1px solid #f9f7ec96;
+    padding: 20px 0;
+  }
+  .resume .label {
+    color: var(--yellow);
+    margin-bottom: 8px;
+  }
+  .resume a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  .resume a:hover {
+    color: var(--yellow);
+  }
+  .resume strong {
+    font-size: clamp(20px, 2vw, 32px);
+    line-height: 1.18;
+    letter-spacing: -0.028em;
+    font-weight: 600;
+  }
+  .resume .more {
+    justify-content: flex-start;
+    margin-top: 12px;
+    min-height: 30px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .sheet {
+    padding: clamp(35px, 4vw, 72px) 0 var(--section);
+  }
+  .toolbar {
+    display: grid;
+    grid-template-columns: 1fr 23% 21%;
+    gap: 13px;
+    margin-bottom: 42px;
+  }
+  .toolbar label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 17px;
+    border: 1.4px solid var(--ink);
+    border-radius: 4px;
+    position: relative;
+  }
+  .toolbar .mobile {
+    display: none;
+  }
+  .toolbar .pick {
+    padding: 0;
+  }
+  .pick :global(svg) {
+    position: absolute;
+    right: 15px;
+    pointer-events: none;
+  }
+  .toolbar label:focus-within {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+  input,
+  select {
+    width: 100%;
+    background: none;
+    border: none;
+    outline: 0;
+    appearance: none;
+    border-radius: 0;
+    font-size: 16px;
+    min-height: 55px;
+    min-width: 0;
+    line-height: 1.15;
+    padding: 0;
+    letter-spacing: -0.02em;
+  }
+  input:focus-visible,
+  select:focus-visible {
+    box-shadow: none;
+    outline: none;
+  }
+  input::placeholder {
+    color: #575650;
+  }
+  select {
+    padding: 0 34px 0 15px;
+    font-weight: 550;
+    cursor: pointer;
+  }
+  .outline {
+    display: grid;
+    grid-template-columns: minmax(265px, 25%) minmax(0, 1fr);
+    gap: 6%;
+    align-items: start;
+  }
+  aside {
+    position: sticky;
+    top: calc(var(--header) + 18px);
+  }
+  .topic-choices {
+    margin-top: 28px;
+  }
+  .topic-choices button {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    line-height: 1.25;
+    width: 100%;
+    padding: 11px 12px;
+    min-height: 43px;
+    font-size: clamp(15px, 1.18vw, 18px);
+    font-weight: 500;
+    text-align: left;
+    border-radius: 3px;
+    letter-spacing: -0.022em;
+  }
+  .topic-choices b {
+    margin-left: auto;
+    font: 500 0.87em/1 var(--mono);
+  }
+  .topic-choices button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .topic-choices button[aria-pressed='false']:hover {
+    background: #19171612;
+  }
+  .topic-choices i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex: none;
+    border: 1px solid #0002;
+  }
+  .topic-choices h2 {
+    margin: 20px 0 6px 12px;
+    color: #494844;
+  }
+  aside .text-cta {
+    margin-top: 20px;
+  }
+  .result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 2px solid;
+    padding-bottom: 12px;
+    min-height: 45px;
+  }
+  output {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-size: 20px;
+  }
+  .result button:not([hidden]) {
+    display: flex;
+    align-items: center;
+    color: var(--blue);
+    gap: 6px;
+    font-weight: 550;
+    font-size: 15px;
+    min-height: 34px;
+  }
+  .topic {
+    padding: clamp(24px, 2.5vw, 42px) 0;
+  }
+  .topic + .topic {
+    border-top: 2px solid;
+  }
+  .topic .top {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.8vw, 31px);
+    padding-bottom: 25px;
+  }
+  .stamp {
+    display: grid;
+    place-items: center;
+    background: var(--tint);
+    padding: 10px;
+    border-radius: 50%;
+    width: clamp(66px, 6.2vw, 105px);
+    aspect-ratio: 1;
+    flex: none;
+    rotate: -9deg;
+  }
+  .stamp img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .top .label {
+    margin-bottom: 5px;
+    color: var(--blue);
+  }
+  .top h2 {
+    font-size: clamp(30px, 3.05vw, 50px);
+    line-height: 1.1;
+  }
+  .top h2 :global(svg) {
+    display: inline;
+    vertical-align: baseline;
+    width: 0.71em;
+    height: 0.71em;
+    margin-left: 0.1em;
+  }
+  .top h2 a:hover {
+    color: var(--blue);
+  }
+  .topic .text-cta {
+    margin-top: 8px;
+    color: var(--blue);
+  }
+  .empty {
+    padding-top: 40px;
+  }
+  .empty p {
+    margin-block: 20px;
+  }
+  .catalog {
+    min-width: 0;
+  }
+  @media (max-height: 870px) {
+    aside {
+      position: static;
+    }
+    .topic-choices button {
+      min-height: 40px;
+      padding: 9px 11px;
+    }
+    .topic-choices h2 {
+      margin-top: 14px;
+    }
+  }
+  @media (max-width: 1120px) {
+    .outline {
+      gap: 4%;
+    }
+    .catalog :global(.entries a) {
+      grid-template-columns: 1.6em 1fr 8.5em 3.4em 19px;
+      gap: 12px;
+    }
+  }
+  @media (max-width: 940px) {
+    .outline {
+      display: block;
+    }
+    aside {
+      position: static;
+      margin-bottom: 18px;
+    }
+    aside .text-cta,
+    .topic-choices {
+      display: none;
+    }
+    .toolbar {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 23px;
+    }
+    .search {
+      grid-column: 1/-1;
+    }
+    .toolbar .mobile {
+      display: flex;
+    }
+    .resume strong {
+      font-size: 19px;
+    }
+  }
+  @media (max-width: 720px) {
+    .hero .wrap {
+      display: block;
+    }
+    h1 {
+      font-size: clamp(55px, 15vw, 88px);
+    }
+    .resume {
+      margin-top: 20px;
+      padding: 15px 0 0;
+      border-bottom: 0;
+    }
+    .resume strong {
+      font-size: 21px;
+    }
+    .resume .more {
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .resume .label {
+      font-size: 11px;
+    }
+    .toolbar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .toolbar .mobile {
+      grid-column: 1/-1;
+    }
+    .toolbar label {
+      padding: 0 10px;
+    }
+    .pick :global(svg) {
+      right: 9px;
+    }
+    input {
+      font-size: 16px;
+      min-height: 49px;
+    }
+    select {
+      padding: 0 25px 0 10px;
+      font-size: 14px;
+      min-height: 46px;
+    }
+    .catalog :global(.entries a) {
+      grid-template-columns: 24px 1fr auto 20px;
+      gap: 10px;
+    }
+    .result button:not([hidden]) {
+      font-size: 13px;
+    }
+    .top h2 {
+      font-size: clamp(25px, 6.4vw, 34px);
+    }
+    .stamp {
+      width: 54px;
+      padding: 7px;
+    }
+    .topic .top {
+      padding-bottom: 20px;
+    }
+    .topic {
+      padding: 24px 0 19px;
+    }
+    .topic .text-cta {
+      font-size: 14px;
+    }
+    output {
+      font-size: 17px;
+    }
+  }
+</style>

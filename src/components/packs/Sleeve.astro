@@ -1,0 +1,210 @@
+---
+import type { Pack } from '../../data/packs';
+import { lessonCount } from '../../data/topics';
+import { brand } from '../../config/brand';
+interface Props {
+  pack: Pack;
+}
+const { pack } = Astro.props;
+const titleSize = Math.min(24, 159 / (pack.name.length + 0.15));
+---
+
+<div class="sleeve" style={{ '--tint': pack.tint, '--title-size': titleSize + 'cqw' }} aria-hidden="true">
+  <div class="face">
+    <div class="top-fold">
+      <i></i>
+    </div>
+    <div class="line">
+      <b>{pack.number}</b>
+      <strong>{brand.name}</strong>
+      <b>PDF</b>
+    </div>
+    <div class="word">{pack.name}</div>
+    <div class="art">
+      <div class="dot"></div>
+      <img src={pack.illustration} width="460" height="460" alt="" loading="lazy" />
+    </div>
+    <div class="bottom">
+      <span>{pack.kind === 'topic' ? 'По теме' : 'По уровню'}</span>
+      <i>● ●</i>
+      <span>{lessonCount(pack.items.length)}</span>
+    </div>
+  </div>
+</div>
+<style>
+  .sleeve {
+    container-type: inline-size;
+    width: 100%;
+    aspect-ratio: 0.87;
+    position: relative;
+    user-select: none;
+    isolation: isolate;
+    transform-style: preserve-3d;
+    transform: perspective(970px) rotateX(var(--tip, 0deg)) rotateY(var(--twist, 0deg));
+    transition: transform 0.46s var(--ease-out);
+  }
+  .face {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background:
+      linear-gradient(
+        96deg,
+        #0005,
+        transparent 1.5%,
+        #fff4 3%,
+        transparent 5% 23%,
+        #fff2 29%,
+        transparent 34% 93%,
+        #0001 96%,
+        #fff4 98%,
+        #0004
+      ),
+      linear-gradient(123deg, #fff3, transparent 52%, #52250521 98%), var(--tint);
+    color: #121112;
+    border-radius: 1.3cqw;
+    box-shadow:
+      inset 0 0 0 0.32cqw #0003,
+      0.5cqw 1.2cqw 0.38cqw -0.3cqw #13100a55,
+      2cqw 3cqw 3.6cqw #0f0f0f55;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-transform: uppercase;
+    overflow: hidden;
+    padding: 0 5.8cqw 5.4cqw;
+  }
+  .face::before,
+  .face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .face::before {
+    background: url(/assets/grain.webp);
+    mix-blend-mode: overlay;
+    opacity: 0.43;
+  }
+  .face::after {
+    background: linear-gradient(
+      transparent 0 10%,
+      #0002 10.7%,
+      #fff5 11.5%,
+      transparent 12.5% 39%,
+      #0001 82%,
+      #fff1 87%,
+      #20100312
+    );
+    box-shadow: inset 0 0 0.7cqw #fff7;
+  }
+  .top-fold {
+    height: 10%;
+    display: grid;
+    place-items: center;
+  }
+  .top-fold::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 9%;
+    background: repeating-linear-gradient(
+      90deg,
+      #23110633 0 0.22cqw,
+      #fff3 0.25cqw 0.49cqw,
+      transparent 0.51cqw 1cqw
+    );
+    opacity: 0.57;
+  }
+  .top-fold i {
+    position: relative;
+    height: 3.6cqw;
+    width: 18cqw;
+    border-radius: 10cqw;
+    background: #111;
+    box-shadow:
+      inset 0 1cqw 1.3cqw #030202,
+      0.1cqw 0.43cqw 0.18cqw #fff7;
+  }
+  .top-fold i::after {
+    content: '';
+    position: absolute;
+    background: #111;
+    width: 5.3cqw;
+    height: 5cqw;
+    top: -0.72cqw;
+    left: 6.35cqw;
+    border-radius: 60%;
+  }
+  .line,
+  .bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 1cqw;
+    white-space: nowrap;
+    font: 500 4.4cqw/1 var(--mono);
+    letter-spacing: 0.025em;
+  }
+  .line {
+    margin-top: 4cqw;
+    padding-bottom: 1.2cqw;
+    border-bottom: 0.72cqw solid;
+  }
+  .line strong {
+    font: 900 7.2cqw/0.9 var(--poster);
+    transform: skew(-8deg);
+    letter-spacing: -0.04em;
+  }
+  .line b {
+    font-weight: 500;
+    letter-spacing: 0.023em;
+  }
+  .word {
+    font: 900 var(--title-size)/0.88 var(--poster);
+    text-align: center;
+    letter-spacing: -0.05em;
+    margin-top: 2.2cqw;
+    transform: skew(-5deg) scaleY(1.08);
+    position: relative;
+    z-index: 1;
+  }
+  .art {
+    flex: 1;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    margin: 2.2cqw auto 1.7cqw;
+    width: 100%;
+    min-height: 0;
+    mix-blend-mode: multiply;
+  }
+  .dot {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #151016c9 0 26%, transparent 29%) 0 0/1.35cqw 1.35cqw;
+    mask-image: radial-gradient(ellipse at 50% 55%, transparent 33%, #000 52%, transparent 71%);
+    opacity: 0.72;
+  }
+  .art img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    position: absolute;
+    inset: 0;
+    filter: contrast(1.4);
+  }
+  .bottom {
+    border-top: 0.72cqw solid;
+    padding-top: 1.8cqw;
+    padding-inline: 0;
+    font-size: 3.85cqw;
+  }
+  .bottom i {
+    font-size: 3.4cqw;
+    font-style: normal;
+  }
+</style>

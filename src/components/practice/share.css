@@ -1,0 +1,79 @@
+.dm-copy {
+  font: 500 16px/1.4 var(--body);
+  letter-spacing: -0.018em;
+  min-width: 0;
+  margin: 15px 0 0;
+  border-top: 1px solid var(--ink);
+  color: var(--ink);
+}
+.dm-copy summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 47px;
+  font-weight: 600;
+  padding: 7px 0;
+}
+.dm-copy summary::-webkit-details-marker {
+  display: none;
+}
+.dm-copy summary::before {
+  content: '';
+  display: block;
+  width: 21px;
+  height: 22px;
+  flex: none;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7 .5l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.5l-4 4a5 5 0 0 0 7 7l2-2'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+.dm-copy summary::after {
+  content: '+';
+  margin-left: auto;
+  font-size: 20px;
+  font-weight: 500;
+}
+.dm-copy[open] summary::after {
+  content: '−';
+}
+.dm-copy > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dm-copy input,
+.dm-copy button {
+  border-radius: 2px;
+  border: 1.5px solid var(--ink);
+  padding: 10px 13px;
+  min-height: 45px;
+  max-width: 100%;
+}
+.dm-copy input {
+  flex: 1 1 156px;
+  min-width: 0;
+  background: var(--paper);
+  font: 500 16px/1.3 var(--mono);
+}
+.dm-copy button {
+  flex: 1 0 auto;
+  font-weight: 600;
+  font-size: 15px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.dm-copy summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.dm-copy button:hover {
+  background: var(--blue);
+  color: #fff;
+}
+.dm-copy p {
+  margin-top: 9px;
+  font-weight: 400;
+  font-size: 14px;
+}

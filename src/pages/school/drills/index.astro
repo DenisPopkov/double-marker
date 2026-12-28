@@ -1,0 +1,11 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Drills } from '../../../school/drills/Drills';
+---
+
+<Site
+  title="Ритм и слух"
+  description="Тренируйте пульс, точность ударов и узнавание аккордов и интервалов. Напишите короткий диктант и проверьте ошибки."
+>
+  <Drills client:load />
+</Site>

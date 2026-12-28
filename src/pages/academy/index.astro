@@ -1,0 +1,20 @@
+---
+import Site from '../../components/layout/Site.astro';
+import { Journey } from '../../pathway/Journey';
+import { skills } from '../../pathway/course';
+import { editions } from '../../data/catalog';
+import { lessons } from '../../data/lessons';
+import { readPath } from '../../data/presentation';
+const links=skills.map(({source})=>{
+ const lesson=lessons.find(l=>l.id===source);
+ if(lesson)return {title:lesson.title,href:lesson.href};
+ const [number,chapter]=source.split('.').map(Number);
+ const reader=editions.find(b=>Number(b.id.slice(1))===number);
+ if(!reader?.contents[chapter-1])throw new Error('Учебная карта '+source);
+ return {title:reader.contents[chapter-1],href:readPath(reader)+'?chapter='+chapter};
+});
+---
+<Site title="Карта обучения" description="Семь уровней от первого щипка до передачи сессии. Выберите навык, сыграйте задание и проверьте результат.">
+<Journey client:load links={links}/>
+<noscript><div class="wrap section"><h2>Занятия по порядку</h2><ol>{links.map((item,i)=><li><a href={item.href}>{skills[i].name} · {item.title} ↗</a></li>)}</ol></div></noscript>
+</Site>

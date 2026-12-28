@@ -1,0 +1,58 @@
+{
+  "amps": {
+    "pages": 12,
+    "keys": ["a60dd4ddaf9a796186f3202a94c980649b7286e2d510d21e5707266ef1037d39"]
+  },
+  "cables": {
+    "pages": 12,
+    "keys": ["0788853e57e1a376c51623e6ea649ea7c331e4e7956f439349d19aab2b553aaf"]
+  },
+  "guitars": {
+    "pages": 12,
+    "keys": ["0711a311c1620c5c57651b406cce68c49ea5fc54dda4e897af44002f9b5bfcd2"]
+  },
+  "hands": {
+    "pages": 12,
+    "keys": ["a31f87b7aa151a7f0b3310db564ae304fcd59b14c7b2878b1c8034d11c950512"]
+  },
+  "harmony": {
+    "pages": 12,
+    "keys": ["fc683d591ac3a19dead33065d890eed51ba07c4cc8d02d1c623aab7a2db0f89e"]
+  },
+  "level-0": {
+    "pages": 45,
+    "keys": ["860a4b28b9800521126915d1e6f16925b27a694820a6cae1e7e58c29ea387914"]
+  },
+  "level-1": {
+    "pages": 38,
+    "keys": ["0e4d7413e6cd880b482b785e3c67d8a65d7799a6f80ebe5525e72376bb1410f8"]
+  },
+  "level-2": {
+    "pages": 19,
+    "keys": ["1f68922c6923610668d25e42570c0c43b11600b8cfbfd364e68bf1db2d5db6a6"]
+  },
+  "level-3": {
+    "pages": 8,
+    "keys": ["fee4184a5254af5096c00a9bbcb7e34a3af62ed4e17fcc78f6e681fe65b845e0"]
+  },
+  "notes": {
+    "pages": 12,
+    "keys": ["0d0308bffcba1336cb561dda241844a9230d67cdcb9ea81cdb7032dbfca507be"]
+  },
+  "pedals": {
+    "pages": 12,
+    "keys": ["ba3ace36c30e39c1f1531bed2de7ec584d8d279f3afb8b09168c84356ab7a746"]
+  },
+  "processors": {
+    "pages": 12,
+    "keys": ["e4a23c7960d586a58e374c4fb09ed932cf8a11287dddc0b8b4468b7a9328794b"]
+  },
+  "rhythm": {
+    "pages": 12,
+    "keys": ["4f952db831c22f8bd63a23d7e3e4b34509c31096319b3e1e2f80f793fd5a9074"]
+  },
+  "sound": {
+    "pages": 12,
+    "keys": ["ef16fc298f1798fca72d288a0f679085b10befda512379dc6a9b1efa613b4b23"]
+  }
+}

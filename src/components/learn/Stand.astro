@@ -1,0 +1,30 @@
+<div class="stand-entry" hidden>
+  <div class="wrap">
+    <button type="button" id="open-stand" aria-expanded="false" aria-controls="practice-stand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 12L4 3h16l1 9H3ZM8 6h8m-8 3h6m-2 4v8m-5 0 5-5 5 5"/></svg>
+      Пюпитр <small>· прокрутка и экран</small>
+    </button>
+    <a href="/school/device/">На телефоне ↗</a>
+  </div>
+</div>
+<div hidden class="stand-panel" id="practice-stand" role="region" aria-label="Управление пюпитром">
+  <div id="stand-tune" hidden>
+    <label>Скорость, пикселей/с <input type="range" min="3" max="85" step="1" value="18" aria-label="Скорость прокрутки"/><output>18</output></label>
+    <button type="button" id="stand-awake" aria-pressed="false">Не гасить экран</button>
+    <button type="button" id="stand-hand" aria-pressed="false">Кнопки слева</button>
+    <button type="button" id="stand-fs" aria-pressed="false">Во весь экран</button>
+    <a href="/school/device/">Помощь ↗</a>
+    <p id="stand-update" role="status"></p>
+  </div>
+  <div class="stand-core">
+  <button type="button" id="stand-run" aria-pressed="false">▶ Прокрутка</button>
+  <button type="button" id="stand-up" aria-label="Выше на пол-экрана">↑</button>
+  <button type="button" id="stand-down" aria-label="Ниже на пол-экрана">↓</button>
+  <button type="button" id="stand-options" aria-expanded="false" aria-controls="stand-tune">Экран</button>
+  <button type="button" id="stand-close" aria-label="Закрыть пюпитр">×</button>
+  </div>
+</div>
+<script>
+  import {stand} from '../../pathway/stand';
+  stand()
+</script>

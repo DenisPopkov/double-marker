@@ -1,0 +1,11 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Coach } from '../../../school/coach/Coach';
+---
+
+<Site
+  title="Помощник по занятиям"
+  description="Подсказки с указанием главы или урока, примеры для слуха, разбор ошибок и выбор следующего упражнения по вашему журналу."
+>
+  <Coach client:load />
+</Site>

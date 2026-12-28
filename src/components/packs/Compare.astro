@@ -1,0 +1,371 @@
+---
+import Icon from '../ui/Icon.astro';
+import { packs, packPath, packPdf, packType, workbookPages } from '../../data/packs';
+import { duration, lessonCount } from '../../data/topics';
+import { lessons, totalMinutes } from '../../data/lessons';
+import { difficulty, type Comparison } from './guide';
+const choices: Comparison[] = packs.map((p) => ({
+  id: p.id,
+  title: p.title,
+  href: packPath(p),
+  pdf: packPdf(p),
+  level: packType(p) + ' · ' + difficulty(p),
+  description: p.description,
+  facts:
+    lessonCount(p.items.length) + ' · ' + duration(totalMinutes(p.items)) + ' · ' + workbookPages(p) + ' стр.',
+  lessons: p.items.map((l) => l.id),
+}));
+const names = Object.fromEntries(lessons.map(({ id, title, href }) => [id, { title, href }]));
+---
+
+<section class="compare" id="compare" aria-labelledby="compare-title">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="compare-title" class="display">
+        Сравнить <span class="scribble">тетради</span>
+      </h2>
+      <p class="lead">Выберите две тетради. Сравните темы, время на занятия и число уроков без повторов.</p>
+    </div>
+    <div data-comparison={JSON.stringify(choices)} data-names={JSON.stringify(names)} hidden>
+      <div class="pair">
+        {['Первая тетрадь', 'Вторая тетрадь'].map((label, i) => (
+          <section class="choice" data-choice>
+            <label>
+              <span class="sr-only">{label}</span>
+              <span class="chosen" aria-hidden="true"></span>
+              <select aria-label={label} name={i ? 'right' : 'left'}>
+                {['topic', 'level'].map((kind) => (
+                  <optgroup label={kind === 'topic' ? 'По темам' : 'По сложности'}>
+                    {packs
+                      .filter((p) => p.kind === kind)
+                      .map((p) => (
+                        <option value={p.id}>{p.title}</option>
+                      ))}
+                  </optgroup>
+                ))}
+              </select>
+              <Icon name="chevron" size={20} />
+            </label>
+            <p class="label" data-kind></p>
+            <p class="facts" data-stats></p>
+            <p class="summary" data-description></p>
+            <div class="links">
+              <a class="text-cta" data-link>
+                <span>Оглавление</span> <Icon name="arrow" size={18} />
+              </a>
+              <a class="text-cta" data-file download>
+                <Icon name="download" size={18} /> Скачать PDF
+              </a>
+            </div>
+          </section>
+        ))}
+      </div>
+      <p data-findings role="status" aria-atomic="true"></p>
+      <details hidden>
+        <summary>Какие уроки повторяются?</summary>
+        <ul></ul>
+      </details>
+    </div>
+    <noscript>Для сравнения включите JavaScript. Все тетради и ссылки на PDF доступны выше.</noscript>
+    <p class="explanation">
+      Отметки о пройденных уроках действуют в обеих тетрадях. <a href="/lessons/">Посмотреть все 100 уроков</a>.
+    </p>
+  </div>
+</section>
+<script>
+ import {siteUrl} from '../../lib/host';
+
+  import { lessonCount } from '../../data/topics';
+  import type { Comparison } from './guide';
+  const block = document.querySelector<HTMLElement>('[data-comparison]')!;
+  const choices: Comparison[] = JSON.parse(block.dataset.comparison!);
+  const names: Record<string, { title: string; href: string }> = JSON.parse(block.dataset.names!);
+  const panels = [...block.querySelectorAll<HTMLElement>('[data-choice]')];
+  const controls = panels.map((el) => el.querySelector('select')!);
+  const findings = block.querySelector<HTMLElement>('[data-findings]')!;
+  const details = block.querySelector('details')!;
+  const list = block.querySelector('ul')!;
+  const find = (id: string | null) => choices.find((p) => p.id === id);
+  function paint(item: Comparison, index: number) {
+    const scope = panels[index];
+    scope.querySelector<HTMLElement>('.chosen')!.textContent = item.title;
+    scope.querySelector<HTMLElement>('[data-kind]')!.textContent = item.level;
+    scope.querySelector<HTMLElement>('[data-stats]')!.textContent = item.facts;
+    scope.querySelector<HTMLElement>('[data-description]')!.textContent = item.description;
+    const link = scope.querySelector<HTMLAnchorElement>('[data-link]')!;
+    link.href = siteUrl(item.href);
+    link.setAttribute('aria-label', 'Оглавление тетради «' + item.title + '»');
+    const file = scope.querySelector<HTMLAnchorElement>('[data-file]')!;
+    file.href = siteUrl(item.pdf);
+    file.setAttribute('aria-label', 'Скачать PDF · ' + item.title);
+  }
+  function compare(left: Comparison, right: Comparison) {
+    controls[0].value = left.id;
+    controls[1].value = right.id;
+    controls.forEach((control, i) => {
+      for (const option of control.options) option.disabled = option.value === controls[1 - i].value;
+    });
+    paint(left, 0);
+    paint(right, 1);
+    const common = left.lessons.filter((id) => right.lessons.includes(id));
+    const count = left.lessons.length + right.lessons.length - common.length;
+    findings.textContent =
+      (common.length ? 'Общих занятий — ' + common.length + '. ' : 'Общих занятий нет. ') +
+      'Вместе — ' +
+      lessonCount(count) +
+      ' без повторов.';
+    details.hidden = !common.length;
+    if (!common.length) details.open = false;
+    list.replaceChildren(
+      ...common.map((id) => {
+        const row = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = siteUrl(names[id].href);
+        link.textContent = names[id].title;
+        row.append(link);
+        return row;
+      }),
+    );
+    block.hidden = false;
+  }
+  function restore() {
+    const query = new URL(location.href).searchParams;
+    const first = find(query.get('left')) || choices[0];
+    const second = find(query.get('right')) || find('level-0');
+    compare(first, second && first !== second ? second : choices.find((p) => p !== first)!);
+  }
+  for (const select of controls)
+    select.addEventListener('change', () => {
+      const [left, right] = controls.map((control) => find(control.value));
+      if (!left || !right || left === right) return;
+      compare(left, right);
+      const url = new URL(location.href);
+      url.hash = 'compare';
+      url.searchParams.set('left', left.id);
+      url.searchParams.set('right', right.id);
+      history.replaceState(history.state, '', url);
+    });
+  window.addEventListener('popstate', restore);
+  window.addEventListener('pageshow', restore);
+  restore();
+</script>
+<style>
+  [hidden] {
+    display: none !important;
+  }
+  .compare {
+    position: relative;
+    overflow: clip;
+    isolation: isolate;
+    background: var(--yellow) url('/assets/grain.webp');
+    background-blend-mode: soft-light;
+    padding: clamp(49px, 5vw, 92px) 0;
+    border-top: 2px solid;
+  }
+  .compare::before {
+    position: absolute;
+    inset: -35%;
+    content: '';
+    z-index: -1;
+    background: radial-gradient(closest-side, #2015007d 30%, transparent 55%) 0 0/7px 7px;
+    transform: rotate(-18deg);
+    mask-image: radial-gradient(ellipse 21% 36% at 80% 64%, #000, transparent);
+  }
+  .intro {
+    display: flex;
+    gap: 6%;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: clamp(23px, 3vw, 55px);
+  }
+  h2 {
+    font-size: clamp(52px, 6vw, 104px);
+    white-space: nowrap;
+  }
+  .scribble {
+    display: inline-block;
+    vertical-align: baseline;
+    margin-left: -0.04em;
+    color: var(--blue);
+    transform: rotate(-7deg);
+  }
+  .lead {
+    max-width: 40%;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5%;
+  }
+  .choice {
+    display: flex;
+    flex-direction: column;
+    border-block: 2px solid;
+    padding: 22px 0 15px;
+  }
+  label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  label :global(svg) {
+    position: absolute;
+    right: 18px;
+    pointer-events: none;
+  }
+  select {
+    position: absolute;
+    cursor: pointer;
+    appearance: none;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    font-size: 17px;
+  }
+  .chosen {
+    overflow-wrap: anywhere;
+    min-height: 54px;
+    width: 100%;
+    background: var(--paper);
+    border-radius: 0;
+    border: 1.5px solid;
+    letter-spacing: -0.03em;
+    font-size: clamp(17px, 1.5vw, 27px);
+    font-weight: 600;
+    line-height: 1.27;
+    padding: 14px 45px 14px 17px;
+    text-overflow: ellipsis;
+    box-shadow: 3px 3px var(--ink);
+  }
+  label:focus-within .chosen {
+    outline: 3px solid var(--blue);
+    outline-offset: 4px;
+  }
+  .facts {
+    font-size: clamp(18px, 1.6vw, 25px);
+    font-weight: 600;
+    line-height: 1.29;
+    letter-spacing: -0.04em;
+    margin-top: 8px;
+  }
+  .summary,
+  [data-kind],
+  [data-findings] {
+    overflow-wrap: anywhere;
+  }
+  .summary {
+    margin: 13px 0 20px;
+    max-width: 36em;
+    line-height: 1.44;
+    font-size: clamp(16px, 1.2vw, 20px);
+  }
+  .links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+  details {
+    margin-bottom: 18px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 10px 0;
+  }
+  ul {
+    padding-left: 22px;
+  }
+  ul :global(a) {
+    display: inline-block;
+    padding-block: 6px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  ul :global(a:hover),
+  summary:hover {
+    color: var(--blue);
+  }
+  [data-findings] {
+    font-size: clamp(19px, 1.55vw, 25px);
+    font-weight: 600;
+    letter-spacing: -0.032em;
+    line-height: 1.36;
+    margin: 30px 0 14px;
+    max-width: 45em;
+  }
+  .explanation {
+    font-size: clamp(15px, 1.18vw, 19px);
+    max-width: 55em;
+  }
+  .explanation a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .explanation a:hover,
+  .links a:hover {
+    color: var(--blue);
+  }
+  @media (max-width: 820px) {
+    .intro {
+      display: block;
+    }
+    .lead {
+      max-width: 36em;
+      margin-top: 12px;
+    }
+    .choice {
+      padding: 14px 0;
+    }
+    .summary {
+      font-size: 15px;
+    }
+  }
+  @media (max-width: 640px) {
+    h2 {
+      font-size: clamp(31px, 10.1vw, 64px);
+    }
+    .lead {
+      font-size: 16px;
+    }
+    .pair {
+      grid-template-columns: 100%;
+      gap: 0;
+    }
+    .choice {
+      padding: 16px 0 8px;
+    }
+    .choice + .choice {
+      border-top: none;
+    }
+    .summary {
+      font-size: 14px;
+      margin: 8px 0;
+    }
+    .facts {
+      font-size: 17px;
+    }
+    .chosen {
+      min-height: 45px;
+      font-size: 16px;
+      padding: 12px 31px 12px 11px;
+    }
+    label {
+      margin-bottom: 16px;
+    }
+    label :global(svg) {
+      right: 9px;
+    }
+    .label {
+      font-size: 11px;
+    }
+    [data-findings] {
+      font-size: 18px;
+      margin-top: 22px;
+    }
+  }
+</style>

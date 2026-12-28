@@ -1,0 +1,57 @@
+.dm-deep {
+  background: #e8e6dc;
+  padding: clamp(14px, 2vw, 30px);
+  border-radius: 5px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 30px;
+  margin: 24px 0;
+  font: 400 16px/1.45 var(--body);
+  color: var(--ink);
+}
+.dm-deep > div {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.dm-deep h2 {
+  font: 600 clamp(24px, 2.2vw, 40px)/1.2 var(--display);
+}
+.dm-deep button {
+  cursor: pointer;
+  color: var(--blue);
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.dm-deep button:hover {
+  background: var(--blue);
+  color: white;
+}
+.dm-deep > a {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 16px 0 6px;
+  border-top: 1px solid #0003;
+}
+.dm-deep strong {
+  color: var(--blue);
+  font-size: 1.1em;
+}
+.dm-deep a:hover strong {
+  text-decoration: underline;
+}
+.dm-deep small {
+  font-size: 13px;
+}
+@media (max-width: 740px) {
+  .dm-deep {
+    grid-template-columns: 1fr;
+  }
+}

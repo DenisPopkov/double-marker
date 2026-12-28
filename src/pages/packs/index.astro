@@ -1,0 +1,493 @@
+---
+import Site from '../../components/layout/Site.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Workbook from '../../components/packs/Workbook.astro';
+import SaveTitle from '../../components/books/SaveTitle.astro';
+import Compare from '../../components/packs/Compare.astro';
+import { topicPacks, levelPacks, packPath, packFlow, packPdf, workbookPages } from '../../data/packs';
+import { duration, lessonCount, countText } from '../../data/topics';
+import { totalMinutes } from '../../data/lessons';
+const collections = [
+  {
+    id: 'topics',
+    label: 'По темам',
+    list: topicPacks,
+    copy: 'В каждой тетради десять уроков и 32 страницы. Разберите два примера, попробуйте сыграть сами и сверьте ответ.',
+  },
+  {
+    id: 'levels',
+    label: 'По сложности',
+    list: levelPacks,
+    copy: 'В каждой тетради собраны уроки разной тематики для одного уровня. От первых звуков до самостоятельной записи.',
+  },
+];
+---
+
+<Site
+  title="Рабочие тетради по гитаре"
+  description="Рабочие тетради для экрана и печати. Выберите тему или уровень, сравните задания и скачайте PDF для самостоятельных занятий."
+>
+  <section class="paper-print notebooks">
+    <div class="wrap">
+      <header>
+        <div>
+          <p class="eyebrow">
+            100 уроков · {countText(topicPacks.length + levelPacks.length, 'тетрадь', 'тетради', 'тетрадей')}
+          </p>
+          <h1 class="huge">
+            Тетради <span class="scribble">в PDF</span>
+          </h1>
+        </div>
+        <div class="intro">
+          <p class="lead">
+            Проходите <a href="/lessons/">уроки на сайте</a> или распечатайте страницы для практики. Одни и те
+            же 100 занятий собраны по темам и по сложности.
+          </p>
+          <div class="actions">
+            <a class="text-cta" href="#compare">
+              <span>Сравнить тетради</span>
+              <Icon name="down" size={16} />
+            </a>
+            <a class="text-cta" href="/downloads/">
+              <Icon name="download" size={17} />
+              <span>Все файлы</span>
+            </a>
+          </div>
+        </div>
+      </header>
+      <nav class="tabs" hidden aria-label="Подбор тетради">
+        {collections.map((col, i) => (
+          <a href={'?view=' + col.id} data-shelf={col.id} aria-current={i === 0 ? 'true' : undefined}>
+            {col.label}
+            <sup>{col.list.length}</sup>
+          </a>
+        ))}
+      </nav>
+      {collections.map((col) => (
+        <section data-list={col.id} class="rack" aria-label={col.label}>
+          <noscript>
+            <h2 class="subhead">{col.label}</h2>
+          </noscript>
+          <div class="how">
+            <p>{col.copy}</p>
+          </div>
+          <div class="sets">
+            {col.list.map((p, i) => (
+              <article data-edition={p.id} data-reveal={45 * (i % 4)}>
+                <SaveTitle id={p.id} title={p.title} compact />
+                <a href={packPath(p)} data-tilt data-pack-link>
+                  <div class="cover" style={{ '--angle': [-4, 2, -2, 3][i % 4] + 'deg' }}>
+                    <Workbook pack={p} eager={i < 3 && col.id === 'topics'} />
+                  </div>
+                  <div class="spec">
+                    <p class="label">
+                      {lessonCount(p.items.length)} · {duration(totalMinutes(p.items))}
+                    </p>
+                    <h2 id={'workbook-title-' + p.id}>
+                      <span>{p.title}</span>
+                      <Icon name="arrow" class="nav-arrow" size={21} />
+                    </h2>
+                    {p.kind === 'level' && <p class="detail">{p.description}</p>}
+                  </div>
+                </a>
+                <div class="look">
+                  <a
+                    href={packPath(p) + '#preview'}
+                    data-shelf-preview={p.id}
+                    aria-label={'Посмотреть разворот «' + p.title + '»'}
+                  >
+                    <Icon name="book" size={16} />
+                    <span>Разворот</span>
+                  </a>
+                  <span>
+                    <span data-workbook-pages={p.id}>{workbookPages(p)}</span> стр.
+                  </span>
+                </div>
+                <div class="reading">
+                  <a
+                    class="btn mini ink"
+                    data-continue={p.id}
+                    aria-describedby={'workbook-title-' + p.id}
+                    data-lesson-ids={p.items.map((l) => l.id).join(',')}
+                    href={p.items[0].href + '?via=' + packFlow(p)}
+                  >
+                    <span data-action>Читать</span>
+                  </a>
+                  <a class="text-cta" href={packPdf(p)} download aria-label={'Скачать PDF · ' + p.title}>
+                    <Icon name="download" size={16} /> Скачать PDF
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+  <Compare />
+</Site>
+<script>
+  const shelves = [...document.querySelectorAll<HTMLAnchorElement>('[data-shelf]')];
+  const racks = [...document.querySelectorAll<HTMLElement>('[data-list]')];
+  document.querySelector<HTMLElement>('.tabs')!.hidden = false;
+  function show() {
+    const id = new URL(location.href).searchParams.get('view') === 'levels' ? 'levels' : 'topics';
+    racks.forEach((rack) => (rack.hidden = rack.dataset.list !== id));
+    shelves.forEach((link) => {
+      if (link.dataset.shelf === id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  for (const link of shelves)
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (link.hasAttribute('aria-current')) return;
+      history.pushState({}, '', link.href);
+      show();
+    });
+  window.addEventListener('popstate', show);
+  window.addEventListener('pageshow', show);
+  show();
+</script>
+<style>
+  .notebooks {
+    padding: clamp(38px, 3.55vw, 73px) 0 var(--section);
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  h1 {
+    font-size: clamp(74px, 8.4vw, 144px);
+    white-space: nowrap;
+  }
+  .scribble {
+    color: var(--blue);
+    display: inline-block;
+    font-size: 0.76em;
+    transform: rotate(-9deg);
+    margin-left: -0.07em;
+  }
+  .intro {
+    max-width: min(32em, 39%);
+  }
+  .intro .actions {
+    margin-top: 6px;
+    gap: 5px 22px;
+    color: var(--blue);
+  }
+  .tabs {
+    display: flex;
+    border-block: 2px solid var(--ink);
+    margin-top: clamp(26px, 2.6vw, 49px);
+    gap: 0;
+  }
+  .tabs a {
+    font-size: clamp(17px, 1.5vw, 24px);
+    font-weight: 600;
+    padding: 15px clamp(24px, 2.8vw, 56px);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  sup {
+    font: 500 0.68em/1 var(--mono);
+    margin-left: 9px;
+  }
+  .tabs a[aria-current] {
+    background: var(--black);
+    color: var(--paper);
+  }
+  .tabs a[aria-current] sup {
+    color: var(--yellow);
+  }
+  .tabs a:not([aria-current]):hover {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+  .how {
+    margin: 20px 0 clamp(34px, 3vw, 58px);
+    font-size: clamp(16px, 1.24vw, 20px);
+    letter-spacing: -0.015em;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .look,
+  .look a,
+  .how {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .look {
+    font-size: 14px;
+    gap: 8px;
+    margin: 6px 0;
+  }
+  .look a {
+    min-height: 42px;
+    gap: 8px;
+    color: var(--blue);
+    font-weight: 550;
+  }
+  .look a span,
+  .intro p a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .look a:hover span,
+  .intro p a:hover {
+    text-decoration-color: var(--orange);
+  }
+  .intro p a:hover {
+    color: var(--blue);
+  }
+  .how {
+    gap: 25px;
+  }
+  .sets {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 3.6%;
+    row-gap: clamp(55px, 5.5vw, 90px);
+  }
+  article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  article > a {
+    display: block;
+    flex-grow: 1;
+  }
+  .cover {
+    width: 72%;
+    margin: auto;
+
+    transition: transform 0.45s var(--ease-out);
+  }
+  article > a:is(:focus-visible, :hover) .cover {
+    transform: translateY(-7px);
+  }
+  .spec {
+    margin-top: clamp(30px, 2.8vw, 45px);
+  }
+  .spec .label {
+    font-size: 12px;
+    color: var(--blue);
+    line-height: 1.4;
+  }
+  .spec h2 {
+    font-size: clamp(20px, 1.55vw, 27px);
+    line-height: 1.14;
+    font-weight: 650;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 9px;
+    letter-spacing: -0.025em;
+    text-wrap: pretty;
+  }
+  .spec h2 span,
+  .detail {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .spec h2 :global(svg) {
+    transform-origin: bottom;
+  }
+  article > a:hover h2 {
+    color: var(--blue);
+  }
+  .detail {
+    font-size: 16px;
+    line-height: 1.42;
+    margin-top: 10px;
+  }
+  .reading {
+    margin-top: 0;
+    border-top: 1px solid #1d1b1870;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 17px;
+    flex-wrap: wrap;
+  }
+  .reading .btn.mini {
+    padding: 12px 15px;
+    gap: 7px;
+  }
+  .reading .text-cta {
+    font-size: 14px;
+    gap: 6px;
+  }
+  @media (max-width: 1180px) {
+    .sets {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 5%;
+    }
+  }
+  @media (max-width: 900px) {
+    header {
+      display: block;
+    }
+    .intro {
+      max-width: 36em;
+      margin-top: 16px;
+    }
+    .sets {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 7%;
+    }
+  }
+  @media (max-width: 750px) {
+    .how {
+      display: block;
+    }
+    .tabs a {
+      padding-inline: 13px;
+    }
+  }
+  @media (max-width: 600px) {
+    .notebooks {
+      padding-top: 38px;
+    }
+    h1 {
+      font-size: clamp(45px, 13.5vw, 80px);
+    }
+    .intro .lead {
+      font-size: 16px;
+    }
+    .tabs {
+      margin-inline: calc(-1 * var(--edge));
+      margin-top: 19px;
+    }
+    .tabs a {
+      font-size: 14px;
+      flex: 1 0 auto;
+      padding: 14px 4px;
+      text-align: center;
+    }
+    sup {
+      margin-left: 4px;
+    }
+    .look {
+      font-size: 13px;
+      gap: 3px;
+      margin: 4px 0;
+    }
+    .look a {
+      gap: 5px;
+    }
+    .cover {
+      width: 83%;
+    }
+    .how {
+      font-size: 15px;
+      line-height: 1.4;
+      margin: 20px 0 30px;
+    }
+    .sets {
+      column-gap: 6%;
+      row-gap: 40px;
+    }
+    .spec h2 {
+      font-size: clamp(16px, 4.15vw, 21px);
+      gap: 2px;
+      line-height: 1.2;
+    }
+    .spec h2 :global(svg) {
+      display: none;
+    }
+    .spec .label {
+      font-size: clamp(9px, 2.48vw, 11px);
+      letter-spacing: 0.015em;
+    }
+    .spec {
+      margin-top: 19px;
+    }
+    .reading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3px;
+      padding-top: 13px;
+      margin-top: 0;
+    }
+    .reading .btn.mini {
+      width: 100%;
+      justify-content: center;
+      padding: 9px 4px;
+      font-size: 14px;
+    }
+    .detail {
+      font-size: 14px;
+    }
+    [data-list='levels'] .sets {
+      grid-template-columns: 100%;
+    }
+    [data-list='levels'] article {
+      max-width: 385px;
+      margin: auto;
+    }
+    [data-list='levels'] .cover {
+      width: 67%;
+    }
+    [data-list='levels'] .spec {
+      margin-top: 27px;
+    }
+    [data-list='levels'] .spec .label {
+      font-size: 12px;
+    }
+    [data-list='levels'] .detail {
+      font-size: 16px;
+    }
+    [data-list='levels'] .spec h2 {
+      font-size: 24px;
+    }
+    [data-list='levels'] .reading {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+  }
+  @media (max-width: 410px) {
+    .tabs a {
+      font-size: 13px;
+      padding-inline: 3px;
+    }
+    .intro .actions {
+      gap: 5px 15px;
+    }
+    .intro .text-cta {
+      font-size: 14px;
+      gap: 6px;
+    }
+    .look {
+      font-size: 12px;
+    }
+    .look :global(svg) {
+      display: none;
+    }
+  }
+  @media (max-width: 365px) {
+    .tabs sup {
+      display: none;
+    }
+    .intro .text-cta {
+      font-size: 13px;
+    }
+    .reading .text-cta {
+      font-size: 13px;
+    }
+    .spec .label {
+      font-size: 9px;
+    }
+    .look {
+      font-size: 11px;
+    }
+  }
+</style>

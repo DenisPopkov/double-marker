@@ -1,0 +1,9 @@
+---
+import Legal from '../../components/layout/Legal.astro';
+import { legal } from '../../data/legal';
+export function getStaticPaths() {
+  return legal.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+---
+
+<Legal page={Astro.props.page} />

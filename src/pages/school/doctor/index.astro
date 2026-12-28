@@ -1,0 +1,11 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Doctor } from '../../../school/Doctor';
+---
+
+<Site
+  title="Что мешает играть"
+  description="Найдите причину дребезга, запаздывания и шума или разберите проблемы с аккордами и ритмом по шагам."
+>
+  <Doctor client:load />
+</Site>

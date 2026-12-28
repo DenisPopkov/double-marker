@@ -1,0 +1,108 @@
+---
+import Site from '../../components/layout/Site.astro';
+import Story from '../../components/home/Story.astro';
+import ScaleDrawing from '../../components/learn/ScaleDrawing.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { brand } from '../../config/brand';
+---
+
+<Site
+  title="О проекте"
+  description={brand.description + '. Что означают две точки на грифе и с чего начать занятия.'}
+>
+  <Story page />
+  <section class="paper-print section" id="method">
+    <div class="wrap">
+      <div class="intro">
+        <h2 class="display">Теория в руках</h2>
+        <p class="lead">
+          «{brand.name}» — бесплатная гитарная библиотека. В каждом уроке мы предлагаем небольшой опыт. Возьмите
+          в руки гитару, сравните два звука и попробуйте объяснить, почему они разные.
+        </p>
+      </div>
+      <ScaleDrawing />
+      <div class="copy">
+        <h3 class="subhead">С чего начать</h3>
+        <div>
+          <p>
+            Две точки на двенадцатом ладу помогают ориентироваться на грифе. Это метки на дереве. Какая нота
+            прозвучит, зависит от выбранной струны и её настройки.
+          </p>
+          <p>
+            В первой книге вы сравните две ноты ля и найдёте ещё одну позицию для того же звука. Во второй
+            сыграете такт, сверяясь с табами и метрономом.
+          </p>
+          <div class="actions">
+            <a class="btn ink" href="/start/">
+              Начать занятия <Icon name="arrow" />
+            </a>
+            <a class="text-cta" href="/learn/">
+              <span>Выбрать маршрут</span> <Icon name="arrow" size={19} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Site>
+<style>
+  .intro,
+  .copy {
+    display: flex;
+    gap: 36px;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .intro {
+    margin-bottom: 52px;
+  }
+  .display {
+    font-size: clamp(55px, 6vw, 101px);
+  }
+  .intro p {
+    max-width: 29em;
+  }
+  .copy {
+    margin-top: 62px;
+  }
+  .copy h3 {
+    max-width: 9em;
+  }
+  .copy div {
+    max-width: 47em;
+  }
+  .copy p {
+    font-size: clamp(17px, 1.44vw, 23px);
+    line-height: 1.55;
+    letter-spacing: -0.02em;
+  }
+  .copy p + p {
+    margin-top: 1.15em;
+  }
+  .actions {
+    margin-top: 34px;
+    gap: 13px 28px;
+  }
+  @media (max-width: 925px) {
+    .copy,
+    .intro {
+      display: block;
+    }
+    .copy h3 {
+      max-width: none;
+      margin-bottom: 20px;
+    }
+    .intro h2 {
+      margin-bottom: 15px;
+    }
+    .copy {
+      margin-top: 42px;
+    }
+    .intro {
+      margin-bottom: 38px;
+    }
+    .display {
+      font-size: clamp(44px, 10vw, 87px);
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+.ear-wrap{padding-block:28px 64px}
+.ear-tabs,.ear-pick,.ear-list,.ear-build{display:flex;gap:8px;flex-wrap:wrap}
+.ear-lab :is(.ear-tabs,.ear-pick,.ear-list) button,.ear-build li{font-weight:600;padding:8px 15px;border:1.25px solid var(--ink);border-radius:4px;min-height:46px;min-width:48px}
+.ear-lab :is(.ear-tabs,.ear-pick,.ear-list) button:hover{box-shadow:inset 0 -4px var(--orange)}
+.ear-lab button[aria-pressed=true]{background:var(--blue);color:white}
+.ear-main{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(240px,1fr);gap:clamp(24px,5vw,80px);margin-top:30px}
+.ear-main section>*+*,.ear-main aside>*+*,.ear-result>*+*{margin-top:18px}
+.ear-main aside{border-left:1px solid #15151560;padding-left:26px}
+.ear-main :is(summary,h3){font-size:18px;font-weight:700;cursor:pointer}
+.ear-list{margin-top:10px}
+.ear-list button{font-size:15px}
+.ear-player{background:#151515;color:var(--paper);padding:18px;border-radius:5px}
+.ear-player span{font:500 14px var(--mono)}
+.ear-lab button:disabled{pointer-events:none}
+.ear-pick.beat{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.ear-pick.beat button{min-width:0;padding:8px 1px}
+.ear-pick.beat small{display:block;font:500 13px var(--mono);margin-bottom:6px}
+.ear-build{list-style:none;font:500 16px var(--mono)}
+.ear-build li{text-align:center;padding:10px 12px;background:white}
+.ear-lab .yes,.ear-lab button.yes:disabled{background:#125733;color:white;opacity:1}
+.ear-lab .no,.ear-lab button.no:disabled{background:#9c310f;color:white;opacity:1}
+.ear-result{border-top:4px solid var(--blue);background:#fffdf6;padding:20px}
+.ear-main .pf-options label{flex-basis:155px}
+@media(max-width:850px){.ear-main{grid-template-columns:minmax(0,1fr)}.ear-main aside{border-left:0;border-top:1px solid;padding:18px 0}.ear-lab .pf-head h1{font-size:clamp(38px,10vw,75px)}.ear-main .pf-options label{flex-basis:130px}.ear-pick.beat{gap:2px}.ear-pick.beat button{font-size:14px}.ear-lab .ear-tabs button{font-size:14px;padding:6px 9px}.ear-player{padding:12px}}
+@media(max-width:359px){.ear-pick.beat{grid-template-columns:repeat(4,minmax(0,1fr))}}

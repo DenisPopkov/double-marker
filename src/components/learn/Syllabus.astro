@@ -1,0 +1,66 @@
+---
+import { duration, lessonCount } from '../../data/topics';
+import { totalMinutes, type Lesson } from '../../data/lessons';
+interface Props {
+  items: Lesson[];
+}
+const { items } = Astro.props;
+---
+
+<div class="track" data-syllabus={items.map((l) => l.id).join(' ')}>
+  <div>
+    <span>
+      {lessonCount(items.length)} · {duration(totalMinutes(items))}
+    </span>
+    <output>Пройдено 0 из {items.length}</output>
+  </div>
+  <progress aria-label="Пройденные уроки" value="0" max={items.length}></progress>
+</div>
+<script>
+  import { readProgress } from '../../lib/progress';
+  const tracks = [...document.querySelectorAll<HTMLElement>('[data-syllabus]')];
+  function fill() {
+    const done = readProgress();
+    for (const track of tracks) {
+      const ids = track.dataset.syllabus!.split(' ');
+      const count = ids.filter((id) => done.has(id)).length;
+      track.querySelector('progress')!.value = count;
+      track.querySelector('output')!.value = 'Пройдено ' + count + ' из ' + ids.length;
+    }
+  }
+  fill();
+  window.addEventListener('storage', fill);
+  window.addEventListener('pageshow', fill);
+</script>
+<style>
+  .track {
+    font-size: clamp(13px, 1.1vw, 17px);
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+  .track div {
+    display: flex;
+    gap: 5px 15px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  progress {
+    border: 0;
+    width: 100%;
+    height: 5px;
+    display: block;
+    accent-color: var(--blue);
+    appearance: none;
+  }
+  progress::-webkit-progress-bar {
+    background: #171a1d25;
+  }
+  progress::-webkit-progress-value {
+    background: var(--blue);
+  }
+  progress::-moz-progress-bar {
+    background: var(--blue);
+  }
+</style>

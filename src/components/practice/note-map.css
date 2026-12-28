@@ -1,0 +1,67 @@
+.dm-note-map .mt-pin[data-kind='plain'] {
+  background: var(--paper);
+  font: 550 clamp(13px, 2.7cqw, 18px)/1 var(--body);
+  letter-spacing: -0.04em;
+}
+.dm-note-map .mt-pin[data-wide] {
+  font: 550 clamp(11px, 2.33cqw, 16px)/1 var(--body);
+  letter-spacing: -0.07em;
+  width: min(98%, 54px);
+  aspect-ratio: auto;
+  height: clamp(27px, 6cqw, 42px);
+  border-radius: 40px;
+}
+.dm-note-map .mt-result {
+  padding: clamp(18px, 1.83vw, 33px);
+}
+.dm-note-map .mt-result > .label,
+.dm-note-map .mt-result > div > .label {
+  margin-bottom: 8px;
+}
+.dm-note-map .mt-result > * + * {
+  margin-top: 15px;
+}
+.dm-note-map .mt-link {
+  margin-top: 15px;
+}
+.nm-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(62px, 1fr));
+  gap: 6px;
+}
+.nm-points button {
+  display: grid;
+  gap: 4px;
+  padding: 7px 2px;
+  font-size: 16px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  min-width: 0;
+}
+.nm-points button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.nm-points small {
+  font: 500 12px/1.2 var(--mono);
+}
+@media (hover: hover) {
+  .nm-points button:hover:not([aria-pressed='true']) {
+    background: var(--yellow);
+  }
+}
+@media (max-width: 590px) {
+  .dm-note-map .mt-config {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .dm-note-map .mt-field {
+    grid-column: auto !important;
+  }
+  .dm-note-map .mt-field:nth-child(3) {
+    grid-column: 1/-1 !important;
+  }
+  .dm-note-map .mt-pin[data-wide] {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,338 @@
+---
+import {localPath} from '../../lib/host';
+import Logo from './Logo.astro';
+import Icon from '../ui/Icon.astro';
+import { navigation } from '../../config/navigation';
+const here = localPath(Astro.url.pathname);
+---
+
+<header class="mast" data-mast>
+  <div class="mast-row wrap">
+    <Logo />
+    <nav aria-label="Основная навигация" class="mast-links">
+      {navigation.map(({ href, label }) => (
+        <a href={href} aria-current={here === href ? 'page' : here.startsWith(href) ? 'true' : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <div class="mast-tools">
+      <a class="mast-icon" href="/search/" aria-label="Поиск">
+        <Icon name="search" size={23} weight={2.1} />
+      </a>
+      <a class="mast-icon student" href="/school/" aria-label="Кабинет ученика" title="Кабинет ученика">
+        <Icon name="person" size={23} />
+      </a>
+      <a
+        class="mast-icon saved"
+        aria-current={here === '/library/' ? 'page' : undefined}
+        href="/library/"
+        aria-label="Моя полка"
+        title="Моя полка"
+      >
+        <Icon name="shelf" size={23} />
+      </a>
+      <a class="btn mini" href="/academy/">
+        Карта обучения
+        <Icon name="arrow" size={17} weight={2.6} />
+      </a>
+      <a href="#directory" class="mast-icon menu-fallback" aria-label="Перейти к навигации">
+        <Icon name="menu" size={26} />
+      </a>
+      <button
+        hidden
+        class="mast-icon mast-trigger"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <Icon name="menu" size={26} />
+      </button>
+    </div>
+  </div>
+</header>
+<dialog id="mobile-nav">
+  <div class="wrap menu-inside">
+    <div class="menu-brand">
+      <Logo />
+      <button type="button" class="mast-icon" aria-label="Закрыть меню" autofocus>
+        <Icon name="close" size={26} />
+      </button>
+    </div>
+    <nav aria-label="Мобильное меню">
+      {[
+        { href: '/school/', label: 'Кабинет ученика' },
+        ...navigation,
+        { href: '/start/', label: 'Начать с нуля' },
+        { href: '/packs/', label: 'Тетради' },
+        { href: '/diagnostic/', label: 'Проверить знания' },
+        { href: '/learn/', label: 'Маршруты' },
+        { href: '/guides/', label: 'Вопросы и ответы' },
+        { href: '/library/', label: 'Моя полка' },
+        { href: '/about/', label: 'О проекте' },
+        { href: '/search/', label: 'Поиск' },
+      ].map(({ href, label }, i) => (
+        <a href={href} style={'--i:' + i}>
+          <span>{label}</span>
+          <Icon name="arrow" />
+        </a>
+      ))}
+    </nav>
+    <a class="btn" href="/academy/">
+      Карта обучения <Icon name="arrow" />
+    </a>
+  </div>
+</dialog>
+<script>
+  const head = document.querySelector<HTMLElement>('[data-mast]')!;
+  const menu = document.querySelector<HTMLDialogElement>('#mobile-nav')!;
+  const trigger = head.querySelector<HTMLButtonElement>('.mast-trigger')!;
+  head.querySelector<HTMLElement>('.menu-fallback')!.hidden = true;
+  trigger.hidden = false;
+  const small = window.matchMedia('(max-width: 1040px)');
+  function shrink() {
+    head.classList.toggle('compact', window.scrollY > 55);
+  }
+  window.addEventListener('scroll', shrink, { passive: true });
+  shrink();
+  trigger.addEventListener('click', () => {
+    trigger.setAttribute('aria-expanded', 'true');
+    menu.showModal();
+    document.documentElement.classList.add('menu-open');
+  });
+  menu.addEventListener('click', (event) => {
+    if (event.target === menu || (event.target as Element).closest('a,button')) menu.close();
+  });
+  menu.addEventListener('close', () => {
+    document.documentElement.classList.remove('menu-open');
+    trigger.setAttribute('aria-expanded', 'false');
+  });
+  small.addEventListener('change', () => {
+    if (!small.matches) menu.close();
+  });
+  window.addEventListener('pagehide', () => menu.close());
+</script>
+<style>
+  .mast {
+    --logo-size: clamp(28px, 2.23vw, 38px);
+    height: var(--header);
+    position: relative;
+    top: 0;
+    z-index: 30;
+    color: var(--paper);
+    background: var(--black);
+  }
+  .mast-row,
+  .menu-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+  }
+  .mast-row {
+    position: fixed;
+    inset: 0 0 auto;
+    min-width: 100%;
+    height: var(--header);
+    background: var(--black);
+    padding-inline: var(--edge);
+    border-bottom: 1px solid #ffffff2b;
+    transition: height 0.34s var(--ease-out);
+  }
+  .mast-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 1.86vw, 44px);
+    font-size: clamp(14px, 1.08vw, 17px);
+    font-weight: 550;
+    letter-spacing: -0.015em;
+  }
+  .mast-links a {
+    padding: 12px 0;
+    transition: color 0.25s;
+    white-space: nowrap;
+  }
+  .mast-links a:hover,
+  .mast-links a[aria-current],
+  .mast-icon[aria-current],
+  .mast-icon:hover {
+    color: var(--orange);
+  }
+  .mast-tools {
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 0.87vw, 20px);
+  }
+  .mast-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    transition: color 0.25s;
+  }
+  .menu-fallback,
+  .mast-trigger {
+    display: none;
+  }
+  .mast-tools .btn {
+    gap: 14px;
+    white-space: nowrap;
+  }
+  @media (min-width: 1041px) {
+    .compact .mast-row {
+      height: 67px;
+    }
+    .mast-row :global(.identity) {
+      transition: transform 0.35s var(--ease-out);
+      transform-origin: left center;
+    }
+    .compact .mast-row :global(.identity) {
+      transform: scale(0.88);
+    }
+  }
+  #mobile-nav {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    background: var(--black) url(/assets/inkfield.webp) no-repeat bottom -66vw right -15vw / 118vw auto;
+    background-blend-mode: screen;
+    color: var(--paper);
+    --logo-size: 26px;
+  }
+  #mobile-nav[open] {
+    animation: drop-in 0.38s var(--ease-out) both;
+  }
+  #mobile-nav::backdrop {
+    background: var(--black);
+  }
+  .menu-inside {
+    padding-bottom: 50px;
+  }
+  .menu-brand {
+    height: var(--header);
+    margin-bottom: 2.5dvh;
+  }
+  .menu-brand button {
+    margin-right: -7px;
+  }
+  .menu-brand button:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 0;
+    box-shadow: none;
+  }
+
+  #mobile-nav nav {
+    margin-bottom: 3.5dvh;
+  }
+  #mobile-nav nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: 700 clamp(23px, 5.8vw, 42px)/1.1 var(--display);
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    border-top: 1px solid #ffffff33;
+    padding: clamp(8px, 1.05dvh, 18px) 0;
+    min-height: 45px;
+    animation: drop-in 0.44s var(--ease-out) both;
+    animation-delay: calc(0.03s * var(--i));
+  }
+  #mobile-nav nav a :global(svg) {
+    color: var(--orange);
+  }
+  :global(html.menu-open) {
+    overflow: hidden;
+  }
+  @keyframes drop-in {
+    from {
+      transform: translateY(-18px);
+      opacity: 0;
+    }
+  }
+  @media (min-width: 1041px) and (max-width: 1230px) {
+    .mast-links {
+      gap: 1.4vw;
+      font-size: 14px;
+    }
+    .mast-tools {
+      gap: 0;
+    }
+    .mast-row {
+      gap: 12px;
+    }
+    .mast-tools .mast-icon {
+      width: 39px;
+    }
+    .mast-tools .btn {
+      font-size: 13px;
+      padding: 13px;
+      gap: 7px;
+    }
+  }
+  @media (max-width: 1040px) {
+    .mast-links {
+      display: none;
+    }
+    .menu-fallback,
+    .mast-trigger {
+      display: grid;
+      margin-right: -7px;
+    }
+    .mast-tools {
+      gap: 12px;
+    }
+    .mast {
+      --logo-size: 26px;
+    }
+  }
+  @media (max-width: 600px) {
+    .mast-tools .btn {
+      display: none;
+    }
+    .mast-tools {
+      gap: 6px;
+    }
+    .mast-row {
+      gap: 0;
+    }
+  }
+  @media (max-width: 420px) {
+    .mast-tools {
+      gap: 0;
+    }
+    .mast-icon {
+      width: 40px;
+    }
+    .mast {
+      --logo-size: 23px;
+    }
+  }
+  @media (max-width: 350px) {
+    .mast-tools .student {
+      display: none;
+    }
+  }
+  @media (max-height: 600px) and (orientation: landscape) {
+    #mobile-nav .menu-brand {
+      margin-bottom: 10px;
+    }
+    #mobile-nav nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 30px;
+      margin-bottom: 18px;
+    }
+    #mobile-nav nav a {
+      font-size: clamp(18px, 2.9vw, 22px);
+      min-height: 46px;
+      padding: 10px 0;
+    }
+    .menu-inside {
+      padding-bottom: max(26px, env(safe-area-inset-bottom));
+    }
+  }
+</style>

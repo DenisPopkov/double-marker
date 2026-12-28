@@ -1,0 +1,123 @@
+---
+import Reference from '../../components/practice/Reference.astro';
+import NoteMap from '../../components/practice/NoteMap';
+import { noteAt, formatNote, STRINGS } from '../../music/guitar';
+const related = [
+  { label: 'Как запомнить', title: 'Опорные ноты и октавы', href: '/guides/noty-na-grife/' },
+  { label: 'Вместо зубрёжки', title: 'Два пути в до мажоре', href: '/scales/c-major/' },
+  { label: 'Тренировка', title: 'Тест на знание нот', href: '/challenges/?mode=notes' },
+];
+const frets = [Array.from({ length: 7 }, (_, i) => i), Array.from({ length: 6 }, (_, i) => i + 7)];
+---
+
+<Reference
+  href="/notes/guitar-fretboard/"
+  tag="Ноты · стандартный строй"
+  accent="#8acbf7"
+  intro="Найдите ноту по имени или нажмите на струну. Сравните одну высоту в разных местах грифа и ту же ноту в соседних октавах."
+  related={related}
+>
+  <NoteMap client:load />
+  <section class="rf-block rf-text">
+    <div>
+      <p class="eyebrow">Как читать карту</p>
+      <h2 class="subhead">От открытой струны</h2>
+      <p>
+        Струны нумеруют от тонкой к толстой. В стандартном строе от шестой к первой звучат{' '}
+        <b>E2, A2, D3, G3, B3, E4</b>. Это ми, ля, ре, соль, си и ми. Ноль на карте означает открытую струну.
+      </p>
+      <p>
+        Один лад к корпусу поднимает звук на полутон. От ми до фа один шаг, от фа до соль — два. На двенадцатом
+        ладу имя повторяется. Частота вдвое больше, чем у открытой струны.
+      </p>
+    </div>
+    <div>
+      <p class="eyebrow">Одинаковая высота</p>
+      <h2 class="subhead">Где ещё звучит ля</h2>
+      <p>
+        На третьей струне во втором ладу звучит A3 с частотой 220 Гц. Седьмой лад четвёртой даёт ту же A3. Такая
+        пара образует унисон. Переключите поиск на «Эту высоту» и найдите оставшиеся две позиции.
+      </p>
+      <p>
+        У открытой пятой струны тоже имя ля, но это A2, октавой ниже. Номер после буквы показывает октаву
+        звучащей ноты. На нотном стане гитарную партию обычно записывают октавой выше.
+      </p>
+    </div>
+  </section>
+  <section class="rf-block">
+    <p class="eyebrow">Для печати</p>
+    <h2 class="subhead">Таблица нот до 12-го лада</h2>
+    <p>
+      Первая колонка показывает номер струны. Знак ♯ повышает ноту на полутон, ♭ понижает. Например, C♯ и D♭ на
+      гитаре в равномерной темперации занимают один лад.
+    </p>
+    <div class="rf-columns nm-table">
+      {frets.map((group) => (
+        <table class="rf-table">
+          <caption>
+            Лады {group[0]}–{group.at(-1)}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">№</th>
+              {group.map((f) => (
+                <th scope="col">{f}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {STRINGS.map((s) => (
+              <tr>
+                <th scope="row">{s}</th>
+                {group.map((f) => (
+                  <td>{formatNote(noteAt(s, f).midi, 'latin', 'sharp', false)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))}
+    </div>
+  </section>
+  <section class="rf-task">
+    <h2>Ваша очередь</h2>
+    <p>
+      Найдите два места для E4. Начните с открытой первой струны. Какой лад на второй даст тот же звук?
+      Проверьте себя по двум подписям и частотам.
+    </p>
+    <a class="btn ink" href="/tools/intervals/?from=1-0&to=2-5">
+      Сравнить →
+    </a>
+  </section>
+</Reference>
+<style>
+  .nm-table {
+    margin-top: 25px;
+    gap: 28px;
+  }
+  .nm-table caption {
+    text-align: left;
+    font-weight: 650;
+    margin-bottom: 9px;
+  }
+  .nm-table .rf-table tr > * {
+    text-align: center;
+  }
+  .nm-table tr > :first-child {
+    background: var(--accent);
+    font-weight: 650;
+  }
+  .nm-table table thead tr > * {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  @media print {
+    .nm-table {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .nm-table table {
+      break-inside: avoid;
+    }
+  }
+</style>

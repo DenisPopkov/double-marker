@@ -1,0 +1,41 @@
+:root {
+  --body: Golos, Helvetica, Arial, sans-serif;
+  --display: Oswald, 'Arial Narrow', sans-serif;
+  --poster: Alumni, Oswald, sans-serif;
+  --mono: Plex, 'Courier New', monospace;
+  --hand: Caveat, cursive;
+  --paper: #f6f1e5;
+  --ink: #171a1d;
+  --black: #121212;
+  --orange: #ff632e;
+  --vermillion: #ff4c1e;
+  --blue: #2046a8;
+  --electric: #253be8;
+  --yellow: #ffd600;
+  --pink: #ff609e;
+  --lime: #d1ec56;
+  --max: 1520px;
+  --edge: max(5.6vw, (100vw - var(--max)) / 2);
+  --section: clamp(72px, 7.7vw, 144px);
+  --header: clamp(78px, 6vw, 96px);
+  --ease-out: cubic-bezier(0.18, 0.84, 0.25, 1);
+  --elastic: cubic-bezier(0.17, 0.97, 0.43, 1.15);
+}
+@media (max-width: 1100px) {
+  :root {
+    --edge: 4vw;
+    --header: 74px;
+  }
+}
+@media (orientation: landscape) and (pointer: coarse) {
+  :root {
+    --edge: max(4vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --edge: max(clamp(16px, 5vw, 28px), env(safe-area-inset-left), env(safe-area-inset-right));
+    --header: 64px;
+    --section: 58px;
+  }
+}

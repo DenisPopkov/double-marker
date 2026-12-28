@@ -1,0 +1,295 @@
+---
+import {editions} from '../../data/catalog';
+import { stat } from 'node:fs/promises';
+import Site from '../../components/layout/Site.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { fileSize } from '../../lib/file-size';
+import { archives, downloadLink } from '../../../server/archives';
+const files = await Promise.all(
+  archives.map(async (file) => {
+    const { size } = await stat('private/' + file.file);
+    return {
+      ...file,
+      href: downloadLink(file.key),
+      format: file.key.endsWith('.zip') ? 'ZIP' : 'PDF',
+      size:
+        size >= 1e9
+          ? (size / 1e9).toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ГБ'
+          : fileSize(size),
+    };
+  }),
+);
+const bundle = files.find((f) => f.key === 'complete.zip')!;
+const smaller = files.filter((f) => f !== bundle);
+const illustrations = ['cut-p42', 'etch-hands', 'cut-p21', 'etch-rhythm'];
+---
+
+<Site
+  title="Скачать материалы"
+  description="Полная гитарная библиотека в одном архиве или по частям. Скачать PDF для чтения и печати, рабочие тетради, блокноты и аудиопримеры на своё устройство."
+>
+  <section class="dark grain intro" aria-labelledby="archive-title">
+    <div class="wrap opening">
+      <div class="info">
+        <p class="eyebrow">Для занятий без интернета</p>
+        <h1 class="display" id="archive-title">
+          Скачать <br />
+          <em>материалы</em>
+        </h1>
+        <p class="lead">{bundle.description}</p>
+        <div class="actions">
+          <a href={bundle.href} class="btn" download>
+            <Icon name="download" size={21} />
+            Всё в ZIP · {bundle.size}
+          </a>
+          <a class="text-cta" href="#files">
+            <span>Выбрать часть</span>
+            <Icon name="down" size={18} />
+          </a>
+        </div>
+      </div>
+      <div class="record grain" aria-hidden="true">
+        <img src="/assets/etch-tape.webp" width="360" height="360" alt="" />
+        <div>
+          <span>Двойная метка</span>
+          <span>№ 01—{editions.length}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="paper-print files" id="files" aria-labelledby="files-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="subhead" id="files-title">
+          Отдельные подборки
+        </h2>
+        <p>
+          Нужна одна книга? В <a href="/books/">каталоге</a> у каждого издания есть свой PDF. Аудио, видео и
+          материалы для печати вы найдёте на странице книги.
+        </p>
+      </div>
+      <ul>
+        {smaller.map((f, i) => (
+          <li>
+            <div class="graphic">
+              <img
+                alt=""
+                width="135"
+                height="135"
+                src={'/assets/' + illustrations[i] + '.webp'}
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <h3>{f.title}</h3>
+              <p>{f.description}</p>
+            </div>
+            <a
+              class="btn mini ink"
+              href={f.href}
+              download
+              aria-label={`Скачать «${f.title}» · ${f.format} · ${f.size}`}
+            >
+              <Icon name="download" size={19} />
+              {f.format} · {f.size}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <aside>
+        <h2 class="subhead">Как открыть архив</h2>
+        <div>
+          <p>
+            Распакуйте ZIP целиком. У полной библиотеки, книг и рабочих тетрадей есть указатель{' '}
+            <strong>index.html</strong>. Откройте его в браузере и оставьте вложенные папки рядом. В архиве
+            блокнотов PDF названы по номерам книг.
+          </p>
+          <p>
+            На телефоне откройте загрузку в приложении «Файлы» и выберите PDF. Чтобы слушать отдельные
+            упражнения без сети, добавьте их на офлайн-полку. Для перехода по QR-коду понадобится подключение к
+            сайту.
+          </p>
+          <a class="text-cta" href="/school/offline/">
+            <span>Офлайн-полка</span> <Icon name="arrow" />
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Site>
+<style>
+  .intro {
+    overflow: clip;
+  }
+  .opening {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 6vw;
+    padding-block: clamp(48px, 6vw, 107px);
+  }
+  .eyebrow {
+    color: var(--orange);
+  }
+  em {
+    font-style: normal;
+    color: var(--yellow);
+  }
+  .lead {
+    margin: 23px 0 30px;
+    max-width: 49ch;
+  }
+  .record {
+    width: min(90%, 418px);
+    margin: auto;
+    background: var(--yellow);
+    transform: rotate(7deg);
+    box-shadow:
+      -10px 13px var(--blue),
+      -22px 26px var(--paper);
+    color: var(--ink);
+    padding: 6% 5% 4%;
+  }
+  .record img {
+    display: block;
+    width: 92%;
+    height: auto;
+    aspect-ratio: 1.2;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    margin: auto;
+  }
+  .record div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 2px solid var(--ink);
+    padding-top: 12px;
+    margin-top: 18px;
+    font: 600 clamp(10px, 1vw, 15px)/1.1 var(--mono);
+    text-transform: uppercase;
+  }
+  .files {
+    padding-block: clamp(48px, 5.6vw, 102px) var(--section);
+  }
+  .split,
+  aside {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 5vw;
+    align-items: start;
+    font-size: clamp(17px, 1.23vw, 20px);
+    line-height: 1.55;
+  }
+  .split p a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+    margin: 42px 0 0;
+    border-top: 2px solid var(--ink);
+  }
+  li {
+    display: grid;
+    grid-template-columns: clamp(80px, 8vw, 145px) 1fr minmax(172px, auto);
+    gap: clamp(18px, 2.8vw, 52px);
+    align-items: center;
+    padding: 26px 0;
+    border-bottom: 1px solid #171a1d66;
+  }
+  .graphic img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    mix-blend-mode: multiply;
+    object-fit: contain;
+  }
+  h3 {
+    font: 700 clamp(23px, 2.2vw, 34px)/1.16 var(--body);
+    letter-spacing: -0.045em;
+    margin-bottom: 9px;
+  }
+  li p {
+    max-width: 60ch;
+    font-size: clamp(16px, 1.17vw, 19px);
+  }
+  aside {
+    margin-top: clamp(46px, 6vw, 94px);
+  }
+  aside p + p {
+    margin-top: 15px;
+  }
+  aside a {
+    margin-top: 14px;
+    color: var(--blue);
+  }
+  @media (max-width: 950px) {
+    .opening {
+      gap: 3vw;
+    }
+    .display {
+      font-size: clamp(44px, 7.55vw, 70px);
+    }
+    .actions {
+      gap: 7px 19px;
+    }
+    .split,
+    aside {
+      grid-template-columns: 1fr;
+      gap: 17px;
+    }
+    .split p,
+    aside div {
+      max-width: 64ch;
+    }
+  }
+  @media (max-width: 710px) {
+    .opening {
+      grid-template-columns: 1fr;
+    }
+    .display {
+      font-size: clamp(42px, 11.4vw, 66px);
+    }
+    .record {
+      display: none;
+    }
+    .lead {
+      margin: 18px 0 23px;
+    }
+    .intro .eyebrow {
+      font-size: 11px;
+    }
+    .intro .btn {
+      padding-inline: 20px;
+    }
+    ul {
+      margin-top: 26px;
+    }
+    li {
+      grid-template-columns: clamp(60px, 17vw, 89px) 1fr;
+      align-items: start;
+      gap: 14px 18px;
+    }
+    li a {
+      grid-column: 2;
+      justify-self: start;
+    }
+    .subhead {
+      font-size: clamp(30px, 7.2vw, 43px);
+    }
+  }
+  @media (max-width: 380px) {
+    li {
+      grid-template-columns: 48px 1fr;
+      gap: 13px;
+    }
+    li a {
+      font-size: 14px;
+      padding-inline: 14px;
+    }
+  }
+</style>

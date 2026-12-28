@@ -1,0 +1,254 @@
+---
+import Icon from '../ui/Icon.astro';
+const actions = [
+  ['chord-finder', 'Определить аккорд'],
+  ['chord-builder', 'Собрать аккорд'],
+  ['scales', 'Найти гамму'],
+  ['rhythm', 'Простучать ритм'],
+  ['intervals', 'Измерить интервал'],
+];
+---
+
+<section class="bench paper-print" aria-labelledby="pass-title">
+  <div class="wrap">
+    <div class="pass grain" data-reveal>
+      <div class="cover">
+        <img loading="lazy" decoding="async" src="/assets/etch-notes.webp" width="460" height="460" alt="" />
+      </div>
+      <div class="print">
+        <p class="eyebrow">Проверка знаний · 8 тем</p>
+        <h2 class="display" id="pass-title">
+          Что вы уже знаете?
+        </h2>
+        <p>
+          Ответьте на 16 вопросов о нотах, грифе, ритме и гармонии. После теста вы получите разбор ответов и
+          план занятий.
+        </p>
+      </div>
+      <div class="stub">
+        <div class="punch" aria-hidden="true"></div>
+        <span class="label">Восемь тем / 01—16</span>
+        <a class="btn ink" href="/diagnostic/">
+          Пройти тест <Icon name="arrow" />
+        </a>
+      </div>
+    </div>
+    <nav class="switch" aria-label="Тренажёры">
+      <a class="all" href="/tools/">
+        Тренажёры <Icon name="arrow" size={18} />
+      </a>
+      {actions.map(([slug, label]) => (
+        <a href={'/tools/' + slug + '/'}>{label}</a>
+      ))}
+    </nav>
+  </div>
+</section>
+<style>
+  .bench {
+    padding: 0 0 clamp(54px, 6.3vw, 112px);
+  }
+  .pass {
+    display: grid;
+    grid-template-columns: 19% 1fr 25%;
+    align-items: center;
+    background: var(--lime);
+    color: var(--black);
+    isolation: isolate;
+    box-shadow: 5px 6px var(--black);
+    border: 2px solid var(--black);
+    transform: rotate(-0.8deg);
+    margin-inline: 4px 9px;
+  }
+  .cover {
+    position: relative;
+    mix-blend-mode: multiply;
+    overflow: clip;
+    align-self: stretch;
+    background-image: radial-gradient(circle, #1c210f60 0 1px, transparent 1.3px);
+    background-size: 6px 6px;
+    mask-image: linear-gradient(90deg, #000 84%, transparent);
+  }
+  .cover img {
+    position: absolute;
+    top: 50%;
+    left: 48%;
+    transform: translate(-50%, -50%) rotate(-14deg);
+    width: 106%;
+    max-width: unset;
+    mix-blend-mode: multiply;
+    transition: transform 0.46s var(--elastic);
+  }
+  .pass:hover img {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1.07);
+  }
+  .print {
+    padding: clamp(30px, 3.3vw, 64px) 3.6vw clamp(30px, 3.3vw, 64px) 1vw;
+  }
+  .print .display {
+    font-size: clamp(39px, 4.5vw, 76px);
+    margin: 0.23em 0 0.32em;
+    line-height: 1.1;
+  }
+  .print p:last-child {
+    font-size: clamp(16px, 1.23vw, 22px);
+    line-height: 1.45;
+    max-width: 48ch;
+  }
+  .stub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    border-left: 2px dashed;
+    align-self: stretch;
+    position: relative;
+    padding: 26px 16px;
+  }
+  .stub::before,
+  .stub::after {
+    content: '';
+    position: absolute;
+    left: -15px;
+    width: 25px;
+    height: 14px;
+    background: var(--paper);
+    border: 2px solid var(--black);
+  }
+  .stub::before {
+    top: -2px;
+    border-radius: 0 0 30px 30px;
+    border-top: none;
+  }
+  .stub::after {
+    bottom: -8px;
+    height: 20px;
+    border-radius: 30px 30px 0 0;
+    border-bottom: none;
+  }
+  .punch {
+    height: 32px;
+    width: 65%;
+    max-width: 186px;
+    background: repeating-linear-gradient(
+      to right,
+      #111 0 1px,
+      transparent 1px 3px,
+      #111 3px 7px,
+      transparent 7px 8px,
+      #111 8px 10px,
+      transparent 10px 13px,
+      #111 13px 19px,
+      transparent 19px 20px,
+      #111 20px 21px,
+      transparent 21px 24px
+    );
+  }
+  .stub .label {
+    font-size: 12px;
+  }
+  .stub .btn {
+    padding-inline: clamp(15px, 1.6vw, 33px);
+  }
+  .switch {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 18px;
+    margin-top: 42px;
+    font-size: clamp(14px, 1.11vw, 19px);
+    letter-spacing: -0.02em;
+  }
+  .switch a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid #0005;
+    padding: 10px 0;
+    font-weight: 550;
+  }
+  .switch a:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+  .switch .all {
+    font-weight: 720;
+    border-color: var(--ink);
+  }
+  @media (max-width: 950px) {
+    .pass {
+      grid-template-columns: 16% 1fr 27%;
+    }
+    .switch {
+      justify-content: start;
+      gap: 6px 24px;
+    }
+    .stub .btn {
+      font-size: 15px;
+      min-height: 48px;
+    }
+  }
+  @media (max-width: 720px) {
+    .pass {
+      grid-template-columns: 1fr;
+      overflow: clip;
+    }
+    .cover {
+      position: absolute;
+      top: -4%;
+      right: -10%;
+      width: 45%;
+      aspect-ratio: 1;
+      z-index: -1;
+      mask-image: none;
+      background: transparent;
+    }
+    .cover img {
+      width: 90%;
+    }
+    .print {
+      padding: 26px 21px;
+    }
+    .stub {
+      flex-direction: row;
+      justify-content: space-between;
+      border: 0;
+      border-top: 2px dashed;
+      padding: 18px 22px;
+    }
+    .stub:after,
+    .stub:before {
+      display: none;
+    }
+    .print .display {
+      font-size: clamp(39px, 8vw, 54px);
+      width: 73%;
+      margin: 17px 0;
+    }
+    .print .eyebrow {
+      font-size: 11px;
+      max-width: 14em;
+    }
+    .stub .label {
+      display: none;
+    }
+    .punch {
+      width: 30%;
+      height: 40px;
+    }
+    .switch {
+      margin-top: 25px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 14px;
+    }
+    .switch a {
+      font-size: clamp(12px, 3.49vw, 17px);
+      min-height: 44px;
+    }
+    .stub .btn {
+      white-space: nowrap;
+    }
+  }
+</style>

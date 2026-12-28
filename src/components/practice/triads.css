@@ -1,0 +1,78 @@
+.dt-options {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 26px 0;
+}
+.dt-options button {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  padding: 18px 2px;
+}
+.dt-options button[aria-pressed='true'] {
+  background: var(--accent);
+  box-shadow: 2px 3px;
+}
+.dt-options button strong,
+.dt-picked strong {
+  font: 650 clamp(23px, 2.53vw, 42px)/1.1 var(--body);
+  letter-spacing: -0.055em;
+}
+.dt-options :is(span, small) {
+  font: 500 clamp(13px, 1.16vw, 19px)/1.3 var(--mono);
+}
+.dt-picked,
+.dt-picked > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.dt-picked {
+  justify-content: space-between;
+}
+.dt-picked strong {
+  font-size: clamp(37px, 4.28vw, 72px);
+}
+.dt-picked b {
+  font-size: clamp(17px, 1.45vw, 23px);
+}
+.dt-picked .mt-link {
+  margin-left: 12px;
+}
+@media (hover: hover) {
+  .dt-options button:hover:not([aria-pressed='true']) {
+    box-shadow: inset 0 -6px var(--accent);
+  }
+}
+@media (max-width: 840px) {
+  .dt-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .dt-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dt-options button {
+    padding: 12px 0;
+    gap: 7px;
+  }
+  .dt-picked > div:first-child {
+    gap: 5px 14px;
+  }
+  .dt-picked .mt-link {
+    margin: 0;
+  }
+  .dt-options :is(span, small) {
+    font-size: 12px;
+  }
+  .dt-options button strong {
+    font-size: 21px;
+  }
+}

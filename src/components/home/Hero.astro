@@ -1,0 +1,560 @@
+---
+import Icon from '../ui/Icon.astro';
+import Spark from '../ui/Spark.astro';
+import { links } from '../../config/navigation';
+---
+
+<section class="poster grain" data-poster aria-labelledby="home-title">
+  <div class="stage">
+    <div class="collage" aria-hidden="true">
+      <div class="splash"></div>
+      <div class="dotfield"></div>
+      <div class="wire"></div>
+      <div class="guitar">
+        <img
+          src="/assets/hero-820.webp"
+          srcset="/assets/hero-540.webp 540w, /assets/hero-820.webp 820w, /assets/hero-1122.webp 1122w"
+          sizes="(max-width: 720px) 80vw, 56vw"
+          width="1122"
+          height="1402"
+          alt=""
+          fetchpriority="high"
+        />
+      </div>
+      <svg class="streaks" viewBox="0 0 146 113" fill="currentColor">
+        <path d="M0 10L68 44 58 48 120 84 41 52 52 44Z" />
+        <path d="M104 0L122 38 112 35 134 69 119 28 128 32Z" />
+        <path d="M5 91L52 86 44 95 107 97 31 102 42 93Z" />
+      </svg>
+      <Spark class="glint glint-1" kind="shine" />
+      <Spark class="glint glint-2" kind="shine" />
+      <Spark class="glint glint-3" kind="shine" />
+      <div class="pick">
+        <img alt="" src="/assets/pick.webp" width="430" height="454" />
+      </div>
+      <svg
+        class="sketch-arrow"
+        viewBox="0 0 145 102"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 74C38 107 107 85 89 53C79 35 48 54 69 68C101 88 134 41 136 7M115 33L137 5 142 36" />
+      </svg>
+    </div>
+    <div class="poster-letter">
+      <p class="intro-tag label">
+        <Spark kind="asterisk" size={20} /> Бесплатная школа гитары
+      </p>
+      <h1 id="home-title">
+        <span class="row-top">
+          <span class="ink-type">Играй</span>
+          <span class="for">
+            по-своему
+            <svg aria-hidden="true" viewBox="0 0 193 40">
+              <path
+                d="M6 32Q61 7 184 7M45 36Q89 19 158 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+        </span>
+        <span class="row-bottom">
+          <span class="ink-type">на гитаре</span>
+        </span>
+      </h1>
+      <p class="intro-copy">От первого щипка до своей записи. Слушайте примеры, играйте вместе с группой и&nbsp;сохраняйте свой прогресс.</p>
+      <div class="actions">
+        <a class="btn" data-home-action href={links.reader + '?chapter=1&intro=1'}>
+          <span>Начать с нуля</span> <Icon name="arrow" size={19} weight={2.45} />
+        </a>
+        <a class="text-cta" href="#play-here">
+          <span>Я уже играю</span>
+          <Icon name="arrow" size={19} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+ import {siteUrl} from '../../lib/host';
+
+ import {returnTo} from '../../pathway/resume';
+ const link=document.querySelector<HTMLAnchorElement>('[data-home-action]')!;
+ const caption=link.querySelector('span')!;
+ const lead=document.querySelector<HTMLElement>('.intro-copy')!;
+ const other=link.nextElementSibling as HTMLAnchorElement;
+ const base=[link.href,lead.textContent!];
+ function refresh(){
+ const item=returnTo();
+ link.href=siteUrl(item?.href || base[0]);
+ caption.textContent=item?'Продолжить занятие':'Начать с нуля';
+ lead.textContent=item?'На чём остановились — '+item.title+'.':base[1];
+ other.href=siteUrl(item?'/academy/':'#play-here');
+ other.querySelector('span')!.textContent=item?'Карта обучения':'Я уже играю';
+ }
+ refresh();window.addEventListener('pageshow',refresh);window.addEventListener('storage',refresh);
+ other.addEventListener('click',()=>{if(other.hash==='#play-here')document.querySelector<HTMLButtonElement>('[data-example="1"]')?.click()});
+</script>
+<style>
+  .poster {
+    --mx: 0px;
+    --my: 0px;
+    --travel: 0px;
+    background: #121212;
+    color: var(--paper);
+    overflow: clip;
+    isolation: isolate;
+  }
+  .stage {
+    width: min(100%, 1800px);
+    margin: auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(560px, min(55vw, 100svh - var(--header) - clamp(56px, 5.15vw, 92px)), 960px);
+    padding: clamp(36px, 3.3vw, 72px) min(var(--edge), 140px);
+  }
+  .poster-letter {
+    position: relative;
+    z-index: 2;
+    width: 57%;
+  }
+  .intro-tag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(11px, 0.93vw, 15px);
+    letter-spacing: 0.077em;
+  }
+  .intro-tag :global(svg) {
+    color: var(--orange);
+    transform: rotate(12deg);
+  }
+  h1 {
+    position: relative;
+    font-family: var(--display);
+    font-size: min(11.6vw, 207px);
+    font-weight: 700;
+    letter-spacing: -0.038em;
+    line-height: 0.98;
+    text-transform: uppercase;
+    margin: clamp(20px, 1.9vw, 38px) 0 clamp(28px, 2.3vw, 44px) -0.043em;
+    white-space: nowrap;
+  }
+  .ink-type {
+    display: inline-block;
+    width: max-content;
+    background: var(--paper) url('/assets/press.webp');
+    background-clip: text;
+    color: transparent;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.008em #f2ecde;
+  }
+  .row-top,
+  .row-bottom {
+    position: relative;
+    display: block;
+    width: max-content;
+    transform-origin: left center;
+  }
+  .row-top {
+    font-size: 0.96em;
+    transform: scaleX(0.86);
+  }
+  .row-bottom {
+    transform: scaleX(0.92);
+  }
+  .for {
+    position: absolute;
+    left: 109%;
+    bottom: 30%;
+    font: 700 0.54em/0.86 var(--hand);
+    color: var(--orange);
+    letter-spacing: -0.078em;
+    text-transform: none;
+    transform: rotate(-11deg);
+    -webkit-text-stroke: 0.015em;
+  }
+  .for svg {
+    position: absolute;
+    width: 115%;
+    left: 3%;
+    top: 91%;
+    overflow: visible;
+  }
+  .intro-copy {
+    font-size: clamp(17px, 1.42vw, 23px);
+    line-height: 1.45;
+    letter-spacing: -0.022em;
+    max-width: 25em;
+    color: #e5e2dc;
+  }
+  .actions {
+    margin-top: clamp(28px, 2.4vw, 52px);
+    gap: clamp(20px, 2vw, 43px);
+  }
+  .btn {
+    gap: 19px;
+    font-size: clamp(15px, 1.13vw, 19px);
+    padding: 18px clamp(17px, 1.9vw, 32px);
+  }
+  .text-cta {
+    font-weight: 500;
+    font-size: clamp(14px, 1.1vw, 18px);
+  }
+  .collage {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .splash,
+  .dotfield,
+  .guitar,
+  .wire,
+  .streaks,
+  .pick,
+  .sketch-arrow,
+  .collage :global(.glint) {
+    position: absolute;
+  }
+  .splash {
+    width: 75%;
+    aspect-ratio: 1;
+    right: -11%;
+    top: 50%;
+    background: url('/assets/inkfield.webp') center / cover;
+    mix-blend-mode: screen;
+    transform: translateY(calc(-48% - var(--travel) * 0.22)) rotate(-3deg);
+    mask-image: linear-gradient(90deg, transparent 1%, #000 22%);
+  }
+  .dotfield {
+    inset: 35% -7% -15% 40%;
+    transform: rotate(-17deg);
+    background: radial-gradient(closest-side, #335aff 0 60%, transparent 70%) 0 0/8px 8px;
+    opacity: 0.54;
+    mask-image: radial-gradient(ellipse 58% 68% at 58% 60%, black 54%, transparent 88%);
+  }
+  .wire {
+    width: 68%;
+    height: 43%;
+    border: 1px solid #efe9da9c;
+    transform: rotate(-31deg);
+    right: -14%;
+    top: 33%;
+    border-radius: 50%;
+  }
+  .guitar {
+    width: 51%;
+    top: 46%;
+    right: -6%;
+    transform: translate3d(var(--mx), calc(-49% + var(--my) + var(--travel)), 0) rotate(18deg);
+    filter: drop-shadow(10px 26px 21px #000a);
+    transition: transform 0.62s var(--ease-out);
+  }
+  .guitar img {
+    width: 100%;
+    display: block;
+  }
+  .streaks {
+    width: 8%;
+    left: 59%;
+    top: 13%;
+    transform: rotate(-1deg);
+    color: var(--paper);
+  }
+  .collage :global(.glint) {
+    filter: drop-shadow(0 2px 1px #24110926);
+    height: auto;
+  }
+  .collage :global(.glint-1) {
+    width: 4%;
+    left: 61%;
+    top: 44%;
+    transform: rotate(12deg);
+  }
+  .collage :global(.glint-2) {
+    width: 2%;
+    left: 59%;
+    top: 42%;
+  }
+  .collage :global(.glint-3) {
+    width: 3.5%;
+    left: 93%;
+    top: 32%;
+    transform: rotate(-8deg);
+  }
+  .pick {
+    width: 11%;
+    left: 55.5%;
+    bottom: 8%;
+    transform: translate3d(calc(-1.2 * var(--mx)), calc(-0.8 * var(--my) - 0.7 * var(--travel)), 0)
+      rotate(-19deg);
+    transition: transform 0.4s ease-out;
+    filter: drop-shadow(6px 12px 6px #10060975);
+  }
+  .sketch-arrow {
+    width: 8%;
+    left: 46.4%;
+    bottom: 13%;
+    transform: rotate(26deg);
+    color: var(--paper);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .row-top,
+    .row-bottom {
+      animation: lift 0.64s var(--ease-out) both;
+    }
+    .row-bottom {
+      animation-delay: 80ms;
+    }
+    .for {
+      animation: press 0.46s 0.24s var(--elastic) both;
+    }
+    .for path,
+    .sketch-arrow path {
+      stroke-dasharray: 380;
+      animation: draw-mark 0.83s 0.45s var(--ease-out) both;
+    }
+    .pick img {
+      animation: press 0.64s 0.2s var(--elastic) both;
+    }
+    .guitar img {
+      animation: unveil 0.95s var(--ease-out);
+    }
+  }
+  /* The first animation frame also appears in suspended tabs and Quick Look. */
+  @keyframes lift {
+    from {
+      translate: 0 0.12em;
+      opacity: 0.9;
+    }
+  }
+  @keyframes press {
+    from {
+      scale: 1.17;
+      opacity: 0.94;
+      rotate: 7deg;
+    }
+    78% {
+      scale: 0.96;
+      opacity: 1;
+      rotate: -1deg;
+    }
+  }
+  @keyframes draw-mark {
+    from {
+      stroke-dashoffset: 380;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes unveil {
+    from {
+      transform: translate(4%, 3%) rotate(-3deg);
+    }
+  }
+  @media (min-width: 1950px) {
+    .splash {
+      mask-image: linear-gradient(90deg, transparent 1%, #000 22% 82%, transparent 99%);
+    }
+    .guitar {
+      right: -7%;
+      top: 41%;
+    }
+  }
+  @media (max-width: 1300px) {
+    .actions {
+      gap: 20px;
+    }
+    .btn {
+      gap: 13px;
+      padding: 16px 18px;
+    }
+    .stage {
+      min-height: max(560px, min(55vw, 100svh - var(--header) - 5.15vw));
+    }
+  }
+  @media (max-width: 1110px) {
+    .stage {
+      min-height: 560px;
+    }
+    .guitar {
+      width: 58%;
+      right: -12%;
+    }
+    .poster-letter {
+      width: 61%;
+    }
+    .sketch-arrow {
+      display: none;
+    }
+    .pick {
+      left: 58%;
+      bottom: 7%;
+    }
+    .btn,
+    .text-cta {
+      font-size: 14px;
+    }
+    .intro-copy {
+      max-width: 23em;
+    }
+  }
+  @media (min-width: 721px) and (max-width: 1000px) {
+    .stage {
+      min-height: 530px;
+      padding-block: 40px;
+    }
+    .actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+      margin-top: 23px;
+    }
+    .intro-copy {
+      font-size: 16px;
+      max-width: min(20.4em, 86%);
+    }
+    .intro-tag {
+      font-size: 10px;
+    }
+    .pick {
+      left: 55%;
+      bottom: 12%;
+      width: 14%;
+    }
+    .guitar {
+      width: 61%;
+      right: -13%;
+    }
+    .collage :global(.glint-1) {
+      top: 35%;
+    }
+    .collage :global(.glint-2) {
+      top: 32%;
+    }
+  }
+  @media (max-width: 720px) {
+    .stage {
+      display: block;
+      padding: 24px var(--edge) 34px;
+      min-height: 0;
+      isolation: isolate;
+    }
+    .poster-letter {
+      display: contents;
+    }
+    .intro-tag {
+      font-size: clamp(9px, 2.45vw, 12px);
+      gap: 8px;
+      letter-spacing: 0.058em;
+    }
+    .intro-tag :global(svg) {
+      width: 16px;
+    }
+    h1 {
+      font-size: 19.2vw;
+      margin-top: 15px;
+      margin-bottom: clamp(187px, min(66vw, 31svh), 390px);
+      z-index: 1;
+    }
+    .row-bottom {
+      transform: scaleX(0.89);
+    }
+    .collage {
+      inset: calc(48px + 33vw) 0 auto;
+      height: clamp(215px, min(77vw, 36svh), 450px);
+      z-index: -1;
+      overflow: hidden;
+      mask-image: linear-gradient(transparent, #000 17% 75%, transparent 97%);
+    }
+    .splash {
+      width: 105%;
+      right: -6%;
+      top: 46%;
+      transform: translateY(-47%) rotate(3deg);
+    }
+    .guitar {
+      width: 80%;
+      right: 2%;
+      top: 64%;
+      transform: translateY(-52%) rotate(36deg);
+      mask-image: linear-gradient(190deg, #000 77%, transparent 98%);
+    }
+    .dotfield {
+      inset: 20% auto auto -6%;
+      width: 100%;
+      height: 85%;
+    }
+    .wire {
+      width: 120%;
+      height: 55%;
+      right: -8%;
+      top: 26%;
+      transform: rotate(-24deg);
+    }
+    .pick {
+      width: 18%;
+      left: 7%;
+      bottom: 12%;
+    }
+    .streaks {
+      width: 14%;
+      left: 9%;
+      top: 26%;
+    }
+    .collage :global(.glint-1) {
+      left: 84%;
+      top: 57%;
+      width: 9%;
+    }
+    .collage :global(.glint-2) {
+      left: 82%;
+      top: 54%;
+      width: 4%;
+    }
+    .collage :global(.glint-3) {
+      display: none;
+    }
+    .intro-copy {
+      position: relative;
+      font-size: clamp(15.5px, 3.85vw, 18px);
+      line-height: 1.4;
+      max-width: 31em;
+    }
+    .actions {
+      margin-top: 17px;
+      gap: 7px 22px;
+    }
+    .btn {
+      font-size: 15px;
+      align-items: center;
+    }
+  }
+  @media (max-width: 565px) {
+    .stage {
+      padding-bottom: 23px;
+    }
+    .actions {
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .btn {
+      width: 100%;
+      min-height: 52px;
+    }
+    .text-cta {
+      font-size: 14px;
+    }
+  }
+</style>

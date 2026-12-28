@@ -1,0 +1,81 @@
+---
+import Icon from '../ui/Icon.astro';
+interface Props {
+  id: string;
+  title: string;
+  compact?: boolean;
+}
+const { id, title, compact = false } = Astro.props;
+---
+
+<button
+  class:list={['shelf-toggle', { compact }]}
+  type="button"
+  hidden
+  data-save-title={id}
+  title={'На полку · ' + title}
+  aria-pressed="false"
+>
+  <Icon name="bookmark" size={19} />
+  <span data-save-label class:list={{ 'sr-only': compact }}>
+    На полку
+  </span>
+  <span class="sr-only"> · {title}</span>
+</button>
+<style>
+  .shelf-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font: 600 15px/1.2 var(--body);
+    letter-spacing: -0.02em;
+    min-height: 44px;
+    color: var(--ink);
+    transition:
+      color 0.2s,
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .shelf-toggle.compact {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    width: 44px;
+    background: var(--paper);
+    border: 1px solid #1e1b174d;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px #18191b14;
+  }
+  .shelf-toggle[aria-pressed='true'] {
+    color: var(--blue);
+  }
+  .shelf-toggle[aria-pressed='true'] :global(svg) {
+    fill: currentColor;
+  }
+  .shelf-toggle.compact[aria-pressed='true'] {
+    color: var(--paper);
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+  @media (hover: hover) {
+    .shelf-toggle:not(.compact):hover {
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .shelf-toggle.compact:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--yellow);
+    }
+  }
+  @media (max-width: 560px) {
+    .shelf-toggle.compact {
+      width: 39px;
+      min-height: 39px;
+    }
+  }
+</style>

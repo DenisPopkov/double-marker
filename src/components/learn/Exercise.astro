@@ -1,0 +1,126 @@
+---
+import { exercises } from '../../data/path-practice';
+import { noteAt } from '../../music/guitar';
+import { MapFigure } from '../../content/samples/print';
+import Icon from '../ui/Icon.astro';
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const { task, answer, string, fret } = exercises[slug];
+const anchor = string !== undefined && fret !== undefined ? noteAt(string, fret) : null;
+---
+
+<section class="ticket">
+  <p class="label side">Работа с гитарой</p>
+  <h2 class="subhead">Первое задание</h2>
+  <p class="task">{task}</p>
+  {anchor && (
+    <figure>
+      <svg
+        role="img"
+        aria-label={'Начальная позиция. Струна ' + anchor.string + ', лад ' + anchor.fret}
+        viewBox="29 0 551 305"
+      >
+        <MapFigure marks={[anchor]} end={6} y={60} step={42} />
+      </svg>
+    </figure>
+  )}
+  <details>
+    <summary>
+      Сверить ответ <Icon name="plus" size={19} />
+    </summary>
+    <p>{answer}</p>
+  </details>
+</section>
+<style>
+  .ticket {
+    position: relative;
+    background: #f9f5e9;
+    padding: clamp(20px, 2.35vw, 40px);
+    box-shadow:
+      0 1px 0 #16141159,
+      2px 4px 0 -1px #f9f5e9,
+      2px 5px 0 -1px #16141159,
+      3px 7px 1px -1px #f9f5e9,
+      5px 13px 17px -5px #2e241640;
+    border: 1px solid #15151228;
+    isolation: isolate;
+  }
+  .ticket:before {
+    content: '';
+    height: 29px;
+    width: 36%;
+    background: #dfc496c9 url('/assets/grain.webp');
+    background-blend-mode: soft-light;
+    position: absolute;
+    top: -15px;
+    left: 31%;
+    rotate: -5deg;
+    clip-path: polygon(
+      0 4%,
+      100% 0,
+      98% 15%,
+      100% 34%,
+      97% 55%,
+      100% 63%,
+      99% 77%,
+      100% 100%,
+      0 98%,
+      2% 82%,
+      0 66%,
+      2% 45%,
+      0 30%,
+      2% 24%
+    );
+  }
+  .side {
+    font-size: 11px;
+    padding: 5px 0 12px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 22px;
+  }
+  .ticket h2 {
+    font-size: clamp(33px, 3vw, 49px);
+    margin-bottom: 18px;
+  }
+  .task,
+  .ticket details p {
+    font-size: clamp(16px, 1.27vw, 20px);
+    letter-spacing: -0.015em;
+    line-height: 1.45;
+  }
+  figure {
+    margin-block: 19px;
+  }
+  figure svg {
+    width: 100%;
+    height: auto;
+  }
+  details {
+    margin-top: 12px;
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 50px;
+    cursor: pointer;
+    font-weight: 550;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover,
+  details[open] summary {
+    color: var(--blue);
+  }
+  details[open] summary :global(svg) {
+    rotate: 45deg;
+  }
+  .ticket details p {
+    margin: 5px 0 8px;
+    font-size: 16px;
+  }
+</style>

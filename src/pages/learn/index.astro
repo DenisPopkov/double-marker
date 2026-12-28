@@ -1,0 +1,43 @@
+---
+import Site from '../../components/layout/Site.astro';
+import PathChooser from '../../components/learn/PathChooser.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { links } from '../../config/navigation';
+---
+
+<Site
+  title="Обучение"
+  description="Выберите маршрут от первых звуков до гармонии. План занятий, практические задания и уроки для каждого направления."
+>
+  <PathChooser page />
+  <aside class="dark">
+    <div class="wrap">
+      <h2 class="subhead">Первая практика</h2>
+      <div class="actions">
+        <a href="/school/month/" class="btn">
+          Первые 30 дней <Icon name="arrow" />
+        </a>
+        <a class="btn" href={links.reader}>
+          Читать первую книгу <Icon name="book" />
+        </a>
+        <a class="text-cta" href="/lessons/">
+          <span>Все 100 уроков</span> <Icon name="arrow" />
+        </a>
+      </div>
+    </div>
+  </aside>
+</Site>
+<style>
+  aside .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #fff4;
+    padding-block: clamp(42px, 6vw, 89px);
+  }
+  .actions {
+    gap: 15px 32px;
+  }
+</style>

@@ -1,0 +1,21 @@
+{
+ "name": "Двойная метка · Школа гитары",
+ "short_name": "Двойная метка",
+ "lang": "ru",
+ "id": "/school/offline/",
+ "start_url": "/school/offline/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#f6f1e6",
+ "theme_color": "#121212",
+ "description": "Гитарная библиотека и занятия на своём устройстве.",
+ "icons": [
+   {"src":"/school-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+   {"src":"/school-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+ ],
+ "shortcuts": [
+   {"name":"Кабинет ученика","url":"/school/"},
+   {"name":"Моя библиотека","url":"/school/offline/"},
+   {"name":"Помощник","url":"/school/coach/"}
+ ]
+}

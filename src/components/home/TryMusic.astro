@@ -1,0 +1,95 @@
+---
+import Icon from '../ui/Icon.astro';
+const tracks=[
+ {label:'С нуля',title:'Первый щипок',description:'Найдите самую тонкую струну. Сыграйте её открытой на «раз» и «три». На «два» и «четыре» коснитесь её пальцем, чтобы оборвать звук.',href:'/school/month/?day=1',button:'Начать первый месяц',photo:'cut-p24',tab:'0 – 0 –'},
+ {label:'Уже играю',title:'Ритм на одной струне',description:'На третьей струне чередуйте открытый звук и второй лад. Тире обозначает паузу. Сначала хлопните ритм, потом сыграйте его под счёт.',href:'/diagnostic/',button:'Проверить свой уровень',photo:'cut-p32',tab:'0 2 – 2 0 – 2 –'},
+ {label:'Хочу сочинять',title:'Ответ на фразу',description:'На второй струне сыграйте первые четыре звука. Придумайте ответ из тех же ладов. Сравните с нашим вариантом и поменяйте последнюю ноту.',href:'/school/studio/',button:'Открыть студию',photo:'cut-p42',tab:'1 3 5 3 5 3 1 1'},
+];
+---
+<section class="try" id="play-here" aria-labelledby="choose-start">
+ <div class="wrap">
+ <div class="try-head"><div><p class="eyebrow">Выберите свой старт</p><h2 class="display" id="choose-start">Давайте сыграем</h2></div><a class="text-cta" href="/academy/"><span>Вся карта обучения</span> <Icon name="arrow"/></a></div>
+ <div class="try-body">
+ <div class="try-tabs" hidden>
+ {tracks.map((t,i)=><button type="button" data-example={i} aria-pressed={i===0?'true':'false'}><small>0{i+1}</small> {t.label} <Icon name="right"/></button>)}
+ </div>
+ <div class="try-record">
+ {tracks.map((t,i)=><article data-example-part={i}>
+  <div class="try-ill"><img src={'/assets/'+t.photo+'.webp'} width="240" height="240" alt="" loading="lazy"/></div>
+  <div class="try-inner">
+   <p class="try-no">Задание · 0{i+1}</p>
+   <h3>{t.title}</h3><p class="try-copy">{t.description}</p>
+   <div class="try-line" aria-label={'Пример на одной струне, лады '+t.tab}>{t.tab.split(' ').map((n,j)=><div class="try-beat"><b>{n}</b><span>{i===0?j+1:j%2?'и':j/2+1}</span></div>)}</div>
+   <div class="try-actions"><button type="button" hidden class="btn ink mini" data-play-example={i}><Icon name="play" size={16}/><span>Слушать</span></button><a href={t.href} class="text-cta"><span>{t.button}</span><Icon name="arrow" size={15}/></a></div>
+  </div>
+ </article>)}
+ <p class="try-error" role="status"></p>
+ </div></div>
+ <nav class="try-links" aria-label="Войти в школу"><a href="/school/">Мой план на сегодня <Icon name="arrow"/></a><a href="/programs/">Программы <Icon name="arrow"/></a><a href="/tools/">Тренажёры <Icon name="arrow"/></a><a href="/downloads/">Скачать материалы <Icon name="arrow"/></a></nav>
+ </div>
+</section>
+<script>
+ import {sequencePlayer} from '../../music/sequence';
+ const area=document.querySelector('#play-here')!;
+ const tabs=Array.from(area.querySelectorAll<HTMLButtonElement>('[data-example]')),parts=Array.from(area.querySelectorAll<HTMLElement>('[data-example-part]')),players=Array.from(area.querySelectorAll<HTMLButtonElement>('[data-play-example]'));
+ const player=sequencePlayer();let active=-1;
+ const status=area.querySelector('.try-error')!;
+ const stop=()=>{player.stop();active=-1;players.forEach(button=>{button.querySelector('span')!.textContent='Слушать';button.removeAttribute('data-on')});area.querySelectorAll('.sounding').forEach(el=>el.classList.remove('sounding'))};
+ function select(i:number){
+ stop();status.textContent='';
+ tabs.forEach((item,n)=>{item.setAttribute('aria-pressed',String(i===n));parts[n].hidden=i!==n})
+ }
+ players.forEach((button,i)=>{
+ button.hidden=false;
+ button.addEventListener('click',async()=>{
+ const was=active;stop();if(was===i)return;
+ status.textContent='';active=i;const cells=Array.from(parts[i].querySelectorAll('.try-beat')),tick=60/[60,82,94][i]*(i===0?1:.5);
+ button.querySelector('span')!.textContent='Стоп';button.dataset.on='1';
+ try{
+ await player.play(cells.map((cell,n)=>{
+ const fret=Number(cell.querySelector('b')!.textContent);
+ return {notes:Number.isNaN(fret)?[]:[[64,55,59][i]+fret],start:n*tick,length:tick*.91}
+ }),tick*cells.length,s=>cells.forEach((c,n)=>c.classList.toggle('sounding',n===Math.floor(s/tick))),stop)
+ }catch{stop();status.textContent='Не удалось включить звук. Цифры на линии показывают, на каком ладу играть.'}
+ })
+ });
+ tabs.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
+ area.querySelector<HTMLElement>('.try-tabs')!.hidden=false;select(0);
+ window.addEventListener('pagehide',()=>{stop();player.release()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+</script>
+<style>
+.try{background:var(--blue) url('/assets/grain.webp');background-blend-mode:soft-light;color:var(--paper);padding-block:clamp(46px,5vw,88px)}
+.try-head,.try-actions,.try-links,.try-tabs button,.try-links a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.try-head{flex-wrap:wrap;margin-bottom:clamp(26px,3.5vw,60px)}.try .eyebrow,.try-no{color:var(--yellow);margin-bottom:14px}
+.try-head h2{font-size:clamp(44px,5.6vw,92px)}
+.try-body{display:grid;grid-template-columns:minmax(220px,1fr) 2.35fr;gap:clamp(28px,4vw,80px);align-items:start}
+.try-tabs[hidden]+.try-record{grid-column:1/-1}
+.try-tabs{display:grid;border-top:1px solid #f6f1e568}
+.try-tabs button{padding:clamp(18px,2vw,37px) 5px;border-bottom:1px solid #f6f1e56b;font-weight:650;letter-spacing:-.045em;font-size:clamp(21px,1.98vw,32px);text-align:left;justify-content:flex-start}
+.try-tabs small{font:500 13px var(--mono);margin-right:4px}
+.try-tabs button[aria-pressed=true]{color:var(--yellow)}
+.try-tabs button :global(svg){opacity:0;margin-left:auto}
+.try-tabs button[aria-pressed=true] :global(svg){opacity:1}
+.try-record{min-width:0}
+.try-record article{isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr clamp(116px,16vw,284px);align-items:center;gap:20px;background:var(--paper) url('/assets/paper.webp');color:var(--ink);padding:clamp(23px,2.4vw,45px);box-shadow:7px 8px 0 #122b70}
+.try-record article+article{margin-top:1px}
+.try-ill{grid-area:1/2;transform:rotate(5deg);position:relative}.try-ill img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;display:block}
+.try-inner{grid-area:1/1;min-width:0}.try-no{font:600 13px var(--mono);letter-spacing:.045em;text-transform:uppercase;color:var(--blue)}
+h3{font:700 clamp(26px,2.15vw,37px)/1.1 var(--body);letter-spacing:-.05em}
+.try-copy{line-height:1.52;max-width:55ch;margin-top:14px;font-size:clamp(16px,1.12vw,19px)}
+.try-line{display:flex;gap:3px;position:relative;max-width:540px;isolation:isolate;margin-block:21px}
+.try-line:before{content:'';height:2px;background:var(--ink);left:0;right:0;top:18px;position:absolute;z-index:-1}
+.try-beat{flex:1;display:grid;justify-items:center;gap:6px;font:500 14px var(--mono)}
+.try-beat b{display:grid;place-content:center;line-height:1;background:var(--paper);width:min(100%,36px);height:38px;font-size:23px}
+.try-beat:global(.sounding) b{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--ink)}
+.try-actions{flex-wrap:wrap;justify-content:start;column-gap:24px;font-weight:600}
+.try-actions .btn{min-width:133px}
+.try-actions [data-on]{background:var(--yellow);color:var(--ink)}
+.try-links{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 3vw;margin-top:clamp(32px,4vw,68px)}
+.try-links a{border-top:2px solid #fff9;padding-block:16px;font-weight:600;font-size:clamp(16px,1.4vw,23px);letter-spacing:-.035em}
+.try-links a:hover{color:var(--yellow)}
+@media(max-width:1120px){.try-record article{grid-template-columns:1fr}.try-ill{right:12px;top:7px;position:absolute;width:78px}.try-no{padding-right:68px;margin-bottom:22px}.try-inner h3{padding-right:56px}.try-actions{font-size:15px}}
+@media(max-width:810px){.try-body{grid-template-columns:1fr;gap:21px}.try-tabs{display:flex;gap:4vw;border:0}.try-tabs button{font-size:clamp(14px,3.2vw,21px);padding-block:12px;border-bottom:3px solid transparent;padding-inline:0}.try-tabs small,.try-tabs button :global(svg){display:none}.try-tabs button[aria-pressed=true]{border-color:var(--yellow)}.try-links{grid-template-columns:1fr 1fr;gap:0 20px}.try-links a{font-size:16px}.try-head{gap:12px}.try-head h2{font-size:clamp(37px,9vw,60px)}}
+@media(max-width:430px){.try-links{grid-template-columns:1fr}.try-links a{padding-block:12px}.try-record article{padding:19px}.try-ill{width:64px}.try-head .text-cta{font-size:15px}.try-beat b{font-size:18px}.try-actions{row-gap:5px}}
+</style>

@@ -1,0 +1,11 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Tuner } from '../../../school/tuner/Tuner';
+---
+
+<Site
+  title="Тюнер и точность ноты"
+  description="Настройте гитару или бас. Проверьте высоту, ровность ноты и подтяжку по микрофону или загруженной записи."
+>
+  <Tuner client:load />
+</Site>

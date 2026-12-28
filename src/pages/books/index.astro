@@ -1,0 +1,413 @@
+---
+import Site from '../../components/layout/Site.astro';
+import Shelf from '../../components/books/Shelf.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Spark from '../../components/ui/Spark.astro';
+import { bookshelf, subjects, skills } from '../../data/shelf';
+import { countText } from '../../data/topics';
+const heading = countText(bookshelf.length, 'издание', 'издания', 'изданий');
+---
+
+<Site
+  title="Все издания для гитаристов"
+  description="Выберите тему и уровень. Книги о грифе, гармонии и ритме, тетради по технике и оборудованию. Читайте на сайте или скачивайте PDF."
+>
+  <section class="catalog paper-print" data-catalog>
+    <div class="wrap">
+      <header>
+        <div>
+          <p class="eyebrow">{heading} · Читайте онлайн или в PDF</p>
+          <h1 class="huge">
+            Все издания
+            <Spark kind="asterisk" class="ink-star" />
+          </h1>
+        </div>
+        <div class="picks">
+          <a href="/packs/">
+            Рабочие тетради <Icon name="arrow" size={18} />
+          </a>
+          <a href="/downloads/">
+            Скачать архивы <Icon name="download" size={18} />
+          </a>
+        </div>
+      </header>
+      <form method="get" data-filters hidden>
+        <label class="search">
+          <span class="label">Поиск по изданиям</span>
+          <span class="field">
+            <Icon name="search" size={19} />
+            <input
+              name="q"
+              type="search"
+              aria-label="Поиск по изданиям"
+              maxlength="90"
+              autocomplete="off"
+              placeholder="Название или №"
+            />
+          </span>
+        </label>
+        <label>
+          <span class="label">Тема</span>
+          <select name="topic" aria-label="Тема">
+            <option value="">Все темы</option>
+            {subjects
+              .filter((s) => bookshelf.some((p) => p.topic === s))
+              .map((s) => (
+                <option value={s}>{s}</option>
+              ))}
+          </select>
+        </label>
+        <label>
+          <span class="label">Уровень</span>
+          <select name="level" aria-label="Уровень">
+            <option value="">Любой</option>
+            {skills.map(
+              (s, i) => bookshelf.some((p) => p.level <= i && i <= p.through) && <option value={i}>{s}</option>,
+            )}
+          </select>
+        </label>
+        <label>
+          <span class="label">Формат</span>
+          <select name="format" aria-label="Формат">
+            <option value="">Все издания</option>
+            <option value="book">Книги</option>
+            <option value="workbook">Тетради</option>
+          </select>
+        </label>
+        <div class="total">
+          <output aria-live="polite" data-result-count>
+            {heading}
+          </output>
+          <button type="reset" data-reset>
+            Сбросить
+          </button>
+        </div>
+      </form>
+      <div class="empty" data-empty hidden>
+        <h2 class="subhead">Нет совпадений</h2>
+        <p data-message>Попробуйте другой запрос, тему или уровень.</p>
+        <div class="actions">
+          <button type="button" class="btn ink" data-clear>
+            Показать все издания
+          </button>
+        </div>
+      </div>
+      <Shelf items={bookshelf} />
+      <aside>
+        <p>Для занятий по уровню есть ещё четыре тетради. В них те же 100 уроков собраны по сложности.</p>
+        <a class="text-cta" href="/packs/?view=levels">
+          <span>Выбрать сборник по уровню</span>
+          <Icon name="arrow" size={20} />
+        </a>
+      </aside>
+    </div>
+  </section>
+</Site>
+<script>
+  import { countText } from '../../data/topics';
+  import { searchable, matchScore } from '../../lib/find';
+  const form = document.querySelector<HTMLFormElement>('[data-filters]')!;
+  const fields = [...form.querySelectorAll('select')];
+  const input = form.querySelector<HTMLInputElement>('[name=q]')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-entry-book]')].map((el) => ({
+    el,
+    words: searchable(el.querySelector('h3')!.textContent, el.dataset.search || ''),
+  }));
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  const reset = form.querySelector<HTMLButtonElement>('[data-reset]')!;
+  const output = form.querySelector('output')!;
+  const locationKey = 'dm.books.scroll.';
+  function filter(change = false) {
+    const url = new URL(location.href);
+    for (const field of [...fields, input]) {
+      if (!change) {
+        field.value = (url.searchParams.get(field.name) || '').slice(0, input.maxLength);
+        if (field instanceof HTMLSelectElement && field.selectedIndex < 0) field.selectedIndex = 0;
+      }
+      if (field.value.trim()) url.searchParams.set(field.name, field.value.trim());
+      else url.searchParams.delete(field.name);
+    }
+    if (change) history.replaceState(history.state, '', url);
+    const [topic, level, format] = fields.map((f) => f.value);
+    reset.disabled = fields.every((f) => !f.value) && !input.value;
+    let count = 0;
+    const query = input.value.trim();
+    for (const { el, words } of cards) {
+      const data = el.dataset;
+      const show =
+        (!topic || topic === data.topic) &&
+        (!level || (Number(data.level) <= Number(level) && Number(level) <= Number(data.through))) &&
+        (!format || format === data.format) &&
+        (!query || matchScore(query, words) > 0);
+      el.hidden = !show;
+      if (show) count++;
+    }
+    output.textContent = countText(count, 'издание', 'издания', 'изданий');
+    empty.hidden = count > 0;
+  }
+  function restore() {
+    filter();
+    try {
+      const previous = sessionStorage.getItem(locationKey + location.search);
+      const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+      if (previous && nav?.type === 'back_forward')
+        requestAnimationFrame(() => scrollTo({ top: Number(previous), behavior: 'instant' }));
+    } catch {
+      /* Native scroll restoration is still available. */
+    }
+  }
+  form.hidden = false;
+  form.addEventListener('change', () => filter(true));
+  input.addEventListener('input', () => filter(true));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    filter(true);
+    const first = cards.find(({ el }) => !el.hidden);
+    if (first) first.el.querySelector<HTMLAnchorElement>('.book')?.focus();
+    else document.querySelector<HTMLButtonElement>('[data-clear]')?.focus();
+  });
+  form.addEventListener('reset', (event) => {
+    // Run the filter against cleared values even when the browser flushes
+    // microtasks before the native reset action.
+    event.preventDefault();
+    input.value = '';
+    for (const field of fields) field.selectedIndex = 0;
+    filter(true);
+    input.focus({ preventScroll: true });
+  });
+  document.querySelector('[data-clear]')!.addEventListener('click', () => {
+    form.reset();
+    input.focus();
+  });
+  window.addEventListener('pagehide', () => {
+    try {
+      sessionStorage.setItem(locationKey + location.search, String(scrollY));
+    } catch {
+      /* Optional. */
+    }
+  });
+  window.addEventListener('popstate', () => filter());
+  restore();
+</script>
+<style>
+  .catalog {
+    padding: clamp(36px, 4.8vw, 86px) 0 var(--section);
+  }
+  header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+  }
+  .eyebrow {
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+  .huge {
+    font-size: clamp(64px, 8.4vw, 146px);
+    position: relative;
+    display: flex;
+    gap: 0.16em;
+    align-items: flex-start;
+    line-height: 1.05;
+  }
+  .huge :global(.ink-star) {
+    width: 0.67em;
+    height: 0.67em;
+    color: var(--vermillion);
+    transform: rotate(-8deg);
+    margin-top: 0.14em;
+  }
+  .picks {
+    display: grid;
+    gap: 5px;
+    justify-items: end;
+  }
+  .picks a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 7px 0;
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+  .picks a:hover,
+  button:hover {
+    color: var(--blue);
+    text-decoration: underline;
+  }
+  form {
+    display: grid;
+    grid-template-columns: 1.2fr 1.25fr 1fr 0.87fr auto;
+    margin: clamp(25px, 3vw, 58px) 0 clamp(32px, 3.4vw, 62px);
+    padding: 17px 0;
+    border-block: 2px solid var(--ink);
+  }
+  label,
+  .total {
+    display: grid;
+    min-width: 0;
+    padding: 2px clamp(13px, 1.65vw, 29px);
+    border-left: 1px solid #171a1d50;
+    gap: 1px;
+  }
+  label:first-child {
+    border-left: none;
+    padding-left: 0;
+  }
+  label > .label {
+    color: #5c5549;
+    font-size: 11px;
+  }
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  input[type='search'],
+  select {
+    min-width: 0;
+    border: none;
+    background-color: transparent;
+    width: 100%;
+    min-height: 34px;
+    padding-left: 0;
+    font-size: clamp(16px, 1.33vw, 22px);
+    letter-spacing: -0.025em;
+    font-weight: 550;
+  }
+  select {
+    cursor: pointer;
+  }
+  input::placeholder {
+    color: #6b6259;
+    font-weight: 400;
+  }
+  .total {
+    justify-items: end;
+    align-content: center;
+    min-width: clamp(125px, 11.5vw, 170px);
+    padding-right: 0;
+  }
+  output {
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  button[type='reset'] {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-size: 14px;
+    min-height: 28px;
+  }
+  button:disabled {
+    color: #6b645c;
+    cursor: default;
+    text-decoration: none;
+  }
+  .empty {
+    padding: 36px 0 58px;
+  }
+  .empty p {
+    margin: 18px 0 28px;
+    max-width: 42em;
+  }
+  aside {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 60px;
+    padding: 20px 0;
+    border-top: 2px solid var(--ink);
+  }
+  @media (max-width: 1020px) {
+    .picks {
+      font-size: 14px;
+    }
+    .huge {
+      font-size: 8.6vw;
+    }
+    form {
+      grid-template-columns: 1.15fr 1fr 1fr auto;
+      gap: 13px 0;
+    }
+    .search {
+      grid-column: 1/-1;
+      padding: 0 0 9px;
+      border-bottom: 1px solid #171a1d33;
+    }
+    label:nth-child(2) {
+      padding-left: 0;
+      border: 0;
+    }
+    aside {
+      flex-wrap: wrap;
+    }
+  }
+  @media (max-width: 700px) {
+    header {
+      display: block;
+    }
+    .picks {
+      display: flex;
+      gap: 4px 20px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .picks a {
+      gap: 6px;
+      font-size: 14px;
+      padding: 6px 0;
+    }
+    .huge {
+      font-size: 13.2vw;
+    }
+    .eyebrow {
+      font-size: 11px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    form {
+      padding: 12px 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 0;
+      margin-top: 16px;
+    }
+    label {
+      padding: 0 10px;
+    }
+    label:nth-child(2) {
+      padding-right: 10px;
+    }
+    label:nth-child(3) {
+      padding-right: 0;
+    }
+    label:nth-child(4) {
+      padding-left: 0;
+      border: none;
+    }
+    .total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0 12px;
+      padding: 0 0 0 10px;
+      font-size: 14px;
+    }
+    button[type='reset'] {
+      min-height: 32px;
+    }
+    select,
+    input[type='search'] {
+      font-size: 16px;
+    }
+    .empty .subhead {
+      font-size: 32px;
+    }
+    aside {
+      gap: 8px;
+      margin-top: 38px;
+    }
+  }
+</style>

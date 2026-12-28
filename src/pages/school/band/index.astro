@@ -1,0 +1,11 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Band } from '../../../school/band/Band';
+---
+
+<Site
+  title="Игра с группой"
+  description="Разберите 300 авторских пьес в 12 стилях. Отработайте ритм, тему и соло с группой, скачайте минус и запишите свой дубль."
+>
+  <Band client:load />
+</Site>

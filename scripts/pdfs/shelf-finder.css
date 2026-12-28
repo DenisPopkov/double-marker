@@ -1,0 +1,239 @@
+nav {
+  gap: 12px 20px;
+}
+.lookup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: min(405px, 100%);
+  scroll-margin-block-start: 12px;
+}
+.lookup input {
+  width: 100%;
+  border-color: #56554c;
+  font-size: 16px;
+}
+.line[data-found] span:not([role]) {
+  display: none;
+}
+.line[data-found] {
+  margin-bottom: 12px;
+  padding-bottom: 11px;
+}
+.line[data-found] [role='status'] {
+  white-space: normal;
+}
+.example-row {
+  display: flex;
+  gap: 2px 11px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.example-row button {
+  min-height: 29px;
+  font-size: 14px;
+  padding: 1px 0;
+  border: none;
+  border-radius: 0;
+  color: #163e95;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.example-row button:hover {
+  color: #972804;
+  background: none;
+}
+.matches {
+  border-block: 1px solid #bbb4a4;
+  margin: 15px 0 4px;
+  padding-top: 9px;
+}
+.matches:has(> .hit:first-child) {
+  padding-top: 2px;
+}
+.matches > strong {
+  font:
+    600 14px/1.4 golos,
+    sans-serif;
+  color: #5c4d3e;
+}
+.hit {
+  padding: 10px 0 12px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.hit + .hit {
+  border-top: 1px solid #dcd6c6;
+}
+.hit-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: #163e95;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.45;
+}
+.hit-title span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-width: 0;
+}
+.hit-title b {
+  flex: none;
+  background: #ffdd2c;
+  color: #151512;
+  padding: 3px 7px;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  border-radius: 3px;
+}
+.hit-title:hover {
+  color: #922500;
+}
+.hit-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+}
+.click-tracks,
+.track-names {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.track-names {
+  font-size: 13px;
+  color: #514a3f;
+}
+.track-names code {
+  color: #24201b;
+  font:
+    600 14px/1.4 ui-monospace,
+    Menlo,
+    monospace;
+  padding: 2px 1px;
+}
+.track-names code[data-match] {
+  border: 0;
+  border-radius: 2px;
+  padding: 2px 4px;
+}
+.play-code,
+.paper-page {
+  min-height: 32px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  font:
+    600 14px/1.3 ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: 0;
+  border: 1px solid #d4cfbf;
+  background: #f0eee4;
+  color: #25241f;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.play-code,
+.paper-page {
+  min-height: 36px;
+  border: 1px solid #817967;
+  background: transparent;
+}
+.play-code:before {
+  content: '';
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+  border-right: 0;
+  border-left: 7px solid;
+  margin-right: 6px;
+}
+.paper-page {
+  font:
+    600 14px/1.3 golos,
+    sans-serif;
+}
+.hit-links [data-match] {
+  background: #ffdc28;
+  color: #151515;
+  border: 1px solid #151515;
+}
+.hit-links a:hover,
+.hit-links a:focus-visible {
+  color: white;
+  background: #141414;
+}
+.next-hits {
+  font-size: 14px;
+  padding: 5px 10px;
+  margin-bottom: 10px;
+  min-height: 36px;
+}
+@media (max-width: 720px) {
+  .tags button {
+    min-height: 44px;
+    padding-inline: 5px;
+    font-size: clamp(13px, 4vw, 15px);
+  }
+  .lookup {
+    width: 100%;
+    max-width: none;
+  }
+  .hit-links a {
+    min-height: 42px;
+  }
+  .hit-title {
+    gap: 8px;
+  }
+  article[data-hits] .picture {
+    height: 54px;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 15px;
+  }
+  article[data-hits] .picture img {
+    width: 17%;
+    height: 46px;
+    right: 10px;
+    top: 3px;
+  }
+  article[data-hits] .picture small {
+    max-width: 55%;
+    font-size: 12px;
+  }
+  article[data-hits] .copy {
+    padding: 14px 15px;
+  }
+  article[data-hits] h2 {
+    font-size: 23px;
+  }
+  .line[data-found] {
+    gap: 4px;
+  }
+  .track-names {
+    flex-basis: 100%;
+  }
+  .example-row {
+    gap: 2px 10px;
+  }
+  .example-row button {
+    min-height: 33px;
+  }
+}
+@media print {
+  .next-hits {
+    display: none;
+  }
+  .hit {
+    break-inside: avoid;
+  }
+}

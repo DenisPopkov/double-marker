@@ -1,0 +1,26 @@
+.first-unpack{background:var(--blue);padding:clamp(14px,2vw,26px);color:white;border-radius:4px}
+.dm-school .first-unpack summary{background:none;color:inherit;padding:4px 0;font-weight:600;cursor:pointer;border:0}
+.dm-school .first-unpack summary span{color:var(--yellow);margin-left:12px;font:500 15px var(--mono)}
+.first-unpack [role=group]{display:flex;flex-wrap:wrap;gap:6px;margin-block:18px}
+.dm-school .first-unpack [role=group] button{border:1px solid #fff9;padding:9px 12px;font-size:15px;border-radius:4px;min-height:44px}
+.dm-school .first-unpack [role=group] button[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+.first-unpack figure{display:grid;grid-template-columns:minmax(140px,1fr) minmax(0,1.4fr);gap:20px;align-items:start;margin-block:22px}
+.first-unpack img{width:100%;max-height:360px;object-fit:cover}
+.first-unpack p{margin-top:12px}
+.dm-school .first-unpack a{color:#fff;display:block;min-height:44px;text-decoration:underline;padding-top:12px}
+.first-listen{padding:clamp(15px,2.4vw,38px);background:var(--black);color:var(--paper);border-radius:4px}
+.first-listen h3{color:var(--yellow);margin:13px 0}
+.first-listen .actions{margin-top:18px;gap:10px 16px}
+.first-listen label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.first-listen input{width:20px;height:20px;accent-color:var(--yellow)}
+.first-listen select{padding:8px;min-height:44px;border:1px solid #fff8;border-radius:5px;color:var(--ink);background:var(--paper)}
+.first-listen small{font-size:14px;display:block}
+.first-sound-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,274px),1fr));gap:8px 18px;margin-block:18px}
+.first-sound-grid>div{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #fff7}
+.first-sound-grid span{font:500 clamp(13px,1.05vw,19px)/1.5 var(--mono);min-height:60px;display:flex;align-items:center;flex-direction:column;justify-content:center;padding:7px 0;overflow-wrap:anywhere}
+.first-sound-grid span+span{border-left:1px dashed #fff4}
+.first-sound-grid span[aria-current]{color:var(--ink);background:var(--yellow)}
+.first-sound-grid small{font:500 12px var(--mono);opacity:.8}
+.dm-school .dm-hands [role=group] button,.dm-school .dm-hands figcaption button{border:1px solid;padding:9px 12px;min-height:44px}
+.dm-school .dm-hands button[aria-pressed=true]{background:var(--ink);color:white}
+@media(max-width:740px){.first-unpack figure{grid-template-columns:minmax(0,1fr)}.first-unpack img{max-height:270px}.first-sound-grid span{font-size:clamp(11px,3.05vw,16px)}}

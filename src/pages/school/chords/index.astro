@@ -1,0 +1,9 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import {Atlas} from '../../../score/Atlas';
+import {countAtlas} from '../../../score/grips';
+const {total}=countAtlas();
+---
+<Site title="Энциклопедия гитарных аккордов" description="Определите аккорд по нотам, найдите аппликатуру без баррэ и разучите удобный переход. Звук каждой струны и подсказки для новичков.">
+ <Atlas client:load total={total}/>
+</Site>

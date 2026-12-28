@@ -1,0 +1,108 @@
+<p align="center">
+  <a href="https://denispopkov.github.io/double-marker/"><img src="public/mark.svg" width="64" height="64" alt="Двойная метка"></a>
+</p>
+
+<h1 align="center">Двойная метка</h1>
+
+<p align="center">Бесплатная школа гитары на русском языке<br>От первого щипка до собственной аранжировки</p>
+
+<p align="center">
+  <a href="https://denispopkov.github.io/double-marker/"><strong>Открыть школу</strong></a> ·
+  <a href="https://denispopkov.github.io/double-marker/read/odna-nota/?chapter=1&amp;intro=1">Первое занятие</a> ·
+  <a href="https://denispopkov.github.io/double-marker/books/">Библиотека</a> ·
+  <a href="https://denispopkov.github.io/double-marker/downloads/">Скачать материалы</a>
+</p>
+
+<a href="https://denispopkov.github.io/double-marker/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/screenshots/poster.webp">
+    <img src="docs/screenshots/home.webp" width="100%" alt="Главная страница школы с красной электрогитарой и входом в первый урок">
+  </picture>
+</a>
+
+## Что сыграем сегодня?
+
+Разучите фразу на слух, разберите её по табулатуре и сыграйте вместе с группой. Можно замедлить пример, зациклить два трудных такта и записать свой дубль. Уроки, упражнения и полные издания доступны без оплаты и регистрации.
+
+| Хочу | С чего начать |
+| --- | --- |
+| Впервые взять гитару в руки | [Первые 15 минут](https://denispopkov.github.io/double-marker/read/odna-nota/?chapter=1&intro=1) и [план на 30 дней](https://denispopkov.github.io/double-marker/school/month/) |
+| Понять, что учить дальше | [Карта из 49 навыков](https://denispopkov.github.io/double-marker/academy/) и [учебные программы](https://denispopkov.github.io/double-marker/programs/) |
+| Проверить строй и чистоту игры | [Тюнер](https://denispopkov.github.io/double-marker/school/tuner/), [проверка исполнения](https://denispopkov.github.io/double-marker/school/listener/) и [разбор ошибок](https://denispopkov.github.io/double-marker/school/doctor/) |
+| Подобрать аккорд и записать идею | [Атлас аккордов](https://denispopkov.github.io/double-marker/school/chords/) и [редактор нот и табулатур](https://denispopkov.github.io/double-marker/school/score/) |
+| Услышать разницу между эффектами | [Лаборатория звука](https://denispopkov.github.io/double-marker/school/rig/) и [оборудование](https://denispopkov.github.io/double-marker/gear/) |
+| Сыграть с аккомпанементом | [300 пьес с минусовками](https://denispopkov.github.io/double-marker/school/band/) и [студия](https://denispopkov.github.io/double-marker/school/studio/) |
+
+## Внутри школы
+
+| [Первое занятие](https://denispopkov.github.io/double-marker/read/odna-nota/?chapter=1&intro=1) | [Мой маршрут](https://denispopkov.github.io/double-marker/academy/) |
+| :---: | :---: |
+| [![Гитара и первое упражнение](docs/screenshots/intro.webp)](docs/screenshots/intro.webp) | [![Карта навыков и карточка занятия](docs/screenshots/academy.webp)](docs/screenshots/academy.webp) |
+| **[Библиотека](https://denispopkov.github.io/double-marker/books/)** | **[Лаборатория звука](https://denispopkov.github.io/double-marker/school/rig/)** |
+| [![Книги и подбор по темам](docs/screenshots/books.webp)](docs/screenshots/books.webp) | [![Сравнение звучания двух цепочек эффектов](docs/screenshots/rig.webp)](docs/screenshots/rig.webp) |
+
+<a href="docs/screenshots/device.webp"><img src="docs/screenshots/device.webp" align="right" width="172" alt="Календарь занятий на телефоне"></a>
+
+### Материалы для самостоятельной работы
+
+- **59 книг** с иллюстрациями, вопросами и разбором ответов. В них 1 025 глав и 5 848 страниц.
+- **100 уроков** в 10 тематических тетрадях и 4 подборках по уровням.
+- **7 167 аудиопримеров** и 59 видео с синхронной подсветкой.
+- **10 программ** с заданиями и проверкой результата.
+
+Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-59/DoubleMarker-Books.zip) или [полный комплект с аудио и видео](https://github.com/DenisPopkov/double-marker/releases/download/school-59/DoubleMarker-Complete.zip). Распакуйте архив целиком и откройте `index.html`. Для телефона можно выбрать лишь нужные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/).
+
+<br clear="right">
+
+### Где хранится прогресс
+
+Отметки, заметки и собственные записи сохраняются в браузере на устройстве. Микрофон нужен только для упражнений, где вы сами включаете прослушивание. Перед сменой браузера или адреса сайта перенесите отметки через [файл прогресса](https://denispopkov.github.io/double-marker/school/#sync). Записи своих исполнений скачивайте отдельно.
+
+## Запуск на компьютере
+
+**Готовая версия.** Нужны Git и Python 3. Из папки с сайтом поднимается обычный статический сервер. Большие архивы скачиваются из GitHub Releases.
+
+```sh
+mkdir -p guitar-school
+git clone --depth 1 --single-branch --branch gh-pages https://github.com/DenisPopkov/double-marker.git guitar-school/double-marker
+python3 -m http.server 4321 --bind 127.0.0.1 --directory guitar-school
+```
+
+Откройте [школу на этом компьютере](http://127.0.0.1:4321/double-marker/). Для микрофона и автономной полки используйте HTTPS или локальный адрес.
+
+<details>
+<summary><strong>Сборка из исходников для разработки</strong></summary>
+
+Для сборки нужны Node.js от 22.23.4, npm от 9.6.5, Chromium и FFmpeg с ffprobe. Генерация всей библиотеки занимает время и несколько гигабайт на диске. Печатные файлы, звук и демонстрации создаются из исходников.
+
+```sh
+git clone --single-branch --branch main https://github.com/DenisPopkov/double-marker.git
+cd double-marker
+npm ci
+npx playwright install chromium
+npm run prepare:library
+npm run build
+npm start
+```
+
+Откройте [локальную версию](http://localhost:4321/). Для разработки после подготовки материалов используйте `npm run dev`. Чтобы закрыть доступ из домашней сети, задайте `DM_LAN=false`. В [примере настроек](.env.example) перечислены доступные параметры. Школе не нужны учётная запись, ключи или база данных.
+
+| Команда | Что проверяет или собирает |
+| --- | --- |
+| `npm run check` | Типы и шаблоны Astro |
+| `npm test` | Задания, нотные события, звуковые примеры и учебные данные |
+| `npm run test:api` | Упражнения, ответы, загрузку и возобновление скачиваний |
+| `npm run verify:downloads` | Содержимое готовых архивов |
+| `npm run build:pages` | Статическую версию в `.work/pages` |
+
+Ветка `main` содержит исходники. В `gh-pages` находится готовая школа. На GitHub Pages упражнения и синтез звука выполняет Web Worker. При локальном запуске за них отвечает Fastify. Обе версии используют одни и те же рукописи, партитуры и правила проверки.
+
+[Сборка и перенос материалов](docs/owner.md) · [Подготовка GitHub Pages](docs/pages.md) · [Рабочие тетради](docs/stage6/workshops.md)
+
+</details>
+
+## Источники и права
+
+Заниматься и скачивать учебные материалы можно бесплатно. Отдельная лицензия на перераспространение всего проекта не назначена. У сторонних материалов и библиотек действуют собственные условия.
+
+[Фотографии инструментов](docs/academy/field-photos.md) · [Постановка рук](docs/academy/hands.md) · [Записи отдельных струн](docs/academy/sound.md) · [Иллюстрации](docs/assets.md) · [Видео](docs/stage5/videos.md) · [Лицензии библиотек](public/licenses) · [Шрифты](public/fonts)

@@ -1,0 +1,51 @@
+.mt .mt-to-custom {
+  display: inline-block;
+  margin-bottom: 18px;
+}
+.mt-custom {
+  margin: 2px 0 clamp(18px, 2.1vw, 32px);
+}
+.mt-custom > div {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+.mt-custom button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1.5px solid var(--ink);
+  padding: 10px 0;
+  background: var(--paper);
+}
+.mt-custom button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.mt-custom button[disabled]:first-child {
+  background: var(--yellow);
+  color: var(--ink);
+  opacity: 1;
+}
+.mt-custom button > small,
+.mt-custom button > span {
+  font: 500 13px/1.25 var(--mono);
+}
+.mt-custom button > b {
+  font-size: clamp(19px, 1.8vw, 29px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.mt-custom button:hover:not([disabled]) {
+  box-shadow: inset 0 -6px var(--orange);
+}
+@media (max-width: 760px) {
+  .mt-custom > div {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .mt-custom button > b {
+    font-size: 17px;
+  }
+}

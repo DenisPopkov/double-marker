@@ -1,0 +1,149 @@
+---
+import {localPath} from '../../lib/host';
+import '../../styles/global.css';
+import { brand } from '../../config/brand';
+import { meta } from '../../config/seo';
+import Stand from '../learn/Stand.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  hero?: boolean;
+  canonical?: string;
+  lang?: 'ru' | 'en';
+}
+const { title, description = brand.description, hero = false, lang = 'ru' } = Astro.props;
+const heading = title ? title + ' — ' + brand.name : brand.name + ' — Школа гитары';
+const seo = meta(Astro.props.canonical || localPath(Astro.url.pathname), title || brand.name, description, lang);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{heading}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#121212" />
+    <meta
+      name="robots"
+      content={seo.indexable ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'}
+    />
+    <link rel="canonical" href={seo.url} />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
+    <meta property="og:type" content={seo.reading ? 'article' : 'website'} />
+    <meta property="og:url" content={seo.url} />
+    <meta property="og:title" content={heading} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={seo.image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={heading} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {seo.publicContent && <script type="application/ld+json" is:inline set:html={seo.schema} />}
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    {lang === 'ru' && (
+      <>
+        <link rel="manifest" href="/app.webmanifest" />
+        <link rel="apple-touch-icon" href="/school-icon-180.png" />
+      </>
+    )}
+    <link rel="preload" href="/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/golos.woff2" as="font" type="font/woff2" crossorigin />
+    {hero && (
+      <link
+        rel="preload"
+        as="image"
+        imagesrcset="/assets/hero-540.webp 540w, /assets/hero-820.webp 820w, /assets/hero-1122.webp 1122w"
+        imagesizes="(max-width: 720px) 80vw, 56vw"
+        fetchpriority="high"
+      />
+    )}
+  </head>
+  <body id="top">
+    <a class="skip" href="#content">
+      {lang === 'en' ? 'Skip to content' : 'К содержанию'}
+    </a>
+    {lang === 'en' ? (
+      <header class="english dark">
+        <div class="mast-row wrap">
+          <a href="/en/" class="engmark">
+            <img src="/mark.svg" width="41" height="46" alt="" />
+            Double Marker
+          </a>
+          <a href="/" lang="ru" class="text-cta">
+            На русском ↗
+          </a>
+        </div>
+      </header>
+    ) : (
+      <Header />
+    )}
+    {lang==='ru'&&/^\/(?:lessons|read|tools|academy|school|chords|scales|programs|theory)\//.test(localPath(Astro.url.pathname))&&<Stand/>}
+    <main id="content">
+      <slot />
+    </main>
+    {lang === 'en' ? (
+      <footer class="english dark">
+        <div class="wrap">
+          <span>Double Marker · Guitar practice</span>
+          <a href="#top" class="text-cta">
+            Back to top ↑
+          </a>
+        </div>
+      </footer>
+    ) : (
+      <Footer />
+    )}
+    <script>
+      import { observeHand } from '../../school/profile';
+      observeHand();
+      import {trackReturn} from '../../pathway/resume';
+      trackReturn();
+      import {initLens} from '../../pathway/lens';
+      if(!document.documentElement.lang.startsWith('en'))window.addEventListener('load',()=>setTimeout(initLens,100),{once:true});
+      import { setupMotion } from '../../motion/main';
+      import { initShelf } from '../../academy/shelf';
+      setupMotion();
+      initShelf();
+    </script>
+  </body>
+</html>
+<style>
+  .english > div,
+  .engmark {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+  }
+  .english > div {
+    min-height: var(--header);
+    padding: 10px 0;
+  }
+  .engmark {
+    font: 700 clamp(19px, 2.2vw, 31px)/1 var(--display);
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+  }
+  .engmark img {
+    transform: rotate(-12deg);
+  }
+  .english .text-cta {
+    color: var(--yellow);
+  }
+  @media (max-width: 550px) {
+    .english .text-cta {
+      font-size: 14px;
+    }
+    .engmark img {
+      width: 28px;
+    }
+    .english span {
+      font-size: 14px;
+    }
+  }
+</style>

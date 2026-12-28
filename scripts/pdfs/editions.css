@@ -1,0 +1,835 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --body: Golos, Arial, sans-serif;
+  --display: Oswald, Arial, sans-serif;
+  --mono: Plex, monospace;
+}
+html,
+body {
+  padding: 0;
+  margin: 0;
+  color: #1a1b1e;
+  font: 18px/1.43 var(--body);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+article {
+  width: 210mm;
+  height: 296.8mm;
+  padding: 13mm 15mm 12mm;
+  display: flex;
+  flex-direction: column;
+  page-break-after: always;
+}
+article:last-child {
+  page-break-after: auto;
+}
+header,
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 2.5px solid;
+  font: 500 14px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+header b {
+  font: 700 23px var(--display);
+  letter-spacing: -0.03em;
+}
+header b::before {
+  content: '••';
+  letter-spacing: 0.1em;
+  margin-right: 9px;
+  color: var(--key);
+}
+footer {
+  margin-top: auto;
+  border-top: 1.6px solid;
+  border-bottom: none;
+  padding: 13px 0 0;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+footer b {
+  font: 650 20px/1 var(--display);
+  color: var(--key);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font: 650 49px/1.09 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 65px;
+  line-height: 1.06;
+  max-width: 100%;
+  margin-bottom: 18px;
+}
+h3,
+.tag {
+  font: 500 15px/1.35 var(--mono);
+  color: var(--key);
+  margin: 20px 0 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.tag {
+  margin: 24px 0 10px;
+}
+p {
+  margin-top: 13px;
+  text-wrap: pretty;
+}
+strong {
+  font-weight: 680;
+}
+.cover-body {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  align-items: center;
+  gap: 24px;
+  border-top: 1.7px solid;
+  padding: 22px 0 16px;
+}
+.stamp {
+  height: 256px;
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  border: 2px solid;
+  padding: 15px;
+}
+.stamp img {
+  max-height: 215px;
+  max-width: 202px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.lede {
+  font-size: 25px;
+  line-height: 1.24;
+  font-weight: 640;
+  letter-spacing: -0.018em;
+  margin: 0;
+}
+.toc {
+  border-top: 2px solid #202124;
+}
+.toc div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid #b7b2a6;
+  padding: 10px 0;
+  font-size: 18px;
+}
+.toc b {
+  color: var(--key);
+  font: 700 20px var(--display);
+}
+.toc span {
+  margin-left: auto;
+  font: 500 16px var(--mono);
+}
+.block {
+  padding: 16px 20px;
+  border-left: 6px solid var(--key);
+  background: #f6f2e8;
+  margin-top: 18px;
+  break-inside: avoid;
+}
+.block p,
+.block h3 {
+  margin: 0;
+}
+.block p {
+  margin-top: 5px;
+}
+.press-plate {
+  margin-top: 20px;
+  font-size: 17px;
+}
+.press-plate .cycle {
+  width: 287px;
+}
+.press-plate .grips > div {
+  max-width: 193px;
+}
+.press-plate .staff-bar {
+  width: 84%;
+  margin: auto;
+}
+.press-plate .board-map {
+  max-height: 268px;
+}
+.press-plate .chart-pan {
+  padding: 12px 16px;
+  overflow: visible;
+}
+.press-plate .grips svg {
+  max-width: 172px;
+}
+article.compact h2 {
+  font-size: 40px;
+}
+article.compact {
+  font-size: 17px;
+}
+article.compact .press-plate .cycle {
+  width: 250px;
+}
+article.compact .press-plate .staff-bar {
+  width: 75%;
+}
+article.compact .press-plate .grips svg {
+  max-width: 130px;
+}
+article.compact .block {
+  padding: 12px 16px;
+  margin-top: 14px;
+}
+article.compact p {
+  margin-top: 8px;
+}
+article.compact .press-plate {
+  margin-top: 14px;
+}
+article.compact .press-plate td,
+article.compact .press-plate th {
+  padding: 8px;
+}
+article.compact .press-plate .board-map {
+  max-height: 220px;
+}
+article.compact .tag {
+  margin-top: 16px;
+}
+article.compact .toc div {
+  padding: 7px 0;
+}
+article.compact h1 {
+  font-size: 55px;
+}
+.practice {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  padding: 18px 0 12px;
+  border-bottom: 1px solid #968f87;
+  margin: 6px 0;
+}
+.practice > b {
+  color: var(--key);
+  font: 650 30px/1 var(--display);
+}
+.practice ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  font-size: 16px;
+}
+.practice li::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border: 1.7px solid;
+  border-radius: 50%;
+}
+.ruled {
+  height: 45px;
+  background: repeating-linear-gradient(transparent 0 21px, #d4d0c9 21px 22px);
+}
+.keygrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 22px;
+}
+.keygrid section {
+  border-top: 2px solid;
+  padding-top: 10px;
+  font-size: 16.5px;
+}
+.keygrid p {
+  margin: 6px 0 0;
+}
+.keygrid b {
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--key);
+}
+small {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 12px;
+  color: #494844;
+}
+.answer-space {
+  height: 108px;
+  margin-top: 8px;
+  background: repeating-linear-gradient(transparent 0 34px, #aaa9a1 34px 35px);
+}
+.blank .press-plate .cycle {
+  width: 410px;
+}
+.blank .press-plate td {
+  height: 68px;
+}
+.blank p {
+  font-size: 19px;
+}
+
+article.compact .cover-body {
+  padding: 14px 0 10px;
+  grid-template-columns: 1fr 204px;
+}
+article.compact .cover-body .stamp {
+  height: 218px;
+}
+article.compact .cover-body img {
+  max-width: 172px;
+  max-height: 185px;
+}
+article.compact .lede {
+  font-size: 22px;
+}
+article.compact h3 {
+  margin-top: 12px;
+}
+article.compact .block h3 {
+  margin: 0;
+}
+article.compact:not(.blank) .press-plate.is-table td,
+article.compact:not(.blank) .press-plate.is-table th {
+  padding: 5px 8px;
+}
+.blank.compact .press-plate td {
+  height: 54px;
+}
+.dictation .press-plate .chart-pan {
+  padding: 6px 10px 10px;
+}
+.dictation .press-plate table {
+  width: 100%;
+  table-layout: fixed;
+}
+.dictation .press-plate th,
+.dictation .press-plate td {
+  font-size: 14px;
+  padding: 3px 6px;
+  height: 32px;
+}
+.dictation .press-plate td:first-child,
+.dictation .press-plate th:first-child {
+  width: 132px;
+}
+.dictation .press-plate figcaption {
+  font-size: 14px;
+  padding: 7px 12px;
+}
+.dictation .press-plate td:nth-child(2n) {
+  border-left: 2px solid #30302e;
+}
+.dictation .press-plate td {
+  border: 1px solid #c1bab2;
+}
+.dictation .press-plate {
+  margin-top: 12px;
+}
+
+/* Full-length edition, A4. Keep a wide binding margin, dark text and clear shapes even on a greyscale print. */
+.press-book a {
+  color: var(--key);
+  text-decoration: none;
+}
+.press-book article:nth-child(odd) {
+  padding-left: 17mm;
+  padding-right: 14mm;
+}
+.press-book article:nth-child(even) {
+  padding-left: 14mm;
+  padding-right: 17mm;
+}
+.press-book .matter {
+  flex: none;
+}
+.press-book .edition-nav {
+  border-top: 2px solid;
+  margin: 22px 0;
+}
+.edition-nav > div {
+  display: grid;
+  grid-template-columns: 35px 1fr 1.2fr;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid #938f87;
+  padding: 12px 0;
+}
+.edition-nav b {
+  color: var(--key);
+  font: 650 24px/1 var(--display);
+}
+.edition-nav span {
+  font-size: 16px;
+}
+.imprint {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #484742;
+}
+.press-book .index-grid {
+  margin-top: 24px;
+  border-top: 2px solid #171717;
+}
+.index-grid a {
+  display: grid;
+  grid-template-columns: 38px 1fr 38px;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid #c0bfb7;
+  font-size: 17px;
+  line-height: 1.28;
+}
+.index-grid span {
+  color: #1c1d20;
+  font-weight: 580;
+}
+.index-grid em,
+.index-grid b {
+  font: 520 16px/1.15 var(--mono);
+}
+.index-grid em {
+  text-align: right;
+}
+.directory .block p {
+  font-size: 16px;
+}
+.directory.dense .index-grid {
+  columns: 2;
+  column-gap: 26px;
+  padding-top: 6px;
+}
+.dense .index-grid a {
+  break-inside: avoid;
+  grid-template-columns: 23px 1fr 31px;
+  font-size: 16px;
+  min-height: 42px;
+}
+.dense .index-grid b,
+.dense .index-grid em {
+  font-size: 14px;
+}
+.press-book .sheet h2 {
+  font-size: 43px;
+}
+.press-book .press-plate {
+  --chart: white;
+  border: 1.4px solid #242425;
+}
+.press-book .press-plate figcaption {
+  background: #efefea;
+  border-bottom: 1.4px solid #222;
+  color: #191919;
+  padding: 8px 14px;
+}
+.press-book .press-plate table {
+  font-size: 16px;
+}
+.press-book .press-plate .chart-pan {
+  padding: 10px 12px;
+}
+.press-book .press-plate td,
+.press-book .press-plate th {
+  padding: 8px 10px;
+}
+.press-book .press-plate th {
+  background: #f3f3f0;
+}
+.press-book .press-plate code {
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+.press-book .press-plate .grips span {
+  font-size: 16px;
+}
+.press-book .sheet .press-plate .board-map {
+  max-height: 244px;
+}
+.press-book .pair .press-plate .board-map {
+  max-height: 207px;
+}
+.press-book .pair .press-plate .grips svg {
+  max-width: 137px;
+}
+.press-book .pair .press-plate + .press-plate {
+  margin-top: 12px;
+}
+.press-book .checkline {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  border-top: 2px solid var(--key);
+  padding-top: 10px;
+  margin-top: 17px;
+}
+.press-book .checkline b {
+  font: 500 15px var(--mono);
+  text-transform: uppercase;
+  color: var(--key);
+}
+.press-book .checkline p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.links,
+.task-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  font: 500 14px/1.25 var(--mono);
+  margin-top: 16px;
+}
+.task-links {
+  margin-top: 6px;
+  font-size: 13px;
+}
+.logline {
+  margin-top: 14px;
+  font-size: 16px;
+  border: 1px solid #939381;
+  padding: 18px 7px;
+}
+.press-book .practice {
+  padding: 14px 0 10px;
+  margin: 0;
+}
+.press-book .practice small {
+  margin-top: 5px;
+}
+.press-book .practice strong {
+  font-size: 18px;
+}
+.press-book .practice:first-of-type {
+  margin-top: 5px;
+}
+.press-book .practice ul {
+  margin-top: 8px;
+}
+.reasons {
+  border-top: 2px solid;
+  margin-top: 22px;
+}
+.reasons section {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 14px;
+  padding: 17px 0;
+  border-bottom: 1px solid #989289;
+  break-inside: avoid;
+}
+.reasons section > b {
+  font: 650 28px/1 var(--display);
+}
+.reasons strong {
+  font-weight: 700;
+}
+.reasons p {
+  margin-top: 5px;
+  font-size: 17px;
+}
+.press-book article.compact h2 {
+  font-size: 39px;
+}
+.press-book article.compact .press-plate td,
+.press-book article.compact .press-plate th {
+  padding: 5px 7px;
+}
+.press-book article.compact .press-plate .board-map {
+  max-height: 202px;
+}
+.press-book article.compact .practice {
+  padding: 10px 0;
+}
+.press-book article.compact .practice .ruled {
+  height: 23px;
+}
+.press-book article.compact .reasons section {
+  padding: 12px 0;
+}
+.press-book article.compact .index-grid a {
+  padding: 5px 0;
+  min-height: 0;
+}
+.press-book article.compact .checkline {
+  margin-top: 11px;
+  padding-top: 7px;
+}
+.press-book article.tight h2 {
+  font-size: 36px;
+}
+.press-book article.tight {
+  font-size: 16px;
+  line-height: 1.37;
+}
+.press-book article.tight .press-plate td,
+.press-book article.tight .press-plate th {
+  padding: 4px 6px;
+  font-size: 15px;
+}
+.press-book article.tight .press-plate .board-map {
+  max-height: 184px;
+}
+.press-book article.tight .press-plate .grips svg {
+  max-width: 116px;
+}
+.press-book article.tight .press-plate .chart-pan {
+  padding: 6px 10px;
+}
+.press-book article.tight .press-plate figcaption {
+  padding: 5px 12px;
+}
+.press-book article.tight .practice strong {
+  font-size: 16px;
+}
+.press-book article.tight .reasons p {
+  line-height: 1.35;
+  font-size: 16px;
+}
+.press-book article.tight .press-plate,
+.press-book article.tight .links {
+  margin-top: 9px;
+}
+.press-book article.tight .reasons section {
+  padding: 9px 0;
+}
+.press-book article.tight .stamp {
+  height: 190px;
+}
+.press-book article.tight h1 {
+  font-size: 50px;
+}
+.press-book article.tight .index-grid a {
+  font-size: 15px;
+  padding: 4px 0;
+}
+
+.press-book article.locator .press-plate :is(th, td),
+.press-book article.locator.tight .press-plate :is(th, td) {
+  font-size: 14.5px;
+  line-height: 1.22;
+  font-variant-numeric: tabular-nums;
+  padding: 5px 7px;
+}
+.press-book article.locator .press-plate tr > :first-child {
+  width: 52px;
+}
+.press-book article.locator.tight .press-plate :is(th, td) {
+  font-size: 14px;
+  line-height: 1.19;
+  padding: 3px 5px;
+}
+
+.press-book .sheet .tag {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+.press-book h2.literal {
+  text-transform: none;
+  letter-spacing: -0.018em;
+}
+
+.press-book article.outline .press-plate td {
+  height: 54px;
+}
+.press-book article.outline.compact .press-plate td {
+  height: 44px;
+}
+.press-book article.outline.tight .press-plate td {
+  height: 35px;
+}
+.press-book article.outline .press-plate td:not(:first-child) {
+  border-left: 1px solid #8c8d8a;
+  min-width: 32px;
+}
+
+.press-book .page-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 7px;
+  margin-top: 9px;
+}
+.press-book .page-index a {
+  font-size: 15px;
+  line-height: 1.12;
+  padding: 3px 7px;
+  border: 1px solid #aeaca6;
+  font-weight: 600;
+  color: var(--key);
+}
+.press-book .tight .page-index {
+  gap: 3px 5px;
+}
+.press-book .tight .page-index a {
+  font-size: 14px;
+  padding: 2px 5px;
+}
+.press-book .atlas-ref {
+  color: #163996;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 1px;
+}
+
+/* The low-ink counterpart keeps A4 pagination, links, marks and live text.
+   Distinguish voices and frets by shape, stroke and label without colour. */
+.press-book.paper {
+  --key: #151515 !important;
+  --tint: white !important;
+}
+.press-book.paper,
+.press-book.paper * {
+  color: #151515 !important;
+  border-color: #767676 !important;
+  background-color: transparent !important;
+}
+.press-book.paper .stamp {
+  border: 1.2px solid;
+  align-self: center;
+}
+.paper .colophon {
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: 1fr 1fr 1.4fr;
+  width: 100%;
+}
+.paper .colophon span {
+  font: 500 14px var(--mono);
+  display: block;
+  border-bottom: 1px solid #666;
+  padding-top: 6px;
+}
+.paper .colophon span:last-child {
+  background: repeating-linear-gradient(0deg, transparent 0 27px, #bbb 27px 28px, transparent 28px 80px);
+}
+.paper .block,
+.paper .checkline {
+  border-left-width: 2px;
+}
+.paper .press-plate th {
+  border-bottom: 1.5px solid #222;
+}
+.paper .change {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.paper .press-plate svg text {
+  fill: #111;
+}
+.paper .press-plate svg [stroke='#fffdf7'] {
+  stroke: #fff;
+}
+.paper .press-plate .grips circle {
+  fill: #fff;
+  stroke: #151515;
+  stroke-width: 1.5px;
+}
+.paper .press-plate .grips circle[fill='#172a79'] {
+  fill: #222;
+}
+.paper .press-plate .grips circle[fill='#172a79'] + text {
+  fill: white;
+}
+.paper .press-plate svg :is(rect, circle)[fill='#2444b6'],
+.paper .press-plate svg circle[fill='#ab3309'],
+.paper .press-plate svg circle[fill='#252728'] {
+  fill: white;
+  stroke: #111;
+  stroke-width: 1.6px;
+}
+.paper .press-plate svg circle[fill='#252728'] {
+  stroke-dasharray: 5 2;
+}
+.paper .press-plate svg circle[fill='#ccc5b7'] {
+  fill: #b2b2b2;
+}
+.paper .cycle circle[fill='#2646ad'] {
+  fill: #111;
+}
+.paper .cycle circle[fill='#2646ad'] + text {
+  fill: white;
+}
+.paper .cycle circle[fill='#ffb633'] {
+  fill: white;
+  stroke-width: 4;
+  stroke-dasharray: 6 2;
+}
+.paper .press-plate svg text[fill='#b33a0e'] {
+  text-decoration: underline;
+  font-weight: 800;
+}
+.paper .ruled {
+  background: repeating-linear-gradient(transparent 0 21px, #bdbdbd 21px 22px);
+}
+.paper .answer-space {
+  background: repeating-linear-gradient(transparent 0 32px, #bbb 32px 33px);
+}
+
+.paper .press-plate svg [fill='#fffdf7'] {
+  fill: white;
+}
+
+/* Технические схемы. В печатной версии разные узлы различимы по тону. */
+.paper .press-plate .study-drawing path[stroke] {
+  stroke: #151515;
+}
+.paper .press-plate .study-drawing path[stroke='#96958d'] {
+  stroke: #888;
+}
+.paper .press-plate .study-drawing path[stroke='#ab3309'] {
+  stroke: #444;
+}
+.paper .press-plate .study-drawing path[fill='#e8ecfd'] {
+  fill: #e1e1e1;
+}
+.paper .press-plate .study-drawing path[fill='#ffe4ce'] {
+  fill: #ccc;
+}
+.paper .press-plate .study-drawing path[fill='#f3f1e9'] {
+  fill: #f5f5f5;
+}
+.paper .press-plate .study-drawing text {
+  fill: #151515;
+}
+
+.paper .press-plate .board-map circle:is([r="16"],[r="18"]) {
+  fill: white;
+  stroke: #111;
+  stroke-width: 1.6px;
+}

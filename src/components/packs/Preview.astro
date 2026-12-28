@@ -1,0 +1,601 @@
+---
+import { type Pack, packPdf } from '../../data/packs';
+import Icon from '../ui/Icon.astro';
+interface Props {
+  pack: Pack;
+}
+const { pack } = Astro.props;
+const names = ['Обложка «' + pack.title + '»', pack.items[0].title];
+---
+
+<section id="preview" tabindex="-1" aria-labelledby="excerpt" class="dark section">
+  <div class="wrap desk">
+    <div class="caption">
+      <p class="eyebrow" data-excerpt-count>
+        Разворот · 2 страницы
+      </p>
+      <h2 class="display" id="excerpt">
+        Листайте <span class="scribble">тетрадь</span>
+      </h2>
+      <p class="lead">Рассмотрите первый разворот, а затем откройте PDF с заданиями и разборами всех уроков.</p>
+      <ul>
+        {pack.items.slice(0, 1).map((item, i) => (
+          <li>
+            <button type="button" data-turn-to={i + 1}>
+              <b>0{i + 1}</b>
+              <span>{item.title}</span>
+              <Icon name="right" size={18} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <a class="text-cta" data-sample-download href={packPdf(pack)} download>
+        <Icon name="download" size={18} />
+        <span>Скачать тетрадь в PDF</span>
+      </a>
+      <small>Печатную версию можно открыть без интернета.</small>
+    </div>
+    <div class="table" role="group" aria-label="Листы фрагмента" data-booklet>
+      <div class="spread" data-spread>
+        {names.map((title, i) => (
+          <button
+            class="sheet"
+            type="button"
+            data-sheet={i}
+            aria-label={'Увеличить лист ' + (i + 1) + '. ' + title}
+            hidden={i >= 2}
+          >
+            <img
+              loading="lazy"
+              src={'/previews/' + pack.id + '/' + (i + 1) + '.webp'}
+              width="1440"
+              height="2038"
+              alt={title}
+              draggable="false"
+            />
+          </button>
+        ))}
+      </div>
+      <div class="controls" data-pager>
+        <button class="step" type="button" data-back aria-label="Назад по фрагменту" disabled>
+          <Icon name="left" />
+        </button>
+        <output aria-live="polite" aria-atomic="true">
+          1–2 / 2
+        </output>
+        <button class="step" type="button" data-forward aria-label="Дальше по фрагменту">
+          <Icon name="right" />
+        </button>
+        <button type="button" class="expand" data-expand>
+          <Icon name="search" size={19} />
+          <span>Увеличить</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <dialog aria-label="Увеличенный фрагмент" data-zoom>
+    <div class="controls">
+      <button class="step" type="button" data-back aria-label="Предыдущий лист">
+        <Icon name="left" />
+      </button>
+      <output aria-live="polite" aria-atomic="true"></output>
+      <button class="step" type="button" data-forward aria-label="Следующий лист">
+        <Icon name="right" />
+      </button>
+      <button
+        type="button"
+        class="step enlarge"
+        data-scale
+        aria-label="Увеличенный масштаб"
+        aria-pressed="false"
+      >
+        <Icon name="plus" />
+      </button>
+      <button type="button" class="step" data-close autofocus aria-label="Закрыть фрагмент">
+        <Icon name="close" />
+      </button>
+    </div>
+    <div tabindex="0" class="paper-zoom" role="region" aria-label="Страница крупно">
+      <img
+        alt=""
+        loading="lazy"
+        src={'/previews/' + pack.id + '/1.webp'}
+        width="1440"
+        height="2038"
+        draggable="false"
+      />
+    </div>
+  </dialog>
+</section>
+<script>
+  const reader = document.querySelector<HTMLElement>('#preview')!;
+  const desk = reader.querySelector<HTMLElement>('[data-booklet]')!;
+  const spread = reader.querySelector<HTMLElement>('[data-spread]')!;
+  const sheets = [...spread.querySelectorAll<HTMLButtonElement>('[data-sheet]')];
+  const popup = reader.querySelector<HTMLDialogElement>('dialog')!;
+  const paper = popup.querySelector<HTMLElement>('.paper-zoom')!;
+  const large = paper.querySelector('img')!;
+  const scale = popup.querySelector<HTMLButtonElement>('[data-scale]')!;
+  const single = window.matchMedia('(max-width: 660px)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const last = sheets.length - 1;
+  let selected = 0;
+  let start = 0;
+
+  function buttons(group: HTMLElement, first: number, end: number) {
+    group.querySelector<HTMLButtonElement>('[data-back]')!.disabled = first === 0;
+    group.querySelector<HTMLButtonElement>('[data-forward]')!.disabled = end === last;
+    group.querySelector('output')!.value =
+      first + 1 + (end === first ? '' : '–' + (end + 1)) + ' / ' + (last + 1);
+  }
+  function show(position: number, animate = true) {
+    selected = Math.min(last, Math.max(0, position));
+    const previous = start;
+    start = single.matches ? selected : 2 * Math.floor(selected / 2);
+    const end = single.matches ? start : Math.min(start + 1, last);
+    sheets.forEach((sheet, index) => (sheet.hidden = index < start || index > end));
+    buttons(desk, start, end);
+    if (popup.open) {
+      const previousControl = document.activeElement;
+      buttons(popup, selected, selected);
+      if (
+        previousControl instanceof HTMLButtonElement &&
+        previousControl.disabled &&
+        popup.contains(previousControl)
+      )
+        popup.querySelector<HTMLButtonElement>('button.step:not([disabled])')?.focus({ preventScroll: true });
+      const original = sheets[selected].querySelector('img')!;
+      large.src = original.src;
+      large.alt = original.alt;
+      paper.scrollTop = 0;
+      paper.scrollLeft = 0;
+    } else if (previous !== start && animate && !reduced.matches) {
+      const next = start > previous;
+      const leaf = sheets[next ? start : end];
+      leaf.animate(
+        [
+          { transform: 'rotateY(' + (next ? '-85' : '85') + 'deg)', filter: 'brightness(.57)' },
+          { transform: 'rotateY(0)', filter: 'brightness(1)' },
+        ],
+        { duration: 450, easing: 'cubic-bezier(.2,.74,.2,1)' },
+      );
+    }
+  }
+  function turn(to: number) {
+    show(to);
+  }
+  function move(direction: number) {
+    turn(popup.open || single.matches ? selected + direction : start + direction * 2);
+  }
+  function zoom(index: number) {
+    // A focused "previous" control becomes disabled on page one in WebKit.
+    // Start from a stable control so arrow navigation always stays in the dialog.
+    buttons(popup, index, index);
+    popup.showModal();
+    show(index);
+    popup.querySelector<HTMLButtonElement>('[data-close]')!.focus({ preventScroll: true });
+  }
+  function resize(on: boolean) {
+    paper.classList.toggle('large', on);
+    scale.setAttribute('aria-pressed', String(on));
+    paper.scrollLeft = 0;
+  }
+  reader.querySelectorAll<HTMLElement>('[data-turn-to]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      turn(Number(btn.dataset.turnTo));
+      desk.scrollIntoView({ block: 'nearest' });
+    });
+  });
+  sheets.forEach((sheet, i) => sheet.addEventListener('click', () => zoom(i)));
+  desk.querySelector('[data-expand]')!.addEventListener('click', () => zoom(selected));
+  popup.querySelector('[data-close]')!.addEventListener('click', () => popup.close());
+  scale.addEventListener('click', () => resize(!paper.classList.contains('large')));
+  large.addEventListener('click', () => scale.click());
+  popup.addEventListener('close', () => resize(false));
+  for (const area of [desk, popup]) {
+    area.querySelector('[data-back]')!.addEventListener('click', () => move(-1));
+    area.querySelector('[data-forward]')!.addEventListener('click', () => move(1));
+    area.addEventListener('keydown', (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.target === paper && paper.classList.contains('large')) return;
+      if (event.key === 'ArrowLeft') move(-1);
+      else if (event.key === 'ArrowRight') move(1);
+      else if (event.key === 'Home') turn(0);
+      else if (event.key === 'End') turn(last);
+      else return;
+      event.preventDefault();
+      if (event.target instanceof HTMLButtonElement && (event.target.hidden || event.target.disabled)) {
+        if (event.target.hidden) sheets[start].focus({ preventScroll: true });
+        else
+          area
+            .querySelector<HTMLButtonElement>('button:not([disabled]):not([hidden])')
+            ?.focus({ preventScroll: true });
+      }
+    });
+  }
+  reader.addEventListener('keydown', (e) => {
+    if (e.target !== reader || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === 'ArrowRight') move(1);
+    else if (e.key === 'ArrowLeft') move(-1);
+    else return;
+    e.preventDefault();
+  });
+  for (const area of [spread, paper]) {
+    let origin: Touch | undefined;
+    area.addEventListener(
+      'touchstart',
+      (e) => {
+        origin = e.touches.length === 1 && !area.classList.contains('large') ? e.touches[0] : undefined;
+      },
+      { passive: true },
+    );
+    area.addEventListener(
+      'touchend',
+      (e) => {
+        if (!origin) return;
+        const dx = e.changedTouches[0].clientX - origin.clientX;
+        const dy = e.changedTouches[0].clientY - origin.clientY;
+        origin = undefined;
+        if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+      },
+      { passive: true },
+    );
+    area.addEventListener(
+      'touchcancel',
+      () => {
+        origin = undefined;
+      },
+      { passive: true },
+    );
+  }
+  single.addEventListener('change', () => show(selected, false));
+  show(0, false);
+</script>
+<style>
+  [hidden] {
+    display: none !important;
+  }
+  #preview {
+    background: #151514 url('/assets/grain.webp');
+    background-blend-mode: soft-light;
+    isolation: isolate;
+    position: relative;
+    overflow: clip;
+  }
+  #preview::before {
+    content: '';
+    position: absolute;
+    inset: -15%;
+    pointer-events: none;
+    background: radial-gradient(closest-side, var(--tint) 42%, transparent 60%) 0 0/9px 9px;
+    mask-image: radial-gradient(ellipse 28% 49% at 82% 60%, #0009, transparent);
+    transform: rotate(-15deg);
+    z-index: -1;
+  }
+  .desk {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 6%;
+    align-items: center;
+  }
+  .eyebrow,
+  .scribble,
+  .text-cta,
+  li b,
+  li :global(svg) {
+    color: var(--tint);
+  }
+  h2 {
+    font-size: clamp(48px, 5.9vw, 105px);
+  }
+  .scribble {
+    display: block;
+    width: fit-content;
+    margin: -0.2em 0 0 0.42em;
+    transform: rotate(-7deg);
+    font-size: 1.13em;
+  }
+  .lead {
+    margin-top: 26px;
+  }
+  .caption small {
+    display: block;
+    color: #dbd8ce;
+    margin-top: 1px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  #preview:focus {
+    outline: none;
+    box-shadow: none;
+  }
+  @media (max-width: 980px) {
+    .caption small {
+      grid-column: 1/-1;
+    }
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+    margin: 1.5rem 0 1rem;
+    border-top: 1px solid #fff5;
+  }
+  li button {
+    display: flex;
+    width: 100%;
+    gap: 14px;
+    align-items: center;
+    text-align: left;
+    padding-block: 14px;
+    border-bottom: 1px solid #fff5;
+    line-height: 1.4;
+  }
+  li b {
+    font: 500 13px var(--mono);
+  }
+  li :global(svg) {
+    margin-left: auto;
+    transition: transform 0.3s var(--ease-out);
+  }
+  li button:hover {
+    color: var(--tint);
+  }
+  li button:hover :global(svg) {
+    transform: translateX(4px);
+  }
+  .table {
+    width: 100%;
+    max-width: min(910px, 97vh);
+    justify-self: center;
+  }
+  .spread {
+    display: flex;
+    perspective: 1400px;
+    touch-action: pan-y pinch-zoom;
+    position: relative;
+    isolation: isolate;
+    box-shadow: 0 13px 39px #0008;
+  }
+  .sheet {
+    width: 50%;
+    display: block;
+    position: relative;
+    aspect-ratio: 210/297;
+    cursor: zoom-in;
+    transform-origin: right center;
+    touch-action: pan-y pinch-zoom;
+  }
+  .sheet img {
+    width: 100%;
+    height: 100%;
+    box-shadow:
+      -2px 2px #cabfaa,
+      -4px 4px #b5ad9b,
+      -5px 6px #ddd1bc;
+  }
+  .sheet:nth-child(even) {
+    transform-origin: left center;
+  }
+  .sheet:nth-child(even) img {
+    box-shadow:
+      2px 2px #cabfaa,
+      4px 4px #b5ad9b,
+      5px 6px #ddd1bc;
+  }
+  .sheet::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #0001, transparent 5% 78%, #0001 90%, #0d0c0630 98%, #08060060);
+  }
+  .sheet:nth-child(even)::after {
+    transform: scaleX(-1);
+  }
+  .sheet:focus-visible {
+    z-index: 1;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 35px auto 0;
+    color: var(--paper);
+  }
+  output {
+    font: 500 15px var(--mono);
+    white-space: nowrap;
+    min-width: 7.5ch;
+    text-align: center;
+  }
+  .step {
+    display: grid;
+    place-content: center;
+    width: 46px;
+    height: 46px;
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid #faf3e590;
+  }
+  .step:disabled {
+    opacity: 0.4;
+  }
+  .step:not(:disabled):hover,
+  .expand:hover,
+  .step[aria-pressed='true'] {
+    color: var(--black);
+    background: var(--tint);
+  }
+  .step,
+  .expand {
+    transition:
+      background 0.22s,
+      color 0.2s;
+  }
+  .step:not(:disabled):active,
+  .expand:active {
+    transform: scale(0.96);
+  }
+  .expand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #faf3e590;
+    padding: 9px 17px;
+    border-radius: 28px;
+    margin-left: 15px;
+    min-height: 46px;
+    font-size: 15px;
+  }
+  dialog {
+    background: var(--black);
+    color: var(--paper);
+    display: none;
+    padding: 0;
+    border: none;
+    margin: 0;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100dvh;
+  }
+  dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  dialog::backdrop {
+    background: #101010e6;
+  }
+  :global(html:has(dialog[data-zoom][open])) {
+    overflow: hidden;
+  }
+  dialog .controls {
+    width: min(100%, 1000px);
+    padding: 12px max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
+    margin: 0 auto;
+  }
+  .enlarge {
+    margin-left: auto;
+  }
+  .enlarge[aria-pressed='true'] :global(svg) {
+    clip-path: inset(42% 0 42% 0);
+  }
+  .paper-zoom {
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0 10px max(15px, env(safe-area-inset-bottom));
+    touch-action: pan-y pinch-zoom;
+  }
+  .paper-zoom img {
+    margin: auto;
+    width: min(100%, 860px);
+    box-shadow: 0 4px 18px #0008;
+    cursor: zoom-in;
+    user-select: none;
+  }
+  .paper-zoom.large {
+    touch-action: auto;
+  }
+  .paper-zoom.large img {
+    max-width: none;
+    width: clamp(810px, 170vw, 1440px);
+    cursor: zoom-out;
+  }
+  @media (max-width: 980px) {
+    .desk {
+      grid-template-columns: 100%;
+      gap: 38px;
+    }
+    .caption {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px 5%;
+      align-items: center;
+    }
+    .eyebrow {
+      grid-column: span 2;
+      margin: 0;
+    }
+    .caption .lead {
+      margin: 0;
+      font-size: 16px;
+    }
+    .caption ul {
+      display: none;
+    }
+    .caption .text-cta {
+      justify-self: start;
+      margin-top: 15px;
+    }
+    .spread {
+      margin-inline: 5px;
+    }
+  }
+  @media (max-width: 660px) {
+    .caption {
+      display: block;
+    }
+    h2 {
+      font-size: clamp(40px, 11vw, 62px);
+      margin: 10px 0 15px;
+    }
+    .scribble {
+      display: inline-block;
+      margin: 0 0 0 0.03em;
+    }
+    .caption .text-cta {
+      margin-top: 5px;
+    }
+    .desk {
+      gap: 19px;
+    }
+    .table {
+      min-width: 0;
+      max-width: min(420px, max(275px, calc(70svh - 235px)));
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    #preview {
+      padding-block: 30px 39px;
+    }
+    .sheet {
+      width: 100%;
+    }
+    .sheet::after {
+      opacity: 0.45;
+    }
+    .sheet:nth-child(even) {
+      transform-origin: right center;
+    }
+    .controls {
+      gap: 8px;
+      margin: 0 auto 19px;
+    }
+    .expand {
+      margin-left: 5px;
+      padding: 8px 14px;
+    }
+    dialog .controls {
+      margin: 0 auto;
+    }
+    output {
+      font-size: 14px;
+      min-width: 5.6ch;
+    }
+  }
+  @media (max-width: 380px) {
+    .expand {
+      padding: 8px 11px;
+      gap: 5px;
+      font-size: 13px;
+      margin-left: 0;
+    }
+    .controls {
+      gap: 6px;
+    }
+    .step {
+      width: 44px;
+      height: 44px;
+    }
+  }
+</style>

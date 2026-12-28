@@ -1,0 +1,297 @@
+---
+import Icon from '../ui/Icon.astro';
+interface Props {
+  id: string;
+  title: string;
+  file: string;
+  eager?: boolean;
+}
+const { id, title, file, eager = false } = Astro.props;
+const sheets = ['/previews/' + id + '/1.webp', '/previews/' + id + '/2.webp'];
+---
+
+<div class="proof" data-proof={id} role="group" aria-label={'Разворот издания «' + title + '»'}>
+  <div class="spread" data-spread>
+    {sheets.map((src, i) => (
+      <button data-sheet={i} type="button" aria-label={'Увеличить лист ' + (i + 1)}>
+        <img
+          src={src}
+          loading={eager ? 'eager' : 'lazy'}
+          width="794"
+          height="1123"
+          alt={i === 0 ? 'Титульный лист и оглавление' : 'Первая задача. ' + title}
+        />
+      </button>
+    ))}
+  </div>
+  <div class="zoom-links">
+    <button data-enlarge type="button">
+      Увеличить <Icon name="plus" size={16} />
+    </button>
+    <a data-sample-download href={file} download>
+      <Icon name="download" size={16} />
+      Скачать PDF
+    </a>
+  </div>
+  <dialog aria-label={'Просмотр страниц «' + title + '»'} data-zoom>
+    <nav>
+      <button type="button" data-prev aria-label="Предыдущая страница">
+        <Icon name="left" size={21} />
+      </button>
+      <output aria-live="polite"></output>
+      <button type="button" data-next aria-label="Следующая страница">
+        <Icon name="right" size={21} />
+      </button>
+      <button type="button" data-actual aria-label="Увеличить страницу" aria-pressed="false">
+        150%
+      </button>
+      <button type="button" data-exit aria-label="Закрыть" autofocus>
+        <Icon name="close" size={21} />
+      </button>
+    </nav>
+    <div class="scroll" tabindex="0" role="region" aria-label="Страница книги">
+      <img src={sheets[1]} loading="lazy" width="794" height="1123" alt={title} />
+    </div>
+  </dialog>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-proof]')) {
+    const dialog = root.querySelector<HTMLDialogElement>('dialog')!;
+    const pages = [...root.querySelectorAll<HTMLButtonElement>('[data-sheet]')];
+    const photo = dialog.querySelector('img')!;
+    const scroll = dialog.querySelector<HTMLElement>('.scroll')!;
+    const zoom = dialog.querySelector<HTMLButtonElement>('[data-actual]')!;
+    const before = dialog.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const after = dialog.querySelector<HTMLButtonElement>('[data-next]')!;
+    let pos = 0;
+    const turn = (index: number) => {
+      pos = Math.max(0, Math.min(pages.length - 1, index));
+      photo.src = pages[pos].querySelector('img')!.src;
+      dialog.querySelector('output')!.textContent = pos + 1 + ' / ' + pages.length;
+      const focused = document.activeElement;
+      before.disabled = pos === 0;
+      after.disabled = pos === pages.length - 1;
+      if (focused === before && before.disabled) after.focus({ preventScroll: true });
+      if (focused === after && after.disabled) before.focus({ preventScroll: true });
+      scroll.scrollTop = scroll.scrollLeft = 0;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        photo.animate(
+          [
+            { opacity: 0.5, transform: 'perspective(900px) rotateY(-7deg)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          { duration: 220 },
+        );
+    };
+    function open(index: number) {
+      turn(index);
+      if (!dialog.open) dialog.showModal();
+      dialog.querySelector<HTMLButtonElement>('[data-exit]')!.focus({ preventScroll: true });
+    }
+    pages.forEach((b, i) => b.addEventListener('click', () => open(i)));
+    root.querySelector('[data-enlarge]')!.addEventListener('click', () => open(1));
+    before.onclick = () => turn(pos - 1);
+    after.onclick = () => turn(pos + 1);
+    dialog.querySelector<HTMLButtonElement>('[data-exit]')!.onclick = () => dialog.close();
+    dialog.onclick = (e) => {
+      if (e.target === dialog) dialog.close();
+    };
+    zoom.onclick = () => {
+      const large = scroll.classList.toggle('large');
+      zoom.setAttribute('aria-pressed', String(large));
+      zoom.textContent = large ? '100%' : '150%';
+      zoom.setAttribute('aria-label', large ? 'Уместить страницу' : 'Увеличить страницу');
+    };
+    dialog.addEventListener('close', () => {
+      if (scroll.classList.contains('large')) zoom.click();
+    });
+    dialog.onkeydown = (e) => {
+      if (
+        e.altKey ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        (e.target === scroll && scroll.classList.contains('large'))
+      )
+        return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        turn(pos + (e.key === 'ArrowRight' ? 1 : -1));
+      }
+    };
+  }
+</script>
+<style>
+  .proof {
+    width: 100%;
+    min-width: 0;
+  }
+  .spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    filter: drop-shadow(0 14px 12px #0004);
+    perspective: 1500px;
+  }
+  .spread button {
+    display: block;
+    margin: 0;
+    position: relative;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    transform-origin: right center;
+    transform: rotateY(6deg);
+    box-shadow:
+      0 2px #ddd6c8,
+      0 4px #a59a84,
+      0 6px #e4dfd4,
+      0 7px #999;
+    cursor: zoom-in;
+    border-radius: 4px 0 0 4px;
+  }
+  .spread button + button {
+    transform-origin: left center;
+    transform: rotateY(-6deg);
+    border-radius: 0 4px 4px 0;
+  }
+  .spread button:after {
+    position: absolute;
+    content: '';
+    inset: 0;
+    background: linear-gradient(90deg, #0001, transparent 3%, transparent 87%, #201a1125 99%, #17191645);
+  }
+  .spread button + button:after {
+    background: linear-gradient(90deg, #17191645, #201a1125 1%, transparent 12%);
+  }
+  .spread img {
+    width: 100%;
+    height: auto;
+  }
+  .zoom-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 2vw, 36px);
+    padding-top: 21px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .zoom-links :is(button, a) {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 5px;
+  }
+  .zoom-links :is(button, a):is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  dialog {
+    background: transparent;
+    width: min(94vw, 820px);
+    height: min(94dvh, 1200px);
+    max-width: none;
+    max-height: none;
+    overflow: hidden;
+    padding: 0;
+    border: none;
+    outline: none;
+    margin: auto;
+  }
+  dialog[open] {
+    display: grid;
+    grid-template-rows: 54px minmax(0, 1fr);
+  }
+  dialog::backdrop {
+    background: #101010ee;
+  }
+  nav {
+    background: #121212;
+    color: var(--paper);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  nav button {
+    min-width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #fff6;
+    border-radius: 50%;
+    font-weight: 500;
+  }
+  output {
+    font-family: var(--mono);
+    padding-inline: 6px;
+  }
+  nav button:disabled {
+    opacity: 0.4;
+  }
+  nav button:not(:disabled):hover {
+    background: var(--orange);
+    color: var(--black);
+  }
+  nav [data-actual] {
+    font-size: 13px;
+    border: none;
+    margin-left: 10px;
+  }
+  nav [data-exit] {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    background: var(--paper);
+    color: var(--black);
+  }
+  .scroll {
+    overflow: auto;
+    overscroll-behavior: contain;
+    position: relative;
+    scrollbar-color: gray var(--paper);
+  }
+  .scroll img {
+    width: 100%;
+    height: auto;
+    max-width: none;
+    transform-origin: left top;
+  }
+  .large img {
+    width: 150%;
+    max-width: none;
+  }
+  :global(html:has(dialog[open][data-zoom])) {
+    overflow: hidden;
+  }
+  @media (max-width: 520px) {
+    .zoom-links {
+      font-size: 13px;
+    }
+    .zoom-links :is(button, a) {
+      padding: 0;
+    }
+    dialog {
+      width: 100%;
+      height: 100dvh;
+    }
+    .scroll {
+      background: #131313;
+    }
+    nav {
+      padding-right: 50px;
+    }
+    .spread button,
+    .spread button + button {
+      transform: none;
+    }
+    .large img {
+      width: max(150%, 700px);
+    }
+  }
+</style>

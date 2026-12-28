@@ -1,0 +1,70 @@
+.dm-reports {
+  margin-block: 28px;
+  overflow-wrap: anywhere;
+}
+.dm-reports h3 {
+  margin-top: 0;
+}
+.run-tip {
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 18px 20px;
+  margin: 14px 0;
+  border-left: 4px solid;
+}
+.run-group {
+  padding: 16px 0;
+  border-bottom: 1px solid #15151550;
+}
+.run-group p,
+.run-tip p {
+  margin: 6px 0;
+}
+.dm-reports a,
+.dm-reports button {
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  min-height: 44px;
+  font-weight: 600;
+}
+.run-points {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 16px;
+}
+.run-points b {
+  font-size: 24px;
+}
+.run-points div {
+  display: flex;
+  gap: 3px;
+  align-items: end;
+  height: 45px;
+  min-width: 37%;
+}
+.run-points i {
+  background: var(--blue);
+  width: clamp(9px, 2vw, 26px);
+}
+.dm-reports summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 10px;
+}
+.dm-reports ol {
+  list-style: none;
+  max-height: 22rem;
+  overflow: auto;
+}
+.dm-reports li {
+  display: grid;
+  gap: 5px;
+  padding: 12px 0;
+  border-top: 1px solid #16161644;
+}
+.dm-reports time {
+  font-family: var(--mono);
+  font-size: 14px;
+}

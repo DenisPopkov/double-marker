@@ -1,0 +1,37 @@
+---
+import Jacket from './Jacket.astro';
+import { bookForProduct } from '../../data/catalog';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const book = bookForProduct(id);
+---
+
+<div class="miniature" aria-hidden="true">
+  {book ? (
+    <Jacket book={book} />
+  ) : (
+    <img
+      src={'/previews/' + id + '/cover.webp'}
+      width="109"
+      height="154"
+      loading="lazy"
+      decoding="async"
+      alt=""
+    />
+  )}
+</div>
+<style>
+  .miniature {
+    flex: none;
+    width: var(--miniature-width, 100%);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 3px 7px #171a1d35;
+  }
+</style>

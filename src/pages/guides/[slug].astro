@@ -1,0 +1,345 @@
+---
+import { guides, guidePath, type Guide } from '../../data/guides';
+import { two } from '../../data/topics';
+import { lessonById } from '../../data/lessons';
+import Site from '../../components/layout/Site.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Capo from '../../components/tools/Capo.astro';
+export const getStaticPaths = () =>
+  guides.map((g, index) => ({ params: { slug: g.slug }, props: { g, index } }));
+interface Props {
+  g: Guide;
+  index: number;
+}
+const { g, index } = Astro.props;
+const lesson = lessonById(g.lesson);
+const more = guides.find((x) => x.slug === g.next)!;
+const [q, answers, correct, why] = g.challenge;
+const color = ['yellow', 'lime', 'orange', 'pink'][index % 4];
+---
+
+<Site title={g.title} description={g.lead}>
+  <article class="paper-print" style={{ '--shade': 'var(--' + color + ')' }}>
+    <div class="wrap">
+      <nav aria-label="Вопросы">
+        <a href="/guides/" class="text-cta">
+          <Icon name="left" size={18} />
+          <span>Все вопросы</span>
+        </a>
+        <span class="label">Разбор {two(index + 1)} / 10</span>
+      </nav>
+      <header>
+        <div>
+          <p class="eyebrow">{g.tag}</p>
+          <h1 class="display">{g.title}</h1>
+          <p class="lead">{g.lead}</p>
+        </div>
+        <figure class="grain">
+          <img width="460" height="460" alt="" src={'/assets/etch-' + g.art + '.webp'} />
+          <figcaption>
+            <strong>{g.signal}</strong>
+            <span>{g.caption}</span>
+          </figcaption>
+        </figure>
+      </header>
+      <div class="column">
+        <div class="story">
+          {g.sections.map(([heading, p], i) => (
+            <section>
+              <h2>
+                <b aria-hidden="true">{two(i + 1)}</b>
+                {heading}
+              </h2>
+              <p>{p}</p>
+            </section>
+          ))}
+          {g.slug === 'kak-rabotaet-kapodastr' && <Capo />}
+          <section class="question" data-check={correct}>
+            <p class="eyebrow">Самопроверка</p>
+            <h2>{q}</h2>
+            <div class="answers">
+              {answers.map((a, i) => (
+                <button type="button" data-choice={i} aria-pressed="false">
+                  {a}
+                </button>
+              ))}
+            </div>
+            <p role="status" data-reason={why}></p>
+            <noscript>
+              <details>
+                <summary>Ответ</summary>
+                {why}
+              </details>
+            </noscript>
+          </section>
+        </div>
+        <aside class="grain">
+          <p class="eyebrow">Практика</p>
+          <h2 class="subhead">{g.action}</h2>
+          <p>{g.practice}</p>
+          <a href={g.tool} class="btn ink">
+            Открыть тренажёр <Icon name="arrow" size={21} />
+          </a>
+        </aside>
+      </div>
+      <div class="out">
+        <a href={lesson.href}>
+          <span class="label">
+            Урок по теме <Icon name="arrow" size={22} />
+          </span>
+          <strong>{lesson.title}</strong>
+        </a>
+        <a href={guidePath(more)}>
+          <span class="label">
+            Ещё вопрос <Icon name="arrow" size={22} />
+          </span>
+          <strong>{more.title}</strong>
+        </a>
+      </div>
+    </div>
+  </article>
+</Site>
+<script>
+  const el = document.querySelector<HTMLElement>('[data-check]')!;
+  const feedback = el.querySelector<HTMLParagraphElement>('[role=status]')!;
+  const choices = [...el.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+  choices.forEach((button) =>
+    button.addEventListener('click', () => {
+      const correct = el.dataset.check === button.dataset.choice;
+      for (const choice of choices) choice.setAttribute('aria-pressed', String(button === choice));
+      el.dataset.correct = String(correct);
+      feedback.textContent = correct
+        ? 'Верно! ' + feedback.dataset.reason
+        : 'Попробуйте ещё раз. Сверьтесь с примером выше.';
+    }),
+  );
+</script>
+<style>
+  article {
+    padding: 22px 0 var(--section);
+    overflow-wrap: anywhere;
+  }
+  .wrap {
+    max-width: 1370px;
+  }
+  nav,
+  .label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  header,
+  .column {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 32%);
+    gap: 8%;
+  }
+  header {
+    align-items: center;
+    padding: clamp(27px, 3vw, 55px) 0 clamp(44px, 5vw, 92px);
+    border-bottom: 3px solid;
+  }
+  .display {
+    font-size: clamp(48px, 5.35vw, 88px);
+    letter-spacing: -0.033em;
+    line-height: 1.08;
+  }
+  .lead {
+    margin-top: 20px;
+    max-width: 34em;
+    font-size: clamp(18px, 1.6vw, 26px);
+  }
+  figure {
+    border: 2px solid;
+    background: var(--shade);
+    box-shadow: 6px 7px var(--ink);
+    text-align: center;
+    padding: 10px 18px 24px;
+    transform: rotate(3deg);
+  }
+  figure img {
+    mix-blend-mode: multiply;
+    width: 65%;
+    max-width: 240px;
+    margin: auto;
+  }
+  figcaption {
+    border-top: 2px solid;
+    padding-top: 15px;
+    display: grid;
+    gap: 8px;
+    line-height: 1.25;
+    font-weight: 500;
+  }
+  figcaption strong {
+    font: 700 clamp(28px, 2.5vw, 44px)/1.2 var(--display);
+    letter-spacing: 0.02em;
+  }
+  .column {
+    align-items: start;
+    padding-block: clamp(33px, 5vw, 84px);
+  }
+  .story {
+    font-size: clamp(17px, 1.4vw, 22px);
+    line-height: 1.66;
+    max-width: 39em;
+  }
+  .story h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.44em;
+    font-size: clamp(24px, 2.28vw, 40px);
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    font-weight: 620;
+    margin-bottom: 0.54em;
+  }
+  h2 b {
+    font: 650 1em/1 var(--display);
+    color: var(--blue);
+  }
+  section + section {
+    margin-top: 2em;
+  }
+  aside {
+    background: var(--shade);
+    padding: clamp(23px, 2.6vw, 43px);
+    position: sticky;
+    top: calc(var(--header) + 18px);
+  }
+  aside h2 {
+    font-size: clamp(29px, 3vw, 48px);
+  }
+  aside h2 + p {
+    margin: 20px 0 26px;
+    font-size: clamp(16px, 1.23vw, 20px);
+  }
+  .question {
+    border-block: 2px solid;
+    padding: 1.4em 0;
+  }
+  .question .eyebrow {
+    margin-bottom: 15px;
+  }
+  .answers {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .answers button {
+    padding: 12px 16px;
+    border: 1.5px solid;
+    border-radius: 3px;
+    font-size: 17px;
+    font-weight: 550;
+    line-height: 1.33;
+    min-height: 46px;
+    background: #fffcf5;
+  }
+  .answers button:hover {
+    background: var(--yellow);
+  }
+  .answers button[aria-pressed='true'] {
+    background: var(--orange);
+  }
+  [data-correct='true'] button[aria-pressed='true'] {
+    background: var(--lime);
+  }
+  [role='status']:not(:empty) {
+    margin-top: 20px;
+  }
+  .out {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .out a {
+    display: grid;
+    align-content: start;
+    gap: 20px;
+    padding: clamp(22px, 3vw, 54px);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .out a + a {
+    background: var(--blue);
+  }
+  .out a:hover {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+  .out strong {
+    font-size: clamp(21px, 2.16vw, 34px);
+    line-height: 1.16;
+    font-weight: 550;
+    letter-spacing: -0.025em;
+  }
+  @media (max-width: 930px) {
+    .wrap {
+      max-width: 720px;
+    }
+    header {
+      grid-template-columns: minmax(0, 1fr) minmax(210px, 35%);
+      gap: 5%;
+    }
+    .column {
+      display: block;
+    }
+    aside {
+      position: relative;
+      top: auto;
+      margin-top: 32px;
+    }
+  }
+  @media (max-width: 700px) {
+    header {
+      display: block;
+      padding-bottom: 26px;
+    }
+    .eyebrow {
+      margin-bottom: 15px;
+    }
+    .display {
+      font-size: clamp(36px, 9.45vw, 62px);
+    }
+    .lead {
+      font-size: 17px;
+    }
+    nav .label {
+      font-size: 10px;
+    }
+    figure {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transform: none;
+      margin: 24px 5px 8px 0;
+      padding: 12px;
+      box-shadow: 4px 4px var(--ink);
+    }
+    figure img {
+      width: 27%;
+      flex: none;
+      margin: 0;
+    }
+    figcaption {
+      border: 0;
+      padding: 0;
+      font-size: 14px;
+      gap: 5px;
+    }
+    figcaption strong {
+      font-size: clamp(21px, 5.4vw, 34px);
+    }
+    .story {
+      line-height: 1.52;
+    }
+    .out {
+      display: block;
+    }
+    .answers button {
+      font-size: 16px;
+    }
+  }
+</style>
