@@ -112,6 +112,22 @@ export function Narration({
       run(false);
     });
   }
+  function unavailable() {
+    fail(true);
+    run(false);
+    load(false);
+  }
+  useEffect(() => {
+    // WebKit may stay at HAVE_METADATA after a failed range request without firing error.
+    if (!waiting) return;
+    const timer = window.setTimeout(() => {
+      const player = media.current;
+      if (!player || player.paused || player.readyState >= 3) return;
+      player.pause();
+      unavailable();
+    }, 15000);
+    return () => window.clearTimeout(timer);
+  }, [waiting, chapter]);
   function finish(which: 'book' | 'chapter') {
     pause();
     move(locationInBook(voice, ref.current).start);
@@ -225,7 +241,6 @@ export function Narration({
       <audio
         ref={media}
         preload="none"
-        src={sound}
         onLoadedMetadata={() => {
           const player = media.current!;
           player.playbackRate = preferences.current.rate;
@@ -252,12 +267,11 @@ export function Narration({
         }}
         onTimeUpdate={update}
         onEnded={() => finish('book')}
-        onError={() => {
-          fail(true);
-          run(false);
-          load(false);
-        }}
-      />
+        onError={unavailable}
+      >
+        {/* Release downloads arrive as application/octet-stream. WebKit needs the decoder hint. */}
+        <source src={sound} type="audio/mpeg" onError={unavailable} />
+      </audio>
       <div className="rd-transport">
         <button
           className="rd-play"

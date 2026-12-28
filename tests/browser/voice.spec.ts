@@ -23,6 +23,7 @@ test('Перейти к примеру, регулировать скорост�
   await ready(page);
   const pane = zone(page);
   expect(files).toEqual([]);
+  await expect(media(page).locator('source')).toHaveAttribute('type', 'audio/mpeg');
   await part(page, 3).click();
   await pane.getByLabel('Скорость', { exact: true }).selectOption('1.25');
   await play(page);
@@ -95,7 +96,11 @@ test('Недоступный звук не блокирует текст и уп
   await page.route('**/speech.mp3', (r) => r.abort());
   await ready(page);
   await play(page);
-  await expect(zone(page).getByRole('alert')).toContainText('Не удалось');
+  await expect(zone(page).getByRole('alert')).toContainText('Не удалось', { timeout: 20000 });
+  await page.unroute('**/speech.mp3');
+  await play(page);
+  await expect(zone(page).getByRole('alert')).toHaveCount(0);
+  await expect(page.locator('.ac-reader')).toHaveAttribute('data-spoken', 'title');
   await zone(page).getByText('Задания главы', { exact: false }).click();
   await expect(page.locator('[data-lab="task"]')).toBeVisible();
 });
