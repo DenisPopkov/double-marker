@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import { renderComparison, type Experiment } from '../music/string-physics';
 
 export type Playback = 'a' | 'b' | 'pair' | 'solo';
@@ -6,6 +6,13 @@ export type Playback = 'a' | 'b' | 'pair' | 'solo';
 /** Runs only after a button press. Each new request invalidates a pending
  * resume(), a running sound and any scheduled second tone. */
 export function useStringAudio(a: Experiment, b: Experiment, harmonic: number) {
+  const generate = useMemo(() => (rate: number, solo: number) => renderComparison(a, b, rate, solo), [a, b]);
+  return useStringPlayer(generate, harmonic);
+}
+export function useStringPlayer(
+  generate: (rate: number, solo: number) => ReturnType<typeof renderComparison>,
+  harmonic = 0,
+) {
   const context = useRef<AudioContext | undefined>(undefined);
   const active = useRef<AudioBufferSourceNode | undefined>(undefined);
   const version = useRef(0);
@@ -26,7 +33,7 @@ export function useStringAudio(a: Experiment, b: Experiment, harmonic: number) {
   useEffect(() => {
     stop();
     fail('');
-  }, [a, b, harmonic, stop]);
+  }, [generate, harmonic, stop]);
   useEffect(() => {
     const hide = () => {
       if (document.hidden) stop();
@@ -51,7 +58,7 @@ export function useStringAudio(a: Experiment, b: Experiment, harmonic: number) {
       mark(kind);
       await ctx.resume();
       if (request !== version.current) return;
-      const { a: first, b: second } = renderComparison(a, b, ctx.sampleRate, kind === 'solo' ? harmonic : 0);
+      const { a: first, b: second } = generate(ctx.sampleRate, kind === 'solo' ? harmonic : 0);
       const pair = kind === 'pair';
       const gap = Math.round(0.35 * ctx.sampleRate);
       const buffer = ctx.createBuffer(

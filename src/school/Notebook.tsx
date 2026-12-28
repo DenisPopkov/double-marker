@@ -266,6 +266,7 @@ export function BookTools({ chapter, player }: { chapter: Chapter; player: Playe
           {['p01', 'p24', 'p25', 'p26', 'p39', 'p40', 'p49', 'p50', 'p79'].includes(chapter.id) && (
             <a href="/school/parts/">Разобрать электрогитару в 3D ↗</a>
           )}
+          {stringBooks.includes(chapter.id) && <a href="/school/setup/">Настройка инструмента ↗</a>}
           {stringBooks.includes(chapter.id) && <a href="/school/strings/">Лаборатория струны ↗</a>}
           {['p44', 'p45', 'p46', 'p48', 'p79', 'p85', 'p97', 'p98'].includes(chapter.id) && (
             <a href="/school/chain/">Схема подключения ↗</a>

@@ -128,6 +128,7 @@ export const resources = [
   resource('/school/compare/', 'Библиотека тембров', 'Сравнение на одной фразе', available(soundBooks)),
   resource('/school/chain/', 'Конструктор оборудования', 'Проверка схемы и кабелей', available(soundBooks)),
   resource('/school/sound/', 'Практикум гитарного звука', 'Уроки и подбор оборудования', available(soundBooks)),
+  resource('/school/setup/', 'Симулятор настройки', 'Мензура, высота и прогиб', available(stringBooks)),
   resource('/school/strings/', 'Лаборатория струны', 'Физика звука и выбор струн', available(stringBooks)),
   resource('/school/rig/', 'Лаборатория эффектов', 'Педалборд и сравнение тембров', available(rigBooks)),
   ...lessons.map((l) =>

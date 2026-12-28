@@ -60,6 +60,10 @@
 
 ## Что меняет звук гитары
 
+[Сравните 864 тембра](https://denispopkov.github.io/double-marker/school/compare/). Включите «6 и 12 струн», поменяйте инструмент в середине арпеджио и выберите любимый вариант вслепую. Пару можно сохранить в WAV или отправить в 3D-студию. [Как получены звуки и что показывает спектр](docs/academy/tones.md).
+
+[Зайдите в гитарную мастерскую](https://denispopkov.github.io/double-marker/school/setup/?example=5). Сравните ноту на 12-м ладу с точной октавой. Попробуйте убрать разницу, передвигая виртуальное седло. [Пять опытов и границы расчёта](docs/academy/setup.md).
+
 [![Сравнение двух путей сигнала в лаборатории импульсов](docs/screenshots/lab.webp)](https://denispopkov.github.io/double-marker/read/impulsy-kabinetov/?chapter=18#impulse)
 
 [Откройте лабораторию](https://denispopkov.github.io/double-marker/read/impulsy-kabinetov/?chapter=18#impulse) и выберите «Два пути». Добавляйте копию сигнала с задержкой в полмиллисекунды. Сравните один и тот же такт до и после обработки. Посмотрите на провал у 1 кГц и заберите свой вариант в WAV.

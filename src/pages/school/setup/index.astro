@@ -1,0 +1,11 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { SetupBench } from '../../../school/bench/Bench';
+---
+
+<Site
+  title="Симулятор настройки гитары"
+  description="Пять опытов с мензурой, прогибом грифа, высотой струн, седлом и строем. Сравните звучание и проверьте зазоры над ладами."
+>
+  <SetupBench client:load />
+</Site>
