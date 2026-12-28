@@ -259,7 +259,7 @@ export function Composer() {
   }
   async function printReady() {
     if (!paper.current?.querySelector('svg')) {
-      tell('Партитура ещё готовится.');
+      tell('Дождитесь появления нот и снова нажмите «Печать / PDF».');
       return;
     }
     await document.fonts.ready;
