@@ -125,6 +125,7 @@ export const resources = [
     'Разборная электрогитара',
     available(['guitars', 'p01', 'p24', 'p25', 'p49', 'p79']),
   ),
+  resource('/school/compare/', 'Библиотека тембров', 'Сравнение на одной фразе', available(soundBooks)),
   resource('/school/chain/', 'Конструктор оборудования', 'Проверка схемы и кабелей', available(soundBooks)),
   resource('/school/sound/', 'Практикум гитарного звука', 'Уроки и подбор оборудования', available(soundBooks)),
   resource('/school/strings/', 'Лаборатория струны', 'Физика звука и выбор струн', available(stringBooks)),

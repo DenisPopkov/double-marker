@@ -20,7 +20,10 @@ export function byteRange(header: string | undefined, length: number) {
 export function registerMedia(app: FastifyInstance) {
   app.get('/api/school/rig/:bank/:track.wav', throttle(180), async (req, reply) => {
     const { bank, track } = z
-      .object({ bank: z.enum(['direct', 'nylon', 'electric']), track: z.coerce.number().int().min(1).max(3) })
+      .object({
+        bank: z.enum(['direct', 'nylon', 'electric', 'steel', 'twelve']),
+        track: z.coerce.number().int().min(1).max(3),
+      })
       .parse(req.params);
     return reply.type('audio/wav').send(rigAudio(bank, track));
   });

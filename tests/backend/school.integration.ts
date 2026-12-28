@@ -149,7 +149,7 @@ it('Все разборы ошибок, звуковые пары, партии 
       await player.close();
     }
   }
-  for (const bank of ['direct', 'electric', 'nylon'])
+  for (const bank of ['direct', 'electric', 'nylon', 'steel', 'twelve'])
     for (const track of [1, 2, 3]) await sound('/api/school/rig/' + bank + '/' + track + '.wav');
 });
 it('Поиск и помощник ведут прямо к материалу, включая последнюю книгу', async () => {

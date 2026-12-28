@@ -44,7 +44,7 @@ export function playExample(
   part: Part = 'both',
   tempo = clip.bpm,
   click: number | number[] = 0,
-  timbre: Timbre = 'model',
+  timbre: Timbre | ((midi: number, size: number, rate: number) => Float32Array) = 'model',
 ) {
   // Keep the reference timbre identical across an A/B experiment.
   if (clip.sourceBank) timbre = clip.sourceBank;
@@ -71,11 +71,13 @@ export function playExample(
         const wave =
           clip.reference && volume >= 0
             ? referencePluck(clip.reference, note, stop - start, rate)
-            : timbre !== 'model' && !harmonic(colour) && volume >= 0 && note >= 0 && stop > start
-              ? sampleNote(timbre, note, stop - start, colour, motion, travel)
-              : motion
-                ? renderGesture(note, motion, stop - start, rate, travel)
-                : pluck(volume < 0 ? -1 : note, stop - start, colour);
+            : typeof timbre === 'function'
+              ? timbre(note, stop - start, rate)
+              : timbre !== 'model' && !harmonic(colour) && volume >= 0 && note >= 0 && stop > start
+                ? sampleNote(timbre, note, stop - start, colour, motion, travel)
+                : motion
+                  ? renderGesture(note, motion, stop - start, rate, travel)
+                  : pluck(volume < 0 ? -1 : note, stop - start, colour);
         const at = start + j * Math.round(0.007 * rate);
         const duration = Math.min(wave.length, stop - at);
         const gain = (volume < 0 ? 2 : volume) / Math.sqrt(notes.length);

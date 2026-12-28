@@ -1,3 +1,5 @@
+import { steelNote } from './steel';
+import type { Guitar } from '../../src/music/rig';
 import { clip, notes } from '../press/kit';
 import type { Tone, Clip } from '../../src/academy/model';
 import { playExample } from '../press/audio';
@@ -27,5 +29,13 @@ export const examples: Clip[] = [
   ),
   notes('Разложенные созвучия', [45, 52, 60, 64, 60, 52, 55, 59, 48, 52, 55, 64, 62, 59, 55, 48], 1, 72),
 ];
-export const rigAudio = (bank: 'direct' | 'nylon' | 'electric', track: number) =>
-  playExample(examples[track - 1], 'both', examples[track - 1].bpm, 0, bank);
+export const rigAudio = (bank: Guitar, track: number) =>
+  playExample(
+    examples[track - 1],
+    'both',
+    examples[track - 1].bpm,
+    0,
+    bank === 'twelve' || bank === 'steel'
+      ? (n, size, rate) => steelNote(n, size, rate, bank === 'twelve')
+      : bank,
+  );

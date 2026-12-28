@@ -270,6 +270,9 @@ export function BookTools({ chapter, player }: { chapter: Chapter; player: Playe
           {['p44', 'p45', 'p46', 'p48', 'p79', 'p85', 'p97', 'p98'].includes(chapter.id) && (
             <a href="/school/chain/">Схема подключения ↗</a>
           )}
+          {(rigBooks.includes(chapter.id) || stringBooks.includes(chapter.id)) && (
+            <a href="/school/compare/">Библиотека тембров ↗</a>
+          )}
           {rigBooks.includes(chapter.id) && <a href="/school/rig/">Сравнить эффекты ↗</a>}
           {bandBooks.includes(chapter.id) && (
             <a href={'/school/band/' + (genre ? '?style=' + genre : '')}>Игра с группой ↗</a>

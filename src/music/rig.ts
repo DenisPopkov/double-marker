@@ -232,7 +232,13 @@ export type Rig = {
   mic: keyof typeof mics;
 };
 export type Side = 'A' | 'B';
-export const guitars = { direct: 'Электро · DI', electric: 'Электро · Clean', nylon: 'Классическая' };
+export const guitars = {
+  direct: 'Электро · DI',
+  electric: 'Электро · Clean',
+  nylon: 'Классическая',
+  steel: 'Акустика · сталь',
+  twelve: 'Акустика · 12 струн',
+};
 export type Guitar = keyof typeof guitars;
 export const phrases = { 1: 'Одиночные ноты', 2: 'Квинты', 3: 'Арпеджио' };
 export type Phrase = keyof typeof phrases;
