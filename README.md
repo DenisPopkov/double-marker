@@ -83,7 +83,7 @@
 - **100 уроков** в 10 тематических тетрадях и 4 подборках по уровням.
 - **17 163 аудиопримера** и 100 видео с синхронной подсветкой.
 - **[31 занятие для печати](https://denispopkov.github.io/double-marker/api/downloads/practice.pdf)** с заданиями по нескольким книгам.
-- **10 программ** с заданиями и проверкой результата.
+- **[30 программ](https://denispopkov.github.io/double-marker/programs/)** и 201 этап с заданием и проверкой результата.
 
 Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-100/DoubleMarker-Books.zip) или выберите комплект по номеру аудиопримеров. В [томе A](https://github.com/DenisPopkov/double-marker/releases/download/school-100/DoubleMarker-Complete-A.zip) записи к книгам P01–P58, в [томе B](https://github.com/DenisPopkov/double-marker/releases/download/school-100/DoubleMarker-Complete-B.zip) к P59–P100. В каждом томе есть все книги, видео и тетради. Распакуйте нужный ZIP в отдельную папку и откройте `index.html`. Для телефона можно выбрать лишь нужные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/).
 

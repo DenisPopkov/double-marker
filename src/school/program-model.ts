@@ -1,3 +1,4 @@
+import { possibleStages } from './stages';
 import { readLocal } from './local';
 export type StageCard = {
   period: string;
@@ -14,8 +15,6 @@ export const stageRef = (id: string, i: number) => id + '.' + (i + 1);
 export function completedStages() {
   const hits = readLocal<unknown>(programKey, []);
   return new Set(
-    Array.isArray(hits)
-      ? hits.filter((v): v is string => typeof v === 'string' && /^[a-z]+-set\.[1-9][0-9]?$/.test(v))
-      : [],
+    Array.isArray(hits) ? hits.filter((v): v is string => typeof v === 'string' && possibleStages.has(v)) : [],
   );
 }

@@ -9,12 +9,12 @@ async function fit(page: Page) {
   expect(extra).toBeLessThanOrEqual(2);
 }
 
-test('Программы · из общего списка открываются все десять маршрутов и их задания', async ({ page }) => {
+test('Программы · из общего списка открываются все тридцать маршрутов и их задания', async ({ page }) => {
   test.setTimeout(140_000);
   await page.goto('/programs/');
   const plans = page.locator('.pr-index');
   await expect(plans).toBeVisible();
-  expect(academySets).toHaveLength(10);
+  expect(academySets).toHaveLength(30);
   for (const set of academySets)
     await expect(page.locator('main a[href^="' + setLink(set.id) + '"]:visible').first()).toBeVisible();
   const fromZero = plans.getByRole('button', { name: 'С нуля', exact: true });
@@ -25,7 +25,7 @@ test('Программы · из общего списка открываютс�
   await page.reload();
   await expect(fromZero).toHaveAttribute('aria-pressed', 'true');
   await plans.getByRole('button', { name: 'Все программы' }).click();
-  await expect(plans.locator('[data-plan-id]:visible')).toHaveCount(10);
+  await expect(plans.locator('[data-plan-id]:visible')).toHaveCount(30);
   let total = 0;
   for (const set of academySets) {
     await page.goto(setLink(set.id) + '#program');
@@ -45,7 +45,7 @@ test('Программы · из общего списка открываютс�
       total++;
     }
   }
-  expect(total).toBe(81);
+  expect(total).toBe(201);
 });
 
 test('Программы · поиск книг и тетрадей в годовом плане на телефоне', async ({ page }) => {
@@ -54,12 +54,16 @@ test('Программы · поиск книг и тетрадей в годо�
   const files = page.locator('.pr-all-files');
   const search = files.locator('input[type=search]');
   const rows = files.locator('[data-title-ref]:visible');
-  await expect(rows).toHaveCount(58);
-  await expect(rows.locator('a[data-continue]')).toHaveCount(58);
-  await expect(rows.locator('a[download]')).toHaveCount(58);
-  await expect(rows.locator('[data-save-title]:visible')).toHaveCount(58);
+  await expect(rows).toHaveCount(110);
+  await expect(rows.locator('a[data-continue]')).toHaveCount(110);
+  await expect(rows.locator('a[download]')).toHaveCount(110);
+  await expect(rows.locator('[data-save-title]:visible')).toHaveCount(110);
   for (const [query, id] of [
-    ['Энциклопедия', 'p48'],
+    ['Энциклопедия оборудования', 'p48'],
+    ['Энциклопедия гитариста', 'p100'],
+    ['P10', 'p10'],
+    ['Р100', 'p100'],
+    ['№ 100', 'p100'],
     ['P24', 'p24'],
   ]) {
     await search.fill(query);
@@ -78,7 +82,7 @@ test('Программы · поиск книг и тетрадей в годо�
   await search.fill('несуществующаястраница');
   await expect(rows).toHaveCount(0);
   await search.fill('');
-  await expect(rows).toHaveCount(58);
+  await expect(rows).toHaveCount(110);
   await page.setViewportSize({ width: 1366, height: 850 });
   await fit(page);
 });
@@ -111,4 +115,24 @@ test('Программы · отметка не теряется после пе
   await page.reload();
   await expect(page.locator('.pr-done')).toHaveCount(0);
   await expect(meter).toContainText('Выполнено 0 из');
+});
+
+test('Программы · точный код, смена статуса и сброс пустого поиска', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 810 });
+  await page.goto('/programs/?q=Р94');
+  const input = page.locator('[data-plan-search]');
+  const visible = page.locator('[data-plan-id]:visible');
+  await expect(input).toHaveValue('Р94');
+  await expect(visible).toHaveCount(academySets.filter((p) => p.parts.includes('p94')).length);
+  await input.fill('P10');
+  await expect(visible).toHaveCount(academySets.filter((p) => p.parts.includes('p10')).length);
+  await expect(page.locator('[data-plan-id=concert-set]')).toBeHidden();
+  await input.fill('P100');
+  await expect(page.locator('[data-plan-id=concert-set]')).toBeVisible();
+  await page.locator('[data-plan-status]').selectOption('done');
+  await expect(visible).toHaveCount(0);
+  await page.getByRole('button', { name: 'Сбросить фильтры' }).click();
+  await expect(input).toHaveValue('');
+  await expect(visible).toHaveCount(30);
+  await fit(page);
 });

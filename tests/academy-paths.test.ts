@@ -1,3 +1,4 @@
+import { possibleStages } from '../src/school/stages';
 import { describe, expect, it } from 'vitest';
 import { workById } from '../server/press';
 import { note, pitch } from '../src/academy/model';
@@ -22,6 +23,26 @@ const books: Record<string, number[]> = {
   'tone-set': [25, 47, 48],
   'studio-set': [18, 42, 45, 46],
   'composer-set': [3, 8, 10, 12, 16, 18, 19, 42],
+  'resonance-set': [49, 50, 52],
+  'rehearse-set': [51, 55, 56, 57, 58],
+  'roots-set': [53, 54],
+  'pick-set': [59, 60, 62, 68],
+  'independent-set': [61, 65, 68],
+  'color-set': [63, 64, 66, 67],
+  'dance-set': [69, 70, 71],
+  'space-set': [72, 73, 74],
+  'odd-set': [75, 76, 77],
+  'cinema-set': [78],
+  'chain-set': [79, 80, 81, 82],
+  'microphone-set': [83, 86, 87],
+  'switch-set': [84, 85, 98],
+  'take-set': [87, 88, 89],
+  'voices-set': [90, 91, 93],
+  'jazz-set': [92, 94, 95],
+  'sight-set': [95, 96],
+  'trio-set': [97, 99],
+  'melody-set': [55, 92, 95],
+  'concert-set': [98, 99, 100],
   'all-set': Array.from({ length: editions.length }, (_, i) => i + 1),
 };
 
@@ -53,7 +74,7 @@ describe('Учебные маршруты академии', () => {
 
   it('объединяет все выпущенные книги и 10 тематических тетрадей в годовом курсе без повторов', () => {
     const expected = [...editions.map(sku), ...topicPacks.map((pack) => pack.id)];
-    expect(expected).toHaveLength(editions.length+10);
+    expect(expected).toHaveLength(editions.length + 10);
     expect(academySet('all-set')!.parts.slice().sort()).toEqual(expected.sort());
     expect(academySet('days-set')!.parts).toContain('p02');
     expect(academySets.map((s) => s.id).sort()).toEqual(Object.keys(books).sort());
@@ -91,7 +112,11 @@ describe('Учебные маршруты академии', () => {
         marks.push(stageRef(id, i));
       }
     }
-    expect(marks).toHaveLength(81);
+    expect(marks).toHaveLength(201);
+    expect(new Set(marks)).toEqual(possibleStages);
+    for (const wrong of ['concert-set.7', 'piano-set.1', 'trio-set.01', 'all-set.13']) {
+      expect(validItems({ [programKey]: [wrong] }, false)).toBe(false);
+    }
     expect(new Set(marks).size).toBe(marks.length);
     expect(validItems({ [programKey]: marks }, false)).toBe(true);
   });
@@ -100,7 +125,7 @@ describe('Учебные маршруты академии', () => {
     for (const [slug, path] of Object.entries(academyPaths)) {
       for (const s of path.stages) {
         const detail = slug + ' · ' + s.period + ' · ' + s.id + ' / ' + s.chapter;
-        expect(s.id, detail).toMatch(/^p\d{2}$/);
+        expect(s.id, detail).toMatch(/^p(?:\d{2}|100)$/);
         expect(books[slug], detail).toContain(Number(s.id.slice(1)));
         expect(Number.isInteger(s.chapter) && s.chapter > 0, detail).toBe(true);
         expect(workById(s.id)?.units[s.chapter - 1]?.title, detail).toBeTruthy();

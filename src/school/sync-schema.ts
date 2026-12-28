@@ -1,3 +1,4 @@
+import {possibleStages} from './stages';
 // Only these local learning records may move between browsers via a JSON file.
 import { z } from 'zod';
 
@@ -191,13 +192,7 @@ const records = new Map<string, z.ZodType>([
   ['dm.school.saved.v1', saved],
   [
     'dm.school.programs.v1',
-    z
-      .array(
-        z
-          .string()
-          .regex(/^(?:first|days|solo|acoustic|rock|metal|tone|studio|composer|all)-set\.(?:[1-9]|1[0-3])$/),
-      )
-      .max(100),
+    z.array(z.string().refine(s=>possibleStages.has(s))).max(possibleStages.size).refine(items=>new Set(items).size===items.length),
   ],
 ]);
 export function kind(key: string) {

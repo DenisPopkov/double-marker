@@ -37,7 +37,7 @@ async function sound(path: string) {
   expect(response.rawPayload.subarray(8, 12).toString()).toBe('WAVE');
   expect(response.rawPayload.length).toBeGreaterThan(1000);
 }
-it('На первом визите видны все материалы, все 30 дней и полные задания всех 10 программ', async () => {
+it('На первом визите видны все материалы, все 30 дней и полные задания всех 30 программ', async () => {
   const index = await data<StudentShelf>('school/me');
   expect(index.books).toHaveLength(editions.length);
   expect(index.lessons).toHaveLength(100);
@@ -62,7 +62,7 @@ it('На первом визите видны все материалы, все 
       count++;
     }
   }
-  expect(count).toBe(81);
+  expect(count).toBe(201);
 });
 
 it('У каждой книги открываются первая и последняя главы, вопросы, решения, печатные страницы и репетиция', async () => {

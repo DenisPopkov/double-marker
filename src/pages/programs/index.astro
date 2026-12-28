@@ -4,6 +4,7 @@ import Icon from '../../components/ui/Icon.astro';
 import { academySets, setLink } from '../../data/academy-sets';
 import { programArt } from '../../data/program-art';
 import { academyPaths } from '../../data/academy-paths';
+import { bookForProduct } from '../../data/catalog';
 import { countText } from '../../data/topics';
 
 const levels = [...new Set(academySets.map((s) => s.level))].filter((level) => level !== 'Все уровни');
@@ -11,13 +12,16 @@ const levels = [...new Set(academySets.map((s) => s.level))].filter((level) => l
 
 <Site
   title="Программы занятий на гитаре"
-  description="Десять программ для самостоятельной игры на гитаре. Выберите цель и уровень, откройте первую главу и проверьте результат по шагам."
+  description="Тридцать программ для самостоятельной игры на гитаре. Выберите цель и уровень, откройте первую главу и проверьте результат по шагам."
 >
   <div class="paper-print">
     <section class="intro dark grain">
       <div class="wrap">
         <div>
-          <p class="eyebrow">10 программ · от 7 до 52 недель</p>
+          <p class="eyebrow">
+            {academySets.length} программ · от {Math.min(...Object.values(academyPaths).map((s) => s.weeks))} до
+            52 недель
+          </p>
           <h1 class="display">
             Программы
             <br />
@@ -26,8 +30,8 @@ const levels = [...new Set(academySets.map((s) => s.level))].filter((level) => l
         </div>
         <div class="brief">
           <p class="lead">
-            От первого аккорда до домашней записи. В каждой программе есть план по неделям, ссылки на главы и
-            задания для самопроверки.
+            От первого аккорда до студийной записи и концерта. В каждой программе есть план по неделям, ссылки
+            на главы и задания для самопроверки.
           </p>
           <a href="/school/month/" class="text-cta">
             <span>Первый месяц по дням</span>
@@ -38,6 +42,25 @@ const levels = [...new Set(academySets.map((s) => s.level))].filter((level) => l
     </section>
     <div class="wrap pr-index">
       <div class="filter" hidden data-program-filter>
+        <div class="pr-search">
+          <label>
+            <Icon name="search" size={21} />
+            <span class="sr-only">Искать программу по теме или книге</span>
+            <input
+              data-plan-search
+              type="search"
+              maxlength="96"
+              placeholder="Тема или книга, например джаз или P94"
+              autocomplete="off"
+            />
+          </label>
+          <select data-plan-status aria-label="Мой прогресс">
+            <option value="">Все этапы</option>
+            <option value="current">Продолжаю</option>
+            <option value="fresh">Ещё не начинал</option>
+            <option value="done">Выполнено</option>
+          </select>
+        </div>
         <div class="options" role="group" aria-label="Уровень подготовки">
           {['Все программы', ...levels].map((level, i) => (
             <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-level-choice={i ? level : ''}>
@@ -49,6 +72,12 @@ const levels = [...new Set(academySets.map((s) => s.level))].filter((level) => l
           Показано {academySets.length} из {academySets.length}
         </p>
       </div>
+      <div class="pr-empty" hidden data-plan-empty>
+        <p>Программ по этим условиям нет.</p>
+        <button class="btn ink mini" type="button">
+          Сбросить фильтры
+        </button>
+      </div>
       <div class="cards">
         {academySets.map((s, i) => {
           const plan = academyPaths[s.id];
@@ -58,6 +87,11 @@ const levels = [...new Set(academySets.map((s) => s.level))].filter((level) => l
               href={setLink(s.id)}
               class="pr-card"
               data-plan-id={s.id}
+              data-plan-words={[
+                ...s.focus,
+                plan.result,
+                ...s.parts.map((id) => id + ' ' + (bookForProduct(id)?.title ?? '')),
+              ].join(' ')}
               data-plan-size={plan.stages.length}
               data-level={s.level}
             >
@@ -95,6 +129,20 @@ const levels = [...new Set(academySets.map((s) => s.level))].filter((level) => l
   const programs = Array.from(document.querySelectorAll<HTMLElement>('[data-plan-id]'));
   const choices = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-level-choice]'));
   const counter = document.querySelector<HTMLElement>('[data-match-count]')!;
+  const field = document.querySelector<HTMLInputElement>('[data-plan-search]')!;
+  const select = document.querySelector<HTMLSelectElement>('[data-plan-status]')!;
+  const empty = document.querySelector<HTMLElement>('[data-plan-empty]')!;
+  const simplify = (s: string) =>
+    s
+      .normalize('NFKC')
+      .toLowerCase()
+      .replaceAll('ё', 'е')
+      .replace(/[pр]\s*0?(100|[1-9]\d?)(?!\d)/g, (_, n) => 'p' + n.padStart(2, '0'))
+      .replace(/[^a-zа-я0-9]+/g, ' ')
+      .trim();
+  const records = programs.map((card) =>
+    simplify([card.textContent, card.dataset.planWords].join(' ')).split(' '),
+  );
   const initial = programs.map((a) => a.querySelector('[data-plan-text]')!.textContent);
   document.querySelector<HTMLElement>('[data-program-filter]')!.hidden = false;
   function apply(value: string) {
@@ -102,10 +150,18 @@ const levels = [...new Set(academySets.map((s) => s.level))].filter((level) => l
     for (const choice of choices)
       choice.setAttribute('aria-pressed', String(choice.dataset.levelChoice === level));
     let count = 0;
-    for (const card of programs) {
-      card.hidden = !!level && card.dataset.level !== level && card.dataset.level !== 'Все уровни';
+    const query = simplify(field.value).split(' ').filter(Boolean);
+    for (const [i, card] of programs.entries()) {
+      const match = query.every((w) =>
+        records[i].some((word) => (/^p\d+$/.test(w) ? word === w : word.startsWith(w))),
+      );
+      card.hidden =
+        !match ||
+        (!!level && card.dataset.level !== level && card.dataset.level !== 'Все уровни') ||
+        (!!select.value && select.value !== card.dataset.state);
       if (!card.hidden) count++;
     }
+    empty.hidden = !!count;
     counter.textContent = 'Показано ' + count + ' из ' + programs.length;
   }
   function current() {
@@ -115,6 +171,7 @@ const levels = [...new Set(academySets.map((s) => s.level))].filter((level) => l
       const passed = Array.from({ length: size }, (_, j) => stageRef(card.dataset.planId!, j)).filter((id) =>
         done.has(id),
       ).length;
+      card.dataset.state = passed === size ? 'done' : passed ? 'current' : 'fresh';
       card.querySelector('[data-plan-text]')!.textContent =
         passed === size
           ? 'Пройдено · ' + size + ' из ' + size
@@ -123,7 +180,34 @@ const levels = [...new Set(academySets.map((s) => s.level))].filter((level) => l
             : initial[i];
     });
   }
-  const restore = () => apply(new URL(location.href).searchParams.get('level') || '');
+  const restore = () => {
+    const qs = new URL(location.href).searchParams;
+    field.value = (qs.get('q') || '').slice(0, 96);
+    select.value = qs.get('state') || '';
+    if (select.selectedIndex === -1) select.selectedIndex = 0;
+    apply(qs.get('level') || '');
+  };
+  function filter() {
+    const url = new URL(location.href);
+    for (const [key, value] of [
+      ['q', field.value],
+      ['state', select.value],
+    ]) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(history.state, '', url);
+    apply(url.searchParams.get('level') || '');
+  }
+  field.addEventListener('input', filter);
+  select.addEventListener('change', filter);
+  empty.querySelector('button')!.addEventListener('click', () => {
+    const url = new URL(location.href);
+    for (const k of ['level', 'q', 'state']) url.searchParams.delete(k);
+    history.pushState(null, '', url);
+    restore();
+    field.focus();
+  });
   choices.forEach((c) =>
     c.addEventListener('click', () => {
       const level = c.dataset.levelChoice!;
@@ -135,8 +219,11 @@ const levels = [...new Set(academySets.map((s) => s.level))].filter((level) => l
     }),
   );
   window.addEventListener('popstate', restore);
-  window.addEventListener('storage', current);
-  window.addEventListener('pageshow', current);
+  for (const e of ['storage', 'pageshow'])
+    window.addEventListener(e, () => {
+      current();
+      restore();
+    });
   current();
   restore();
 </script>
@@ -177,6 +264,46 @@ const levels = [...new Set(academySets.map((s) => s.level))].filter((level) => l
   }
   .filter {
     margin-bottom: 34px;
+  }
+  .pr-search {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 12px;
+  }
+  .pr-search label,
+  .pr-search select {
+    display: flex;
+    gap: 12px;
+    border: 1px solid #171a1d66;
+    padding: 0 16px;
+    align-items: center;
+    background: #fffaf0;
+    color: var(--ink);
+    min-height: 52px;
+    border-radius: 4px;
+  }
+  .pr-search label:focus-within {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .pr-search label input {
+    min-width: 0;
+    flex: 1;
+    background: none;
+    font: inherit;
+    border: 0;
+    color: inherit;
+    outline: none;
+  }
+  .pr-empty p {
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+  }
+  @media (max-width: 680px) {
+    .pr-search {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .options {
     justify-content: flex-start;

@@ -22,7 +22,7 @@ describe('План и повторение', () => {
     expect(shelf.books).toHaveLength(works.length);
     expect(shelf.lessons).toHaveLength(100);
     expect(shelf.month).toHaveLength(30);
-    expect(shelf.programs).toHaveLength(10);
+    expect(shelf.programs).toHaveLength(30);
     const plan = suggest(shelf, defaults, new Set(['day-1']), [], '2026-12-27');
     expect(plan[0].ref).toBe('day-2');
     for (const minutes of [5, 15, 30, 60] as const) {

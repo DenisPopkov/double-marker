@@ -264,14 +264,16 @@ const count = card.stages.length;
     const words = norm(
       input.value
         .trim()
-        .replace(/^[рп](?=\d)/i, 'p')
+        .replace(/^(?:[pрп]\s*|№\s*)?0?(100|[1-9]\d?)$/i, (_, n) => 'p' + n.padStart(2, '0'))
         .replace(/^t(?=\d)/i, 'т'),
     )
       .split(' ')
       .filter(Boolean);
     let total = 0;
     items.forEach((item, i) => {
-      item.hidden = !words.every((word) => text[i].includes(word));
+      item.hidden = !words.every((word) =>
+        /^[pт]\d+$/.test(word) ? text[i].split(' ').includes(word) : text[i].includes(word),
+      );
       if (!item.hidden) total++;
     });
     results.hidden = !words.length;

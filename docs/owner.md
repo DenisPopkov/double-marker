@@ -20,7 +20,7 @@
 | `private/editions`, `private/workbooks` | Остальные книги и 14 тетрадей |
 | `private/paper`, `private/print` | Экономная печать и изображения страниц читалки |
 | `private/audio`, `private/demos`, `private/tracks` | Архивы аудио, демонстрации и отдельные партии |
-| `private/notebooks`, `private/programs` | Блокноты и архивы десяти учебных программ |
+| `private/notebooks`, `private/programs` | Блокноты и архивы тридцати учебных программ |
 | `private/DoubleMarker-*.zip`, `private/DoubleMarker-Practice.pdf` | Подборки для раздела загрузок |
 | `private/books.html`, `private/workbooks.html`, `private/practice.html` | Указатели для чтения с диска |
 

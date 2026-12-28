@@ -98,11 +98,11 @@ describe('Каталог изданий', () => {
     ]);
   });
 
-  it('открывает материалы десяти программ и связывает задания с конкретными главами', () => {
+  it('открывает материалы тридцати программ и связывает задания с конкретными главами', () => {
     const ids = new Set(bookshelf.map((p) => p.id));
-    expect(academySets).toHaveLength(10);
-    expect(new Set(academySets.map((p) => p.id)).size).toBe(10);
-    expect(academySets.reduce((count, p) => count + academyPaths[p.id].stages.length, 0)).toBe(81);
+    expect(academySets).toHaveLength(30);
+    expect(new Set(academySets.map((p) => p.id)).size).toBe(30);
+    expect(academySets.reduce((count, p) => count + academyPaths[p.id].stages.length, 0)).toBe(201);
     for (const program of academySets) {
       expect(program).not.toHaveProperty('price');
       expect(setLink(program.id)).toBe('/programs/' + program.id + '/');
