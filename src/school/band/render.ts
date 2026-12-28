@@ -1,3 +1,4 @@
+import {percussion,random} from '../../music/drums';
 // The four parts share a sample clock. A faster take is a new performance,
 // so tempo changes never resample a whole recording or change its pitch.
 import { layout, groove, swingAt, type BandScore, type Grip } from './model';
@@ -16,12 +17,6 @@ const partials: Record<Voice, number[]> = {
   lead: [1, 0.52, 0.23, 0.07, 0.15, 0.08, 0.036, 0.055, 0.02, 0.013],
   brass: [1, 0.34, 0.14, 0.07, 0.11, 0.072, 0.055, 0.03],
 };
-function random(seed = 7) {
-  return () => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 2147483648 - 1;
-  };
-}
 // Damped resonators with slightly inharmonic overtones. Each partial has its
 // own decay. Keep a little pick noise, but no recording or imported score.
 function string(midi: number, voice: Voice, length: number) {
@@ -70,50 +65,10 @@ function string(midi: number, voice: Voice, length: number) {
   for (let i = 0; i < length; i++) samples[i] /= Math.max(0.01, peak);
   return samples;
 }
-function percussion(kind: 'kick' | 'snare' | 'rim' | 'hat' | 'ride' | 'open' | 'shaker', seed: number) {
-  const kick = kind === 'kick',
-    rim = kind === 'rim',
-    snare = kind === 'snare',
-    ride = kind === 'ride',
-    soft = kind === 'shaker';
-  const n = Math.round(
-    rate * (kick ? 0.42 : rim ? 0.112 : snare ? 0.27 : ride ? 0.54 : kind === 'open' ? 0.27 : 0.128),
-  );
-  const out = new Float32Array(n);
-  const noise = random(seed);
-  let phase = 0,
-    low = 0,
-    prev = 0;
-  for (let i = 0; i < n; i++) {
-    const t = i / rate;
-    const x = noise(),
-      high = x - prev;
-    low += 0.32 * (x - low);
-    prev = x;
-    let v = 0;
-    if (kick) {
-      phase += (tau * (51 + 117 * Math.exp(-36 * t))) / rate;
-      v = (Math.sin(phase) + 0.15 * Math.sin(2 * phase)) * Math.exp(-12 * t) + high * 0.26 * Math.exp(-192 * t);
-    } else if (rim || snare) {
-      phase += (tau * (rim ? 452 : 179 + 59 * Math.exp(-38 * t))) / rate;
-      v =
-        (0.61 * Math.sin(phase) + 0.28 * Math.sin(phase * 1.68)) * Math.exp(-(rim ? 65 : 26) * t) +
-        (x - low) * (rim ? 0.8 : 0.61) * Math.exp(-(rim ? 94 : 18) * t) +
-        0.35 * high * Math.exp(-160 * t);
-    } else {
-      const body =
-        0.19 * Math.sin(tau * 4387 * t) + 0.115 * Math.sin(tau * 6104 * t) + 0.14 * Math.sin(tau * 8173 * t);
-      const decay = ride ? 9 : kind === 'open' ? 19 : soft ? 42 : 62;
-      v = (high * 0.45 + (soft ? 0 : body)) * Math.exp(-decay * t);
-    }
-    out[i] = v * Math.min(i / (soft ? 185 : 16), 1, (n - 1 - i) / 130);
-  }
-  return out;
-}
 const kit = new Map<string, Float32Array>();
 function drum(kind: Parameters<typeof percussion>[0], variant: number) {
   const id = kind + variant;
-  if (!kit.has(id)) kit.set(id, percussion(kind, 670391 + variant * 937));
+  if (!kit.has(id)) kit.set(id, percussion(kind, 670391 + variant * 937, rate));
   return kit.get(id)!;
 }
 function hit(track: Float32Array, at: number, source: Float32Array, level: number, seconds = Infinity) {

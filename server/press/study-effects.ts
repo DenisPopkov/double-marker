@@ -1,8 +1,13 @@
+import { percussion } from '../../src/music/drums';
+import { backingKit, type Pattern } from '../../src/music/drums';
+import { spacePass, type SpaceMode } from '../../src/music/space';
 /** Reproducible changes to the same recorded phrase. These are educational
  * signal models at the archive's rate, not captures of commercial hardware. */
 export type StudyProcess =
   | [
       (
+        | SpaceMode
+        | Pattern
         | 'gain'
         | 'hum'
         | 'noise'
@@ -44,13 +49,43 @@ export type StudyProcess =
       ),
       number,
     ]
+  | ['hold', number, number]
+  | ['unison', number, number[]]
+  | ['loop', number, number]
   | ['taps' | 'pulse', number, number]
   | ['copy', number, number]
   | ['drop', number, number];
 const TAU = 2 * Math.PI;
 const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
-export function processStudy(data: Float32Array, rate: number, process: StudyProcess): Float32Array {
+export function processStudy(
+  data: Float32Array,
+  rate: number,
+  process: StudyProcess,
+  eighth = rate / 2,
+): Float32Array {
   const [type, v, w] = process;
+  const drums =
+    type === 'stepkit' || type === 'pulsekit' || type === 'blastkit' || type === 'kickkit'
+      ? backingKit(type, v, data.length, rate, eighth)
+      : undefined;
+  const matched = type === 'unison' ? new Float32Array(data.length) : undefined;
+  if (type === 'unison' && matched) {
+    const kick = percussion('kick', 7214, rate);
+    for (const t of w) {
+      const at = Math.round(t * eighth + (v * rate) / 1000);
+      for (let j = 0; j < kick.length && at + j < matched.length; j++) matched[at + j] += 0.32 * kick[j];
+    }
+  }
+  const room = type.startsWith('room') ? spacePass(data, rate, type as SpaceMode, v) : undefined;
+  if (type === 'loop' && (!(v > 0) || !(eighth > 0) || !Number.isFinite(eighth + v)))
+    throw Error('Неверный размер петли');
+  const loop = type === 'loop' ? Math.max(1, Math.round(v * eighth)) : 0;
+  if (type === 'hold' && (!Number.isFinite(w) || w < 0 || w > 127)) throw Error('Высота для удержания');
+  // Match an integral number of cycles, not an integral number of samples.
+  // Rounding to an arbitrary fixed period would quantise the sustained pitch.
+  const frequency = type === 'hold' ? 440 * 2 ** ((w - 69) / 12) : 1;
+  const grain = (rate * Math.max(1, Math.round(0.064 * frequency))) / frequency;
+  const latch = Math.round(rate * 0.128);
   const out = new Float32Array(data.length),
     dt = 1 / rate;
   const sample = (i: number) => {
@@ -71,6 +106,44 @@ export function processStudy(data: Float32Array, rate: number, process: StudyPro
       pos = i / data.length;
     let y = x;
     switch (type) {
+      case 'unison':
+        y = 0.66 * x + matched![i];
+        break;
+      case 'stepkit':
+      case 'pulsekit':
+      case 'blastkit':
+      case 'kickkit':
+        y = 0.67 * x + drums![i];
+        break;
+      case 'roomTail':
+      case 'roomLag':
+      case 'roomMix':
+      case 'roomRoute':
+      case 'roomReverse':
+      case 'roomTone':
+        y = room![i];
+        break;
+      case 'loop': {
+        // A single recorded window repeats under the original phrase.
+        // Trim clicks on the copy's edges without moving the next downbeat.
+        const j = i % loop,
+          env = clamp(Math.min(j, loop - 1 - j) / (0.003 * rate));
+        y = 0.69 * x + (i >= loop ? w * env * data[j] : 0);
+        break;
+      }
+      case 'hold': {
+        // Recycle about 128 ms from beyond the pick transient. Two overlapping
+        // raised-cosine windows give a continuous bed for the later notes.
+        if (i < latch + grain) {
+          y = 0.72 * x;
+          break;
+        }
+        const j = (i - latch) % grain,
+          k = 0.5 - 0.5 * Math.cos((TAU * j) / grain);
+        const frozen = k * sample(latch + j) + (1 - k) * sample(latch + grain + j);
+        y = 0.72 * x + v * frozen * clamp((i - latch - grain) / grain);
+        break;
+      }
       case 'gain':
         y = x * amount;
         break;

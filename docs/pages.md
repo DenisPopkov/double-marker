@@ -8,7 +8,7 @@ npm run books:library
 npm run build
 PUBLIC_SITE_URL=https://denispopkov.github.io \
 PUBLIC_PAGES_BASE=/double-marker \
-PUBLIC_RELEASE=https://github.com/DenisPopkov/double-marker/releases/download/school-68 \
+PUBLIC_RELEASE=https://github.com/DenisPopkov/double-marker/releases/download/school-78 \
 npm run build:pages
 ```
 
@@ -18,6 +18,7 @@ npm run build:pages
 - Статическая версия использует общие учебные обработчики в браузере. Книги, тетради, аудио для быстрого прослушивания и ролики выдаются как обычные файлы. Печатные развороты рисуются из PDF.
 - В отдельном релизе находятся четыре подборки `DoubleMarker-Books.zip`, `DoubleMarker-Notebooks.zip`, `DoubleMarker-Workbooks.zip` и `DoubleMarker-Complete.zip`. Для книги P01 архив записей называется `p01-audio.zip`, для программы first-set — `DoubleMarker-first-set.zip`. Файл `SHA256SUMS.txt` содержит контрольные суммы.
 - На вложенных страницах используется общая карточка школы для предпросмотра ссылок. Обложки в каталоге и развороты для увеличения остаются у каждой книги. Кнопки скачивания открывают полные PDF. Печатные версии остаются отдельными файлами.
+- Сцена P78 в главах 18–20 строится по кадрам из исходника `src/school/film/harbour.ts`. Для обновления скачиваемой копии выполните `npm run books:film`. Для проверки потока MP4 используйте `npm run books:film -- --verify`. Две партии играют по тому же нотному тексту, что и редактор. В полной библиотеке есть немое видео и WAV в папке `film`.
 - Для проверки существующих фильмов и замены устаревших запустите `npm run books:demos -- --refresh`. Команда `npm run books:demos -- --verify` сверяет монтаж, звук, кадры и указатели в готовых роликах.
 - Сборка не создаёт публикаций или задач по расписанию. В учебных страницах оставлена директива `noindex, nofollow`.
 

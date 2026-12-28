@@ -1,5 +1,5 @@
 import { bodyHit, bodyNames } from '../../../../src/music/body';
-import type { Figure, LineDrawing, Tone } from '../../../../src/academy/model';
+import type { Clip, Figure, LineDrawing, Tone } from '../../../../src/academy/model';
 import { note } from '../../../../src/academy/model';
 import { duration, type Score } from './score';
 import { table } from '../../kit';
@@ -52,7 +52,13 @@ export const linePlot = (
   );
   path(d, 'M' + pts.join('L'), c, 6, 2.7);
 };
-export type PlateMaker = (chapter: number, a: Score, b: Score, backing?: string) => LineDrawing | undefined;
+export type PlateMaker = (
+  chapter: number,
+  a: Score,
+  b: Score,
+  backing?: string,
+  examples?: Clip[],
+) => LineDrawing | undefined;
 export function timeline(a: Score, b: Tone[], tag: string, theme: 'line' | 'rhythm' | 'string' = 'line') {
   const rows = [a.voices, b],
     names = ['А', tag];

@@ -51,7 +51,7 @@ export const chordVoicings: Record<string, string> = {
   Asus: 'x02230',
   Dsus: 'xx0233',
 };
-function accompaniment(a: Score, s: string) {
+export function accompaniment(a: Score, s: string) {
   const parts = s.trim().split(' ');
   const labels: string[] = [];
   const voices = parts.map((t): Tone => {
@@ -171,11 +171,13 @@ export function coach(a: Score, b: Score, k: number) {
     'Прочитайте партию в окнах по одной восьмой. Цифра после знака умножения показывает число окон. ' +
       labels(b) +
       '. Заранее покажите точку следующего звука.',
-    'Дойдите до звука ' +
-      tableNote(longest.b, b.tuning) +
-      '. Он начинается через ' +
-      where(longest.tick, b.bpm) +
-      ' от начала такта и занимает ' +
+    (longest.tick
+      ? 'Дойдите до звука ' +
+        tableNote(longest.b, b.tuning) +
+        '. Он начинается через ' +
+        where(longest.tick, b.bpm) +
+        ' от начала такта и занимает '
+      : 'Возьмите ' + tableNote(longest.b, b.tuning) + ' в самом начале такта. Нота длится ') +
       where(longest.len, b.bpm) +
       '. Держите внутренний счёт до конца этого участка.',
     jump.d
@@ -203,7 +205,7 @@ export function coach(a: Score, b: Score, k: number) {
           '. Отделите число щипков от числа разных высот. Простучите только начала, сохранив промежутки между ними.'
         : 'Верхняя точка ' +
           point(b, 0) +
-          ' дана сразу. Найдите нижнюю — ' +
+          (start.tick ? ' звучит после паузы в начале. Найдите нижнюю — ' : ' дана сразу. Найдите нижнюю — ') +
           tableNote(low.b, b.tuning) +
           '. Расстояние в полутонах равно ' +
           (high.m - low.m) +
@@ -239,8 +241,7 @@ export function coach(a: Score, b: Score, k: number) {
       tableNote(sample.b, b.tuning) +
       ' замрите перед щипком. Номер тоновой атаки — ' +
       (q.indexOf(sample) + 1) +
-      ', время от начала — ' +
-      where(sample.tick, b.bpm) +
+      (sample.tick ? ', время от начала — ' + where(sample.tick, b.bpm) : ', точно в начале такта') +
       '. При следующем проходе сохраните ощущение подготовки, убрав остановку.',
   ];
   const prompt = prompts[k % prompts.length];
@@ -254,9 +255,9 @@ export function coach(a: Score, b: Score, k: number) {
     const event = b.voices[dip],
       home = note(event[0][0]);
     return (
-      'На отметке ' +
-      where(duration(b.voices.slice(0, dip)), b.bpm) +
-      ' от начала ответа сыграйте ' +
+      (dip
+        ? 'На отметке ' + where(duration(b.voices.slice(0, dip)), b.bpm) + ' от начала ответа сыграйте '
+        : 'В самом начале ответа сыграйте ') +
       home +
       '. За ' +
       where(event[1], b.bpm) +
@@ -330,7 +331,7 @@ export function ensemble(
   const backing = labels[cell] === 'тишина' ? 'в сопровождении тишина' : 'звучит ' + labels[cell];
   const drums = [...a.beats, ...b.beats].some((t) => bodyHit(t[3]));
   const pickup = p[0].tick
-    ? 'В новом такте перед ' +
+    ? 'При возврате к первому такту перед ' +
       source +
       ' ' +
       a.voices
@@ -346,11 +347,11 @@ export function ensemble(
       '.'
     : '';
   const checks = [
-    'Точка ' +
-      note(focus.m) +
-      ' наступает через ' +
-      d +
-      ' с от начала второго такта. В этот момент ' +
+    note(focus.m) +
+      (focus.tick
+        ? ' начинается через ' + d + ' с от начала второго такта. '
+        : ' звучит с самого начала второго такта. ') +
+      'В этот момент ' +
       backing +
       '. Сверяйте с дуэтом ответа.',
     'Около ' +
@@ -360,7 +361,7 @@ export function ensemble(
       '. Первый такт длится ' +
       stretch(a) +
       ' с, даже если в конце есть тишина.',
-    'Крайние высоты ответа — ' +
+    'Первая и последняя ноты ответа — ' +
       response +
       ' и ' +
       last +
@@ -374,14 +375,15 @@ export function ensemble(
       tableNote(focus.b, b.tuning) +
       ', в этот момент ' +
       backing +
-      '. Ищите эту вертикаль через ' +
-      where(focus.tick, b.bpm) +
-      ' от начала ответа.',
+      (focus.tick
+        ? '. Сравните партии через ' + where(focus.tick, b.bpm) + ' от начала ответа.'
+        : '. Сравните партии в самом начале ответа.'),
     'Первая нота ответа — ' +
       response +
-      '. До неё от начала второго такта пройдёт ' +
-      where(q[0].tick, b.bpm) +
-      '. Цикл замыкается через ' +
+      (q[0].tick
+        ? '. До неё от начала второго такта пройдёт ' + where(q[0].tick, b.bpm)
+        : '. Вступите на первую долю второго такта') +
+      '. Два такта примера занимают ' +
       where(a.ticks + b.ticks, b.bpm) +
       '.',
     'В первой фразе ' +
@@ -416,11 +418,11 @@ export function ensemble(
   ];
   if ([...a.beats, ...b.beats].some((t) => harmonic(t[3])))
     checks[7] = 'По ближайшим темперированным нотам. ' + checks[7];
+  if (pickup) checks[6] = checks[6].replace('При повторе вернитесь на ' + source + '.', pickup);
   if (drums) {
     asks[1] = asks[1].replace('первой звучащей ноты ответа', 'первой ноты в ответе без учёта перкуссии');
     asks[6] = asks[6].replace('последнюю звучащую ноту ответа', 'последний щипок в ответе');
     checks[1] = checks[1].replace('Начало ответа', 'Первая нота после пропуска перкуссии —');
-    if (pickup) checks[6] = checks[6].replace('При повторе вернитесь на ' + source + '.', pickup);
     asks[5] =
       'Сколько в партии мелодии нот с определённой высотой за два такта? Пропустите удары перкуссии и паузы. Повторы считайте заново.';
     asks[7] =
@@ -434,7 +436,7 @@ export function ensemble(
     asks[3] = asks[3].replace('Поменяйтесь ролями с записью.', 'Сначала послушайте партию баса.');
   }
   const muted: Tone[] = [[[], b.ticks]];
-  const rows = voices.map((t, i) => labels[i] + ' × ' + t[1]);
+  const rows = voices.map((t, i) => labels[i] + ' × ' + String(t[1]).replace('.', ','));
   const sourcePart = take(a, 'Только опора', voices);
   const firstPart = take(a, 'Дуэт с первым мотивом', a.voices, a.bpm, voices);
   const secondPart = take(b, 'Дуэт с ответом', b.voices, b.bpm, voices);
@@ -487,7 +489,9 @@ export function ensemble(
       (a.voices.some((t) => t[4]?.carry)
         ? 'Длина столбика показывает длительность ноты. Цель перехода звучит без повторного щипка. '
         : 'Высота столбика соответствует силе атаки. ') +
-      'Опора повторяется оба такта. ' +
+      'Повторите опору через ' +
+      where(a.ticks, a.bpm) +
+      '. ' +
       rows.join(' / ') +
       '.',
     cue + ' ' + asks[k % asks.length],

@@ -36,6 +36,7 @@
     "pdf:previews": "tsx scripts/pdfs/editions.tsx packs",
     "api": "tsx server/start.ts --api",
     "books:notebooks": "tsx scripts/pdfs/notebooks.tsx",
+    "books:film": "tsx scripts/pdfs/film.ts",
     "books:demos": "tsx scripts/pdfs/demos.ts",
     "marketing:check-local": "node scripts/local/check-quiet.mjs",
     "start": "tsx server/start.ts",

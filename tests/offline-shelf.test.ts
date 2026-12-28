@@ -91,7 +91,11 @@ it('Вторая серия на полке содержит все книги �
     Array.from({ length: editions.length - 23 }, (_, n) => 'P' + (24 + n)).sort(),
   );
   expect(html).toContain('Вторая серия · ' + (editions.length - 23));
-  expect(html).toContain('Редакция 1 · ' + (editions.length - 48));
+  for (const revision of ['1', '2', '3']) {
+    expect(html).toContain(
+      'Редакция ' + revision + ' · ' + cards.filter((c) => c.revision === revision).length,
+    );
+  }
 });
 
 it('В автономном указателе каждая страница и запись принадлежат своей книге', () => {

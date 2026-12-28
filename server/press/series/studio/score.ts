@@ -69,7 +69,7 @@ export function score(text: string, tempo: string, tuning = standard): Score {
       string = s ? +s : bodyHit(silent) ? bodyRow(silent) : silent === 'x' ? 6 : 0,
       fret = Number(f ?? 0);
     const n = string ? pitch(string, fret, tuning) + intervalOf(colour) : 0;
-    if (fret > 24 || ![0.5, 1, 2, 3, 4, 8].includes(len) || (string && (n < 36 || n > 96)))
+    if (fret > 24 || ![0.5, 1, 1.5, 2, 3, 4, 6, 8].includes(len) || (string && (n < 36 || n > 96)))
       throw Error('Нота вне диапазона ' + token);
     const b: Beat = [string, fret, len];
     if (silent === 'x') b.push('x');
@@ -199,7 +199,13 @@ export const eighths = (n: number) =>
       ? String(n).replace('.', ',') + ' восьмой'
       : n === 1
         ? 'одну восьмую'
-        : String(n) + ' восьмых';
+        : n === 2
+          ? 'две восьмые'
+          : n === 3
+            ? 'три восьмые'
+            : n === 4
+              ? 'четыре восьмые'
+              : String(n) + ' восьмых';
 // 11, 12, 13 and 14 follow the same rule as 5 even when there is a leading hundred.
 export function quarterTempo(n: number) {
   const ending = n % 10,

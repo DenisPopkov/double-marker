@@ -28,7 +28,7 @@ it('Все издания без пропусков и повторов. Пла�
     'P17',
     'P20',
     'P21',
-    ...Array.from({ length: 25 }, (_, i) => 'P' + (i + 24)),
+    ...Array.from({ length: 45 }, (_, i) => 'P' + (i + 24)),
   ]);
   const pages = paginate(book('p04'));
   const ranges = [

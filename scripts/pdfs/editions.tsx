@@ -231,10 +231,15 @@ function Print({
           </div>
           <div className="imprint">
             Редакция {rev(w)} ·{' '}
-            {rev(w) >= 2
-              ? 'Обновлены разборы и практические листы. Нумерация глав сохранена.'
-              : 'Первое издание с практическими листами и записями.'}{' '}
-            Если заметите ошибку, в читалке выберите «Сообщить об ошибке». Сверьте код {w.id}, страницу и номер примера перед сохранением.
+            {w.id === 'P61'
+              ? 'Уточнены подсказки о вступлении и пауза при возврате к первому такту в главе 10.'
+              : Number(w.id.slice(1)) >= 49 && rev(w) === 2
+                ? 'Уточнены подсказки о вступлении. Нумерация глав сохранена.'
+                : rev(w) >= 2
+                  ? 'Обновлены разборы и практические листы. Нумерация глав сохранена.'
+                  : 'Первое издание с практическими листами и записями.'}{' '}
+            Если заметите ошибку, в читалке выберите «Сообщить об ошибке». Сверьте код {w.id}, страницу и номер
+            примера перед сохранением.
           </div>
         </>,
         'cover',
@@ -763,10 +768,10 @@ try {
       ...full,
       previewBytes: preview.bytes,
     };
-    if(!proof){
-    console.log('Готово',code,full.pages,'стр.',facts[code].tracks,'записей');
-    const checkpoint='src/data/release-facts.json';
-    await writeFile(checkpoint,JSON.stringify(facts,null,2)+'\n')
+    if (!proof) {
+      console.log('Готово', code, full.pages, 'стр.', facts[code].tracks, 'записей');
+      const checkpoint = 'src/data/release-facts.json';
+      await writeFile(checkpoint, JSON.stringify(facts, null, 2) + '\n');
     }
   }
   for (const p of packs) {

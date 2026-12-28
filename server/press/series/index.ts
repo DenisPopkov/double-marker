@@ -44,6 +44,16 @@ import p65 from './p65';
 import p66 from './p66';
 import p67 from './p67';
 import p68 from './p68';
+import p69 from './p69';
+import p70 from './p70';
+import p71 from './p71';
+import p72 from './p72';
+import p73 from './p73';
+import p74 from './p74';
+import p75 from './p75';
+import p76 from './p76';
+import p77 from './p77';
+import p78 from './p78';
 // A release passport selects the public listings.
 export const series: Manuscript[] = [
   p24,
@@ -91,6 +101,16 @@ export const series: Manuscript[] = [
   p66,
   p67,
   p68,
+  p69,
+  p70,
+  p71,
+  p72,
+  p73,
+  p74,
+  p75,
+  p76,
+  p77,
+  p78,
 ];
 export function extraSample(key: string) {
   return series.find((m) => m.book.id === key)?.sample;

@@ -1,3 +1,5 @@
+import { stem, wave } from '../../src/school/film/signal';
+import { cycleFor } from '../../server/school/score-books';
 import { createReadStream, openSync, writeSync, closeSync } from 'node:fs';
 import { readFile, mkdtemp, rename, stat, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -36,7 +38,7 @@ function archive(file: string) {
         });
   const add = (name: string, b: Uint8Array) => {
     assert(
-      /^(?:index\.html|practice\.pdf|lessons\/(?:index\.html|workbooks\/[TU]\d{2}-[a-z0-9-]+\.pdf)|notebooks\/P(?:\d{2}|100)\.pdf|demos\/P(?:\d{2}|100)\.mp4|tracks\/P4[56]\/(?:index\.html|README\.txt|[A-Z0-9_]+\.wav)|(?:books|paper)\/P(?:\d{2}|100)-[a-z0-9-]+\.pdf|audio\/P(?:\d{2}|100)\/(?:index\.(?:html|txt)|\d{2}-[ABQ]\d{2}\.wav))$/.test(
+      /^(?:index\.html|practice\.pdf|film\/(?:signal\.mp4|(?:mix|theme|bed)\.wav)|lessons\/(?:index\.html|workbooks\/[TU]\d{2}-[a-z0-9-]+\.pdf)|notebooks\/P(?:\d{2}|100)\.pdf|demos\/P(?:\d{2}|100)\.mp4|tracks\/P4[56]\/(?:index\.html|README\.txt|[A-Z0-9_]+\.wav)|(?:books|paper)\/P(?:\d{2}|100)-[a-z0-9-]+\.pdf|audio\/P(?:\d{2}|100)\/(?:index\.(?:html|txt)|\d{2}-[ABQ]\d{2}\.wav))$/.test(
         name,
       ),
       name,
@@ -161,6 +163,18 @@ try {
     const demo = await readFile('private/demos/' + sku(b) + '.mp4');
     assert.equal(demo.toString('ascii', 4, 8), 'ftyp');
     full.add('demos/' + b.id + '.mp4', demo);
+    if (b.id === 'P78') {
+      const scene = cycleFor(w, 18)!;
+      const theme = stem(scene, 0),
+        bed = stem(scene, 1);
+      full.add('film/signal.mp4', await readFile('public/films/signal.mp4'));
+      for (const [part, sound] of [
+        ['theme', theme],
+        ['bed', bed],
+        ['mix', theme.map((v, i) => v + bed[i])],
+      ] as const)
+        full.add('film/' + part + '.wav', new Uint8Array(await wave(sound).arrayBuffer()));
+    }
     if (['P45', 'P46'].includes(b.id)) {
       const tracks = await readFile('private/tracks/' + sku(b) + '.zip');
       assert.equal(

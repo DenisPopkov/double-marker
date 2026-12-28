@@ -33,7 +33,7 @@ export function examine(fig: Figure, id: string) {
       (n * 8) / d,
       id,
     );
-    for (const b of fig.beats) assert([0.5, 1, 2, 3, 4, 8].includes(b[2]), id);
+    for (const b of fig.beats) assert([0.5, 1, 1.5, 2, 3, 4, 6, 8].includes(b[2]), id);
     for (const a of fig.accents) assert(a >= 0 && a < (n * 8) / d, id);
   }
   if (fig.kind === 'grips')

@@ -1,7 +1,7 @@
 import { type Manuscript, type FinalExam, page, section, unit, work, standard } from '../author';
 import { q } from '../../books/author';
 import { note, type Tone } from '../../../../src/academy/model';
-import { experiment } from './contrast';
+import { experiment, divisions, boundaries } from './contrast';
 import { quarterTempo, type Score, notation, pitched, take, score, rounded } from './score';
 import { card, type PlateMaker } from './plots';
 import { ensemble, coach } from './ensemble';
@@ -23,23 +23,44 @@ function listening(title: string, a: Score, b: Score, key: string, k: number) {
   const m = v[k % v.length].m,
     n = w[(k + 1) % w.length].m;
   const target = v.at(-1)!.m;
-  const motif: Tone[] = [
-    [[m], key === 'pair' || key === 'wow' || key === 'swell' ? 5 : 2.5, 0.89],
-    [[n], 1, 0.89],
-    [[target], 1.5, 0.89],
-  ];
+  const groups = divisions[key];
+  const motif: Tone[] = groups
+    ? Array.from({ length: a.ticks }, (): Tone => [[m], 1, 0.89])
+    : [
+        [[m], key === 'pair' || key === 'wow' || key === 'swell' ? 5 : 2.5, 0.89],
+        [[n], 1, 0.89],
+        [[target], 1.5, 0.89],
+      ];
   const speed = 66 + ((k * 31) % 43);
   const raw = take(a, 'Модель', motif, speed);
   raw.beat = 2;
   const sources = options.map((v, i) => fx.colour({ ...raw, label: 'Проба ' + names[i] }, v));
-  const chain = [m, n, target].map((v) => note(v)).join(' – ');
+  const chain = groups ? note(m) + ' × ' + a.ticks : [m, n, target].map((v) => note(v)).join(' – ');
   const display = fx.display;
   const order = display.map((_, v) => names[options.indexOf(v)]);
-  const chart = card(
-    'Исходный рисунок · ' + quarterTempo(speed),
-    'Атака|Высота до опыта|Восьмые;' +
-      motif.map(([[m], len], i) => i + 1 + '|' + note(m) + '|' + rounded(len)).join(';'),
-  );
+  const chart = groups
+    ? card(
+        'Деление · ' + quarterTempo(speed),
+        'Вариант|Длины групп|Акценты от начала;' +
+          groups
+            .map(
+              (pattern, i) =>
+                i +
+                1 +
+                '|' +
+                pattern +
+                '|' +
+                boundaries(pattern)
+                  .starts.map((v) => v + 1)
+                  .join(', '),
+            )
+            .join(';'),
+      )
+    : card(
+        'Исходный рисунок · ' + quarterTempo(speed),
+        'Атака|Высота до опыта|Восьмые;' +
+          motif.map(([[m], len], i) => i + 1 + '|' + note(m) + '|' + rounded(len)).join(';'),
+      );
   const compare = [
     'На какой из трёх нот вам легче всего различить соседние варианты?',
     'Сравните два самых близких для вас дубля ещё раз, начав с последнего.',
@@ -49,47 +70,49 @@ function listening(title: string, a: Score, b: Score, key: string, k: number) {
     'Закройте подписи. Выберите две версии, между которыми проще всего услышать разницу.',
   ][k % 6];
   const letters = ['I', 'II', 'III'];
-  const guide = ['start', 'gap', 'end', 'damp', 'gate', 'sag'].includes(key)
-    ? 'Считайте от начала файла, включая тишину.'
-    : ['mute', 'focus', 'dirt', 'contour', 'grouping'].includes(key)
-      ? 'Сопоставьте все три атаки, начиная с ' + note(m) + '.'
-      : key === 'separate'
-        ? (m === n
-            ? 'Сравните тишину после первого и второго ' + note(m) + '.'
-            : 'Слушайте просветы после ' + note(m) + ' и ' + note(n) + '.') +
-          ' Длина последней ноты ' +
-          note(target) +
-          ' сохраняется.'
-        : key === 'shift'
-          ? 'Слушайте, когда начинается вторая нота относительно первой. Третья помогает удержать общую длину пары.'
-          : key === 'swell'
-            ? 'Сравните нарастание первой ноты ' + note(m) + ' от самого начала каждой записи.'
-            : [
-                  'click',
-                  'meter',
-                  'trem',
-                  'wah',
-                  'chorus',
-                  'double',
-                  'echo',
-                  'sync96',
-                  'sync120',
-                  'wash',
-                  'reflect',
-                  'wow',
-                  'pair',
-                ].includes(key)
-              ? 'Слушайте всю запись от ' + note(m) + ' до окончания, затем повторите её без остановок.'
+  const guide = groups
+    ? 'В каждой пробе звучит одна высота ' + note(m) + '. Первая восьмая получает номер 1.'
+    : ['start', 'gap', 'end', 'damp', 'gate', 'sag'].includes(key)
+      ? 'Считайте от начала файла, включая тишину.'
+      : ['mute', 'focus', 'dirt', 'contour', 'grouping'].includes(key)
+        ? 'Сопоставьте все три атаки, начиная с ' + note(m) + '.'
+        : key === 'separate'
+          ? (m === n
+              ? 'Сравните тишину после первого и второго ' + note(m) + '.'
+              : 'Слушайте просветы после ' + note(m) + ' и ' + note(n) + '.') +
+            ' Длина последней ноты ' +
+            note(target) +
+            ' сохраняется.'
+          : key === 'shift'
+            ? 'Слушайте, когда начинается вторая нота относительно первой. Третья помогает удержать общую длину пары.'
+            : key === 'swell'
+              ? 'Сравните нарастание первой ноты ' + note(m) + ' от самого начала каждой записи.'
               : [
-                  'Сверяйте настройки на первой ноте ' + note(m) + '.',
-                  m === n
-                    ? (m === target ? 'Сравните три атаки ' : 'Сравните первые две атаки ') + note(m) + '.'
-                    : 'Проверьте различие на ходе ' + note(m) + ' – ' + note(n) + '.',
-                  'Сравните завершение на ' + note(target) + '.',
-                  m === n
-                    ? 'До переключения дважды напойте ' + note(m) + '.'
-                    : 'До переключения напойте ' + note(m) + ' и ' + note(n) + ' в удобном регистре.',
-                ][k % 4];
+                    'click',
+                    'meter',
+                    'trem',
+                    'wah',
+                    'chorus',
+                    'double',
+                    'echo',
+                    'sync96',
+                    'sync120',
+                    'wash',
+                    'reflect',
+                    'wow',
+                    'pair',
+                  ].includes(key)
+                ? 'Слушайте всю запись от ' + note(m) + ' до окончания, затем повторите её без остановок.'
+                : [
+                    'Сверяйте настройки на первой ноте ' + note(m) + '.',
+                    m === n
+                      ? (m === target ? 'Сравните три атаки ' : 'Сравните первые две атаки ') + note(m) + '.'
+                      : 'Проверьте различие на ходе ' + note(m) + ' – ' + note(n) + '.',
+                    'Сравните завершение на ' + note(target) + '.',
+                    m === n
+                      ? 'До переключения дважды напойте ' + note(m) + '.'
+                      : 'До переключения напойте ' + note(m) + ' и ' + note(n) + ' в удобном регистре.',
+                  ][k % 4];
   const ident = letters.map((x, i) => x + ' — ' + display[options[i]]).join(', ') + '.';
   return page(
     'Звуковой опыт',
@@ -104,7 +127,14 @@ function listening(title: string, a: Score, b: Score, key: string, k: number) {
       ' Шкала — ' +
       display.join(' / ') +
       '.',
-    fx.goal + ' ' + compare + ' Дайте ответ для ряда ' + chain + '.',
+    fx.goal +
+      ' ' +
+      (groups
+        ? 'На какой щипок приходится вторая опора в каждой записи? Если вторые опоры совпали, проверьте, есть ли третий акцент и где он стоит.'
+        : compare) +
+      ' Дайте ответ для ряда ' +
+      chain +
+      '.',
     order.join(' → ') +
       '. ' +
       ident +
@@ -231,7 +261,7 @@ export function volume(
         'Разбор случая',
         situation,
         info,
-        card(situation, rows.join(';'), draw?.(i + 1, a, b, bass)),
+        card(situation, rows.join(';'), draw?.(i + 1, a, b, bass, audio)),
         instruction,
         ask,
         resolution,
@@ -258,7 +288,7 @@ export function volume(
           study,
           partner,
           k,
-          (id === 65 && i >= 16) || ((id === 66 || id === 68) && i >= 15),
+          (id === 70 && i >= 17) || (id === 65 && i >= 16) || ((id === 66 || id === 68) && i >= 15),
           id === 66 && i >= 15,
         ),
       );

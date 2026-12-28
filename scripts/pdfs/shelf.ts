@@ -117,6 +117,7 @@ export async function shelf(mode: Mode) {
       ${sound ? `<a class="paper" href="${paper}">Для печати ↗</a>` : ''}
       ${sound ? `<a class="listen" href="${audio}">${local ? 'Аудио ZIP' : 'Слушать'} <span>${local ? fileSize(f.audioBytes!) : f.tracks + ' WAV'}</span> ↗</a>` : ''}
       ${sound ? `<a href="notebooks/${resource}.pdf">Тетрадь ↗</a><a href="demos/${resource}.mp4">Видео ↗</a>` : ''}
+      ${mode==='complete'&&id==='p78'?'<a href="film/signal.mp4">Немая сцена ↗</a><a href="film/theme.wav">Тема ↗</a><a href="film/bed.wav">Опора ↗</a><a href="film/mix.wav">Дуэт ↗</a>':''}
       ${sound && ['p45', 'p46'].includes(id) ? `<a href="tracks/${resource}${local ? '.zip' : '/index.html'}">Дорожки ${local ? 'ZIP' : 'WAV'} ↗</a>` : ''}
       </div>
       <details>

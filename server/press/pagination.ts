@@ -9,10 +9,14 @@ export type Page = {
   sheet?: Leaf;
 };
 export const rev = (w: Work) =>
-  Number(w.id.slice(1)) >= 49 ? 1 :
-  Number(w.id.slice(1)) >= 24 || ['P08', 'P09', 'P10', 'P13', 'P14', 'P16', 'P17', 'P20', 'P21'].includes(w.id)
+  Number(w.id.slice(1)) >= 49 && Number(w.id.slice(1)) <= 68
     ? 2
-    : 3;
+    : Number(w.id.slice(1)) >= 49
+      ? 1
+      : Number(w.id.slice(1)) >= 24 ||
+          ['P08', 'P09', 'P10', 'P13', 'P14', 'P16', 'P17', 'P20', 'P21'].includes(w.id)
+        ? 2
+        : 3;
 export const pad = (x: number) => String(x).padStart(2, '0');
 export function paginate(w: Work) {
   const pages: Page[] = [];

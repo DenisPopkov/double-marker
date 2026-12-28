@@ -1,3 +1,4 @@
+import {Scene} from '../school/film/Scene';
 import {ChapterChart} from '../school/ChapterChart';
 import {FieldPhoto} from '../pathway/FieldPhoto';
 import {bookPhoto} from '../data/field';
@@ -622,6 +623,7 @@ function Section({
               </button>
             </div>
           </div>
+          {shown&&unit.project?.cycle&&id==='p78'&&<Scene score={unit.project.cycle} key={index} player={player}/>}
           {shown&&unit.project?.score&&<ChapterChart project={unit.project} stop={()=>player.stop()}/>}
           {unit.project?.hands && <HandView set={unit.project.hands} />}
           <Demo chapter={chapter} player={player} />

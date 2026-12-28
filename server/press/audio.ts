@@ -90,6 +90,7 @@ export function playExample(
         mix.map((x) => (Math.tanh(x * 1.5) * 28000) / 32768),
         rate,
         clip.process,
+        step,
       )
     : undefined;
   if (processed) mix.fill(0);

@@ -727,7 +727,7 @@ references.P64 = [
     'JustinGuitar · основные движения и глушение при игре слайдом',
     'https://www.justinguitar.com/guitar-lessons/essential-slide-guitar-techniques-te-801',
   ],
-  ['Fender · подготовка гитары и выбор строя', 'https://www.fender.com//articles/techniques/slide-guitar'],
+  ['Fender · подготовка гитары и выбор строя', 'https://www.fender.com/articles/techniques/slide-guitar'],
   [
     'TrueFire · открытые строи и настройка',
     'https://blog.truefire.com/guitar-lessons/open-tunings-for-guitar/',
@@ -763,7 +763,7 @@ references.P67 = [
   ],
   [
     'Fender · конструкции рычагов и изменение высоты',
-    'https://www.fender.com//articles/techniques/pitch-control-a-tremolo-primer',
+    'https://www.fender.com/articles/techniques/pitch-control-a-tremolo-primer',
   ],
   [
     'Floyd Rose · последовательные проверки строя',
@@ -797,5 +797,256 @@ references.P68 = [
   [
     'Bradford Werner · чередование при щипке',
     'https://www.thisisclassicalguitar.com/no-1-right-hand-walking-exercise/',
+  ],
+];
+references.P69 = [
+  ['ЮНЕСКО · живая традиция фламенко', 'https://ich.unesco.org/es/RL/el-flamenco-00363?RL=00363'],
+  [
+    'Junta de Andalucía · виды компаса и тангос',
+    'https://edea.juntadeandalucia.es/bancorecursos/file/edd06584-bd50-4459-b580-c6b2664dc891/1/AM1_B2_SdA5_Contenidos_2324_v01_web.zip/41_comps_flamenco.html',
+  ],
+  [
+    'Instituto Andaluz del Flamenco · акценты в цикле',
+    'https://www.juntadeandalucia.es/aaiicc/flamenco/content/actividades-unidades-11-12-y-13',
+  ],
+  ['Instituto Andaluz del Flamenco · солеа', 'https://www.juntadeandalucia.es/aaiicc/flamenco/node/2241'],
+  ['Kai Narezo · практика солеа', 'https://flamencoexplained.com/education/what-does-solea-feel-like/'],
+  ['Kai Narezo · приёмы и термины', 'https://flamencoexplained.com/education/flamenco-terminology/'],
+  ['Flamenco Explained · справочник', 'https://flamencoexplained.com/flamenco-guitar-glossary/'],
+];
+references.P70 = [
+  [
+    'UNESPAR · Samy Erick, análise do acompanhamento na bossa nova, с. 111',
+    'https://embap.curitiba1.unespar.edu.br/menu-pesquisa/publicacoes/copy_of_AnaisXIIISAVEMBAP2025.pdf#page=117',
+  ],
+  [
+    'Secretaria de Cultura do Rio de Janeiro · бразильские корни босановы',
+    'https://cultura.rj.gov.br/tom-jobim-defende-brasilidade-da-bossa-nova-em-testemunho-gravado-na-serie-depoimentos-para-a-posteridade/',
+  ],
+  [
+    'ЮНЕСКО · традиция самба-де-рода в Баии',
+    'https://ich.unesco.org/en/RL/samba-de-roda-of-reconcavo-of-bahia-00101',
+  ],
+  ['Berklee PULSE · два направления клаве', 'https://pulse.berklee.edu/?id=4&lesson=14'],
+  ['ЮНЕСКО · кубинский сон', 'https://ich.unesco.org/en/RL/the-practice-of-cuban-son-02299'],
+  [
+    'Berklee PULSE · как согласовать партии с клаве',
+    'https://pulse.berklee.edu/content/public/pub_unit_assets/lessons/lesson6_banded/Create%20Your%20Own%20Groove.pdf#page=2',
+  ],
+  [
+    'Смитсоновский музей · словарь латиноамериканского джаза',
+    'https://americanhistory.si.edu/explore/projects/smithsonian-jazz/collections-and-archives/latin-jazz/glossary',
+  ],
+];
+references.P71 = [
+  ['ЮНЕСКО · музыка регги на Ямайке', 'https://ich.unesco.org/en/RL/reggae-music-of-jamaica-01398?RL=01398'],
+  [
+    'Jamaica Information Service · история ямайской музыки',
+    'https://jis.gov.jm/information/jamaicas-heritage-dance-music/jamaicas-heritage-music/',
+  ],
+  ['Jamaica Information Service · рокстеди', 'https://jis.gov.jm/jamaica/rock-steady/'],
+  ['Jamaica Information Service · регги', 'https://jis.gov.jm/jamaica/reggae/'],
+  [
+    'Berklee · партии гитары, фортепиано и органа',
+    'https://www.berklee.edu/berklee-today/spring-2015/The-Woodshed-Bubblin',
+  ],
+  [
+    'Berklee · Слай Данбар о барабанах регги',
+    'https://online.berklee.edu/takenote/sly-and-robbie-drummer-sly-dunbar-on-revolutionizing-reggae-drums/',
+  ],
+  [
+    'Yamaha · пояснение к ритму one drop',
+    'https://uk.yamaha.com/files/download/other_assets/0/314440/dd45_en_om_a0.pdf#page=30',
+  ],
+  [
+    'University of Pittsburgh · студийная практика даба',
+    'https://d-scholarship.pitt.edu/44416/14/Riordan_05-20-2023-FINAL.pdf#page=23',
+  ],
+];
+references.P72 = [
+  ['Sub Pop · история независимого лейбла', 'https://www.subpop.com/about'],
+  [
+    'Berklee · Mitch Coodley о распределении гитарных партий',
+    'https://www.berklee.edu/berklee-today/fall-2013/layering-guitar-parts',
+  ],
+  [
+    'Berklee · панорама и двойная запись гитар',
+    'https://online.berklee.edu/takenote/feed-your-headphones-the-best-stereo-panning-songs-according-to-berklee-online-instructors/',
+  ],
+  [
+    'BOSS · пять приёмов работы с хорусом',
+    'https://articles.boss.info/five-creative-ways-to-use-a-chorus-pedal-for-guitar/',
+  ],
+  [
+    'BOSS · сочетания перегруза с другими эффектами',
+    'https://articles.boss.info/pedal-partners-combining-overdrive-with-other-effects/',
+  ],
+  [
+    'Shure · запись гитар в студии',
+    'https://www.shure.com/hi-IN/performance-production/louder/recording-guitars-with-cenzo-townshend',
+  ],
+  [
+    'Analog Devices · интермодуляция двух тонов',
+    'https://www.analog.com/en/resources/technical-articles/defining-and-testing-dynamic-parameters-in-highspeed-adcs-part-1.html',
+  ],
+];
+references.P73 = [
+  [
+    'Fender · беседа о технике игры с рычагом',
+    'https://www.fender.com/articles/fender-performances/my-bloody-valentines-kevin-shields-on-the-jazzmaster-and-his-iconic-albums',
+  ],
+  [
+    'EarthQuaker Devices · порядок педалей',
+    'https://www.earthquakerdevices.com/blog-posts/aarons-bass-hole-get-in-line-pedal-order-101',
+  ],
+  [
+    'BOSS · реверберация до перегруза',
+    'https://articles.boss.info/order-of-operation-a-guide-to-bass-effects-signal-chain/',
+  ],
+  [
+    'Walrus Audio · модуляция и удержание шлейфа',
+    'https://www.walrusaudio.com/collections/reverb-pedals/products/slo-multi-texture-reverb',
+  ],
+  [
+    'Universal Audio · задержка, затухание и доля реверберации',
+    'https://help.uaudio.com/hc/en-us/articles/4419497304340-Pure-Plate-Reverb-Manual',
+  ],
+  [
+    'Fender · тремоло и вибрато',
+    'https://www.fender.com/articles/techniques/pitch-or-volume-the-difference-between-tremolo-and-vibrato',
+  ],
+  ['Каталог FAU · сети задержек для реверберации', 'https://cris.fau.de/publications/313585092/'],
+  ['BOSS · обратная задержка и фактура гитары', 'https://articles.boss.info/using-delay-for-specific-genres/'],
+];
+references.P74 = [
+  [
+    'Premier Guitar · движение и контраст в построке',
+    'https://www.premierguitar.com/rig-rundown-god-is-an-astronaut-2021',
+  ],
+  [
+    'Guitar World · работа над аранжировкой от петли к гитарным партиям',
+    'https://www.guitarworld.com/features/bdrmm-i-dont-know',
+  ],
+  [
+    'BOSS · запись первой петли и наложение новых партий',
+    'https://articles.boss.info/the-complete-guide-to-loop-pedals-for-electric-guitarists/',
+  ],
+  ['Ableton · режимы Looper и наложение', 'https://www.ableton.com/en/manual/live-audio-effect-reference/'],
+  ['BOSS · эхо, длина задержки, повторы', 'https://articles.boss.info/the-complete-guide-to-delay-pedals/'],
+  [
+    'Strymon · длительности эха по пульсу',
+    'https://www.strymon.net/manuals/TimeLine_UserManual_Mobile_RevH.pdf#page=9',
+  ],
+  [
+    'Electro-Harmonix · удержание звука и его снятие',
+    'https://shop.ehx.com/item/freeze/guitar-effects-pedals-sustain/',
+  ],
+];
+references.P75 = [
+  [
+    'Christopher Newport University · неравные доли и ритмическое деление',
+    'https://cnu.edu/academics/departments/music/_pdf/cnu-music-theory_review.pdf#page=9',
+  ],
+  ['Open Music Theory · метр и обозначение размера', 'https://openmusictheory.github.io/meter.html'],
+  [
+    'Ableton · соотношение ритмических рисунков и полиметр',
+    'https://www.ableton.com/en/education/teaching-resources/classroom-activities/exploring-polyrhythms/',
+  ],
+  [
+    'Деннис ДеСантис · циклы разной длины',
+    'https://makingmusic.ableton.com/asynchronous-or-polyrhythmic-loops',
+  ],
+  [
+    'Guitar World · интервью о мелодическом тэппинге и математическом роке',
+    'https://www.guitarworld.com/features/gulfer-joe-therriault-vincent-ford',
+  ],
+  [
+    'Fender · занятия с метрономом',
+    'https://www.fender.com/articles/techniques/how-to-improve-your-timing-with-a-metronome',
+  ],
+];
+references.P76 = [
+  [
+    'Guitar World · интервью с Карлом Сандерсом о технике и тяжести звука',
+    'https://www.guitarworld.com/artists/niles-karl-sanders-talks-new-guitar-partnerships-the-key-to-heaviness-and-what-all-tech-metal-bands-can-learn-from-the-beatles',
+  ],
+  [
+    'Berklee Online · техника игры в метале',
+    'https://online.berklee.edu/takenote/metal-guitar-video-tutorial-by-shaun-michaud/',
+  ],
+  [
+    'Fender · контакт ладони со струнами',
+    'https://www.fender.com/articles/techniques/3-keys-to-ace-your-palm-muting',
+  ],
+  [
+    'BOSS · характер перегруза в шведском дэт-метале',
+    'https://articles.boss.info/hm-2-the-sound-of-swedish-death-metal-and-beyond/',
+  ],
+  [
+    'DRUM! · различия типов бласт-бита',
+    'https://drummagazine.com/11-blastbeats-to-master-improve-your-technique-with-this-extreme-chops-challenge/',
+  ],
+  ['Drumeo · координация в быстрых барабанных рисунках', 'https://www.drumeo.com/beat/?p=5830'],
+  ['Drumeo · деление у большого барабана', 'https://www.drumeo.com/beat/?p=24956'],
+  ['Fender · переход в строй Drop D', 'https://www.fender.com/articles/setup/drop-d-tuning-on-guitar'],
+];
+references.P77 = [
+  [
+    'Guitar World · интервью Петера Нордина о перемещении риффов в 4/4',
+    'https://www.guitarworld.com/features/peter-nordin-on-meshuggah-future-breed-machine',
+  ],
+  [
+    'Ableton · полиметр, общая сетка и разная длина циклов',
+    'https://www.ableton.com/en/education/teaching-resources/classroom-activities/exploring-polyrhythms/',
+  ],
+  [
+    'Strandberg · гитары с семью и восемью струнами',
+    'https://strandbergguitars.com/en-GB/magazine/why-you-should-get-a-7-or-8-string-guitar',
+  ],
+  [
+    'Strandberg · инструмент с переменной мензурой',
+    'https://strandbergguitars.com/en-GB/magazine/multi-scale-guitars',
+  ],
+  [
+    'D’Addario · калибр и натяжение струн',
+    'https://www.daddario.com/en-fr/blogs/guitar/all-about-string-tension',
+  ],
+  [
+    'Fender · глушение у подставки',
+    'https://www.fender.com/articles/techniques/3-keys-to-ace-your-palm-muting',
+  ],
+  [
+    'BOSS · усиление и эквализация в тяжёлых стилях',
+    'https://articles.boss.info/multi-effects-genre-guide-metal/',
+  ],
+  [
+    'BOSS · порог и расположение шумоподавителя',
+    'https://articles.boss.info/the-complete-guide-to-noise-gate-and-suppressor-pedals/',
+  ],
+];
+references.P78 = [
+  [
+    'Berklee · работа кинокомпозитора с режиссёром',
+    'https://online.berklee.edu/careers-in-music/browse?interest=arranging&role=composer-film',
+  ],
+  [
+    'Berklee · темп, момент входа и драматургия сцены',
+    'https://online.berklee.edu/takenote/film-scoring-tips-from-5-classic-movies/',
+  ],
+  [
+    'Berklee · место для диалога в звуковой дорожке',
+    'https://assets.online.berklee.edu/handbooks/berklee_online_music_for_film_TV_and_games_handbook.pdf#page=70',
+  ],
+  [
+    'Apple · частота кадров и синхронизация проекта',
+    'https://support.apple.com/en-am/guide/logicpro/lgcp7c04a41a/mac',
+  ],
+  [
+    'Steinberg · экспорт видео с таймкодом',
+    'https://www.steinberg.help/r/cubase-pro/16.0/en/cubase_nuendo/topics/video/video_render_new_video_file_tab_r.html',
+  ],
+  [
+    'PRS for Music · пример полей ведомости музыки в фильме',
+    'https://www.prsformusic.com/-/media/files/prs-for-music/licensing/terms-and-conditions/tv-programme-sales-licence-terms-and-conditions.pdf#page=16',
   ],
 ];

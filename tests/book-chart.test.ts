@@ -78,3 +78,14 @@ it('В двух трактовках кульминации сохранены �
     ['normal', 'normal', 'soft', 'normal', 'accent', 'normal'],
   ]);
 });
+
+it('Указания к дуэту отличают повтор от перехода к ответу и понятны на первой доле', () => {
+  for (const work of works.filter((w) => Number(w.id.slice(1)) >= 49)) {
+    for (const chapter of work.units) {
+      const text = JSON.stringify(chapter.sheets);
+      expect(text, work.id + ' ' + chapter.title).not.toMatch(/(?:через |пройдёт |— |На отметке )0,00 с/);
+    }
+  }
+  const repeat = works.find((w) => w.id === 'P61')!.units[9].sheets[3];
+  expect(repeat.answer).toContain('При возврате к первому такту перед B3 (2/0) пауза (0,44 с)');
+});

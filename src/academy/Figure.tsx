@@ -335,6 +335,8 @@ function Staff({ bar, active, hide }: { bar: Extract<Figure, { kind: 'bar' }>; a
         spelling(52));
   const rises = bar.beats.some((b) => harmonic(b[3]));
   const signs = accidentals(bar.beats, bar.tuning);
+  // Leave an extra gap below accidentals on low D and C in lowered tunings.
+  const tabTop = Math.max(157, ...bar.beats.map(([s], i) => (s ? yAt(i) + (signs[i] ? 19 : 11) : 0)));
   const joined = (i: number) =>
     i >= 0 &&
     bar.beats[i]?.[0] &&
@@ -410,11 +412,13 @@ function Staff({ bar, active, hide }: { bar: Extract<Figure, { kind: 'bar' }>; a
           />
         )}
         <g stroke="currentColor">
-          {[50, 62, 74, 86, 98, 157, 173, 189, 205, 221, 237].map((y) => (
+          {[50, 62, 74, 86, 98, ...rows(6).map((j) => tabTop + 16 * j)].map((y) => (
             <path key={y} d={'M0 ' + y + 'H' + (width - 3)} />
           ))}
           <path
-            d={'M70 50V98 M70 157V237M' + (width - 3) + ' 50V98M' + (width - 3) + ' 157V237'}
+            d={
+              'M70 50V98 M70 ' + tabTop + 'v80M' + (width - 3) + ' 50V98M' + (width - 3) + ' ' + tabTop + 'v80'
+            }
             strokeWidth="2"
           />
           <path
@@ -435,7 +439,7 @@ function Staff({ bar, active, hide }: { bar: Extract<Figure, { kind: 'bar' }>; a
           <text
             key={i}
             x="32"
-            y={181 + 22 * i}
+            y={tabTop + 24 + 22 * i}
             fontSize="20"
             stroke="#fffdf7"
             strokeWidth="4"
@@ -473,7 +477,7 @@ function Staff({ bar, active, hide }: { bar: Extract<Figure, { kind: 'bar' }>; a
             bottom = Math.max(...heights);
           const up = top + bottom <= 148 ? -1 : 1,
             end = (up === 1 ? top : bottom) - up * 34;
-          const tabY = 157 + (s - 1) * 16;
+          const tabY = tabTop + (s - 1) * 16;
           const muted = m === 'x' || bodyHit(m);
           const stroke = bar.strokes?.[i];
           return (
