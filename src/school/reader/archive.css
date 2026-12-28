@@ -1,0 +1,225 @@
+.rd-saved {
+  background: var(--paper);
+  color: var(--ink);
+  --rd-outline: 1px solid #1d202443;
+}
+.rd-saved .dm-band > .wrap {
+  padding-block: clamp(32px, 4vw, 62px);
+}
+.rd-counts,
+.rd-edit,
+.rd-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rd-counts {
+  gap: clamp(19px, 2.7vw, 42px);
+}
+.rd-counts b {
+  display: block;
+  color: var(--yellow);
+  font: 600 clamp(32px, 4vw, 65px)/1.28 var(--display);
+}
+.rd-counts span {
+  font-size: 15px;
+}
+.rd-archive {
+  padding-block: 30px var(--section);
+}
+.rd-search {
+  display: grid;
+  grid-template-columns: 1.5fr 1.4fr 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 21px;
+}
+.rd-archive label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font: 600 16px/1.5 var(--body);
+}
+.rd-archive :is(select, input, textarea) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: #fffdf6;
+  color: var(--ink);
+  border-radius: 4px;
+  border: var(--rd-outline);
+  min-height: 48px;
+  padding: 10px 12px;
+  font: 400 16px/1.55 var(--body);
+  text-overflow: ellipsis;
+}
+.rd-archive textarea {
+  resize: vertical;
+}
+.rd-summary {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.rd-archive button {
+  background: transparent;
+  color: var(--ink);
+  border: var(--rd-outline);
+  min-height: 44px;
+  border-radius: 4px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font: 600 16px/1.4 var(--body);
+}
+.rd-summary button:nth-child(2) {
+  background: var(--yellow);
+  border-color: var(--ink);
+}
+.rd-archive button:not(:disabled):hover {
+  background: var(--ink);
+  color: var(--yellow);
+}
+.rd-archive .rd-blank {
+  margin-top: 28px;
+  border-block: var(--rd-outline);
+  padding-block: clamp(24px, 3vw, 46px);
+}
+.rd-blank p {
+  margin-block: 14px 22px;
+  max-width: 62ch;
+}
+.rd-backup {
+  max-width: 72ch;
+  margin-top: 33px;
+}
+.rd-backup a,
+.rd-edit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rd-edit {
+  font-size: 16px;
+  gap: 12px;
+  margin-top: 10px;
+}
+.rd-results {
+  margin-top: 22px;
+}
+.rd-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+  gap: clamp(20px, 4vw, 65px);
+  padding-block: 30px;
+  border-top: var(--rd-outline);
+  overflow-wrap: anywhere;
+}
+.rd-entry h3 {
+  margin-block: 10px;
+  font-weight: 650;
+}
+.rd-entry .dm-caption + .dm-caption {
+  margin-top: 6px;
+}
+.rd-entry blockquote {
+  margin: 0 0 15px;
+}
+.rd-entry blockquote a span {
+  display: block;
+  margin-bottom: 6px;
+  font: 500 14px/1.4 var(--mono);
+  color: #555;
+}
+.rd-entry .rd-writing,
+.rd-print-extra p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rd-writing {
+  margin-block: 18px;
+  max-width: 72ch;
+  padding: 14px 18px;
+  background: #fffdf6;
+  border-left: 4px solid #2548a5;
+}
+.rd-entry a:hover {
+  text-decoration: underline;
+}
+.rd-entry .rd-edit {
+  margin-top: 20px;
+}
+.rd-print-extra {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .rd-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .rd-entry,
+  .rd-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rd-edit button {
+    flex: auto;
+  }
+  .rd-archive .rd-summary .rd-edit {
+    gap: 7px;
+  }
+  .rd-edit a {
+    flex: 1 1 200px;
+    text-align: center;
+  }
+  .rd-saved .dm-band h1 {
+    font-size: clamp(41px, 10vw, 57px);
+  }
+}
+@media print {
+  body:has(.rd-saved)
+    :is(
+      .mast,
+      .stand-entry,
+      .stand-panel,
+      footer,
+      .rd-search,
+      .rd-summary,
+      .rd-edit,
+      .rd-backup,
+      .rd-counts,
+      .rd-archive > .dm-caption,
+      .rd-archive button,
+      .rd-saved header p,
+      .rd-saved .dm-band .dm-tag
+    ) {
+    display: none !important;
+  }
+  .rd-print-extra {
+    display: block;
+  }
+  .rd-saved,
+  .rd-saved .dm-band,
+  .rd-saved h1 em {
+    color: black !important;
+    background: white !important;
+  }
+  .rd-saved .dm-band h1 {
+    font-size: 27pt;
+  }
+  .rd-entry,
+  .rd-print-extra {
+    display: block;
+    break-inside: avoid;
+    padding-block: 14pt;
+  }
+  .rd-entry h3,
+  .rd-print-extra h3 {
+    font-size: 16pt;
+  }
+  .rd-archive p,
+  .rd-entry blockquote {
+    font-size: 12pt;
+  }
+  .rd-entry mark {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

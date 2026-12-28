@@ -1,23 +1,18 @@
+import { isMark, paragraphKey } from './reader/ink';
 import { readLocal, today } from './local';
 import type { Note } from './notebook-model';
 export const noteKey = (id: string, index: number) => 'dm.note.v1.' + id + '.' + index;
 export function readNote(key: string): Note {
   const data = readLocal<Partial<Note>>(key, {});
   const highlights: Note['highlights'] = {};
-  for (const k of ['intro', 'detail', 'example', 'action']) {
-    const ranges = data.highlights?.[k];
-    if (Array.isArray(ranges))
-      highlights[k] = ranges
-        .filter(
-          (r) =>
-            Array.isArray(r) &&
-            r.length === 2 &&
-            r.every(Number.isInteger) &&
-            r[0] >= 0 &&
-            r[1] > r[0] &&
-            r[1] < 20000,
-        )
-        .slice(0, 50);
+  for (const [k, ranges] of Object.entries(data.highlights ?? {})) {
+    if (!paragraphKey.test(k) || !Array.isArray(ranges)) continue;
+    const clean: Note['highlights'][string] = [];
+    for (const r of ranges.filter(isMark).sort((a, b) => a[0] - b[0])) {
+      if (r[0] >= (clean.at(-1)?.[1] ?? 0)) clean.push(r);
+      if (clean.length >= 50) break;
+    }
+    if (clean.length) highlights[k] = clean;
   }
   return {
     saved: data.saved === true,

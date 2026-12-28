@@ -1,0 +1,12 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { entries } from '../../../school/reader/edition-index';
+import { Annotations } from '../../../school/reader/Annotations';
+---
+
+<Site
+  title="Заметки и выделения"
+  description="Все ваши заметки из книг школы. Поиск по тексту, цвету и разделу, переход к отмеченной фразе и выгрузка конспекта."
+>
+  <Annotations books={entries} client:load />
+</Site>

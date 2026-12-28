@@ -1,3 +1,4 @@
+import { paragraphKey,preferencesKey } from './reader/ink';
 import { possibleStages } from './stages';
 // Only these local learning records may move between browsers via a JSON file.
 import { z } from 'zod';
@@ -89,7 +90,8 @@ const bookmark = z.strictObject({
   panel: z.enum(['read', 'practice', 'task']),
   finished: yes.optional(),
 });
-const span = z.tuple([int(0, 19998), int(1, 19999)]).refine(([a, b]) => b > a);
+const ink=z.enum(['yellow','green','blue','rose']);
+const span = z.union([z.tuple([int(0, 19998),int(1,19999)]),z.tuple([int(0, 19998),int(1,19999),ink])]).refine(([a, b]) => b > a);
 const ranges = z
   .array(span)
   .max(50)
@@ -114,7 +116,7 @@ const note = z.strictObject({
   homework: yes,
   pass: yes,
   checked: numbers(0, 19),
-  highlights: z.strictObject({ intro: ranges, detail: ranges, example: ranges, action: ranges }),
+  highlights: z.record(z.string().regex(paragraphKey),ranges),
   updated: date,
 });
 const digits = z.string().regex(/^\d{0,3}$/);
@@ -148,7 +150,7 @@ const log = z
 const saved = z.array(z.string().regex(savedRef)).max(500);
 const shelf = z
   .array(z.string().regex(new RegExp('^(?:' + editions + '|' + lesson + '|level-[0-3])$')))
-  .max(62)
+  .max(114)
   .refine((items) => new Set(items).size === items.length);
 const records = new Map<string, z.ZodType>([
   ['dm.shelf.v1', shelf],
@@ -173,6 +175,7 @@ const records = new Map<string, z.ZodType>([
   ],
   ['dm.month.v1', month],
   ['dm.unbox.v1', numbers(0, 5)],
+  [preferencesKey,z.strictObject({theme:z.enum(['light','dark','paper']),size:int(85,170),leading:int(125,225),ink})],
   ['dm.stand.v1', z.strictObject({ speed: int(3, 85), left: yes })],
   ['dm.monitor.v1', int(-200, 500)],
   [
@@ -286,7 +289,7 @@ function ordinary(value: unknown, depth = 0): boolean {
   if (Array.isArray(value)) return value.length <= 1200 && value.every((v) => ordinary(v, depth + 1));
   if (isRecord(value))
     return (
-      Object.keys(value).length <= 50 &&
+      Object.keys(value).length <= 128 &&
       Object.entries(value).every(
         ([k, v]) => k !== '__proto__' && k !== 'prototype' && k !== 'constructor' && ordinary(v, depth + 1),
       )

@@ -34,6 +34,10 @@
 | Услышать разницу между эффектами | [Сравнение 864 тембров](https://denispopkov.github.io/double-marker/school/compare/) и [лаборатория звука](https://denispopkov.github.io/double-marker/school/rig/) |
 | Сыграть с аккомпанементом | [300 пьес с минусовками](https://denispopkov.github.io/double-marker/school/band/) и [студия](https://denispopkov.github.io/double-marker/school/studio/) |
 
+## Читать и делать пометки
+
+[Откройте главу про интервалы](https://denispopkov.github.io/double-marker/read/intervaly/?chapter=1). На панели «Вид текста» выберите тему, шрифт и интервал. Выделите фразу и нажмите на цвет. [Все заметки](https://denispopkov.github.io/double-marker/school/notes/) можно отфильтровать, распечатать и забрать в TXT. [Как работают пометки и перенос](docs/academy/reader.md).
+
 ## Два такта на слух
 
 [![Видеоурок с синхронной табулатурой, разбором и управлением повтором](docs/screenshots/study.webp)](https://denispopkov.github.io/double-marker/lessons/practice-469/?ear=1)

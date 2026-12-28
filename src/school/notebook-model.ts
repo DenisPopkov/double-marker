@@ -18,7 +18,7 @@ export type Note = {
   homework: boolean;
   pass: boolean;
   checked: number[];
-  highlights: Record<string, [number, number][]>;
+  highlights: Record<string, import('./reader/ink').RangeMark[]>;
   updated: string;
 };
 export type Term = {

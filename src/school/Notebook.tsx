@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { Pen } from './reader/Appearance';
+import { paint, colors, refId, inks, inkOf, type RangeMark, type Ink } from './reader/ink';
+import { useEffect, useRef, useState, useContext } from 'react';
 import { Handed } from './HandView';
 import type { Player } from '../academy/usePlayer';
 import type { Chapter } from '../academy/model';
 import { renderPluck } from '../music/strings';
-import { readNote, noteKey, mergeMark } from './notes';
+import { readNote, noteKey } from './notes';
 import { storeLocal, today } from './local';
 import type { Note, Term } from './notebook-model';
 import {
@@ -164,7 +166,10 @@ function annotated(text: string, terms: Term[], select: (term: Term) => void) {
   });
 }
 export function StudyText({ chapter, section, text }: { chapter: Chapter; section: string; text: string }) {
-  const { note, patch } = useNote(chapter);
+  const { note, patch, fault } = useNote(chapter);
+  const { ink, setInk } = useContext(Pen);
+  const [restore, remember] = useState<RangeMark[]>();
+  const [message, warn] = useState('');
   const [selection, select] = useState<[number, number]>();
   const [term, explain] = useState<Term>();
   const box = useRef<HTMLSpanElement>(null);
@@ -172,11 +177,14 @@ export function StudyText({ chapter, section, text }: { chapter: Chapter; sectio
   const terms = chapter.unit.project?.terms ?? [];
   const elements: React.ReactNode[] = [];
   let p = 0;
-  for (const [start, end] of ranges) {
+  for (const range of ranges) {
+    const [start, end] = range;
     if (start < p || end > text.length) continue;
     elements.push(
       <span key={p + 'text'}>{annotated(text.slice(p, start), terms, explain)}</span>,
-      <mark key={p + 'mark'}>{annotated(text.slice(start, end), terms, explain)}</mark>,
+      <mark id={refId(section, start)} data-ink={inkOf(range)} tabIndex={-1} key={p + 'mark'}>
+        {annotated(text.slice(start, end), terms, explain)}
+      </mark>,
     );
     p = end;
   }
@@ -206,31 +214,74 @@ export function StudyText({ chapter, section, text }: { chapter: Chapter; sectio
     document.addEventListener('selectionchange', capture);
     return () => document.removeEventListener('selectionchange', capture);
   }, [text]);
-  function change(value: [number, number][]) {
+  useEffect(() => {
+    if (!location.hash.startsWith('#ink-' + section + '-')) return;
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && box.current?.contains(target)) {
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [chapter.index, section]);
+  function apply(color: Ink | null) {
+    if (!selection) return;
+    if (color) setInk(color);
+    const result = paint(ranges, selection, color);
+    if (!result) {
+      warn('В одном абзаце помещается 50 пометок. Объедините соседние или сотрите одну.');
+      return;
+    }
+    change(result);
+  }
+  function change(value: RangeMark[], undo = false) {
+    warn('');
+    remember(undo ? undefined : ranges);
     patch({ highlights: { ...note.highlights, [section]: value } });
     window.getSelection()?.removeAllRanges();
     select(undefined);
   }
   return (
     <>
-      <span className="dm-bodytext" ref={box}>
+      <span className="dm-bodytext" data-passage={section} ref={box}>
         {elements}
       </span>
       {selection && (
-        <button
-          className="dm-marker"
-          type="button"
+        <span
+          className="rd-paint"
+          role="group"
+          aria-label="Выделение текста"
           onPointerDown={(e) => e.preventDefault()}
-          onClick={() => change(mergeMark(ranges, selection))}
         >
-          Выделить маркером
-        </button>
+          <button className="dm-marker" type="button" data-ink={ink} onClick={() => apply(ink)}>
+            Выделить маркером
+          </button>
+          {colors
+            .filter((k) => k !== ink)
+            .map((k) => (
+              <button type="button" key={k} className="dm-marker" data-ink={k} onClick={() => apply(k)}>
+                {inks[k]}
+              </button>
+            ))}
+          {ranges.some(([a, b]) => b > selection[0] && a < selection[1]) && (
+            <button className="dm-marker dm-undo" type="button" onClick={() => apply(null)}>
+              Стереть на отрезке
+            </button>
+          )}
+        </span>
       )}
       {ranges.length > 0 && (
         <button className="dm-marker dm-undo" type="button" onClick={() => change([])}>
           Снять выделение в абзаце
         </button>
       )}
+      {restore && (
+        <button className="dm-marker dm-undo" type="button" onClick={() => change(restore, true)}>
+          Отменить правку маркера
+        </button>
+      )}
+      {(message || fault) && <span role="alert">{message || 'Пометка не сохранена на устройстве.'}</span>}
       {term && <Definition term={term} close={() => explain(undefined)} />}
     </>
   );

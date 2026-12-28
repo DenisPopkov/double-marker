@@ -261,7 +261,7 @@ it('При локальном конфликте, повреждённой за�
 
 it('Полка переносит все издания и позволяет объединить выбранные книги и тетради без повторов', () => {
   const storage = new Memory();
-  const books = Array.from({ length: 48 }, (_, i) => 'p' + String(i + 1).padStart(2, '0'));
+  const books = Array.from({ length: 100 }, (_, i) => 'p' + String(i + 1).padStart(2, '0'));
   const notebooks =
     'sound guitars hands rhythm notes harmony cables amps pedals processors level-0 level-1 level-2 level-3'.split(
       ' ',

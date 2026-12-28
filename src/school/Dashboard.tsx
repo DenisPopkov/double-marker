@@ -587,6 +587,9 @@ export function Dashboard() {
         {screen === 2 && (
           <section className="dm-folder">
             <h2>На репетицию</h2>
+            <a href="/school/notes/" className="dm-under">
+              Все заметки и выделения ↗
+            </a>
             <p>
               Здесь собраны ваши заметки, выделения и сохранённые упражнения. Сами книги и тетради ждут вас на{' '}
               <a className="dm-under" href="/library/">

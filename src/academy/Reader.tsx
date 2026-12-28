@@ -1,3 +1,4 @@
+import { Appearance } from '../school/reader/Appearance';
 import { LibraryMap } from '../school/atlas/LibraryMap';
 import { Pocket } from '../school/pocket/Pocket';
 import { Reading } from '../school/reading/Reading';
@@ -214,7 +215,9 @@ function PracticeLeaf({
     [error, fail] = useState('');
   const [draft, write] = useState('');
   const earDraft = useDraft(chapter.id + '.' + chapter.index + '.sheet.' + selected, leaf.dictation ?? 8);
-  const [peek, setPeek] = useState(!leaf.blind && !leaf.blank);
+  const [peek, setPeek] = useState(
+    () => (!leaf.blind && !leaf.blank) || location.hash.startsWith('#ink-s' + selected + '-walkthrough-'),
+  );
   const [hints, addHint] = useState<string[]>([]);
   async function nextHint() {
     setBusy(true);
@@ -276,7 +279,9 @@ function PracticeLeaf({
         <p className="eyebrow">{leaf.section}</p>
         <h3>{leaf.title}</h3>
         <SavePractice item={chapter.id + '.' + chapter.index + '.' + selected} />
-        <p>{leaf.intro}</p>
+        <p>
+          <StudyText chapter={chapter} section={'s' + selected + '-intro'} text={leaf.intro} />
+        </p>
       </header>
       <div className="ac-sheet-media">
         {peek || leaf.blank ? (
@@ -328,8 +333,14 @@ function PracticeLeaf({
         {player.error && <p role="alert">{player.error}</p>}
       </div>
       <div className="ac-sheet-copy">
-        {(peek || (leaf.blank && !leaf.dictation)) && <p>{leaf.walkthrough}</p>}
-        <p className="ac-try">{leaf.ask}</p>
+        {(peek || (leaf.blank && !leaf.dictation)) && (
+          <p>
+            <StudyText chapter={chapter} section={'s' + selected + '-walkthrough'} text={leaf.walkthrough} />
+          </p>
+        )}
+        <p className="ac-try">
+          <StudyText chapter={chapter} section={'s' + selected + '-ask'} text={leaf.ask} />
+        </p>
         {leaf.dictation && (
           <GridInput
             draft={earDraft}
@@ -412,7 +423,11 @@ function Section({
   const blindMeter = !!unit.audio[0]?.grouping;
   const [indexOfTrack, select] = useState(0);
   const blindMap = id === 'p01' && index >= 3 && index <= 4;
-  const [shown, reveal] = useState(!blindMap && !blindMeter && !(id === 'p15' && index < 3));
+  const [shown, reveal] = useState(
+    () =>
+      (!blindMap && !blindMeter && !(id === 'p15' && index < 3)) ||
+      /^#ink-(?:intro|detail|example|action)-/.test(location.hash),
+  );
   const request = useRef<HTMLDivElement>(null);
   const reading = useRef<HTMLDivElement>(null);
   const key = index + '-' + mark.task;
@@ -758,7 +773,12 @@ export function Reader(props: Props) {
         Открываем издание…
       </p>
     );
-  if (!print) return <Study {...props} />;
+  if (!print)
+    return (
+      <Appearance book={props.book.id}>
+        <Study {...props} />
+      </Appearance>
+    );
   return (
     <section className="ac-print" data-reader={props.book.id}>
       <nav>
