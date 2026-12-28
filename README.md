@@ -33,6 +33,14 @@
 | Услышать разницу между эффектами | [Лаборатория звука](https://denispopkov.github.io/double-marker/school/rig/) и [оборудование](https://denispopkov.github.io/double-marker/gear/) |
 | Сыграть с аккомпанементом | [300 пьес с минусовками](https://denispopkov.github.io/double-marker/school/band/) и [студия](https://denispopkov.github.io/double-marker/school/studio/) |
 
+## Что меняет звук гитары
+
+[![Сравнение двух путей сигнала в лаборатории импульсов](docs/screenshots/lab.webp)](https://denispopkov.github.io/double-marker/read/impulsy-kabinetov/?chapter=18#impulse)
+
+[Откройте лабораторию](https://denispopkov.github.io/double-marker/read/impulsy-kabinetov/?chapter=18#impulse) и выберите «Два пути». Добавляйте копию сигнала с задержкой в полмиллисекунды. Сравните один и тот же такт до и после обработки. Посмотрите на провал у 1 кГц и заберите свой вариант в WAV.
+
+Начните с [пассивного звукоснимателя](https://denispopkov.github.io/double-marker/read/zvukosnimateli/), соберите [педалборд](https://denispopkov.github.io/double-marker/read/sborka-pedalboard/) и [запишите гитару дома](https://denispopkov.github.io/double-marker/read/audiointerfeysy/). Для первых опытов хватит наушников.
+
 ## Сыграйте музыку к фильму
 
 [![Маяк и катер из сцены «Сигнал у мола» с покадровой разметкой](docs/screenshots/scene.webp)](https://denispopkov.github.io/double-marker/read/kinomuzyka/?chapter=18#signal)
@@ -55,13 +63,13 @@
 
 ### Материалы для самостоятельной работы
 
-- **78 книг** с иллюстрациями, вопросами и разбором ответов. В них 1 405 глав и 8 109 страниц.
+- **88 книг** с иллюстрациями, вопросами и разбором ответов. В них 1 605 глав и 9 299 страниц.
 - **100 уроков** в 10 тематических тетрадях и 4 подборках по уровням.
-- **11 727 аудиопримеров** и 78 видео с синхронной подсветкой.
-- **[24 занятия для печати](https://denispopkov.github.io/double-marker/api/downloads/practice.pdf)** с заданиями по нескольким книгам.
+- **14 127 аудиопримеров** и 88 видео с синхронной подсветкой.
+- **[27 занятий для печати](https://denispopkov.github.io/double-marker/api/downloads/practice.pdf)** с заданиями по нескольким книгам.
 - **10 программ** с заданиями и проверкой результата.
 
-Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-78/DoubleMarker-Books.zip) или [полный комплект с аудио и видео](https://github.com/DenisPopkov/double-marker/releases/download/school-78/DoubleMarker-Complete.zip). Распакуйте архив целиком и откройте `index.html`. Для телефона можно выбрать лишь нужные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/).
+Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-88/DoubleMarker-Books.zip) или выберите комплект по номеру аудиопримеров. В [томе A](https://github.com/DenisPopkov/double-marker/releases/download/school-88/DoubleMarker-Complete-A.zip) записи к книгам P01–P58, в [томе B](https://github.com/DenisPopkov/double-marker/releases/download/school-88/DoubleMarker-Complete-B.zip) к P59–P88. В каждом томе есть все книги, видео и тетради. Распакуйте нужный ZIP в отдельную папку и откройте `index.html`. Для телефона можно выбрать лишь нужные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/).
 
 <br clear="right">
 
@@ -104,7 +112,7 @@ npm start
 | `npm test` | Задания, нотные события, звуковые примеры и учебные данные |
 | `npm run test:api` | Упражнения, ответы, загрузку и возобновление скачиваний |
 | `npm run verify:downloads` | Содержимое готовых архивов |
-| `npm run build:pages` | Статическую версию в `.work/pages` |
+| `npm run build:pages` | Статическую версию в `.work/pages` после [подготовки двух томов](docs/pages.md) |
 
 Ветка `main` содержит исходники. В `gh-pages` находится готовая школа. На GitHub Pages упражнения и синтез звука выполняет Web Worker. При локальном запуске за них отвечает Fastify. Обе версии используют одни и те же рукописи, партитуры и правила проверки.
 

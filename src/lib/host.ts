@@ -1,10 +1,11 @@
 /** Keep learner data in the same portable, root-relative format on both editions. */
 export const publicBase = import.meta.env?.PUBLIC_PAGES_BASE || '';
 export const publicRelease =
-  import.meta.env?.PUBLIC_RELEASE || 'https://github.com/DenisPopkov/double-marker/releases/download/school-78';
+  import.meta.env?.PUBLIC_RELEASE || 'https://github.com/DenisPopkov/double-marker/releases/download/school-88';
 const downloads: Record<string, string> = {
   'books.zip': 'Books',
-  'complete.zip': 'Complete',
+  'complete-a.zip': 'Complete-A',
+  'complete-b.zip': 'Complete-B',
   'notebooks.zip': 'Notebooks',
   'workbooks.zip': 'Workbooks',
 };
@@ -15,7 +16,7 @@ export function mapSiteUrl(url: string, base: string, release: string) {
     return match[2] === 'file'
       ? base + '/api/editions/' + match[1] + '/book.pdf'
       : release + '/' + match[1] + '-audio.zip';
-  const archive = /^\/api\/downloads\/([a-z]+\.zip)$/.exec(url);
+  const archive = /^\/api\/downloads\/([a-z-]+\.zip)$/.exec(url);
   if (archive && Object.hasOwn(downloads, archive[1]))
     return release + '/DoubleMarker-' + downloads[archive[1]] + '.zip';
   const plan = /^\/api\/school\/programs\/([a-z-]+)\/files\.zip$/.exec(url);

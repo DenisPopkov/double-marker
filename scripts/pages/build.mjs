@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 const base = process.env.PUBLIC_PAGES_BASE ?? '/double-marker';
 const site = process.env.PUBLIC_SITE_URL ?? 'https://denispopkov.github.io';
 const release =
-  process.env.PUBLIC_RELEASE ?? 'https://github.com/DenisPopkov/double-marker/releases/download/school-78';
+  process.env.PUBLIC_RELEASE ?? 'https://github.com/DenisPopkov/double-marker/releases/download/school-88';
 if (
   !/^\/[\w.-]+$/.test(base) ||
   !/^https:\/\/[\w.-]+$/.test(site) ||

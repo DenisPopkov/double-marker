@@ -21,12 +21,19 @@ const files = await Promise.all(
 );
 const bundle = files.find((f) => f.key === 'complete.zip')!;
 const smaller = files.filter((f) => f !== bundle);
+import {libraryParts} from '../../lib/volumes';
+const split = Boolean(import.meta.env.PUBLIC_PAGES_BASE);
+const parts=split? await Promise.all(libraryParts(editions.length).map(async part=>{
+ const size=(await stat('private/'+part.file)).size;
+ if(!(size>0&&size<2**31))throw Error('Проверьте архив '+part.name);
+ return {...part,href:downloadLink(part.key),size:(size/1e9).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ГБ'};
+})) : [];
 const illustrations = ['cut-p42', 'etch-hands', 'cut-p21', 'etch-rhythm'];
 ---
 
 <Site
   title="Скачать материалы"
-  description="Полная гитарная библиотека в одном архиве или по частям. Скачать PDF для чтения и печати, рабочие тетради, блокноты и аудиопримеры на своё устройство."
+  description="Полная гитарная библиотека с аудио и видео. Скачать PDF для чтения и печати, рабочие тетради, блокноты и аудиопримеры на своё устройство."
 >
   <section class="dark grain intro" aria-labelledby="archive-title">
     <div class="wrap opening">
@@ -36,12 +43,15 @@ const illustrations = ['cut-p42', 'etch-hands', 'cut-p21', 'etch-rhythm'];
           Скачать <br />
           <em>материалы</em>
         </h1>
-        <p class="lead">{bundle.description}</p>
+        <p class="lead">{split?'В каждом томе есть все книги, тетради и видео. Выберите том с аудио к нужным книгам или скачайте оба.':bundle.description}</p>
+        {split && <div class="parts">{parts.map(part=><a class="btn" download href={part.href}>
+          <Icon name="download" size={21}/><span>Том {part.name} · Аудио {part.range}</span><small>{part.size}</small>
+        </a>)}</div>}
         <div class="actions">
-          <a href={bundle.href} class="btn" download>
+          {!split && <a href={bundle.href} class="btn" download>
             <Icon name="download" size={21} />
             Всё в ZIP · {bundle.size}
-          </a>
+          </a>}
           <a class="text-cta" href="#files">
             <span>Выбрать часть</span>
             <Icon name="down" size={18} />
@@ -100,7 +110,7 @@ const illustrations = ['cut-p42', 'etch-hands', 'cut-p21', 'etch-rhythm'];
         <h2 class="subhead">Как открыть архив</h2>
         <div>
           <p>
-            Распакуйте ZIP целиком. У полной библиотеки, книг и рабочих тетрадей есть указатель{' '}
+            {split?'Распакуйте каждый том в отдельную папку. Оба открываются независимо.':'Распакуйте ZIP целиком.'} У полной библиотеки, книг и рабочих тетрадей есть указатель{' '}
             <strong>index.html</strong>. Откройте его в браузере и оставьте вложенные папки рядом. В архиве
             блокнотов PDF названы по номерам книг.
           </p>
@@ -118,6 +128,10 @@ const illustrations = ['cut-p42', 'etch-hands', 'cut-p21', 'etch-rhythm'];
   </section>
 </Site>
 <style>
+  .parts{display:grid;gap:12px;max-width:474px;margin-bottom:22px}
+  .parts .btn{justify-content:flex-start;gap:13px;padding-inline:21px;font-size:clamp(16px,1.3vw,19px)}
+  .parts small{margin-left:auto;font-family:var(--mono,monospace);font-size:.82em;white-space:nowrap}
+  @media(max-width:480px){.parts .btn{padding-inline:12px;gap:6px;font-size:15px}.parts .btn :global(svg){display:none}}
   .intro {
     overflow: clip;
   }

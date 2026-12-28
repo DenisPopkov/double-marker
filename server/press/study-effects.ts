@@ -1,3 +1,13 @@
+import { monitorPass, type MonitorControl } from '../../src/music/monitors';
+import { pluginPass, type PluginControl } from '../../src/music/plugins';
+import { irPass, type ImpulseControl } from '../../src/music/impulse';
+import { onBoard, type BoardDemo } from '../../src/music/pedalboard';
+import { routePass, type RouteControl } from '../../src/music/routing';
+import { capsuleLesson, proximityTrial, sumTracks } from '../../src/music/microphone';
+import { cabProjection, type CabTrial } from '../../src/music/cabinet';
+import { crossover, sampleAndHold } from '../../src/music/converters';
+import { valveStage, type ValveKey } from '../../src/music/valves';
+import { throughPickup, network, type PickupControl } from '../../src/music/pickup';
 import { percussion } from '../../src/music/drums';
 import { backingKit, type Pattern } from '../../src/music/drums';
 import { spacePass, type SpaceMode } from '../../src/music/space';
@@ -6,8 +16,22 @@ import { spacePass, type SpaceMode } from '../../src/music/space';
 export type StudyProcess =
   | [
       (
+        | BoardDemo
+        | ImpulseControl
+        | PluginControl
+        | MonitorControl
         | SpaceMode
         | Pattern
+        | PickupControl
+        | ValveKey
+        | CabTrial
+        | RouteControl
+        | 'capsule'
+        | 'near'
+        | 'micSum'
+        | 'crossover'
+        | 'skip'
+        | 'interfere'
         | 'gain'
         | 'hum'
         | 'noise'
@@ -64,6 +88,26 @@ export function processStudy(
   eighth = rate / 2,
 ): Float32Array {
   const [type, v, w] = process;
+  if (type === 'footOrder' || type === 'footMute' || type === 'footBoost') return onBoard(data, rate, type, v);
+  if (type === 'irEdge' || type === 'irSlice' || type === 'irFold' || type === 'irStack')
+    return irPass(data, rate, type, v);
+  if (type === 'monitorPath' || type === 'extraRate' || type === 'rideLevel')
+    return pluginPass(data, rate, type, v);
+  if (type === 'wallReturn' || type === 'deskMix' || type === 'roomMode')
+    return monitorPass(data, rate, type, v);
+  if (type === 'driveMix' || type === 'reserve' || type === 'exitTrail') return routePass(data, rate, type, v);
+  if (type === 'capsule') return capsuleLesson(data, rate, v);
+  if (type === 'near') return proximityTrial(data, rate, v);
+  if (type === 'micSum') return sumTracks(data, 0.5, rate, v);
+  if (type === 'angle' || type === 'rear' || type === 'detour') return cabProjection(data, rate, type, v);
+  if (type === 'crossover') return data.map((x) => crossover(x, v));
+  if (type === 'skip') return sampleAndHold(data, v);
+  if (type === 'driveIn' || type === 'asym' || type === 'droop') return valveStage(data, rate, type, v);
+  if (type === 'henries' || type === 'pico' || type === 'kilo') {
+    const out = throughPickup(data, rate, network(type, v));
+    for (let i = 0; i < out.length; i++) out[i] *= 0.78;
+    return out;
+  }
   const drums =
     type === 'stepkit' || type === 'pulsekit' || type === 'blastkit' || type === 'kickkit'
       ? backingKit(type, v, data.length, rate, eighth)
@@ -106,6 +150,13 @@ export function processStudy(
       pos = i / data.length;
     let y = x;
     switch (type) {
+      case 'interfere': {
+        const p = TAU * 50 * t;
+        const field = 0.105 * Math.sin(p) + 0.046 * Math.sin(3 * p) + 0.027 * Math.sin(4 * p);
+        const cancel = -(1 - v / 100) * field;
+        y = 0.78 * x + field + cancel;
+        break;
+      }
       case 'unison':
         y = 0.66 * x + matched![i];
         break;

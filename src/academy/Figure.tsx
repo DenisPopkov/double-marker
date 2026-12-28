@@ -333,7 +333,8 @@ function Staff({ bar, active, hide }: { bar: Extract<Figure, { kind: 'bar' }>; a
     6 *
       (spelling(pitch(bar.beats[i][0], bar.beats[i][1], bar.tuning) + intervalOf(bar.beats[i][3])) -
         spelling(52));
-  const rises = bar.beats.some((b) => harmonic(b[3]));
+  // Regular first-string notes above the 12th fret also need headroom.
+  const rises = bar.beats.some((b, i) => harmonic(b[3]) || (b[0] > 0 && yAt(i) < 14));
   const signs = accidentals(bar.beats, bar.tuning);
   // Leave an extra gap below accidentals on low D and C in lowered tunings.
   const tabTop = Math.max(157, ...bar.beats.map(([s], i) => (s ? yAt(i) + (signs[i] ? 19 : 11) : 0)));

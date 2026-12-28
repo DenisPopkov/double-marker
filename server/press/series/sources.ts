@@ -1050,3 +1050,370 @@ references.P78 = [
     'https://www.prsformusic.com/-/media/files/prs-for-music/licensing/terms-and-conditions/tv-programme-sales-licence-terms-and-conditions.pdf#page=16',
   ],
 ];
+references.P79 = [
+  [
+    'Fender · типы гитарных звукоснимателей',
+    'https://www.fender.com/articles/instruments/electric-guitar-pickup-types-how-to-choose-your-pickup',
+  ],
+  [
+    'Fender · обозначения и сочетания датчиков',
+    'https://www.fender.com/articles/instruments/decoding-standard-pickup-arrangements',
+  ],
+  [
+    'Fender · проверка зазора на Stratocaster',
+    'https://support.fender.com/hc/en-gb/articles/42584764005019-How-do-I-set-up-my-Stratocaster-guitar-properly',
+  ],
+  [
+    'Seymour Duncan · как две катушки подавляют фон',
+    'https://www.seymourduncan.com/blog/latest-updates/how-hum-cancelling-works-part-1?close-mud-slide-warning=yes',
+  ],
+  [
+    'Seymour Duncan · почему сопротивление не определяет уровень сигнала',
+    'https://www.seymourduncan.com/blog/latest-updates/pickup-resistance-vs-output',
+  ],
+  [
+    'Seymour Duncan · индуктивность обмотки',
+    'https://www.seymourduncan.com/blog/latest-updates/inductance-what-it-is-and-why-it-matters',
+  ],
+  [
+    'Seymour Duncan · потенциометры и конденсаторы',
+    'https://www.seymourduncan.com/blog/latest-updates/best-guitar-pots-and-caps',
+  ],
+  [
+    'Seymour Duncan · полярность в паре',
+    'https://www.seymourduncan.com/blog/latest-updates/pickup-polarity-and-phase-made-simple',
+  ],
+  [
+    'Seymour Duncan · отключение второй катушки',
+    'https://www.seymourduncan.com/blog/faqs/what-is-coil-splitting',
+  ],
+  ['DiMarzio · пример цветовой маркировки четырёх выводов', 'https://www.dimarzio.com/node/1751'],
+  ['EMG · батарея активной электроники и гнездо инструмента', 'https://www.emgpickups.com/emg-faq'],
+  [
+    'Fishman · пьезоэлектрический датчик AG под нижним порожком',
+    'https://fishman.com/dp/ag-series-undersaddle-pickups/',
+  ],
+  [
+    'Хельмут Лемме · резонанс при разных значениях ёмкости',
+    'https://buildyourguitar.com/resources/lemme/table.htm',
+  ],
+  ['Юха Ляхдеваара · электрические модели гитары', 'https://guitarscience.net/papers/guibook.pdf#page=302'],
+  [
+    'Gibson · конструкция P-90 Dogear',
+    'https://www.gibson.com/products/gibson-p-90-soapbar-cream-cover-2-conductor-potted-alnic-tomerge2',
+  ],
+  [
+    'Gibson · версия P-90 DC с подавлением фона',
+    'https://www.gibson.com/products/gibson-p-90-dc-black-soapbar-2-conductor-potted-17-4k-n',
+  ],
+  ['Seymour Duncan · отвод от обмотки', 'https://www.seymourduncan.com/blog/faqs/what-is-a-coil-tap'],
+  [
+    'Seymour Duncan · последовательная и параллельная схемы',
+    'https://www.seymourduncan.com/blog/swd/what-are-the-advantages-and-disadvantages-of-series-vs-parallel-wiring',
+  ],
+  ['CORDIAL · погонная ёмкость CCI PP', 'https://www.cordial-cables.com/en/products/cci-pp/'],
+  [
+    'BOSS · нагрузка кабеля и входного буфера',
+    'https://articles.boss.info/why-buffers-are-important-for-great-tone/',
+  ],
+  [
+    'Seymour Duncan · компенсация высоких частот при убавлении громкости',
+    'https://www.seymourduncan.com/blog/latest-updates/guitar-upgrades-seymour-duncans-top-10',
+  ],
+];
+references.P80 = [
+  [
+    'VOX · AC15 и AC30, разъёмы, питание и акустические системы',
+    'https://voxamps.com/wp-content/uploads/2019/11/AC_C1_C2_V212C_OM_EFGSJ10.pdf#page=8',
+  ],
+  [
+    'MESA/Boogie · Mark Five:25, вход, каналы и петля',
+    'https://mesa-boogie.imgix.net/media/User%20Manuals/070517-MarkFive25.pdf#page=49',
+  ],
+  ['Marshall · DSL20, два канала и мощность', 'https://www.marshall.com/us/en/product/dsl20-head'],
+  [
+    'BOSS · нагрузка, выход усилителя и запись без кабинета',
+    'https://www.boss.info/uk/promos/waza_tube_amp_expander/',
+  ],
+  [
+    'Мерлин Бленкоу · работа триода и усиление напряжения',
+    'https://www.valvewizard.co.uk/Common_Gain_Stage.pdf#page=20',
+  ],
+  ['Мерлин Бленкоу · разделение фаз', 'https://valvewizard.co.uk/cathodyne.html'],
+  [
+    'Дейв Хантер для Line 6 · просадка напряжения и её моделирование',
+    'https://blog.line6.com/2022/04/19/dave-hunter-whats-behind-the-sag-bias-and-bias-x-controls-in-helix-amps/',
+  ],
+];
+references.P81 = [
+  [
+    'Analog Devices · режимы A, B, AB и D',
+    'https://www.analog.com/en/resources/technical-articles/types-of-audio-amplifiers.html',
+  ],
+  [
+    'Analog Devices · ключевой каскад и фильтр',
+    'https://www.analog.com/en/resources/technical-articles/2022/07/16/09/52/fundamentals-of-class-d-amplifiers.html',
+  ],
+  [
+    'Analog Devices · наложение спектров при дискретизации',
+    'https://www.analog.com/en/resources/glossary/aliasing.html',
+  ],
+  [
+    'Focusrite · частота, разрядность и буфер',
+    'https://support.focusrite.com/hc/en-gb/articles/115004120965-Sample-Rate-Bit-Depth-and-Buffer-Size-Explained',
+  ],
+  [
+    'Focusrite · прямой мониторинг',
+    'https://support.focusrite.com/hc/en-gb/articles/207546305-What-is-direct-monitoring',
+  ],
+  [
+    'BOSS · Katana-50 Gen 3, панель, память и разъёмы',
+    'https://www.boss.info/us/products/katana-50_gen_3/?lang=en-US',
+  ],
+  [
+    'BOSS · Tone Studio для Katana Gen 3',
+    'https://static.roland.com/assets/media/pdf/BTS_KTN3_PC_eng02_W.pdf#page=13',
+  ],
+  [
+    'Roland · JC-40, стереовходы и петля эффектов',
+    'https://cdn.roland.com/assets/media/pdf/JC-40_e02_W.pdf#page=1',
+  ],
+];
+references.P82 = [
+  [
+    'Celestion · детали динамика и направленность',
+    'https://celestion.com/wp-content/uploads/2019/10/62.pdf#page=6',
+  ],
+  [
+    'Celestion · акустическое оформление',
+    'https://celestion.com/blog/open-back-or-closed-back-cabinet-which-is-for-me/',
+  ],
+  ['Celestion · Vintage 30', 'https://celestion.com/product/Vintage-30/'],
+  ['Celestion · G12M Greenback', 'https://celestion.com/productpdf.php?id=899#page=1'],
+  ['Celestion · чувствительность', 'https://celestion.com/blog/sensitivity-what-does-it-mean/'],
+  [
+    'Celestion · выбор по допустимой мощности',
+    'https://celestion.com/blog/power-handling-all-you-need-to-know/',
+  ],
+  ['Celestion · соединение нескольких динамиков', 'https://celestion.com/blog/speaker-wiring-configurations/'],
+  [
+    'Marshall · 1960A, режимы моно и стерео',
+    'https://www.marshall.com/us/en/support/amps/support-for-1960a-4x12-angled-cabinet',
+  ],
+  [
+    'Марк Уреда, JBL · линейный источник и направленность',
+    'https://engineering.purdue.edu/ece40020/Homework/SomeRefs/Line_Array_Theory.pdf#page=3',
+  ],
+  ['Yamaha · фаза и наложение двух волн', 'https://hub.yamaha.com/proaudio/recording/what-is-phase/'],
+  ['Genelec · отражения и размещение', 'https://www.genelec.com/improving-room-acoustics'],
+  [
+    'Shure · дистанция и уровень',
+    'https://content-files.shure.com/dievision/archive/damfiles/default/global/documents/publications/en/performance-production/microphone_techniques_for_live_sound_reinforcement_english.pdf-3df433145fca686a736beeb5da588efa.pdf#page=20',
+  ],
+  [
+    'Marshall · правила подключения и переключения 4×12',
+    'https://assets.ctfassets.net/javen7msabdh/b8hBrdLCZklE1FKSKXfUw/a842b29c32eb5b8df082dc3b8ee0298e/M3311.393_Marshall_Cabs_Safety_Leaflet_BOOK-00153-02_Web.pdf#page=3',
+  ],
+];
+references.P83 = [
+  ['Shure · SM57, направление и позиция у динамика', 'https://pubs.shure.com/view/guide/SM57/en-US.pdf#page=4'],
+  ['Shure · конденсаторный PGA81', 'https://pubs.shure.com/view/guide/PGA81/en-US.pdf#page=4'],
+  ['Royer · ленточный R-121', 'https://www.royerlabs.com/pdf/manuals/R-121manual.pdf#page=4'],
+  [
+    'Sennheiser · рабочая сторона e 609',
+    'https://assets.sennheiser.com/download/assets/evolution-wired_instruction_manual_04_2026_en.pdf/9708c52c340111f18ffc8a5e4ed1ff4b#page=68',
+  ],
+  [
+    'Focusrite · фантомное питание',
+    'https://support.focusrite.com/hc/en-gb/articles/115005178505-What-is-48V-phantom-power',
+  ],
+  [
+    'Focusrite · микрофонный вход',
+    'https://support.focusrite.com/hc/en-gb/articles/207546295-What-can-I-connect-to-the-XLR-Input-on-my-Interface',
+  ],
+  [
+    'RØDE · подключение по XLR',
+    'https://help.rode.com/hc/en-us/articles/14520475312143-How-to-Connect-an-XLR-Microphone-to-Your-Computer',
+  ],
+  ['Neutrik · кабельная розетка NC3FXX', 'https://www.neutrik.com/en/product/NC3FXX'],
+  ['Neutrik · кабельная вилка NC3MXX', 'https://www.neutrik.com/en/product/nc3mxx'],
+  [
+    'Shure · акустическая гитара и комбо',
+    'https://help.shure.com/en-US/insights/how-to-choose-the-best-mics-for-the-guitar',
+  ],
+  [
+    'Shure · размещение и совместная работа микрофонов',
+    'https://content-files.shure.com/dievision/archive/damfiles/default/global/documents/publications/en/performance-production/microphone_techniques_for_live_sound_reinforcement_english.pdf-3df433145fca686a736beeb5da588efa.pdf#page=20',
+  ],
+  [
+    'Focusrite · проверка соединений до включения 48 В',
+    'https://support.focusrite.com/hc/en-gb/articles/17050354951058-Can-I-Damage-My-Equipment-with-Phantom-Power-48V',
+  ],
+  [
+    'Sennheiser · характеристика e 609 silver',
+    'https://assets.sennheiser.com/global-downloads/file/10870/SP_1206_v1.0_e_609_silver_Product_Specification_EN.pdf#page=1',
+  ],
+];
+references.P84 = [
+  ['BOSS · GX-100, набор эффектов и разъёмы', 'https://www.boss.info/global/products/gx-100/'],
+  [
+    'BOSS · согласование гитарного входа',
+    'https://static.roland.com/manuals/gx-100_reference_v200/en-US/6879245994735371.html',
+  ],
+  [
+    'BOSS · выбор выходного тракта',
+    'https://static.roland.com/manuals/gx-100_parameter_v200/en-US/9177370796107147.html',
+  ],
+  [
+    'BOSS · доступная ёмкость обработки и ограничения',
+    'https://static.roland.com/manuals/gx-100_parameter_v200/en-US/95920011158006283.html',
+  ],
+  [
+    'BOSS · два канала DIVIDER и MIXER',
+    'https://static.roland.com/manuals/gx-100_parameter_v200/en-US/9138023596031115.html',
+  ],
+  [
+    'BOSS · назначения педалей',
+    'https://static.roland.com/manuals/gx-100_parameter_v200/en-US/9156404396069131.html',
+  ],
+  [
+    'BOSS · время повторов',
+    'https://static.roland.com/manuals/gx-100_parameter_v200/en-US/9124532396000139.html',
+  ],
+  [
+    'BOSS · BPM и перенос хвоста',
+    'https://static.roland.com/manuals/gx-100_parameter_v200/en-US/9152999596064907.html',
+  ],
+  [
+    'BOSS · внешняя петля',
+    'https://static.roland.com/manuals/gx-100_parameter_v200/en-US/9138919596032523.html',
+  ],
+  ['BOSS · потоки USB', 'https://static.roland.com/manuals/gx-100_parameter_v200/en-US/9174708396101515.html'],
+  ['BOSS · лупер', 'https://static.roland.com/manuals/gx-100_reference_v200/en-US/7141709994776331.html'],
+  ['Line 6 · снимки параметров', 'https://manuals.line6.com/helix-stadium-native/v1.4/working-with-snapshots'],
+];
+references.P85 = [
+  ['BOSS SD-1 · размеры и ток', 'https://www.boss.info/us/products/sd-1/'],
+  ['BOSS TU-3 · яркость и ток', 'https://www.boss.info/global/products/TU-3/'],
+  ['BOSS TU-3 · выходы и раздача питания', 'https://static.roland.com/assets/media/pdf/TU-3_e04_W.pdf#page=1'],
+  ['BOSS DD-8 · размеры и ток', 'https://www.boss.info/global/products/dd-8/?lang=en-JM'],
+  ['BOSS DD-8 · разъёмы и остаток эха', 'https://static.roland.com/assets/media/pdf/DD-8_eng02_W.pdf#page=1'],
+  ['BOSS PSA · внешний адаптер', 'https://www.boss.info/us/products/psa_series/'],
+  [
+    'CIOKS DC7 · независимые выходы',
+    'https://cioks.com/media/f4wpzvqm/cioks-dc7-manual_pc_131_11072024.pdf#page=1',
+  ],
+  ['BOSS BPC-4 · угловые штекеры', 'https://www.boss.info/UK/products/bpc-4/'],
+  ['BOSS BCB-90X · компоновка платы', 'https://www.boss.info/global/products/bcb-90x/'],
+  ['BOSS · буфер и длина линии', 'https://articles.boss.info/why-buffers-are-important-for-great-tone/'],
+  [
+    'Shure · помехи и защитное заземление',
+    'https://content-files.shure.com/KnowledgeBaseFiles/ground-loop-bill-whitlock.pdf#page=17',
+  ],
+  [
+    'Roland · питание TU-3 и допустимая нагрузка',
+    'https://support.roland.com/hc/en-us/articles/201969879-TU-3-Which-AC-adaptor-is-compatible',
+  ],
+];
+references.P86 = [
+  ['Смит · импульсный отклик', 'https://www.dspguide.com/ch6/1.htm'],
+  [
+    'MathWorks · линейная свёртка',
+    'https://www.mathworks.com/help/signal/ug/linear-and-circular-convolution.html',
+  ],
+  [
+    'MathWorks · измерительный свип',
+    'https://uk.mathworks.com/help/audio/ref/impulseresponsemeasurer-app.html',
+  ],
+  ['Room EQ Wizard · временные окна', 'https://roomeqwizard.com/help/help_en-GB/html/impulseresponse.html'],
+  ['MathWorks · минимальная фаза', 'https://www.mathworks.com/help/dsp/ref/dsp.allpassfilter.isminphase.html'],
+  [
+    'BOSS IR-2 · формат импульсов',
+    'https://support.roland.com/hc/en-us/articles/19276094824987-IR-2-IR-data-types-formats-that-can-be-used',
+  ],
+  ['Line 6 Helix · импорт IR', 'https://kb.line6.com/impulse-response-irs'],
+  ['Neural Amp Modeler · типы моделей', 'https://www.neuralampmodeler.com/post/gateway-v1-1-is-released'],
+  [
+    'Room EQ Wizard · привязка времени',
+    'https://www.roomeqwizard.com/betahelp/help/html/makingmeasurements.html',
+  ],
+  [
+    'BOSS IR Loader · выбор канала',
+    'https://static.roland.com/assets/media/pdf/IR-2_IR_Loader_eng01_W.pdf#page=5',
+  ],
+  [
+    'Line 6 · привязка откликов с версии 2.90',
+    'https://line6.com/software/index.html?hardware=Helix&name=All&submit_form=set',
+  ],
+];
+references.P87 = [
+  [
+    'Line 6 · вход Hi-Z и чистая дорожка',
+    'https://manuals.line6.com/helix-stadium-native/v1.5/getting-started',
+  ],
+  ['Line 6 · уровни и метры плагина', 'https://manuals.line6.com/helix-stadium-native/v1.3/the-plugin-window'],
+  [
+    'Ableton · форматы VST и AU',
+    'https://help.ableton.com/hc/en-us/articles/209068929-Using-AU-and-VST-plug-ins-on-macOS',
+  ],
+  [
+    'Focusrite · прямое прослушивание',
+    'https://support.focusrite.com/hc/en-gb/articles/207546305-What-is-direct-monitoring',
+  ],
+  ['Ableton · задержка', 'https://help.ableton.com/hc/en-us/articles/209072289-How-to-reduce-latency'],
+  ['Apple · компенсация в Logic Pro', 'https://support.apple.com/en-ae/guide/logicpro/lgcpe11997ba/mac'],
+  ['FabFilter · передискретизация', 'https://www.fabfilter.com/help/pro-mb/using/oversampling'],
+  ['Neural Amp Modeler · модель A2', 'https://www.neuralampmodeler.com/post/a2-is-released'],
+  [
+    'Ableton Live · автоматизация',
+    'https://www.ableton.com/en/live-manual/12/automation-and-editing-envelopes/',
+  ],
+  ['Ableton Live · перенос в аудио', 'https://www.ableton.com/en/manual/bounce-to-audio/'],
+  ['Ableton Live · сохранение проекта', 'https://www.ableton.com/en/live-manual/12/live-concepts/'],
+  ['Ableton Live · запас в микшере', 'https://www.ableton.com/en/manual/mixing/'],
+  ['Ableton Live · точка записи и мониторинг', 'https://www.ableton.com/en/live-manual/12/routing-and-i-o/'],
+  [
+    'Line 6 · вход и выход',
+    'https://manuals.line6.com/helix-stadium-native/v1.3/input-output-split-and-merge-blocks',
+  ],
+];
+references.P88 = [
+  [
+    'Focusrite · входы и выходы Scarlett 2i2 4th Gen',
+    'https://userguides.focusrite.com/hc/en-gb/articles/19640392541202-Scarlett-2i2-4th-Gen-Specifications',
+  ],
+  [
+    'Focusrite · подключение гитары и мониторов',
+    'https://userguides.focusrite.com/hc/en-gb/articles/19640375713298-Using-your-Scarlett-2i2-4th-Gen',
+  ],
+  [
+    'Focusrite · настройки входов',
+    'https://userguides.focusrite.com/hc/en-gb/articles/19640363197458-Scarlett-2i2-4th-Gen-hardware-features',
+  ],
+  [
+    'Focusrite · симметричная линия',
+    'https://support.focusrite.com/hc/en-gb/articles/115005178585-Differences-between-balanced-and-unbalanced-audio',
+  ],
+  [
+    'Focusrite · прямое прослушивание',
+    'https://support.focusrite.com/hc/en-gb/articles/207546305-What-is-direct-monitoring',
+  ],
+  [
+    'Focusrite · частота и буфер',
+    'https://support.focusrite.com/hc/en-gb/articles/115004120965-Sample-Rate-Bit-Depth-and-Buffer-Size-Explained',
+  ],
+  [
+    'Focusrite · порядок включения',
+    'https://support.focusrite.com/hc/en-gb/articles/207360625-Should-I-leave-my-Interface-on-when-not-in-use',
+  ],
+  ['Genelec · высота и стереобаза', 'https://www.genelec.com/monitor-placement/'],
+  [
+    'Genelec · отражение от стены',
+    'https://support.genelec.com/hc/en-us/articles/360013434539-I-am-not-getting-enough-bass-do-I-have-a-backwall-cancellation',
+  ],
+  ['Genelec · согласование сабвуфера', 'https://www.genelec.com/en/subwoofer-placement-bass-management'],
+  [
+    'ВОЗ · безопасное прослушивание',
+    'https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening',
+  ],
+];

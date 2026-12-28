@@ -75,6 +75,20 @@ for (const w of works.filter((w) => (only.length ? only.includes(w.id) : Number(
     assert.equal(wav.readUInt16LE(34), 16, name);
     let when = 0;
     const effect = clip.process?.[0] ?? '';
+    // Check the entire second half, including rests. Muting before the delay
+    // may leave three earlier taps, muting after it must cut those taps too.
+    const half = Math.floor(buf.length / 4);
+    const cut = effect === 'footMute' ? clip.process![1] : 0;
+    if (cut) {
+      const stop = half + (cut === 1 ? 3 * Math.round(rate / 4) : 0);
+      let trail = 0;
+      for (let i = half; i < buf.length / 2; i++) {
+        const sample = Math.abs(buf.readInt16LE(i * 2));
+        if (i >= stop) assert.equal(sample, 0, name + ' · звук после отключения');
+        else trail = Math.max(trail, sample);
+      }
+      if (cut === 1) assert(trail > 36, name + ' · обрыв старого эха');
+    }
     // Edits with an intentional gap or threshold can hide an entire attack.
     // Compare the peaks of every other pitch window, even if the whole clip passed.
     for (const [j, [notes, length]] of clip.events.entries()) {
@@ -82,6 +96,7 @@ for (const w of works.filter((w) => (only.length ? only.includes(w.id) : Number(
       when += length;
       const end = Math.round(when * sp);
       assert(end > start && end <= buf.length / 2, name + ' · длительность');
+      if (cut && start >= half) continue;
       if (clip.second || ['end', 'start', 'gap', 'gate', 'drop', 'sag', 'bits', 'fade'].includes(effect))
         continue;
       let peak = 0;

@@ -1,3 +1,4 @@
+import type { LibraryPart } from '../../src/lib/volumes';
 import { readFile } from 'node:fs/promises';
 import { build } from 'esbuild';
 import { workById } from '../../server/press';
@@ -76,17 +77,37 @@ async function finder() {
   return { css, script: code.outputFiles[0].text, index: JSON.stringify(index).replaceAll('<', '\\u003c') };
 }
 let prepared: ReturnType<typeof finder> | undefined;
-export async function shelf(mode: Mode) {
+export async function shelf(mode: Mode, part?: LibraryPart) {
   const directory = await (prepared ??= finder());
   const local = mode === 'local',
     sound = mode !== 'books';
   const pages = editions.reduce((a, b) => a + b.pages, 0);
   const sum = (k: 'sheets' | 'tracks' | 'tasks') => editions.reduce((s, b) => s + b.facts![k]!, 0);
   const chapters = editions.reduce((s, b) => s + b.contents.length, 0);
-  const sections = ['Основы звука и занятий', 'Техника игры', 'Музыкальные стили', 'Оборудование', 'Профессия и справочники'];
-  const section=(id:string)=>{const n=Number(id.slice(1));return n<49?'':n<59?sections[0]:n<69?sections[1]:n<79?sections[2]:n<89?sections[3]:sections[4]};
+  const sections = [
+    'Основы звука и занятий',
+    'Техника игры',
+    'Музыкальные стили',
+    'Оборудование',
+    'Профессия и справочники',
+  ];
+  const section = (id: string) => {
+    const n = Number(id.slice(1));
+    return n < 49
+      ? ''
+      : n < 59
+        ? sections[0]
+        : n < 69
+          ? sections[1]
+          : n < 79
+            ? sections[2]
+            : n < 89
+              ? sections[3]
+              : sections[4];
+  };
   const original = new Set(editions.map(sku).filter((id) => Object.hasOwn(baseline, id)));
-  const title = 'Полное собрание';
+  const title = 'Полное собрание' + (part ? ' · Аудио ' + part.range : '');
+  const soundCount = editions.reduce((n, b) => n + (!part || part.includes(b.id) ? b.facts!.tracks! : 0), 0);
   const { assets, licenses } = await sheetFonts();
   const cards = await Promise.all(
     editions.map(async (b) => {
@@ -115,15 +136,16 @@ export async function shelf(mode: Mode) {
       <div class="meta nums"><strong>${local && previous[id] ? previous[id].pages + ' → ' : ''}${b.pages} стр.</strong><span>${words(f.contents.length, 'глава', 'главы', 'глав')}</span></div>
       <div class="buttons"><a class="read" href="${pdf}">PDF <span>${fileSize(f.bytes)}</span> ↗</a>
       ${sound ? `<a class="paper" href="${paper}">Для печати ↗</a>` : ''}
-      ${sound ? `<a class="listen" href="${audio}">${local ? 'Аудио ZIP' : 'Слушать'} <span>${local ? fileSize(f.audioBytes!) : f.tracks + ' WAV'}</span> ↗</a>` : ''}
+      ${sound && (!part || part.includes(b.id)) ? `<a class="listen" href="${audio}">${local ? 'Аудио ZIP' : 'Слушать'} <span>${local ? fileSize(f.audioBytes!) : f.tracks + ' WAV'}</span> ↗</a>` : part ? `<span>Аудио в томе ${part.name === 'A' ? 'B' : 'A'}</span>` : ''}
       ${sound ? `<a href="notebooks/${resource}.pdf">Тетрадь ↗</a><a href="demos/${resource}.mp4">Видео ↗</a>` : ''}
-      ${mode==='complete'&&id==='p78'?'<a href="film/signal.mp4">Немая сцена ↗</a><a href="film/theme.wav">Тема ↗</a><a href="film/bed.wav">Опора ↗</a><a href="film/mix.wav">Дуэт ↗</a>':''}
+      ${mode === 'complete' && id === 'p86' ? '<a href="impulses/index.html">Лаборатория IR ↗</a>' : ''}
+      ${mode === 'complete' && id === 'p78' ? '<a href="film/signal.mp4">Немая сцена ↗</a><a href="film/theme.wav">Тема ↗</a><a href="film/bed.wav">Опора ↗</a><a href="film/mix.wav">Дуэт ↗</a>' : ''}
       ${sound && ['p45', 'p46'].includes(id) ? `<a href="tracks/${resource}${local ? '.zip' : '/index.html'}">Дорожки ${local ? 'ZIP' : 'WAV'} ↗</a>` : ''}
       </div>
       <details>
       <summary>Оглавление и практика</summary>
       <p><b>${escape(level)}.</b> ${escape(f.requires)}</p>
-      <p>${words(f.sheets!, 'практический лист', 'практических листа', 'практических листов')}, ${words(f.tasks, 'вопрос', 'вопроса', 'вопросов')} с разбором${sound ? ', ' + words(f.tracks!, 'запись', 'записи', 'записей') : ''}.</p>
+      <p>${words(f.sheets!, 'практический лист', 'практических листа', 'практических листов')}, ${words(f.tasks, 'вопрос', 'вопроса', 'вопросов')} с разбором${sound && (!part || part.includes(b.id)) ? ', ' + words(f.tracks!, 'запись', 'записи', 'записей') : ''}.</p>
       <ol>${f.contents.map((t, i) => `<li><a href="${pdf}#page=${f.starts![i]}"><i>${pad(i + 1)}</i><span>${escape(t)}</span><b>${pad(f.starts![i])}</b></a></li>`).join('')}</ol></details>
      </div></article>`;
     }),
@@ -176,8 +198,8 @@ export async function shelf(mode: Mode) {
  ${directory.css}
  </style></head><body>
  <header id="top"><div><div class="brand"><span>Двойная метка</span><small>${local ? 'Локальная библиотека' : sound ? 'Книги, практика, аудио и видео' : 'Коллекция PDF'}</small></div>
- <div class="lead"><div><p class="category">Гитара · от первых нот до аранжировки</p><h1>Полное <span>собрание</span></h1></div>
- <div class="figures"><span><b>${pages.toLocaleString('ru-RU')}</b>страниц</span><span><b>${chapters}</b>глав</span><span><b>${sound ? sum('tracks').toLocaleString('ru-RU') : sum('sheets')}</b>${sound ? 'записей' : 'листов практики'}</span></div></div>
+ <div class="lead"><div><p class="category">${part ? 'Том ' + part.name + ' · Аудио ' + part.range : 'Гитара · от первых нот до аранжировки'}</p><h1>Полное <span>собрание</span></h1></div>
+ <div class="figures"><span><b>${pages.toLocaleString('ru-RU')}</b>страниц</span><span><b>${chapters}</b>глав</span><span><b>${sound ? soundCount.toLocaleString('ru-RU') : sum('sheets')}</b>${sound ? 'записей' : 'листов практики'}</span></div></div>
  </div></header><main>
  ${local ? '<div class="extras"><a href="workbooks.html" class="notebooks">Рабочие тетради · 100 уроков ↗</a><a href="practice.html">С чего начать занятие ↗</a></div>' : sound ? '<div class="extras"><a href="lessons/index.html" class="notebooks">Рабочие тетради · 100 уроков ↗</a><a href="practice.pdf">С чего начать занятие ↗</a></div>' : ''}
  <nav aria-label="Поиск по книгам" hidden>
@@ -186,9 +208,9 @@ export async function shelf(mode: Mode) {
    ['intro', 'Старт'],
    ['first', 'Первая серия · ' + original.size],
    ['new', 'Вторая серия · ' + (editions.length - original.size)],
-   ...sections.flatMap(tag=>{
-     const count=editions.filter(b=>section(b.id)===tag).length;
-     return count?[[tag,tag+' · '+count]]:[]
+   ...sections.flatMap((tag) => {
+     const count = editions.filter((b) => section(b.id) === tag).length;
+     return count ? [[tag, tag + ' · ' + count]] : [];
    }),
    ['1', 'Редакция 1 · ' + editions.filter((b) => b.facts!.revision === 1).length],
    ['2', 'Редакция 2 · ' + editions.filter((b) => b.facts!.revision === 2).length],
@@ -204,7 +226,7 @@ export async function shelf(mode: Mode) {
  <div class="example-row"><button type="button" data-example="P04 стр. 25">P04 стр. 25</button><button type="button" data-example="P20 14-B06">P20 14-B06</button><button type="button" data-example="P21 день 30">P21 день 30</button></div>
  </div></nav>
  <noscript><p>Выберите книгу и раскройте оглавление. Для поиска по страницам включите JavaScript.</p></noscript>
- <div class="line"><span role="status">Показано ${editions.length} из ${editions.length}</span><span>${local ? 'Слева от стрелки — прежний объём. Для занятий без сети распакуйте ZIP и откройте index.html.' : sound ? 'Нажмите на название листа, чтобы открыть PDF. Код записи ведёт в плеер.' : 'Выберите книгу или нажмите на название главы в оглавлении. Номер справа указывает страницу в PDF.'}</span></div>
+ <div class="line"><span role="status">Показано ${editions.length} из ${editions.length}</span><span>${local ? 'Слева от стрелки — прежний объём. Для занятий без сети распакуйте ZIP и откройте index.html.' : part ? 'В каждом томе есть все книги. В этом томе есть записи ' + part.range + '.' : sound ? 'Нажмите на название листа, чтобы открыть PDF. Код записи ведёт в плеер.' : 'Выберите книгу или нажмите на название главы в оглавлении. Номер справа указывает страницу в PDF.'}</span></div>
  <section id="shelf" aria-label="Все книги">${cards.join('')}</section>
  <p id="empty" hidden>Попробуйте другое слово или <button type="button">сбросьте фильтры</button></p>
  </main><footer><details><summary>Лицензии шрифтов</summary><pre>${licenses}</pre></details><a href="#top">К началу ↑</a></footer>

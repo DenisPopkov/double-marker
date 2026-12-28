@@ -1,3 +1,5 @@
+import { libraryParts } from '../../src/lib/volumes';
+import { impulseFiles } from './ir-files';
 import { stem, wave } from '../../src/school/film/signal';
 import { cycleFor } from '../../server/school/score-books';
 import { createReadStream, openSync, writeSync, closeSync } from 'node:fs';
@@ -38,7 +40,7 @@ function archive(file: string) {
         });
   const add = (name: string, b: Uint8Array) => {
     assert(
-      /^(?:index\.html|practice\.pdf|film\/(?:signal\.mp4|(?:mix|theme|bed)\.wav)|lessons\/(?:index\.html|workbooks\/[TU]\d{2}-[a-z0-9-]+\.pdf)|notebooks\/P(?:\d{2}|100)\.pdf|demos\/P(?:\d{2}|100)\.mp4|tracks\/P4[56]\/(?:index\.html|README\.txt|[A-Z0-9_]+\.wav)|(?:books|paper)\/P(?:\d{2}|100)-[a-z0-9-]+\.pdf|audio\/P(?:\d{2}|100)\/(?:index\.(?:html|txt)|\d{2}-[ABQ]\d{2}\.wav))$/.test(
+      /^(?:index\.html|practice\.pdf|impulses\/(?:index\.html|DM-IR-[a-z0-9-]+\.wav)|film\/(?:signal\.mp4|(?:mix|theme|bed)\.wav)|lessons\/(?:index\.html|workbooks\/[TU]\d{2}-[a-z0-9-]+\.pdf)|notebooks\/P(?:\d{2}|100)\.pdf|demos\/P(?:\d{2}|100)\.mp4|tracks\/P4[56]\/(?:index\.html|README\.txt|[A-Z0-9_]+\.wav)|(?:books|paper)\/P(?:\d{2}|100)-[a-z0-9-]+\.pdf|audio\/P(?:\d{2}|100)\/(?:index\.(?:html|txt)|\d{2}-[ABQ]\d{2}\.wav))$/.test(
         name,
       ),
       name,
@@ -92,7 +94,23 @@ const staging = verifyOnly ? undefined : await mkdtemp(path + '/.library-');
 const lightFile = 'DoubleMarker-Books.zip',
   fullFile = 'DoubleMarker-Complete.zip';
 const brief = archive((staging ?? path) + '/' + lightFile),
-  full = archive((staging ?? path) + '/' + fullFile);
+  combined = archive((staging ?? path) + '/' + fullFile);
+const parts =
+  process.env.DM_LIBRARY_VOLUMES === '1'
+    ? libraryParts(editions.length).map((part) => ({
+        part,
+        pack: archive((staging ?? path) + '/' + part.file),
+        index: '',
+      }))
+    : [];
+const full = {
+  ...combined,
+  add: (name: string, b: Uint8Array) => {
+    combined.add(name, b);
+    const id = /^audio\/(P\d+)\//.exec(name)?.[1];
+    for (const { part, pack } of parts) if (!id || part.includes(id)) pack.add(name, b);
+  },
+};
 try {
   assert(editions.length >= 48 && editions.length <= 100);
   const direct = await shelf('local');
@@ -127,7 +145,11 @@ try {
   else assert((await readFile(file, 'utf8')) === direct, 'Устарел указатель books.html');
   brief.add('index.html', Buffer.from(await shelf('books')));
   const catalog = await shelf('complete');
-  full.add('index.html', Buffer.from(catalog));
+  combined.add('index.html', Buffer.from(catalog));
+  for (const v of parts) {
+    v.index = await shelf('complete', v.part);
+    v.pack.add('index.html', Buffer.from(v.index));
+  }
   const lessons = unzipSync(await readFile('private/' + zipName));
   assert.equal(Object.keys(lessons).length, packs.length + 1);
   assert(
@@ -163,6 +185,7 @@ try {
     const demo = await readFile('private/demos/' + sku(b) + '.mp4');
     assert.equal(demo.toString('ascii', 4, 8), 'ftyp');
     full.add('demos/' + b.id + '.mp4', demo);
+    if (b.id === 'P86') await impulseFiles(full.add);
     if (b.id === 'P78') {
       const scene = cycleFor(w, 18)!;
       const theme = stem(scene, 0),
@@ -234,14 +257,29 @@ try {
     assert(full.contains(href), href);
   await brief.finish();
   await full.finish();
+  for (const { part, pack, index } of parts) {
+    for (const [, href] of index.matchAll(/href="([^"#]+)(?:#page=[0-9]+)?"/g))
+      assert(pack.contains(href), part.name + ' ' + href);
+    for (const b of editions) {
+      const url = 'audio/' + b.id + '/index.html';
+      assert.equal(pack.contains(url), part.includes(b.id));
+      assert.equal(index.includes('href="' + url + '"'), part.includes(b.id));
+    }
+    await pack.finish();
+    assert(
+      (await stat((staging ?? path) + '/' + part.file)).size < 2 ** 31,
+      'Слишком большой том ' + part.name,
+    );
+  }
   if (staging) {
-    for (const name of ['books.html', lightFile, fullFile])
+    for (const name of ['books.html', lightFile, fullFile, ...parts.map((v) => v.part.file)])
       await rename(staging + '/' + name, path + '/' + name);
   } else {
-    console.log('Проверены 4 архива, PDF занятий и соответствие файлов библиотеки.');
+    console.log('Проверены архивы, PDF занятий и соответствие файлов библиотеки.');
   }
 } finally {
   brief.close();
   full.close();
+  for (const v of parts) v.pack.close();
   if (staging) await rm(staging, { recursive: true, force: true });
 }

@@ -1,3 +1,4 @@
+import {ImpulseLab} from '../school/impulses/ImpulseLab';
 import {Scene} from '../school/film/Scene';
 import {ChapterChart} from '../school/ChapterChart';
 import {FieldPhoto} from '../pathway/FieldPhoto';
@@ -623,6 +624,7 @@ function Section({
               </button>
             </div>
           </div>
+          {shown&&id==='p86'&&<ImpulseLab player={player} chapter={index} key={index}/>}
           {shown&&unit.project?.cycle&&id==='p78'&&<Scene score={unit.project.cycle} key={index} player={player}/>}
           {shown&&unit.project?.score&&<ChapterChart project={unit.project} stop={()=>player.stop()}/>}
           {unit.project?.hands && <HandView set={unit.project.hands} />}

@@ -26,6 +26,16 @@
   border-radius: 4px;
   padding: 10px;
 }
+.ac-reader .dm-impulse .ir-save select {
+  background: #202c44;
+  color: #fffbf2;
+  color-scheme: dark;
+  border: 1px solid #95a2bb;
+  border-radius: 7px;
+}
+.ac-reader .dm-impulse :is(button, select):focus-visible {
+  outline-color: #fff;
+}
 .ac-reader input {
   accent-color: var(--accent);
 }

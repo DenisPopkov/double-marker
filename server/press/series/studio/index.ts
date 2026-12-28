@@ -20,22 +20,34 @@ function listening(title: string, a: Score, b: Score, key: string, k: number) {
   const names = ['I', 'II', 'III'];
   const v = pitched(a),
     w = pitched(b);
-  const m = v[k % v.length].m,
+  const m = key === 'mode110' ? 45 : v[k % v.length].m,
     n = w[(k + 1) % w.length].m;
   const target = v.at(-1)!.m;
   const groups = divisions[key];
-  const motif: Tone[] = groups
-    ? Array.from({ length: a.ticks }, (): Tone => [[m], 1, 0.89])
-    : [
-        [[m], key === 'pair' || key === 'wow' || key === 'swell' ? 5 : 2.5, 0.89],
-        [[n], 1, 0.89],
-        [[target], 1.5, 0.89],
-      ];
-  const speed = 66 + ((k * 31) % 43);
+  const tailWindow = key === 'tails' || key === 'cutout' || key === 'mode110';
+  const motif: Tone[] = tailWindow
+    ? [
+        [[m], 2, 0.89],
+        [[n], 0.5, 1.1],
+        [[], 1.5],
+        [[target], 1, 0.89],
+      ]
+    : groups
+      ? Array.from({ length: a.ticks }, (): Tone => [[m], 1, 0.89])
+      : [
+          [[m], key === 'pair' || key === 'wow' || key === 'swell' ? 5 : 2.5, 0.89],
+          [[n], 1, 0.89],
+          [[target], 1.5, 0.89],
+        ];
+  const speed = key === 'sync96' ? 96 : key === 'sync120' ? 120 : 66 + ((k * 31) % 43);
   const raw = take(a, 'Модель', motif, speed);
   raw.beat = 2;
   const sources = options.map((v, i) => fx.colour({ ...raw, label: 'Проба ' + names[i] }, v));
-  const chain = groups ? note(m) + ' × ' + a.ticks : [m, n, target].map((v) => note(v)).join(' – ');
+  const chain = groups
+    ? note(m) + ' × ' + a.ticks
+    : tailWindow
+      ? [note(m), note(n), 'пауза', note(target)].join(' – ')
+      : [m, n, target].map((v) => note(v)).join(' – ');
   const display = fx.display;
   const order = display.map((_, v) => names[options.indexOf(v)]);
   const chart = groups
@@ -58,8 +70,10 @@ function listening(title: string, a: Score, b: Score, key: string, k: number) {
       )
     : card(
         'Исходный рисунок · ' + quarterTempo(speed),
-        'Атака|Высота до опыта|Восьмые;' +
-          motif.map(([[m], len], i) => i + 1 + '|' + note(m) + '|' + rounded(len)).join(';'),
+        (tailWindow ? 'Место|Высота до опыта|Восьмые;' : 'Атака|Высота до опыта|Восьмые;') +
+          motif
+            .map(([[m], len], i) => i + 1 + '|' + (m == null ? 'Пауза' : note(m)) + '|' + rounded(len))
+            .join(';'),
       );
   const compare = [
     'На какой из трёх нот вам легче всего различить соседние варианты?',
@@ -72,47 +86,53 @@ function listening(title: string, a: Score, b: Score, key: string, k: number) {
   const letters = ['I', 'II', 'III'];
   const guide = groups
     ? 'В каждой пробе звучит одна высота ' + note(m) + '. Первая восьмая получает номер 1.'
-    : ['start', 'gap', 'end', 'damp', 'gate', 'sag'].includes(key)
-      ? 'Считайте от начала файла, включая тишину.'
-      : ['mute', 'focus', 'dirt', 'contour', 'grouping'].includes(key)
-        ? 'Сопоставьте все три атаки, начиная с ' + note(m) + '.'
-        : key === 'separate'
-          ? (m === n
-              ? 'Сравните тишину после первого и второго ' + note(m) + '.'
-              : 'Слушайте просветы после ' + note(m) + ' и ' + note(n) + '.') +
-            ' Длина последней ноты ' +
-            note(target) +
-            ' сохраняется.'
-          : key === 'shift'
-            ? 'Слушайте, когда начинается вторая нота относительно первой. Третья помогает удержать общую длину пары.'
-            : key === 'swell'
-              ? 'Сравните нарастание первой ноты ' + note(m) + ' от самого начала каждой записи.'
-              : [
-                    'click',
-                    'meter',
-                    'trem',
-                    'wah',
-                    'chorus',
-                    'double',
-                    'echo',
-                    'sync96',
-                    'sync120',
-                    'wash',
-                    'reflect',
-                    'wow',
-                    'pair',
-                  ].includes(key)
-                ? 'Слушайте всю запись от ' + note(m) + ' до окончания, затем повторите её без остановок.'
-                : [
-                    'Сверяйте настройки на первой ноте ' + note(m) + '.',
-                    m === n
-                      ? (m === target ? 'Сравните три атаки ' : 'Сравните первые две атаки ') + note(m) + '.'
-                      : 'Проверьте различие на ходе ' + note(m) + ' – ' + note(n) + '.',
-                    'Сравните завершение на ' + note(target) + '.',
-                    m === n
-                      ? 'До переключения дважды напойте ' + note(m) + '.'
-                      : 'До переключения напойте ' + note(m) + ' и ' + note(n) + ' в удобном регистре.',
-                  ][k % 4];
+    : key === 'mode110'
+      ? 'После второго щипка наступает пауза. Прислушайтесь, как в ней затухает низкое ля.'
+      : tailWindow
+        ? 'Смена в начале паузы. Слушайте остаток второго звука до третьей атаки.'
+        : ['start', 'gap', 'end', 'damp', 'gate', 'sag'].includes(key)
+          ? 'Считайте от начала файла, включая тишину.'
+          : ['mute', 'focus', 'dirt', 'contour', 'grouping'].includes(key)
+            ? 'Сопоставьте все три атаки, начиная с ' + note(m) + '.'
+            : key === 'separate'
+              ? (m === n
+                  ? 'Сравните тишину после первого и второго ' + note(m) + '.'
+                  : 'Слушайте просветы после ' + note(m) + ' и ' + note(n) + '.') +
+                ' Длина последней ноты ' +
+                note(target) +
+                ' сохраняется.'
+              : key === 'shift'
+                ? 'Слушайте, когда начинается вторая нота относительно первой. Третья помогает удержать общую длину пары.'
+                : key === 'swell'
+                  ? 'Сравните нарастание первой ноты ' + note(m) + ' от самого начала каждой записи.'
+                  : [
+                        'click',
+                        'meter',
+                        'trem',
+                        'wah',
+                        'chorus',
+                        'double',
+                        'echo',
+                        'sync96',
+                        'sync120',
+                        'wash',
+                        'reflect',
+                        'wow',
+                        'pair',
+                      ].includes(key)
+                    ? 'Слушайте всю запись от ' + note(m) + ' до окончания, затем повторите её без остановок.'
+                    : [
+                        'Сверяйте настройки на первой ноте ' + note(m) + '.',
+                        m === n
+                          ? (m === target ? 'Сравните три атаки ' : 'Сравните первые две атаки ') +
+                            note(m) +
+                            '.'
+                          : 'Проверьте различие на ходе ' + note(m) + ' – ' + note(n) + '.',
+                        'Сравните завершение на ' + note(target) + '.',
+                        m === n
+                          ? 'До переключения дважды напойте ' + note(m) + '.'
+                          : 'До переключения напойте ' + note(m) + ' и ' + note(n) + ' в удобном регистре.',
+                      ][k % 4];
   const ident = letters.map((x, i) => x + ' — ' + display[options[i]]).join(', ') + '.';
   return page(
     'Звуковой опыт',
