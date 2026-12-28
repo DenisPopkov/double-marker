@@ -2,7 +2,7 @@ import { pointers, keyForGuide } from './search-guides';
 import { doctorIndex } from './doctor';
 import { works } from '../press';
 import { paginate } from '../press/pagination';
-import { lessons } from '../../src/data/lessons';
+import { allLessons as lessons } from '../../src/data/studies';
 import { phrases } from '../../src/data/lesson-index';
 import { bookForProduct } from '../../src/data/catalog';
 import { readPath } from '../../src/data/presentation';

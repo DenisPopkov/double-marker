@@ -1,3 +1,4 @@
+import { allLessons } from '../../src/data/studies';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { openLibrary, request } from '../support/library';
 import { academySets } from '../../src/data/academy-sets';
@@ -40,7 +41,7 @@ async function sound(path: string) {
 it('На первом визите видны все материалы, все 30 дней и полные задания всех 30 программ', async () => {
   const index = await data<StudentShelf>('school/me');
   expect(index.books).toHaveLength(editions.length);
-  expect(index.lessons).toHaveLength(100);
+  expect(index.lessons.map((l) => l.id)).toEqual(allLessons.map((l) => l.id));
   expect(index.programs).toHaveLength(academySets.length);
   expect(index.month).toHaveLength(30);
   for (const { day, title } of month) {

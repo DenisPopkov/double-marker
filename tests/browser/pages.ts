@@ -2,7 +2,7 @@ import { referencePages } from '../../src/data/reference';
 import type { APIRequestContext, Page } from '@playwright/test';
 import { editions } from '../../src/data/catalog';
 import { bookPath, readPath } from '../../src/data/presentation';
-import { lessons } from '../../src/data/lessons';
+import { allLessons as lessons } from '../../src/data/studies';
 import { topics, topicPath } from '../../src/data/topics';
 import { packs, packPath } from '../../src/data/packs';
 import { tools } from '../../src/data/tools';

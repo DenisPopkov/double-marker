@@ -110,12 +110,12 @@ test('Сравнение показывает пересечения без дв
   await expect(page.locator('#compare [data-link]').last()).toHaveAttribute('href', '/packs/hands/');
 });
 
-test('Каталог · 58 изданий, разворот и прямые ссылки на каждую из 48 полных книг', async ({ page }) => {
+test('Каталог · 110 изданий, разворот и прямые ссылки на каждую из 100 полных книг', async ({ page }) => {
   test.setTimeout(140_000);
   await page.goto('/books/');
   await expect(page.locator('#roadmap,[data-plan]')).toHaveCount(0);
   const cards = page.locator('[data-entry-book]');
-  await expect(cards).toHaveCount(58);
+  await expect(cards).toHaveCount(110);
   const inventory = await cards.evaluateAll((elements) =>
     elements.map((el) => ({
       id: el.getAttribute('data-edition'),

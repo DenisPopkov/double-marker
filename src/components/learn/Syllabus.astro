@@ -1,8 +1,8 @@
 ---
 import { duration, lessonCount } from '../../data/topics';
-import { totalMinutes, type Lesson } from '../../data/lessons';
+import { totalMinutes } from '../../data/lessons';
 interface Props {
-  items: Lesson[];
+  items: { id: string; minutes: number }[];
 }
 const { items } = Astro.props;
 ---

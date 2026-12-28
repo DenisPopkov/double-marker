@@ -152,7 +152,7 @@
 }
 .sight .chart-pan {
   padding: 3px 8px;
-  overflow: hidden;
+  overflow-x: auto;
 }
 .sight .staff-bar {
   width: 100%;

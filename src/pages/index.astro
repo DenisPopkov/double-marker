@@ -1,4 +1,5 @@
 ---
+import { allLessons } from '../data/studies';
 import Site from '../components/layout/Site.astro';
 import Hero from '../components/home/Hero.astro';
 import TryMusic from '../components/home/TryMusic.astro';
@@ -43,7 +44,7 @@ const picks = ['p04', 'p22', 'p19', 'p15'].map(publication);
           Рабочие тетради <Icon name="arrow" size={18} />
         </a>
         <a href="/lessons/">
-          100 уроков по темам <Icon name="arrow" size={18} />
+          {allLessons.length} уроков по темам <Icon name="arrow" size={18} />
         </a>
         <a href="/tools/">
           Тренажёры <Icon name="arrow" size={18} />

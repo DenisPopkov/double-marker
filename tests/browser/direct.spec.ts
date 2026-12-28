@@ -7,7 +7,10 @@ import { academySets, setLink } from '../../src/data/academy-sets';
 
 test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
 
-test('Без JavaScript · 48 книг и 14 тетрадей со ссылками на чтение и полный PDF', async ({ page, context }) => {
+test('Без JavaScript · 100 книг и 14 тетрадей со ссылками на чтение и полный PDF', async ({
+  page,
+  context,
+}) => {
   test.setTimeout(200_000);
   const items = [
     ...editions.map((book) => ({
@@ -23,7 +26,7 @@ test('Без JavaScript · 48 книг и 14 тетрадей со ссылка�
       read: pack.items[0].href + '?via=' + packFlow(pack),
     })),
   ];
-  expect(items).toHaveLength(62);
+  expect(items).toHaveLength(114);
   const unexpected: string[] = [];
   page.on('request', (r) => {
     const url = new URL(r.url());
@@ -70,7 +73,7 @@ test('Без JavaScript · 48 книг и 14 тетрадей со ссылка�
   expect(await context.cookies()).toEqual([]);
 });
 
-test('Без JavaScript · у каждой читалки доступен полный PDF, все 100 уроков и ответы на странице', async ({
+test('Без JavaScript · у каждой читалки доступен полный PDF, 100 уроков из тетрадей и ответы на странице', async ({
   page,
   context,
 }) => {
@@ -116,7 +119,7 @@ test('Без JavaScript · оглавления всех программ и ф�
   await page.goto('/downloads/');
   const files = page.locator('main a[download]:visible');
   const choices = page.locator('#files li');
-  await expect(choices).toHaveCount(4);
+  await expect(choices).toHaveCount(5);
   for (const row of await choices.all()) {
     const button = row.getByRole('link');
     const title = await row.locator('h3').innerText();
@@ -124,7 +127,7 @@ test('Без JavaScript · оглавления всех программ и ф�
   }
   const hrefs = await files.evaluateAll((nodes) => nodes.map((a) => a.getAttribute('href')).sort());
   expect(hrefs).toEqual(
-    ['books.zip', 'complete.zip', 'notebooks.zip', 'practice.pdf', 'workbooks.zip'].map(
+    ['books.zip', 'complete.zip', 'notebooks.zip', 'practice.pdf', 'studies.zip', 'workbooks.zip'].map(
       (name) => '/api/downloads/' + name,
     ),
   );

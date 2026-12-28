@@ -2,6 +2,8 @@
 export function queryTerms(value: string) {
   const normalized = value
     .trim()
+    .replace(/^урок\s*№?\s*0*(\d+)$/iu, 'урок$1')
+    .replace(/^(?:№|[PР])\s*(\d{3,})$/i, 'P$1')
     .replace(/^(?:№\s*|[PР]\s*)?0?(100|[1-9][0-9]?)$/i, (_, n) => 'P' + n.padStart(2, '0'));
   return (
     normalized
@@ -25,7 +27,7 @@ export function searchable(title: string, text: string, phrases = '') {
 
 function wordScore(needle: string, words: string[]) {
   if (words.includes(needle)) return 3;
-  if (needle.length <= 1 || /^p\d+$/.test(needle)) return 0;
+  if (needle.length <= 1 || /^(?:p|урок)?\d+$/.test(needle)) return 0;
   if (words.some((w) => w.startsWith(needle))) return 2;
   // Match common case endings (гриф / грифе / грифа, ноты / ноту / нот).
   const stem = needle.replace(
@@ -70,5 +72,7 @@ export function matchScore(query: string, item: ReturnType<typeof searchable>) {
     if (!best) return 0;
     score += best;
   }
-  return score;
+  // With equally strong word matches prefer the title that starts with the query.
+  // This keeps e.g. «Трезвучия на трёх струнах» above «Два трезвучия …».
+  return score + (terms.every((t, i) => t === item.title[i]) ? 1 : 0);
 }

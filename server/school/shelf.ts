@@ -1,7 +1,7 @@
 import { academySets, setLink } from '../../src/data/academy-sets';
 import { academyPaths } from '../../src/data/academy-paths';
 import { editions, sku } from '../../src/data/catalog';
-import { lessons } from '../../src/data/lessons';
+import { allLessons as lessons } from '../../src/data/studies';
 import { bookPath, readPath } from '../../src/data/presentation';
 import { packPath, topicPacks } from '../../src/data/packs';
 import { monthIndex } from './month';

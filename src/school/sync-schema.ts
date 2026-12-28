@@ -1,4 +1,4 @@
-import {possibleStages} from './stages';
+import { possibleStages } from './stages';
 // Only these local learning records may move between browsers via a JSON file.
 import { z } from 'zod';
 
@@ -18,15 +18,18 @@ const instrument = z.enum(['acoustic', 'classical', 'electric']);
 const introInstrument = z.enum(['acoustic', 'electric', 'none']);
 const lesson = '(?:sound|guitars|hands|rhythm|notes|harmony|cables|amps|pedals|processors)';
 const lessonId = lesson + '-(?:0[1-9]|10)';
+const studyId = 'practice-(?:10[1-9]|1[1-9][0-9]|[2-4][0-9]{2}|500)';
 const recent = z
   .string()
   .regex(
     new RegExp(
-      '^' +
+      '^(?:' +
+        studyId +
+        '|' +
         lessonId +
         '(?::(?:(?:pack-)?' +
         lesson +
-        '|level-[0-3]|start|route-(?:start|noty|akkordy|gammy|garmoniya)))?$',
+        '|level-[0-3]|start|route-(?:start|noty|akkordy|gammy|garmoniya)))?)$',
     ),
   );
 const editions = 'p(?:0[1-9]|[1-9][0-9]|100)';
@@ -54,8 +57,8 @@ const intro = z.strictObject({
   completedWith: introInstrument.optional(),
 });
 const progress = z
-  .array(z.string().regex(new RegExp('^' + lessonId + '$')))
-  .max(100)
+  .array(z.string().regex(new RegExp('^(?:' + lessonId + '|' + studyId + ')$')))
+  .max(500)
   .refine((items) => new Set(items).size === items.length);
 const practice = z
   .array(
@@ -160,14 +163,51 @@ const records = new Map<string, z.ZodType>([
         Object.entries(data).every(([key, id]) => key.startsWith('level-') || id.startsWith(key + '-')),
       ),
   ],
-  ['dm.pathway.v1',z.strictObject({active:int(0,48),done:z.record(z.string().regex(/^(?:[0-9]|[1-9][0-9]|100)$/),date),exams:z.record(z.string().regex(/^[0-6]$/),date)})],
+  [
+    'dm.pathway.v1',
+    z.strictObject({
+      active: int(0, 48),
+      done: z.record(z.string().regex(/^(?:[0-9]|[1-9][0-9]|100)$/), date),
+      exams: z.record(z.string().regex(/^[0-6]$/), date),
+    }),
+  ],
   ['dm.month.v1', month],
-  ['dm.unbox.v1',numbers(0,5)],
-  ['dm.stand.v1',z.strictObject({speed:int(3,85),left:yes})],
-  ['dm.monitor.v1',int(-200,500)],
-  ['dm.band.marks.v1',z.strictObject({stars:z.array(z.string().regex(/^[a-z-]{1,50}$/)).max(300),done:z.array(z.string().regex(/^[a-z-]{1,50}\.[0-3]$/)).max(1200)})],
-  ['dm.ear.queue.v1',z.array(z.strictObject({topic:z.enum(['pitch','degree','bank','tune','pulse','progression','find','fx','move']),level:int(0,2),id:int(1,10000000)})).max(32)],
-  ['dm.runway.v1',z.array(z.strictObject({key:z.string().regex(/^[a-z0-9-]{1,28}:[0-2]:\d{2,3}:(touch|live)$/),points:int(0,100000),streak:int(0,1000),score:int(0,100),time:int(1,8640000000000000)})).max(160)],
+  ['dm.unbox.v1', numbers(0, 5)],
+  ['dm.stand.v1', z.strictObject({ speed: int(3, 85), left: yes })],
+  ['dm.monitor.v1', int(-200, 500)],
+  [
+    'dm.band.marks.v1',
+    z.strictObject({
+      stars: z.array(z.string().regex(/^[a-z-]{1,50}$/)).max(300),
+      done: z.array(z.string().regex(/^[a-z-]{1,50}\.[0-3]$/)).max(1200),
+    }),
+  ],
+  [
+    'dm.ear.queue.v1',
+    z
+      .array(
+        z.strictObject({
+          topic: z.enum(['pitch', 'degree', 'bank', 'tune', 'pulse', 'progression', 'find', 'fx', 'move']),
+          level: int(0, 2),
+          id: int(1, 10000000),
+        }),
+      )
+      .max(32),
+  ],
+  [
+    'dm.runway.v1',
+    z
+      .array(
+        z.strictObject({
+          key: z.string().regex(/^[a-z0-9-]{1,28}:[0-2]:\d{2,3}:(touch|live)$/),
+          points: int(0, 100000),
+          streak: int(0, 1000),
+          score: int(0, 100),
+          time: int(1, 8640000000000000),
+        }),
+      )
+      .max(160),
+  ],
   ['dm.intro.v1', intro],
   ['dm.lessons.v1', progress],
   ['dm.recent.v1', recent],
@@ -179,7 +219,7 @@ const records = new Map<string, z.ZodType>([
       .array(
         z.strictObject({
           at: int(1, 8640000000000000),
-          tool: z.enum(['tuner', 'ear', 'rhythm', 'harmony', 'practice', 'band', 'studio','listener','race']),
+          tool: z.enum(['tuner', 'ear', 'rhythm', 'harmony', 'practice', 'band', 'studio', 'listener', 'race']),
           exercise: z.string().min(1).max(100),
           detail: z.string().max(160),
           score: int(0, 100).optional(),
@@ -192,7 +232,10 @@ const records = new Map<string, z.ZodType>([
   ['dm.school.saved.v1', saved],
   [
     'dm.school.programs.v1',
-    z.array(z.string().refine(s=>possibleStages.has(s))).max(possibleStages.size).refine(items=>new Set(items).size===items.length),
+    z
+      .array(z.string().refine((s) => possibleStages.has(s)))
+      .max(possibleStages.size)
+      .refine((items) => new Set(items).size === items.length),
   ],
 ]);
 export function kind(key: string) {

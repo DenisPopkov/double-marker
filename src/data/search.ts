@@ -5,10 +5,10 @@ import { referencePages } from './reference';
 import { editions, sku } from './catalog';
 import { bookPath, readPath, pageCountText } from './presentation';
 import { paths } from './paths';
-import { lessons } from './lessons';
+import { allLessons as lessons } from './studies';
 import { levels, topics, topicPath, duration, lessonCount } from './topics';
 import { packs, packPath, packType } from './packs';
-import { phrases, lessonTerms } from './lesson-index';
+import { phrases, lessonTerms, lessonNumber } from './lesson-index';
 import { guides, guidePath } from './guides';
 import { tools } from './tools';
 import { brand } from '../config/brand';
@@ -41,9 +41,9 @@ export const results: Result[] = [
   },
   {
     href: '/lessons/',
-    title: '100 уроков гитары',
+    title: lessonCount(lessons.length) + ' гитары',
     category: 'Библиотека',
-    caption: '10 тем · от первого щипка до записи',
+    caption: 'Тетради и видео · от первого щипка до записи',
     terms: ['начало', 'программа', 'теория струн', 'обучение', 'новичок', 'новичков', 'с нуля', 'занятия'],
   },
   {
@@ -135,7 +135,7 @@ export const results: Result[] = [
   ...lessons.map((l) => ({
     href: l.href,
     title: l.title,
-    category: 'Урок',
+    category: 'Урок ' + lessonNumber(l),
     caption: l.topic.title + ' · ' + levels[l.level] + ' · ' + duration(l.minutes),
     terms: lessonTerms(l),
     aliases: phrases[l.id],

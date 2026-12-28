@@ -1,3 +1,4 @@
+import { allLessons } from '../../src/data/studies';
 import { test, expect, type Page } from '@playwright/test';
 import { ready, reveal } from './pages';
 import { paths } from '../../src/data/paths';
@@ -18,14 +19,14 @@ test('Фильтр формата сохраняется при перезагр
   await page.goto('/books/');
   const card = page.locator('#shelf [data-entry-book]:visible');
   const format = page.locator('[data-filters] [name=format]');
-  await expect(card).toHaveCount(58);
+  await expect(card).toHaveCount(110);
   await format.selectOption('workbook');
   await expect(page).toHaveURL(/format=workbook/);
   await expect(card).toHaveCount(10);
   await page.reload();
   await expect(card).toHaveCount(10);
   await format.selectOption('book');
-  await expect(card).toHaveCount(48);
+  await expect(card).toHaveCount(100);
   await page.locator('#shelf [data-edition=p04] a.book').click();
   await expect(page.locator('h1')).toContainText('Интервалы на грифе');
   await page.locator('[data-browse]').first().click();
@@ -136,10 +137,10 @@ test.describe('Все уроки без регистрации', () => {
   test('библиотека — десять тем и сто разных полноценных страниц занятий', async ({ page }) => {
     test.setTimeout(120_000);
     await page.goto('/lessons/');
-    await expect(page.locator('[data-count]')).toHaveText('100 уроков');
-    await expect(page.locator('[data-group]')).toHaveCount(10);
-    await expect(page.locator('[data-entry]:visible')).toHaveCount(100);
-    const links = await page.locator('[data-group]').evaluateAll((groups) =>
+    await expect(page.locator('[data-count]')).toHaveText(allLessons.length + ' уроков');
+    await expect(page.locator('[data-group][data-family=core]')).toHaveCount(10);
+    await expect(page.locator('[data-entry]:visible')).toHaveCount(allLessons.length);
+    const links = await page.locator('[data-group][data-family=core]').evaluateAll((groups) =>
       groups.map((group) => ({
         id: group.getAttribute('data-group'),
         topic: group.querySelector('h2 a')?.getAttribute('href'),
@@ -230,7 +231,7 @@ test.describe('Все уроки без регистрации', () => {
     for (const n of [0, 1, 2, 3]) {
       await level.selectOption(String(n));
       await expect(visible.locator('strong')).toHaveText(
-        lessons.filter((l) => l.level === n).map((l) => l.title),
+        allLessons.filter((l) => l.level === n).map((l) => l.title),
       );
     }
     await page.locator('[data-choice=cables]').click();
@@ -254,11 +255,11 @@ test.describe('Все уроки без регистрации', () => {
     await page.locator('[data-clear]').click();
     await expect(find).toBeFocused();
     await expect(page).toHaveURL(/\/lessons\/$/);
-    await expect(visible).toHaveCount(100);
+    await expect(visible).toHaveCount(allLessons.length);
     await page.locator('[data-choice=pedals]').click();
     await expect(visible).toHaveCount(10);
     await page.locator('[data-reset]').click();
-    await expect(visible).toHaveCount(100);
+    await expect(visible).toHaveCount(allLessons.length);
   });
 
   test('ответ, продолжение темы, общая отметка в двух вкладках и отмена', async ({ page, context }) => {
@@ -283,13 +284,13 @@ test.describe('Все уроки без регистрации', () => {
     const library = await context.newPage();
     await library.goto('/lessons/?status=done');
     await expect(library.locator('[data-entry]:visible')).toHaveAttribute('data-entry', 'cables-01');
-    await expect(library.locator('[data-syllabus] output')).toHaveText('Пройдено 1 из 100');
+    await expect(library.locator('[data-syllabus] output')).toHaveText('Пройдено 1 из ' + allLessons.length);
     await expect(library.locator('[data-resume]')).toHaveJSProperty(
       'href',
       new URL('/lessons/cables-02/?via=cables', library.url()).href,
     );
     await library.locator('[data-status]').selectOption('new');
-    await expect(library.locator('[data-entry]:visible')).toHaveCount(99);
+    await expect(library.locator('[data-entry]:visible')).toHaveCount(allLessons.length - 1);
     await page.locator('[data-origin]').click();
     await expect(page.locator('[data-go]')).toContainText('Продолжить тему');
     await expect(page.locator('[data-syllabus] progress')).toHaveJSProperty('value', 1);
@@ -300,8 +301,8 @@ test.describe('Все уроки без регистрации', () => {
     await expect(mark).toHaveAttribute('aria-pressed', 'true');
     await mark.click();
     await expect(mark).toHaveAttribute('aria-pressed', 'false');
-    await expect(library.locator('[data-syllabus] output')).toHaveText('Пройдено 0 из 100');
-    await expect(library.locator('[data-count]')).toHaveText('100 уроков');
+    await expect(library.locator('[data-syllabus] output')).toHaveText('Пройдено 0 из ' + allLessons.length);
+    await expect(library.locator('[data-count]')).toHaveText(allLessons.length + ' уроков');
     await library.close();
     await page.locator('[data-toc=cables-10]').click();
     await expect(page.locator('[data-position]')).toHaveText('10 / 10');
@@ -322,7 +323,16 @@ test.describe('Все уроки без регистрации', () => {
     await page.locator('[data-mark]').click();
     await page.locator('[data-next-lesson]').click();
     await expect(page).toHaveURL(/\/lessons\/$/);
-    await expect(page.locator('[data-syllabus] output')).toHaveText('Пройдено 100 из 100');
+    await expect(page.locator('[data-syllabus] output')).toHaveText('Пройдено 100 из ' + allLessons.length);
+    await expect(page.locator('[data-resume]')).toHaveAttribute('href', /practice-101/);
+    await page.evaluate(({ key, ids }) => localStorage.setItem(key, JSON.stringify(ids)), {
+      key: progressKey,
+      ids: allLessons.map((l) => l.id),
+    });
+    await page.reload();
+    await expect(page.locator('[data-syllabus] output')).toHaveText(
+      'Пройдено ' + allLessons.length + ' из ' + allLessons.length,
+    );
     await expect(page.locator('[data-context]')).toHaveText('Повторить урок');
     await page.locator('[data-status]').selectOption('new');
     await expect(page.locator('[data-count]')).toHaveText('0 уроков');
@@ -494,6 +504,6 @@ test.describe('Все уроки без регистрации', () => {
       await expect(visible.first()).toHaveAttribute('data-entry', id);
     }
     await field.fill('');
-    await expect(visible.locator('strong')).toHaveText(lessons.map((l) => l.title));
+    await expect(visible.locator('strong')).toHaveText(allLessons.map((l) => l.title));
   });
 });

@@ -30,41 +30,49 @@ export function registerMedia(app: FastifyInstance) {
     if (!preview) throw missing();
     return reply.type('audio/wav').send(playExample(preview.clip, 'both', preview.clip.bpm, 0, preview.timbre));
   });
-  app.route({
-    method: ['GET', 'HEAD'],
-    url: '/api/editions/:id/demo.mp4',
-    exposeHeadRoute: false,
-    ...throttle(480),
-    handler: async (req, reply) => {
-      const { id } = input.parse(req.params);
-      if (!Object.hasOwn(demos, id)) throw missing();
-      const file = await open('private/demos/' + id + '.mp4', 'r').catch(() => {
-        throw missing();
-      });
-      try {
-        const { size } = await file.stat();
-        const range = byteRange(req.headers.range, size);
-        reply.header('Accept-Ranges', 'bytes');
-        if (!range) {
+  for (const study of [true, false])
+    app.route({
+      method: ['GET', 'HEAD'],
+      url: study ? '/api/studies/:id.mp4' : '/api/editions/:id/demo.mp4',
+      exposeHeadRoute: false,
+      ...throttle(480),
+      handler: async (req, reply) => {
+        const { id } = z.object({ id: z.string() }).parse(req.params);
+        if (
+          study
+            ? !/^[1-5][0-9]{2}$/.test(id) || Number(id) < 101 || Number(id) > 500
+            : !Object.hasOwn(demos, id)
+        )
+          throw missing();
+        const file = await open((study ? 'private/studies/' : 'private/demos/') + id + '.mp4', 'r').catch(
+          () => {
+            throw missing();
+          },
+        );
+        try {
+          const { size } = await file.stat();
+          const range = byteRange(req.headers.range, size);
+          reply.header('Accept-Ranges', 'bytes');
+          if (!range) {
+            await file.close();
+            return reply
+              .status(416)
+              .header('Content-Range', 'bytes */' + size)
+              .send();
+          }
+          const { start, end } = range;
+          if (req.headers.range)
+            reply.status(206).header('Content-Range', 'bytes ' + start + '-' + end + '/' + size);
+          reply.type('video/mp4').header('Content-Length', end - start + 1);
+          if (req.method === 'HEAD') {
+            await file.close();
+            return reply.send();
+          }
+          return reply.send(file.createReadStream({ start, end }));
+        } catch (err) {
           await file.close();
-          return reply
-            .status(416)
-            .header('Content-Range', 'bytes */' + size)
-            .send();
+          throw err;
         }
-        const { start, end } = range;
-        if (req.headers.range)
-          reply.status(206).header('Content-Range', 'bytes ' + start + '-' + end + '/' + size);
-        reply.type('video/mp4').header('Content-Length', end - start + 1);
-        if (req.method === 'HEAD') {
-          await file.close();
-          return reply.send();
-        }
-        return reply.send(file.createReadStream({ start, end }));
-      } catch (err) {
-        await file.close();
-        throw err;
-      }
-    },
-  });
+      },
+    });
 }

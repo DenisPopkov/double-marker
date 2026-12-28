@@ -30,5 +30,5 @@ export function lessonById(id: string) {
   if (!lesson) throw new Error('Нет урока ' + id);
   return lesson;
 }
-export const totalMinutes = (items: Lesson[]) => items.reduce((sum, l) => sum + l.minutes, 0);
+export const totalMinutes = (items: { minutes: number }[]) => items.reduce((sum, l) => sum + l.minutes, 0);
 export const firstSteps = ['sound-01', 'guitars-01', 'hands-02', 'hands-05', 'hands-08'].map(lessonById);

@@ -36,11 +36,14 @@
     "pdf:previews": "tsx scripts/pdfs/editions.tsx packs",
     "api": "tsx server/start.ts --api",
     "books:notebooks": "tsx scripts/pdfs/notebooks.tsx",
+    "books:studies": "tsx scripts/pdfs/study-clips.ts",
+    "books:study-library": "tsx scripts/pdfs/study-library.tsx",
+    "verify:studies": "tsx scripts/pdfs/study-clips.ts --verify && tsx scripts/pdfs/study-library.tsx --verify",
     "books:film": "tsx scripts/pdfs/film.ts",
     "books:demos": "tsx scripts/pdfs/demos.ts",
     "marketing:check-local": "node scripts/local/check-quiet.mjs",
     "start": "tsx server/start.ts",
-    "prepare:library": "npm run pdf:packs && npm run pdf:editions && npm run books:notebooks && npm run books:demos && npm run books:library",
+    "prepare:library": "npm run pdf:packs && npm run pdf:editions && npm run books:notebooks && npm run books:demos && npm run books:studies && npm run books:study-library && npm run books:library",
     "build:pages": "node scripts/pages/build.mjs"
   },
   "dependencies": {

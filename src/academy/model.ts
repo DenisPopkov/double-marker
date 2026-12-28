@@ -166,7 +166,8 @@ export type BookDetails = {
   paperBytes?: number;
   paper?: ReaderPage[];
   library?: ReturnType<typeof import('../school/atlas/links').chapterLinks>[];
-  inAtlas?: { href:string; title:string };
+  videoLessons?: Record<number, { href: string; title: string; number: number }>;
+  inAtlas?: { href: string; title: string };
   revision?: number;
   pages: number;
   bytes: number;

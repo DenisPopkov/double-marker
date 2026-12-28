@@ -263,7 +263,10 @@ export function Dashboard() {
               <span>
                 {countText(new Set(data.log.map((x) => x.date)).size, 'день', 'дня', 'дней')} в журнале
               </span>
-              <span>{data.marks.length} в избранном</span><a className="jm-link" href="/academy/">Карта обучения ↗</a>
+              <span>{data.marks.length} в избранном</span>
+              <a className="jm-link" href="/academy/">
+                Карта обучения ↗
+              </a>
             </div>
           </div>
           <a className="dm-first" href="/school/month/">
@@ -469,7 +472,7 @@ export function Dashboard() {
               <div className="dm-quick">
                 <a href="/read/odna-nota/?chapter=1&intro=1">Первые 15 минут ↗</a>
                 <a href="/academy/">Карта обучения · 7 уровней ↗</a>
-<a href="/school/month/">Календарь на 30 дней ↗</a>
+                <a href="/school/month/">Календарь на 30 дней ↗</a>
                 <a href="/learn/">Маршруты обучения ↗</a>
                 <a href="/programs/">Программы по целям ↗</a>
                 {activities.map((a) => (
@@ -637,7 +640,7 @@ export function Dashboard() {
               )}
             </section>
             <aside>
-              <h3>Уроки из тетрадей</h3>
+              <h3>Самостоятельные уроки</h3>
               <p>
                 Завершено {data.completed.length} из {shelf.lessons.length}.
               </p>

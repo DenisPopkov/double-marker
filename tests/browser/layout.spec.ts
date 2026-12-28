@@ -160,7 +160,7 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
         schoolSources.get(route)?.has(url) ||
         ((route.startsWith('/lessons/') || route.startsWith('/read/') || route === '/school/doctor/') &&
           approvedMedia.has(url)) ||
-        (route.startsWith('/read/') && manuals.has(url))
+        ((route.startsWith('/read/') || route.startsWith('/lessons/practice-')) && manuals.has(url))
       ) {
         expect(dest.protocol).toBe('https:');
         continue;
@@ -196,7 +196,15 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
       continue;
     }
     if (!found.has(route)) {
-      if (/^\/api\/downloads\/(?:(?:books|notebooks|workbooks|complete)\.zip|practice\.pdf)$/.test(route)) {
+      if (/^\/api\/studies\/[1-5]\d{2}\.mp4$/.test(route)) {
+        const movie = await request.head(route);
+        expect(movie.status(), route).toBe(200);
+        expect(movie.headers()['content-type']).toContain('video/mp4');
+        continue;
+      }
+      if (
+        /^\/api\/downloads\/(?:(?:books|notebooks|workbooks|complete|studies)\.zip|practice\.pdf)$/.test(route)
+      ) {
         const archive = await request.head(route);
         expect(archive.status(), route).toBe(200);
         const pdf = route.endsWith('.pdf');
@@ -211,7 +219,7 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
         expect(Number(archive.headers()['content-length'])).toBeGreaterThan(1000000);
         continue;
       }
-      const extra = route.match(/^\/api\/editions\/(p\d\d)\/(notebook\.pdf|tracks\.zip|demo\.mp4)$/);
+      const extra = route.match(/^\/api\/editions\/(p(?:\d\d|100))\/(notebook\.pdf|tracks\.zip|demo\.mp4)$/);
       if (extra) {
         const [, book, name] = extra;
         expect(bookForProduct(book), route).toBeDefined();
@@ -231,7 +239,7 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
         }
         continue;
       }
-      const supplemental = route.match(/^\/api\/editions\/(p\d\d)\/(audio\.zip|print\.pdf)$/);
+      const supplemental = route.match(/^\/api\/editions\/(p(?:\d\d|100))\/(audio\.zip|print\.pdf)$/);
       if (supplemental) {
         // The API matrix requests every file separately. Validate
         // the linked edition and artifact here without downloading dozens of

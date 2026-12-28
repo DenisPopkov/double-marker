@@ -11,7 +11,7 @@ import WebKit
     frame.contentView=view
     let pages:[(String,String,String)] = [
        ("home","/","document.querySelector('.poster img')?.naturalWidth>400"),
-       ("books","/books/","document.querySelectorAll('[data-entry-book]').length===58"),
+       ("books","/books/","document.querySelectorAll('[data-entry-book]').length===110"),
        ("book","/books/intervaly/","!!document.querySelector('[data-edition=p04] [data-pdf]')"),
        ("read","/read/odna-nota/","!!document.querySelector('[data-chapter]')"),
        ("gear","/gear/","document.querySelectorAll('[data-diagram]').length===4 && document.querySelector('#gear img')?.naturalWidth>=720"),
@@ -21,9 +21,9 @@ import WebKit
        ("audio","/lessons/pedals-05/","document.querySelectorAll('[data-tone]').length===3"),
        ("packs","/packs/?view=levels","document.querySelectorAll('[data-list=levels] [data-save-title]').length===4"),
        ("shelf","/library/#saved","document.querySelector('[data-local-id=level-0]')?.hidden===false"),
-       ("downloads","/downloads/","document.querySelectorAll('main a[download]').length===5"),
+       ("downloads","/downloads/","document.querySelectorAll('main a[download]').length===6"),
        ("programs","/programs/","document.querySelectorAll('[data-plan-id]').length===10"),
-       ("course","/programs/all-set/","document.querySelectorAll('[data-title-ref]').length===58"),
+       ("course","/programs/all-set/","document.querySelectorAll('[data-title-ref]').length===110"),
        ("theory","/tools/chord-finder/?shape=xx3210","document.querySelector('#mt-result')?.innerText.includes('Fmaj7')===true"),
        ("exam","/diagnostic/","document.querySelectorAll('.mt-form input').length>1"),
        ("capo","/guides/kak-rabotaet-kapodastr/","document.querySelector('[data-capo] output')?.value==='A'"),

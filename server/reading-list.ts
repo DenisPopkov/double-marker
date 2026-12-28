@@ -1,5 +1,5 @@
 // Related titles for cross-links between lessons, tools, and the library.
-import { lessons } from '../src/data/lessons';
+import { allLessons as lessons } from '../src/data/studies';
 import { packs, packPath } from '../src/data/packs';
 import { paths } from '../src/data/paths';
 import { guides, guidePath } from '../src/data/guides';
@@ -122,7 +122,9 @@ export const resources = [
   resource('/school/sound/', 'Практикум гитарного звука', 'Уроки и подбор оборудования', available(soundBooks)),
   resource('/school/strings/', 'Лаборатория струны', 'Физика звука и выбор струн', available(stringBooks)),
   resource('/school/rig/', 'Лаборатория эффектов', 'Педалборд и сравнение тембров', available(rigBooks)),
-  ...lessons.map((l) => resource(l.href, l.title, 'Урок ' + l.position, [l.id], l.topic.id)),
+  ...lessons.map((l) =>
+    resource(l.href, l.title, 'Урок ' + ('number' in l ? l.number : l.position), [l.id], l.topic.id),
+  ),
   ...guides.map((g) => resource(guidePath(g), g.title, 'Разбор', [guideIds[g.slug], g.lesson])),
   ...editions.map((b) => resource(readPath(b), b.title, 'Читалка', [sku(b)])),
   ...paths.map((p) => resource('/learn/' + p.slug + '/', p.title, 'Маршрут')),

@@ -1,3 +1,4 @@
+import { videoLessons } from '../../src/data/studies';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { readFile, open, stat } from 'node:fs/promises';
 import { unzipSync, strFromU8 } from 'fflate';
@@ -87,8 +88,21 @@ it('Работают печатные версии, блокноты, WAV, ви�
       await checkMedia(prefix + 'tracks.zip', 'private/tracks/' + id + '.zip', 'application/zip', reader);
   }
 });
+it('Все видеоуроки поддерживают перемотку и закрывают адреса вне диапазона', async () => {
+  for (const [i, l] of videoLessons.entries())
+    await checkMedia(
+      l.video,
+      'private/studies/' + l.number + '.mp4',
+      'video/mp4',
+      '127.0.' + (5 + Math.floor(i / 240)) + '.' + (1 + (i % 240)),
+    );
+  for (const item of ['100', '501', '0', '0101', '1000', 'a101', '101.extra']) {
+    const res = await request(server.app, '/api/studies/' + item + '.mp4');
+    expect(res.statusCode, item).toBe(404);
+  }
+}, 60000);
 it('Доступны все форматы раздела скачиваний, в том числе возобновление большого архива', async () => {
-  expect(archives).toHaveLength(5);
+  expect(archives).toHaveLength(6);
   for (const { key, file } of archives)
     await checkMedia(
       downloadLink(key),

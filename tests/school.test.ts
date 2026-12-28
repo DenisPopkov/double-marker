@@ -1,3 +1,4 @@
+import { allLessons } from '../src/data/studies';
 import { describe, expect, it } from 'vitest';
 import { works } from '../server/press';
 import { exams } from '../server/school/exams';
@@ -20,7 +21,7 @@ describe('План и повторение', () => {
   it('предлагает все издания и продолжает месячный курс с первого непройденного дня', () => {
     const shelf = studentShelf();
     expect(shelf.books).toHaveLength(works.length);
-    expect(shelf.lessons).toHaveLength(100);
+    expect(shelf.lessons.map((l) => l.id)).toEqual(allLessons.map((l) => l.id));
     expect(shelf.month).toHaveLength(30);
     expect(shelf.programs).toHaveLength(30);
     const plan = suggest(shelf, defaults, new Set(['day-1']), [], '2026-12-27');

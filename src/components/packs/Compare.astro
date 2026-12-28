@@ -68,12 +68,12 @@ const names = Object.fromEntries(lessons.map(({ id, title, href }) => [id, { tit
     </div>
     <noscript>Для сравнения включите JavaScript. Все тетради и ссылки на PDF доступны выше.</noscript>
     <p class="explanation">
-      Отметки о пройденных уроках действуют в обеих тетрадях. <a href="/lessons/">Посмотреть все 100 уроков</a>.
+      Отметки о пройденных уроках действуют в обеих тетрадях. <a href="/lessons/">Перейти к каталогу уроков</a>.
     </p>
   </div>
 </section>
 <script>
- import {siteUrl} from '../../lib/host';
+  import { siteUrl } from '../../lib/host';
 
   import { lessonCount } from '../../data/topics';
   import type { Comparison } from './guide';

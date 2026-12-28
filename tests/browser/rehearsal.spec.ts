@@ -19,7 +19,7 @@ test('Репетиция · изменение границ фразы и отв
   expect(response?.headers()['permissions-policy']).toContain('microphone=(self)');
   await expect(page.locator('.rp-cell')).toHaveCount(6);
   const books = page.getByLabel('Книга', { exact: true }).locator('option');
-  await expect(books).toHaveCount(48);
+  await expect(books).toHaveCount(100);
   expect(await books.evaluateAll((choices) => choices.map((o) => (o as HTMLOptionElement).value))).toEqual(
     editions.map(sku),
   );

@@ -40,6 +40,7 @@
 | Рукописей серии P | `npm run pdf:editions` или `npm run pdf:editions -- p04` для отдельной книги |
 | Страниц блокнота, адреса или нумерации глав | `npm run books:notebooks` |
 | Примеров, которые звучат в роликах | `npm run books:demos`, затем `npm run books:demos -- --verify` |
+| Видеоуроков 101–500 | Для новых нот выполните `npm run books:studies -- --refresh`. После обновления текста или видео выполните `npm run books:study-library`, затем `npm run verify:studies` |
 | Книг, тетрадей, видео или дорожек | `npm run books:library` для подборок и автономных указателей |
 | Немого фильма в P78 | `npm run books:film`, затем `npm run books:library` |
 | Всей серии или файлов программ | `DM_VERIFY_WAV=all npm run build` для контрольной сверки и подготовки сайта |

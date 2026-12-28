@@ -1,0 +1,190 @@
+---
+import { videoLessons, volumes } from '../../data/studies';
+import { movie, rate } from '../../../server/school/study-movie';
+import { sourcesFor } from '../../../server/press/series/sources';
+import Site from '../../components/layout/Site.astro';
+import Icon from '../../components/ui/Icon.astro';
+import StudyPanel from '../../components/learn/StudyPanel';
+import { SavePractice } from '../../school/SavePractice';
+import '../../data/studies/player.css';
+export const getStaticPaths = () =>
+  videoLessons.map((l, i) => ({ params: { n: String(l.number) }, props: { i } }));
+interface Props {
+  i: number;
+}
+const { i } = Astro.props;
+const l = videoLessons[i],
+  prev = videoLessons[i - 1],
+  next = videoLessons[i + 1];
+const v = volumes[Math.floor(i / 8)];
+const scene = movie(l.number);
+const sources = sourcesFor(v.book.id, l.chapter) || [];
+---
+
+<Site title={l.title} description={l.lead}>
+  <div class="paper-print">
+    <div class="wrap sheet">
+      <nav class="et-path" aria-label="Путь к заданию">
+        <a href="/lessons/">
+          <Icon name="left" size={18} />
+          Уроки
+        </a>
+        <a href={'/lessons/?topic=' + l.topic.id}>{l.topic.title}</a>
+        <button type="button" data-print-study>
+          <Icon name="print" size={19} />
+          Печать
+        </button>
+      </nav>
+      <StudyPanel l={l} scene={scene} rate={rate} />
+      <div class="extra">
+        <SavePractice item={l.id} client:visible />
+        <a href={l.page}>
+          <span class="label">
+            {v.book.id} · Глава {l.chapter}
+          </span>
+          <strong>{scene.title} ↗</strong>
+        </a>
+      </div>
+      {sources.length > 0 && (
+        <details class="ref">
+          <summary>Источники к книге «{v.book.title}»</summary>
+          <ul>
+            {sources.map(([name, url]) => (
+              <li>
+                <a href={url} rel="noopener noreferrer" target="_blank">
+                  {name} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      <nav class="siblings" aria-label="Соседние уроки">
+        <a href={prev?.href ?? '/lessons/'}>
+          <span>← {prev ? 'Урок ' + prev.number : 'Все уроки'}</span>
+          {prev?.title ?? 'Вернуться к списку'}
+        </a>
+        <a href={next?.href ?? '/lessons/?status=new'}>
+          <span>{next ? 'Урок ' + next.number : 'Уроки'} →</span>
+          {next?.title ?? 'Что осталось пройти'}
+        </a>
+      </nav>
+    </div>
+  </div>
+</Site>
+<script>
+  import '../../data/studies/player';
+</script>
+<style>
+  .sheet {
+    max-width: 1410px;
+    padding: 22px 0 80px;
+  }
+  .et-path,
+  .extra,
+  .et-path a,
+  .et-path button {
+    display: flex;
+    gap: 8px 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 15px;
+    font-weight: 550;
+  }
+  .et-path a,
+  .et-path button {
+    gap: 6px;
+    min-height: 42px;
+  }
+  .et-path button {
+    margin-left: auto;
+  }
+  .sheet a:hover,
+  .sheet button:hover,
+  .ref summary:hover {
+    color: var(--blue);
+  }
+  .extra {
+    margin: 24px 0 12px;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .extra a {
+    display: flex;
+    align-items: center;
+    gap: 12px 18px;
+    flex-wrap: wrap;
+    min-height: 50px;
+  }
+  .extra strong {
+    color: var(--blue);
+    font-size: 19px;
+    letter-spacing: -0.02em;
+  }
+  .ref {
+    padding-block: 18px;
+    border-top: 1px solid #171a1d55;
+  }
+  .ref summary {
+    cursor: pointer;
+    font-weight: 550;
+  }
+  .ref ul {
+    padding-left: 22px;
+    max-width: 960px;
+  }
+  .ref a {
+    display: inline-block;
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 8px 0;
+  }
+  .siblings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding: 26px 0;
+    border-top: 1px solid;
+    font-size: clamp(19px, 1.7vw, 25px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.24;
+  }
+  .siblings a:last-child {
+    text-align: right;
+  }
+  .siblings span {
+    display: block;
+    font: 600 15px var(--mono);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--blue);
+  }
+  @media (max-width: 590px) {
+    .sheet {
+      padding: 12px 0 40px;
+    }
+    .siblings {
+      grid-template-columns: 1fr;
+    }
+    .et-path a:nth-child(2) {
+      order: 1;
+      flex-basis: 100%;
+      min-height: 0;
+      font-size: 14px;
+    }
+  }
+  @media print {
+    .sheet {
+      width: 100%;
+      padding: 0;
+    }
+    .et-path,
+    .ref,
+    .siblings,
+    .extra :global(astro-island) {
+      display: none;
+    }
+  }
+</style>

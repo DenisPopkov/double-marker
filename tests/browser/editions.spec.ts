@@ -224,9 +224,9 @@ test('Уровень, тема, формат издания, выравнива�
   await expect(format).toHaveValue('book');
   await expect(page.locator('[data-filters] select[name=topic]')).toHaveValue('Гриф');
   await page.locator('[data-reset]').click();
-  await expect(cards).toHaveCount(58);
+  await expect(cards).toHaveCount(110);
   await format.selectOption('book');
-  await expect(cards).toHaveCount(48);
+  await expect(cards).toHaveCount(100);
   const target = cards.nth(16).locator('a.book');
   await target.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const y = await page.evaluate(() => scrollY);
@@ -235,7 +235,7 @@ test('Уровень, тема, формат издания, выравнива�
   await expect(page).not.toHaveURL(/\/books\/\?/);
   await page.goBack();
   await expect(page).toHaveURL(/format=book/);
-  await expect(cards).toHaveCount(48);
+  await expect(cards).toHaveCount(100);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(y, -1);
 });
 
@@ -359,6 +359,11 @@ test.describe('Все разделы и встроенные упражнени�
               if (el.clientWidth && el.scrollWidth > el.clientWidth + 3 && !el.matches('select'))
                 out.push(name(el) + ' шире блока ' + el.scrollWidth + '/' + el.clientWidth);
             }
+            for (const plate of document.querySelectorAll<HTMLElement>('.ac-chart > .press-plate')) {
+              const column = plate.parentElement!.clientWidth;
+              if (column > 200 && plate.getBoundingClientRect().width < column - 3)
+                out.push('схема сжата внутри колонки ' + column);
+            }
             for (const el of document.querySelectorAll<SVGTextElement>('.press-plate svg text')) {
               const r = el.getBoundingClientRect();
               const svg = el.ownerSVGElement!.getBoundingClientRect();
@@ -403,6 +408,12 @@ test.describe('Все разделы и встроенные упражнени�
                 'h3,p,textarea,button,input,figure,code,a,.ac-chart,.journal-map',
               )) {
                 const r = el.getBoundingClientRect();
+                if (
+                  el.matches('.ac-chart > .press-plate') &&
+                  el.parentElement!.clientWidth > 200 &&
+                  r.width < el.parentElement!.clientWidth - 3
+                )
+                  out.push(prefix + 'схема сжата');
                 if (!r.width || el.closest('.chart-pan,dialog:not([open])')) continue;
                 if (r.left < -1 || r.right > w + 1) out.push(prefix + label(el) + ' вне экрана');
                 if (el.clientWidth && el.scrollWidth > el.clientWidth + 3 && !el.matches('input,textarea'))

@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://denispopkov.github.io/double-marker/"><strong>Открыть школу</strong></a> ·
   <a href="https://denispopkov.github.io/double-marker/read/odna-nota/?chapter=1&amp;intro=1">Первое занятие</a> ·
+  <a href="https://denispopkov.github.io/double-marker/lessons/">500 уроков</a> ·
   <a href="https://denispopkov.github.io/double-marker/books/">Библиотека</a> ·
   <a href="https://denispopkov.github.io/double-marker/downloads/">Скачать материалы</a>
 </p>
@@ -32,6 +33,16 @@
 | Подобрать аккорд и записать идею | [Атлас аккордов](https://denispopkov.github.io/double-marker/school/chords/) и [редактор нот и табулатур](https://denispopkov.github.io/double-marker/school/score/) |
 | Услышать разницу между эффектами | [Лаборатория звука](https://denispopkov.github.io/double-marker/school/rig/) и [оборудование](https://denispopkov.github.io/double-marker/gear/) |
 | Сыграть с аккомпанементом | [300 пьес с минусовками](https://denispopkov.github.io/double-marker/school/band/) и [студия](https://denispopkov.github.io/double-marker/school/studio/) |
+
+## Два такта на слух
+
+[![Видеоурок с синхронной табулатурой, разбором и управлением повтором](docs/screenshots/study.webp)](https://denispopkov.github.io/double-marker/lessons/practice-469/?ear=1)
+
+1. Откройте [урок 469](https://denispopkov.github.io/double-marker/lessons/practice-469/?ear=1). Послушайте два такта. На паузе во втором такте попробуйте допеть пропущенную ноту.
+2. Запишите свой вариант, нажмите «Сверить с разбором» и послушайте спорный звук отдельно. В списке можно нажать на любую ноту.
+3. Поменяйте задачу. [Прочитайте мелодию с листа](https://denispopkov.github.io/double-marker/lessons/practice-477/) или [сыграйте вместе с басом и ударными](https://denispopkov.github.io/double-marker/lessons/practice-485/).
+
+[Видеопрактикум без интернета](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Studies.zip) содержит 400 уроков с заданиями и самопроверкой. Распакуйте весь архив и откройте `index.html`.
 
 ## Что меняет звук гитары
 
@@ -75,17 +86,21 @@
 | **[Библиотека](https://denispopkov.github.io/double-marker/books/)** | **[Лаборатория звука](https://denispopkov.github.io/double-marker/school/rig/)** |
 | [![Книги и подбор по темам](docs/screenshots/books.webp)](docs/screenshots/books.webp) | [![Сравнение звучания двух цепочек эффектов](docs/screenshots/rig.webp)](docs/screenshots/rig.webp) |
 
+| **[Выбор урока](https://denispopkov.github.io/double-marker/lessons/?topic=video)** | **[Упражнение с листа](https://denispopkov.github.io/double-marker/lessons/practice-477/)** |
+| :---: | :---: |
+| [![Уроки по теме и уровню](docs/screenshots/lessons.webp)](docs/screenshots/lessons.webp) | [![Два нотных стана и черновик ответа](docs/screenshots/sheet.webp)](docs/screenshots/sheet.webp) |
+
 <a href="docs/screenshots/device.webp"><img src="docs/screenshots/device.webp" align="right" width="172" alt="Календарь занятий на телефоне"></a>
 
 ### Материалы для самостоятельной работы
 
 - **100 книг** с иллюстрациями, вопросами и разбором ответов. В них 1 858 глав и 10 808 страниц.
-- **100 уроков** в 10 тематических тетрадях и 4 подборках по уровням.
-- **17 163 аудиопримера** и 100 видео с синхронной подсветкой.
+- **[500 уроков](https://denispopkov.github.io/double-marker/lessons/)**. Первые 100 собраны в тетрадях, ещё 400 посвящены практике по пятидесяти книгам.
+- **17 163 аудиопримера** и **500 видео** с подсветкой нот и табулатур. В каждой книге есть своя демонстрация, остальные входят в видеопрактикум.
 - **[31 занятие для печати](https://denispopkov.github.io/double-marker/api/downloads/practice.pdf)** с заданиями по нескольким книгам.
 - **[30 программ](https://denispopkov.github.io/double-marker/programs/)** и 201 этап с заданием и проверкой результата.
 
-Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-100/DoubleMarker-Books.zip) или выберите комплект по номеру аудиопримеров. В [томе A](https://github.com/DenisPopkov/double-marker/releases/download/school-100/DoubleMarker-Complete-A.zip) записи к книгам P01–P58, в [томе B](https://github.com/DenisPopkov/double-marker/releases/download/school-100/DoubleMarker-Complete-B.zip) к P59–P100. В каждом томе есть все книги, видео и тетради. Распакуйте нужный ZIP в отдельную папку и откройте `index.html`. Для телефона можно выбрать лишь нужные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/).
+Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Books.zip) или выберите комплект по номеру аудиопримеров. В [томе A](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Complete-A.zip) записи к книгам P01–P58, в [томе B](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Complete-B.zip) к P59–P100. В каждом томе есть все книги, 100 демонстраций к ним и тетради. Распакуйте нужный ZIP в отдельную папку и откройте `index.html`. Для телефона можно выбрать лишь нужные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/).
 
 <br clear="right">
 
@@ -127,6 +142,7 @@ npm start
 | `npm run check` | Типы и шаблоны Astro |
 | `npm test` | Задания, нотные события, звуковые примеры и учебные данные |
 | `npm run test:api` | Упражнения, ответы, загрузку и возобновление скачиваний |
+| `npm run verify:studies` | Видео, синхронизацию нот со звуком и автономные уроки |
 | `npm run verify:downloads` | Содержимое готовых архивов |
 | `npm run build:pages` | Статическую версию в `.work/pages` после [подготовки двух томов](docs/pages.md) |
 

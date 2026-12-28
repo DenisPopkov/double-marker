@@ -12,6 +12,7 @@ import { doctorCases } from '../../server/school/doctor-data';
 import { doctorWav } from '../../server/school/doctor-audio';
 import { listeningSample } from '../../server/school/audition';
 import { playExample } from '../../server/press/audio';
+import { videoLessons } from '../../src/data/studies';
 import { demos } from '../../server/school/demos';
 
 const stage = '.work/pages';
@@ -106,6 +107,7 @@ for (const { id, kind } of formatIndex) {
 }
 for (const id of Object.keys(demos))
   await copy('private/demos/' + id + '.mp4', 'api/editions/' + id + '/demo.mp4');
+for (const l of videoLessons) await copy('private/studies/' + l.number + '.mp4', l.video.slice(1));
 for (const item of doctorCases) {
   if (item.audio)
     for (const side of ['a', 'b'])

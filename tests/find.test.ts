@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { editions } from '../src/data/catalog';
 import { inStart } from '../src/academy/model';
 import { academySets, setLink } from '../src/data/academy-sets';
-import { lessons } from '../src/data/lessons';
+import { allLessons as lessons } from '../src/data/studies';
 import { packs, packPath } from '../src/data/packs';
 import { paths } from '../src/data/paths';
 import { bookPath, readPath } from '../src/data/presentation';
@@ -59,6 +59,8 @@ describe('Глобальный поиск', () => {
 
   it('поддерживает запросы по назначению, номеру тетради и названию ноты', () => {
     expect(search('как подключить гитару')).toContain('/gear/');
+    expect(search('трезвучия')[0]).toBe('/books/trezvuchiya/');
+    expect(search('два трезвучия')[0]).toBe('/lessons/practice-243/');
     expect(search('табулатура')).toContain('/lessons/rhythm-02/');
     expect(search('педали PDF')).toContain('/packs/pedals/');
     expect(search('Т05')).toContain('/packs/notes/');
@@ -109,10 +111,10 @@ describe('Глобальный поиск', () => {
   });
 
   it('находит все уроки по заголовкам, не дублируя полные тексты и ответы в поисковой выдаче', () => {
+    const indexText = JSON.stringify(results);
     for (const lesson of lessons) {
       const row = index.find((entry) => entry.pathname === lesson.href)!;
       expect(matchScore(lesson.title, row.words), lesson.id).toBeGreaterThan(0);
-      const indexText = JSON.stringify(results);
       for (const secret of [lesson.answer, lesson.question, ...lesson.body])
         expect(indexText, lesson.id).not.toContain(secret);
     }
@@ -126,6 +128,9 @@ describe('Глобальный поиск', () => {
     }
     expect(search('P10')).not.toContain('/books/entsiklopediya-gitarista/');
     expect(search('Р100')).toContain('/books/entsiklopediya-gitarista/');
+    for (const [i, l] of lessons.entries()) expect(search('урок ' + (i + 1))).toEqual([l.href]);
+    expect(search('Урок № 05')).toEqual([lessons[4].href]);
+    expect(search('урок 501')).toEqual([]);
     for (const q of ['P101', 'Р157', '№ 170', 'P181']) expect(search(q)).toHaveLength(0);
   });
 

@@ -176,11 +176,11 @@ test('Полка · сохраняет только выбранный PDF и о
   expect(await page.evaluate(() => caches.keys())).toEqual([]);
   expect(leak).toEqual([]);
 });
-test('Полка · 62 издания на выбор, личная копия и отсутствие материалов в кеше приложения', async ({
+test('Полка · 114 изданий на выбор, личная копия и отсутствие материалов в кеше приложения', async ({
   page,
 }) => {
   await prepare(page);
-  await expect(field(page, 'Издание').locator('option')).toHaveCount(62);
+  await expect(field(page, 'Издание').locator('option')).toHaveCount(114);
   await field(page, 'Издание').selectOption({ label: 'P42 · Как писать свою музыку' });
   await expect(field(page, 'Материал')).toHaveValue('book');
   await action(page, 'На полку').click();

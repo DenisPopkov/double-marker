@@ -357,9 +357,15 @@ export function Staff({
     eighthGroup(times[i], bar.meter, bar.accents) === eighthGroup(times[i + 1], bar.meter, bar.accents);
   const ticks = Array.from(new Set([...rows(size), ...times])).sort((a, b) => a - b);
   return (
-    <div className="chart-pan">
+    <div
+      className="chart-pan"
+      tabIndex={only ? undefined : 0}
+      role={only ? undefined : 'region'}
+      aria-label={only ? undefined : bar.name}
+    >
       <svg
         className="staff-bar"
+        style={only ? undefined : { minWidth: Math.ceil(width * 0.64) }}
         role="img"
         viewBox={
           only
@@ -425,18 +431,21 @@ export function Staff({
             x={xAt(times[active]) - 18}
             y="13"
             width={dx * bar.beats[active][2]}
-            height="267"
+            height={only ? 134 : 267}
             fill="#ffe04e"
             rx="6"
           />
         )}
         <g stroke="currentColor">
-          {[50, 62, 74, 86, 98, ...rows(6).map((j) => tabTop + 16 * j)].map((y) => (
+          {[50, 62, 74, 86, 98, ...rows(only ? 0 : 6).map((j) => tabTop + 16 * j)].map((y) => (
             <path key={y} d={'M0 ' + y + 'H' + (width - 3)} />
           ))}
           <path
             d={
-              'M70 50V98 M70 ' + tabTop + 'v80M' + (width - 3) + ' 50V98M' + (width - 3) + ' ' + tabTop + 'v80'
+              'M70 50V98 M' +
+              (width - 3) +
+              ' 50V98' +
+              (only ? '' : ' M70 ' + tabTop + 'v80M' + (width - 3) + ' ' + tabTop + 'v80')
             }
             strokeWidth="2"
           />
@@ -454,34 +463,38 @@ export function Staff({
             {k}
           </text>
         ))}
-        {['T', 'A', 'B'].map((letter, i) => (
-          <text
-            key={i}
-            x="32"
-            y={tabTop + 24 + 22 * i}
-            fontSize="20"
-            stroke="#fffdf7"
-            strokeWidth="4"
-            paintOrder="stroke"
-          >
-            {letter}
-          </text>
-        ))}
-        <text x="32" y="273" fontSize="15">
-          СЧЁТ
-        </text>
-        {hide !== 'count' &&
-          ticks.map((i) => (
-            <text
-              x={xAt(i)}
-              key={i}
-              y="273"
-              fontSize="18"
-              fill={bar.accents.includes(i) ? '#b33a0e' : 'currentColor'}
-            >
-              {countAt(i, bar.meter)}
+        {!only && (
+          <>
+            {['T', 'A', 'B'].map((letter, i) => (
+              <text
+                key={i}
+                x="32"
+                y={tabTop + 24 + 22 * i}
+                fontSize="20"
+                stroke="#fffdf7"
+                strokeWidth="4"
+                paintOrder="stroke"
+              >
+                {letter}
+              </text>
+            ))}
+            <text x="32" y="273" fontSize="15">
+              СЧЁТ
             </text>
-          ))}
+            {hide !== 'count' &&
+              ticks.map((i) => (
+                <text
+                  x={xAt(i)}
+                  key={i}
+                  y="273"
+                  fontSize="18"
+                  fill={bar.accents.includes(i) ? '#b33a0e' : 'currentColor'}
+                >
+                  {countAt(i, bar.meter)}
+                </text>
+              ))}
+          </>
+        )}
         {bar.beats.map(([s, f, d, m], i) => {
           const x = xAt(times[i]),
             y = s ? yAt(i) : 74,
@@ -721,12 +734,12 @@ export function Staff({
                   </text>
                 </g>
               )}
-              {bar.palm?.[i] && (
+              {!only && bar.palm?.[i] && (
                 <text x={x} y={bar.strokes ? -39 : -11} textAnchor="middle" fontSize="15" fontWeight={700}>
                   PM
                 </text>
               )}
-              {stroke && (
+              {!only && stroke && (
                 <g transform={'translate(' + x + ' -17)'} data-pick={stroke}>
                   {stroke === 'd' || stroke === 'u' ? (
                     <path

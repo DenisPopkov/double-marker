@@ -1,4 +1,5 @@
-import type { Lesson } from './lessons';
+import type { ListedLesson as Lesson } from './studies';
+import { lessons as core } from './lessons';
 import { levels } from './topics';
 
 // Phrases a student can use before they know the technical name.
@@ -68,6 +69,18 @@ export const phrases: Record<string, string> = {
   'processors-09': 'импульсы IR кабинета',
 };
 
+const coreNumbers = new Map(core.map((l, i) => [l.id, i + 1]));
+export function lessonNumber(l: Lesson) {
+  return 'number' in l ? l.number : coreNumbers.get(l.id)!;
+}
 export function lessonTerms(l: Lesson) {
-  return [l.topic.title, l.topic.short, levels[l.level], l.title, l.topic.tags];
+  return [
+    'урок' + lessonNumber(l),
+    l.topic.title,
+    l.topic.short,
+    levels[l.level],
+    l.title,
+    l.topic.tags,
+    ...('number' in l ? [l.lead] : []),
+  ];
 }

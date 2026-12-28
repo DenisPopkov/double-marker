@@ -1,3 +1,4 @@
+import { allLessons } from '../../src/data/studies';
 import { test, expect, type Page } from '@playwright/test';
 import { ready } from './pages';
 
@@ -64,7 +65,7 @@ test('выбор темы и уровня на телефоне, оглавле�
   await expect(page.locator('[data-entry]:visible')).toHaveAttribute('data-entry', 'amps-03');
   await page.locator('[data-reset]').tap();
   await expect(topic).toHaveValue('');
-  await expect(page.locator('[data-count]')).toHaveText('100 уроков');
+  await expect(page.locator('[data-count]')).toHaveText(allLessons.length + ' уроков');
 });
 
 test('Тетради на телефоне · смена раздела и сохранение на устройстве', async ({ page }) => {
