@@ -239,7 +239,7 @@ export function suggest(
     (a, b) => Number(b.skill === goalSkills[settings.goal]) - Number(a.skill === goalSkills[settings.goal]),
   );
   for (const d of due) {
-    const parts = d.source.match(/^(p\d\d)-(\d{1,2})$/);
+    const parts = d.source.match(/^(p(?:0[1-9]|[1-9]\d|100))-(\d{1,2})$/);
     const old = options.find((o) => o.id === (parts?.[1] || d.source));
     if (old && (!parts || old.chapters?.[Number(parts[2]) - 1]))
       push(row(old, 'repeat', parts ? Number(parts[2]) : undefined));

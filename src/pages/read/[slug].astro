@@ -1,4 +1,6 @@
 ---
+import {chapterLinks} from '../../school/atlas/links';
+import {directory,byBook} from '../../school/atlas/directory';
 import Site from '../../components/layout/Site.astro';
 import Icon from '../../components/ui/Icon.astro';
 import SaveTitle from '../../components/books/SaveTitle.astro';
@@ -14,6 +16,10 @@ interface Props {
 }
 const { book } = Astro.props;
 const id = sku(book);
+const atlas=bookById('P100');
+const address=byBook.find(x=>x.volume===Number(id.slice(1)));
+const routes=book.id==='P100'?{library:directory.map((_,i)=>chapterLinks(i+1))}:
+  address&&atlas.facts?{inAtlas:{href:readPath(atlas)+'?chapter='+address.chapter+'#guide',title:atlas.contents[address.chapter-1]}}:{};
 const follow =
   id === 'p01'
     ? bookById('P02')
@@ -51,7 +57,7 @@ const next = {
       </div>
     </header>
     <div class="wrap">
-      <Reader client:load book={{ ...book.facts!, paper: readerPages(workById(id)!) }} next={next} />
+      <Reader client:load book={{ ...book.facts!, ...routes, paper: readerPages(workById(id)!) }} next={next} />
     </div>
     <noscript>
       Включите JavaScript, чтобы слушать примеры и проверять ответы. Книгу можно скачать в PDF по ссылке выше.

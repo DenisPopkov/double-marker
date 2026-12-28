@@ -138,7 +138,7 @@ export function Plate({
                 />
               ))}
               {fig.drawing.labels.map(([x, y, v, c = 0], i) => (
-                <text key={i} x={x} y={y} fontSize={17} fontWeight={650} fill={ink[c]}>
+                <text key={i} x={x} y={Math.max(19, y)} fontSize={17} fontWeight={650} fill={ink[c]}>
                   {v}
                 </text>
               ))}
@@ -321,7 +321,17 @@ function Board({
     </svg>
   );
 }
-function Staff({ bar, active, hide }: { bar: Extract<Figure, { kind: 'bar' }>; active: number; hide: string }) {
+export function Staff({
+  bar,
+  active,
+  hide,
+  only = false,
+}: {
+  bar: Extract<Figure, { kind: 'bar' }>;
+  active: number;
+  hide: string;
+  only?: boolean;
+}) {
   const size = bar.beats.reduce((a, b) => a + b[2], 0);
   const dx = Math.max(bar.beats.some((b) => b[2] === 0.5) ? 74 : 54, 418 / size);
   const width = dx * size + 97;
@@ -352,13 +362,17 @@ function Staff({ bar, active, hide }: { bar: Extract<Figure, { kind: 'bar' }>; a
         className="staff-bar"
         role="img"
         viewBox={
-          rises
-            ? '0 -54 ' + width + ' 343'
-            : bar.strokes && (bar.palm || bar.left)
-              ? '0 -60 ' + width + ' 349'
-              : bar.strokes || bar.palm || bar.left
-                ? '0 -33 ' + width + ' 322'
-                : '0 0 ' + width + ' 289'
+          only
+            ? rises
+              ? '0 -54 ' + width + ' 207'
+              : '0 0 ' + width + ' 153'
+            : rises
+              ? '0 -54 ' + width + ' 343'
+              : bar.strokes && (bar.palm || bar.left)
+                ? '0 -60 ' + width + ' 349'
+                : bar.strokes || bar.palm || bar.left
+                  ? '0 -33 ' + width + ' 322'
+                  : '0 0 ' + width + ' 289'
         }
         aria-label={
           bar.meter +
@@ -367,8 +381,12 @@ function Staff({ bar, active, hide }: { bar: Extract<Figure, { kind: 'bar' }>; a
             .map(([s, f, d, mark], i) => {
               const length = d === 0.5 ? 'одну шестнадцатую' : d === 1 ? 'одну восьмую' : d + ' восьмых';
               if (!s) return 'пауза на ' + length;
-              const sound =
-                hide === 'tab'
+              const sound = only
+                ? 'звучит ' +
+                  note(pitch(s, f, bar.tuning)) +
+                  ', на письме ' +
+                  note(pitch(s, f, bar.tuning) + 12)
+                : hide === 'tab'
                   ? 'звук'
                   : bodyHit(mark)
                     ? bodyNames[mark]

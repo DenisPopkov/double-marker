@@ -124,6 +124,8 @@ describe('Глобальный поиск', () => {
       expect(search('№ ' + book.id.slice(1)), book.id).toContain(bookPath(book));
       expect(search('Р' + book.id.slice(1)), book.id).toContain(bookPath(book));
     }
+    expect(search('P10')).not.toContain('/books/entsiklopediya-gitarista/');
+    expect(search('Р100')).toContain('/books/entsiklopediya-gitarista/');
     for (const q of ['P101', 'Р157', '№ 170', 'P181']) expect(search(q)).toHaveLength(0);
   });
 

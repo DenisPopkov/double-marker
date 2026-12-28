@@ -61,7 +61,7 @@ describe('Каталог изданий', () => {
     expect(bookshelf).toHaveLength(editions.length + topicPacks.length);
     expect(new Set(bookshelf.map((item) => item.id)).size).toBe(editions.length + topicPacks.length);
     expect(bookshelf.filter((item) => item.pack).map((item) => item.id)).toEqual(topicPacks.map((p) => p.id));
-    expect(bookshelf.filter((item) => item.book).map((item) => item.id)).toEqual(editions.map(sku).sort());
+    expect(bookshelf.filter((item) => item.book).map((item) => item.id)).toEqual(editions.map(sku).sort((a,b)=>Number(a.slice(1))-Number(b.slice(1))));
     for (const item of bookshelf) {
       expect(item).not.toHaveProperty('price');
       expect(item).not.toHaveProperty('free');

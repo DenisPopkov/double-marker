@@ -1,0 +1,130 @@
+.library-map {
+  margin: 24px 0;
+  scroll-margin-top: 7rem;
+  padding: clamp(13px, 3vw, 26px);
+  color: #fff9ec;
+  background: #171a1f;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.library-map header,
+.library-map .lm-find :is(button, a) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.library-map header {
+  margin-bottom: 18px;
+  font-size: 1.1em;
+  line-height: 1.23;
+}
+.library-map header span,
+.library-map .lm-refs b {
+  color: #ffc629;
+  font: 650 0.8em/1.4 var(--mono, monospace);
+}
+.library-map .lm-refs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 8px;
+}
+.library-map .lm-refs a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65em;
+  padding: 15px;
+  color: #fff9ec;
+  background: #272c33;
+  border: 1px solid #545b63;
+  border-radius: 7px;
+  line-height: 1.28;
+  text-decoration: none;
+}
+.library-map .lm-refs a:hover,
+.library-map .lm-find :is(button, a):hover,
+.library-map button:hover {
+  background: #363e49;
+}
+.library-map .lm-refs a span {
+  margin-top: auto;
+  font-size: 0.85em;
+  color: #ced4db;
+}
+.library-map summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.7em 0 0;
+  margin-top: 0.4em;
+}
+.library-map label {
+  display: grid;
+  gap: 6px;
+  margin: 1em 0;
+  font-size: 0.92em;
+}
+.library-map input {
+  min-width: 0;
+  width: 100%;
+  color: #131416;
+  background: #fff9ec;
+  font: inherit;
+  font-size: max(16px, 1em);
+  border: 0;
+  border-radius: 4px;
+  padding: 12px;
+}
+.library-map .lm-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.library-map button,
+.library-map .lm-find a {
+  color: inherit;
+  border: 1px solid #697382;
+  border-radius: 6px;
+  padding: 8px 10px;
+  min-height: 42px;
+  text-align: start;
+  background: transparent;
+  font-size: 0.9em;
+  cursor: pointer;
+  font-weight: 550;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.library-map .lm-find {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.library-map .lm-find span {
+  color: #ced4db;
+  font-size: 0.83em;
+  font-weight: 400;
+}
+.library-map p[role='status'] {
+  color: #fff9ec;
+  font-size: 0.93em;
+  margin: 14px 0;
+}
+.library-map .lm-expand {
+  border-color: #ffc629;
+  color: #ffc629;
+  margin: 5px 0 18px;
+}
+.library-map :is(input, button, summary, a):focus-visible {
+  outline: 3px solid #ffc629;
+  outline-offset: 3px;
+}
+.ac-related-index {
+  font-size: 0.9em;
+  margin-block: 18px;
+}
+.ac-related-index a {
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}

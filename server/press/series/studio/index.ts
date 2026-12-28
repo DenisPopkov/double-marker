@@ -1,3 +1,6 @@
+import { rhythmLesson } from './pocket';
+import { compareReading } from './sight';
+import { keyCheck } from './functionsEar';
 import { type Manuscript, type FinalExam, page, section, unit, work, standard } from '../author';
 import { q } from '../../books/author';
 import { note, type Tone } from '../../../../src/academy/model';
@@ -76,7 +79,9 @@ function listening(title: string, a: Score, b: Score, key: string, k: number) {
             .join(';'),
       );
   const compare = [
-    'На какой из трёх нот вам легче всего различить соседние варианты?',
+    key === 'separate'
+      ? 'После какой из первых двух нот лучше всего слышно разницу между соседними вариантами?'
+      : 'На какой из трёх нот вам легче всего различить соседние варианты?',
     'Сравните два самых близких для вас дубля ещё раз, начав с последнего.',
     'Скажите вслух, в какой точке рисунка вы узнали крайние варианты.',
     'Попросите напарника включить один из дублей повторно и укажите его место в ряду.',
@@ -143,7 +148,14 @@ function listening(title: string, a: Score, b: Score, key: string, k: number) {
       ? fx.method.replace('верхнюю ноту', 'ноту').replace('извлечении верхней ноты', 'каждом щипке')
       : fx.method) +
       ' ' +
-      guide +
+      (['oct', 'step', 'harmonic'].includes(key)
+        ? [
+            'Сверьте первую высоту с исходной нотой ' + note(m) + '.',
+            'Напойте исходный ход от ' + note(m) + ' к ' + note(n) + ' и сравните три переноса.',
+            'Сравните последнюю ноту с исходной высотой ' + note(target) + '.',
+            'Перед сравнением найдите исходную ноту ' + note(m) + ' на гитаре.',
+          ][k % 4]
+        : guide) +
       ' Шкала — ' +
       display.join(' / ') +
       '.',
@@ -274,7 +286,11 @@ export function volume(
         example,
         tryIt + ' ' + extra,
         q(test),
-        ear(title, a, b, k, series.toLowerCase()),
+        id === 96
+          ? compareReading(i + 1, title, a)
+          : id === 95
+            ? keyCheck(i + 1, title, a)
+            : ear(title, a, b, k, series.toLowerCase()),
         audio,
       );
       const practical = page(
@@ -301,16 +317,18 @@ export function volume(
         practical,
         response,
         listening(title, a, b, contrast, k),
-        ensemble(
-          a,
-          b,
-          bass,
-          study,
-          partner,
-          k,
-          (id === 70 && i >= 17) || (id === 65 && i >= 16) || ((id === 66 || id === 68) && i >= 15),
-          id === 66 && i >= 15,
-        ),
+        id === 97
+          ? rhythmLesson(i + 1, a, b, bass, study, partner)
+          : ensemble(
+              a,
+              b,
+              bass,
+              study,
+              partner,
+              k,
+              (id === 70 && i >= 17) || (id === 65 && i >= 16) || ((id === 66 || id === 68) && i >= 15),
+              id === 66 && i >= 15,
+            ),
       );
     });
   return { book: work('P' + id, series, question, goal, requires, tool, ...list), sample, exam: final(exam) };

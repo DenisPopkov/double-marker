@@ -1,0 +1,280 @@
+.orchestra {
+  container-type: inline-size;
+  border-radius: 18px;
+  margin: 38px 0;
+  padding: clamp(12px, 3vw, 32px);
+  background: #101c29;
+  color: #fff9e9;
+  scroll-margin-top: 90px;
+  min-width: 0;
+  --oc-ink: #fff9e9;
+  --oc-gold: #ffce43;
+  --oc-blue: #16273a;
+}
+.orchestra header,
+.orchestra .oc-actions,
+.orchestra .oc-chooser,
+.orchestra .oc-transport,
+.orchestra .oc-notes {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  position: static;
+  background: none;
+}
+.orchestra header {
+  justify-content: space-between;
+  font:
+    600 14px/1.45 ui-monospace,
+    monospace;
+  color: #aed1d9;
+  margin-bottom: 10px;
+}
+.orchestra small {
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffce43;
+}
+.orchestra h3 {
+  font-size: clamp(28px, 5cqw, 45px);
+  letter-spacing: -0.032em;
+  line-height: 1.12;
+  margin: 0;
+  color: #fff9e9;
+  font-weight: 780;
+}
+.orchestra p {
+  line-height: 1.55;
+  margin: 14px 0;
+  color: #fff9e9;
+  font-size: 1.02rem;
+  max-width: 70ch;
+}
+.orchestra button,
+.orchestra select {
+  border: 1px solid #627691;
+  border-radius: 7px;
+  padding: 8px 13px;
+  min-height: 44px;
+  background: #213449;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.28;
+  color: var(--oc-ink);
+  font-weight: 640;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.orchestra button:hover,
+.orchestra select:hover {
+  border-color: var(--oc-gold);
+}
+.orchestra :focus-visible {
+  outline: 3px solid #e87a41;
+  outline-offset: 1px;
+}
+.orchestra button[aria-current='true'],
+.orchestra button[aria-pressed='true'],
+.orchestra button.oc-play {
+  background: var(--oc-gold);
+  color: #111e2c;
+  border-color: var(--oc-gold);
+}
+.oc-wrap {
+  --col: clamp(108px, 24cqw, 150px);
+  --gap: 7px;
+  --labels: calc(var(--col) + var(--gap));
+}
+.oc-row {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: center;
+  margin-top: 4px;
+}
+.oc-numbers {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+}
+.oc-caption {
+  color: #bbcad8;
+  font-size: 0.92rem;
+  margin-inline-start: 10px;
+}
+.orchestra .oc-numbers button,
+.orchestra .oc-track {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+.orchestra .oc-numbers button:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.oc-lanes {
+  position: relative;
+}
+.orchestra button.oc-name {
+  font-size: clamp(0.81rem, 2.6cqw, 1rem);
+  text-align: left;
+  padding: 5px 8px;
+  border-color: transparent;
+  color: #c2cdda;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  line-height: 1.2;
+}
+.orchestra button.oc-name[aria-pressed='true'] {
+  border-color: var(--voice);
+  background: var(--voice);
+  color: #102033;
+}
+.orchestra .oc-track {
+  background: transparent;
+  color: var(--voice);
+  border-radius: 0;
+}
+.orchestra .oc-track[data-active='false'] {
+  opacity: 0.36;
+}
+.orchestra .oc-track:hover {
+  background: #27384f;
+}
+.oc-track svg {
+  display: block;
+  width: 100%;
+  height: 44px;
+  max-width: none;
+}
+.oc-cursor {
+  position: absolute;
+  inset: 0 0 0 var(--labels);
+  pointer-events: none;
+}
+.oc-cursor span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 4px #0007;
+}
+.orchestra .oc-transport {
+  margin: 18px 0 10px;
+}
+.orchestra .oc-transport input {
+  flex: 1 1 0;
+  accent-color: #ffce43;
+  min-width: 60px;
+  width: 0;
+  margin: 0;
+  cursor: pointer;
+  height: 44px;
+}
+.oc-transport output {
+  min-width: 8ch;
+  text-align: end;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.orchestra .oc-tip,
+.orchestra .oc-actions span {
+  font-size: 0.92rem;
+  color: #c8d6e1;
+}
+.orchestra .oc-parts {
+  background: var(--oc-blue);
+  padding: 18px;
+  border: 1px solid #445b73;
+  border-radius: 11px;
+}
+.orchestra .oc-chooser {
+  justify-content: space-between;
+}
+.oc-chooser > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.oc-status {
+  font-size: 0.95rem;
+  color: #d1ddeb;
+  margin: 18px 0 10px;
+}
+.orchestra .oc-notes {
+  gap: 5px;
+  min-height: 68px;
+}
+.oc-notes button {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+  padding: 6px;
+  gap: 3px;
+  min-width: 76px;
+}
+.oc-notes strong {
+  font:
+    700 21px/1.1 ui-monospace,
+    monospace;
+}
+.oc-notes button span {
+  font-size: 14px;
+}
+@container (max-width:550px) {
+  .orchestra .oc-parts {
+    padding: 13px;
+  }
+  .orchestra .oc-actions button,
+  .orchestra .oc-chooser button,
+  .orchestra .oc-chooser select,
+  .orchestra button.oc-play {
+    font-size: 0.92rem;
+    flex: auto;
+    padding-inline: 9px;
+  }
+  .oc-chooser > div {
+    width: 100%;
+  }
+  .oc-transport output {
+    font-size: 14px;
+  }
+  .oc-wrap {
+    --col: 98px;
+    --gap: 4px;
+  }
+  .orchestra button.oc-name {
+    padding-inline: 5px;
+  }
+  .oc-numbers button {
+    font-size: 0.85rem;
+  }
+}
+@container (max-width:360px) {
+  .oc-row:first-child:not(.oc-lanes .oc-row) {
+    display: block;
+  }
+  .oc-caption {
+    display: block;
+    margin: 10px 0 5px;
+  }
+  .oc-wrap {
+    --col: 97px;
+  }
+  .orchestra button.oc-name {
+    font-size: 13px;
+  }
+  .orchestra .oc-transport input {
+    order: 3;
+    flex-basis: 100%;
+    height: 32px;
+  }
+  .orchestra .oc-parts {
+    padding: 9px;
+  }
+  .orchestra .oc-transport output {
+    font-size: 1rem;
+  }
+}

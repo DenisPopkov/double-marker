@@ -1,3 +1,5 @@
+import { byTerm, byBook, code } from '../../src/school/atlas/directory';
+import { chapterLinks } from '../../src/school/atlas/links';
 import { checkFreeText } from '../content-check';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { resolve, sep } from 'node:path';
@@ -116,6 +118,21 @@ async function textOf(bytes: Uint8Array, work?: Work, pack?: Pack, label?: strin
         const require = (to: number) => {
           if (!expected.includes(to)) throw Error('Нет перехода · ' + work.id + ' / ' + (i + 1) + ' → ' + to);
         };
+        if (work.id === 'P100') {
+          if (p.kind === 'contents' || p.kind === 'subject' || p.kind === 'volumes') {
+            for (const [t, node] of plan.entries())
+              if (
+                node.kind === 'volumes' ||
+                (node.kind === 'subject' && (p.kind !== 'contents' || node.index === 0))
+              )
+                require(t + 1);
+          }
+          if (p.kind === 'subject' || p.kind === 'volumes') {
+            const subjects = p.kind === 'subject' ? byTerm.slice(p.index, p.sub) : byBook;
+            for (const item of subjects)
+              require(plan.findIndex((pg) => pg.kind === 'lesson' && pg.index === item.chapter - 1) + 1);
+          }
+        }
         if (p.kind === 'contents') for (const [k, x] of plan.entries()) if (x.kind === 'lesson') require(k + 1);
         if (p.kind === 'keys' || p.kind === 'quiz') {
           for (let q = p.index; q < p.sub; q++) {
@@ -181,6 +198,24 @@ export async function verifyEdition(work: Work, title: string, bytes: Uint8Array
   for (const [k, p] of plan.entries()) {
     const u = work.units[p.index],
       n = k + 1;
+    if (work.id === 'P100' && p.kind === 'lesson')
+      count += verify(
+        n,
+        chapterLinks(p.index + 1).flatMap((x) => [
+          x.id + ' · гл. ' + pad(x.chapter) + ' · с. ' + x.page,
+          x.name,
+        ]),
+      );
+    if (p.kind === 'subject')
+      count += verify(
+        n,
+        byTerm.slice(p.index, p.sub).map((x) => x.term),
+      );
+    if (p.kind === 'volumes')
+      count += verify(
+        n,
+        byBook.map((x) => code(x.volume) + ' · гл. ' + pad(x.lesson)),
+      );
     if (p.kind === 'cover') count += verify(n, [title, work.question, work.goal, work.requires]);
     if (p.kind === 'contents') count += verify(n, ['Оглавление', ...work.units.map((x) => x.title)]);
     if (p.kind === 'lesson')

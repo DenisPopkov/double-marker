@@ -5,8 +5,55 @@ import { fingering, pitch, tones, type Figure, type Tone } from '../../src/acade
 import { value } from '../../server/press/books/author';
 
 export const minimumPages = [
-  20, 16, 24, 64, 32, 56, 48, 68, 48, 64, 40, 72, 64, 52, 72, 80, 96, 88, 60, 120, 100, 48, 32, 100, 100, 100,
-  60, 120, 100, 120, 140, 80, 140, 100, 120, 100, 100, 80, 80, 120, 80, 140, 80, 80, 140, 120, 100, 200, ...Array(52).fill(80) as number[],
+  20,
+  16,
+  24,
+  64,
+  32,
+  56,
+  48,
+  68,
+  48,
+  64,
+  40,
+  72,
+  64,
+  52,
+  72,
+  80,
+  96,
+  88,
+  60,
+  120,
+  100,
+  48,
+  32,
+  100,
+  100,
+  100,
+  60,
+  120,
+  100,
+  120,
+  140,
+  80,
+  140,
+  100,
+  120,
+  100,
+  100,
+  80,
+  80,
+  120,
+  80,
+  140,
+  80,
+  80,
+  140,
+  120,
+  100,
+  200,
+  ...(Array(52).fill(80) as number[]),
 ];
 export function examine(fig: Figure, id: string) {
   if (fig.kind === 'map' || fig.kind === 'bar') {
@@ -114,13 +161,33 @@ export function checkBook(w: Work) {
     const where = w.id + ' ' + code;
     if (c.second) assert(Math.abs(len(c.second) - len(c.events)) < 1e-6, where);
     assert(c.events.length && c.bpm >= 40 && c.bpm <= 180, where);
-    for (const [ns, d] of [...c.events, ...(c.second ?? [])])
+    if (c.rhythmSection) {
+      assert.equal(w.id, 'P97', where);
       assert(
-        d > 0 &&
-          Number.isFinite(d) &&
-          ns.every((n) => Number.isInteger(n) && n >= (w.id === 'P40' || w.id === 'P41' ? 20 : 36) && n <= 96),
+        c.second &&
+          Number.isInteger(c.rhythmSection.chapter) &&
+          c.rhythmSection.chapter === Number(code.slice(0, 2)),
         where,
       );
+      if (c.rhythmSection.isolated)
+        assert(
+          c.second.every(([ns]) => !ns.length),
+          where,
+        );
+    }
+    for (const [track, events] of [c.events, c.second ?? []].entries()) {
+      const isBass = c.rhythmSection && track === (c.rhythmSection.isolated ? 0 : 1);
+      const min = isBass ? 28 : w.id === 'P40' || w.id === 'P41' ? 20 : 36;
+      for (const [ns, d] of events) {
+        if (isBass) assert(ns.length <= 1, where);
+        assert(
+          d > 0 &&
+            Number.isFinite(d) &&
+            ns.every((n) => Number.isInteger(n) && n >= min && n <= (isBass ? 67 : 96)),
+          where,
+        );
+      }
+    }
   }
   return {
     id: w.id,

@@ -139,6 +139,10 @@ export async function shelf(mode: Mode, part?: LibraryPart) {
       ${sound && (!part || part.includes(b.id)) ? `<a class="listen" href="${audio}">${local ? 'Аудио ZIP' : 'Слушать'} <span>${local ? fileSize(f.audioBytes!) : f.tracks + ' WAV'}</span> ↗</a>` : part ? `<span>Аудио в томе ${part.name === 'A' ? 'B' : 'A'}</span>` : ''}
       ${sound ? `<a href="notebooks/${resource}.pdf">Тетрадь ↗</a><a href="demos/${resource}.mp4">Видео ↗</a>` : ''}
       ${mode === 'complete' && id === 'p86' ? '<a href="impulses/index.html">Лаборатория IR ↗</a>' : ''}
+      ${mode === 'complete' && id === 'p97' ? '<a href="pocket/index.html">Ритм-секция ↗</a>' : ''}
+      ${mode === 'complete' && id === 'p96' ? '<a href="reading/index.html">Пюпитр с метрономом ↗</a>' : ''}
+      ${mode === 'complete' && id === 'p91' ? '<a href="orchestra/index.html">Камерный ансамбль ↗</a><a href="orchestra/Tram-score.musicxml" download>Партитура MusicXML ↓</a>' : ''}
+      ${mode === 'complete' && id === 'p89' ? '<a href="session/index.html">Учебная сессия ↗</a><a href="session/Rain_T01_v01_DI.wav">Чистая гитара ↗</a><a href="session/Rain_T01_v01_AMP.wav">С усилителем ↗</a><a href="session/Rain_T01_v01_BED.wav">Сопровождение ↗</a><a href="session/Rain_T01_v01_REF.wav">Микс ↗</a>' : ''}
       ${mode === 'complete' && id === 'p78' ? '<a href="film/signal.mp4">Немая сцена ↗</a><a href="film/theme.wav">Тема ↗</a><a href="film/bed.wav">Опора ↗</a><a href="film/mix.wav">Дуэт ↗</a>' : ''}
       ${sound && ['p45', 'p46'].includes(id) ? `<a href="tracks/${resource}${local ? '.zip' : '/index.html'}">Дорожки ${local ? 'ZIP' : 'WAV'} ↗</a>` : ''}
       </div>

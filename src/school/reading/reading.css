@@ -1,0 +1,207 @@
+.sight {
+  color: #171c26;
+  background: #eeeee6;
+  padding: clamp(12px, 2.3vw, 27px);
+  margin: 22px 0;
+  border-radius: 5px;
+  border: 1.5px solid #171c26;
+  scroll-margin-top: 88px;
+  container-type: inline-size;
+}
+.sight-title,
+.sight-timing,
+.sight .press-plate figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.sight-title {
+  font: 600 0.89rem/1.3 var(--mono, monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+.sight-title b {
+  color: #2444b6;
+}
+.sight h3 {
+  font: 700 clamp(1.55rem, 4cqw, 2.45rem)/1.2 var(--display, sans-serif);
+  letter-spacing: -0.02em;
+  margin: 12px 0;
+}
+.sight p {
+  font-size: 1rem;
+  margin: 12px 0;
+  line-height: 1.55;
+  max-width: 80ch;
+}
+.sight-controls,
+.sight-buttons,
+.sight-timing > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sight-controls {
+  align-items: end;
+  margin: 1rem 0;
+  gap: 14px;
+}
+.sight-controls label {
+  display: grid;
+  gap: 0.4rem;
+  flex: 1 1 147px;
+  min-width: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.sight-controls :is(select, input) {
+  width: 100%;
+  min-width: 0;
+  accent-color: #2545bc;
+  min-height: 42px;
+}
+.sight-controls select,
+.sight button {
+  border: 1.5px solid #1a1a1a;
+  color: #171c26;
+  background: white;
+  padding: 8px;
+  border-radius: 5px;
+  font: 600 0.97rem/1.28 var(--body, sans-serif);
+}
+.sight button {
+  cursor: pointer;
+  min-height: 44px;
+  transition: background 0.2s;
+  color: #162234;
+}
+.sight button.run {
+  background: #2545bc;
+  color: white;
+  padding-inline: 1rem;
+}
+.sight button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+.sight button:hover:not(:disabled),
+.sight button[aria-pressed='true'] {
+  background: #ffdc2d;
+  color: #0c1528;
+}
+.sight :is(button, select, input):focus-visible {
+  outline: 3px solid #c3440f;
+  outline-offset: 2px;
+}
+.sight-timing {
+  margin: 17px 0 12px;
+}
+.sight-timing i {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid #c8c6be;
+  font: 550 0.92rem/1 monospace;
+}
+.sight-timing i.lit {
+  background: #171c26;
+  color: white;
+}
+.sight-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.sight .press-plate {
+  color: #161c24;
+  background: #fffdf7;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid;
+  border-radius: 4px;
+}
+.sight .press-plate.active {
+  outline: 3px solid #1b46c0;
+  outline-offset: 1px;
+}
+.sight .press-plate figcaption {
+  padding: 2px 5px 2px 12px;
+  background: #e0e5ea;
+  color: #121722;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+.sight .press-plate.active figcaption {
+  background: #2446c0;
+  color: #fff;
+}
+.sight .press-plate figcaption button {
+  min-height: 40px;
+  min-width: 45px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.95rem;
+  margin: 0;
+}
+.sight .chart-pan {
+  padding: 3px 8px;
+  overflow: hidden;
+}
+.sight .staff-bar {
+  width: 100%;
+  display: block;
+  text-anchor: middle;
+  max-width: none;
+  font: 650 1rem/1 var(--body, sans-serif);
+}
+.sight .sight-feedback h4 {
+  margin: 1rem 0 0.7rem;
+  font-size: 1.1rem;
+}
+@container (max-width:665px) {
+  .sight-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sight-controls label {
+    flex: 1 1 40%;
+  }
+  .sight-controls label:nth-child(3) {
+    flex: 1 1 98%;
+  }
+  .sight button {
+    font-size: 0.93rem;
+  }
+  .sight-timing > div {
+    gap: 5px;
+  }
+  .sight-buttons > * {
+    flex: 1 1 auto;
+  }
+}
+@container (max-width:370px) {
+  .sight-controls label {
+    flex-basis: 100%;
+  }
+  .sight-buttons > * {
+    width: 100%;
+  }
+  .sight-timing i {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.sight .sight-timing {
+  scroll-margin-top: 88px;
+}
+.sight .press-plate.active figcaption button:hover {
+  color: #121722;
+  background: #ffdc2d;
+}

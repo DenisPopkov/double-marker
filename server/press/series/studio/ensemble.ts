@@ -50,6 +50,37 @@ export const chordVoicings: Record<string, string> = {
   Esus: '022200',
   Asus: 'x02230',
   Dsus: 'xx0233',
+  'Dm7(без5)': 'x535xx',
+  'G7(без5)': '3x34xx',
+  'Cmaj7(без5)': 'x324xx',
+  'C/E': '032010',
+  'G/B': 'x20003',
+  Dm9: 'x5355x',
+  G9: '3x3435',
+  Cmaj9: 'x3243x',
+  G13: '3x345x',
+  C6: '8x798x',
+  G7sus4: '3x353x',
+  'Cmaj7♯11': 'x3445x',
+  'G7♭9': '3x34x4',
+  'G7♯9': '3x34x6',
+  'G7♭13': '3x344x',
+  'Dm7♭5': 'x5656x',
+  Cm6: 'x31213',
+  'A7♭9': '5x56x6',
+  'D♭9': 'x4344x',
+  'C♯°7': 'x4535x',
+  Fm6: '1x011x',
+  Fm9: 'x8688x',
+  'B♭13': '6x678x',
+  'Dm9(без1)': 'xx355x',
+  'G13(без1)': 'xx345x',
+  'Cmaj9(без1)': 'xx243x',
+  'D–G–C–F': 'xx0011',
+  'E–A–D–G': 'xx2233',
+  'G7♯11': '3x342x',
+  'Em7(без5)': 'x757xx',
+  'A7(без5)': '5x56xx',
 };
 export function accompaniment(a: Score, s: string) {
   const parts = s.trim().split(' ');
@@ -106,9 +137,13 @@ export function coach(a: Score, b: Score, k: number) {
   const low = q.reduce((a, b) => (b.m < a.m ? b : a));
   const transitions = q.slice(1).map((e, i) => ({ e, before: q[i], d: Math.abs(e.b[0] - q[i].b[0]) }));
   const jump = transitions.reduce((a, b) => (a.d > b.d ? a : b), { e: start, before: start, d: 0 });
+  const intervening = b.voices.slice(jump.before.event + 1, jump.e.event);
   const labels = (s: Score) =>
     s.voices
-      .map(([ns, d, v]) => (ns.length ? ((v ?? 1) < 0 ? 'шум' : note(ns[0])) : 'пауза') + '×' + d)
+      .map(
+        ([ns, d, v]) =>
+          (ns.length ? ((v ?? 1) < 0 ? 'шум' : note(ns[0])) : 'пауза') + '×' + String(d).replace('.', ','),
+      )
       .join(' / ');
   const gap = a.ticks - (p.at(-1)!.tick + p.at(-1)!.len) + start.tick;
   const stops = b.voices.filter(([p]) => !p.length).length;
@@ -169,7 +204,9 @@ export function coach(a: Score, b: Score, k: number) {
         : 'Расстояние в полутонах равно ' + Math.abs(delta) + ', ход ' + (delta > 0 ? 'вверх.' : 'вниз.')) +
       (gap ? ' Между ними выдержите паузу в ' + eighths(gap) + '.' : ' Свободной доли на перестановку нет.'),
     'Прочитайте партию в окнах по одной восьмой. Цифра после знака умножения показывает число окон. ' +
-      labels(b) +
+      labels(b)
+        .replace(/^пауза/, 'Пауза')
+        .replace(/^шум/, 'Шум') +
       '. Заранее покажите точку следующего звука.',
     (longest.tick
       ? 'Дойдите до звука ' +
@@ -181,10 +218,15 @@ export function coach(a: Score, b: Score, k: number) {
       where(longest.len, b.bpm) +
       '. Держите внутренний счёт до конца этого участка.',
     jump.d
-      ? 'Сначала соедините ' +
+      ? (intervening.length ? 'Разберите переход от ' : 'Сначала соедините ') +
         tableNote(jump.before.b, b.tuning) +
-        ' и ' +
+        (intervening.length ? ' к ' : ' и ') +
         tableNote(jump.e.b, b.tuning) +
+        (intervening.length
+          ? intervening.every((v) => !v[0].length)
+            ? '. Между ними пауза в ' + eighths(duration(intervening))
+            : '. Сохраните промежуточные события'
+          : '') +
         '. Расстояние в шагах между струнами равно ' +
         jump.d +
         '. Подготовьте движение на подходе, затем верните окружающие ноты.'
@@ -317,7 +359,9 @@ export function ensemble(
     'Во втором такте сыграйте только первую и последнюю высоты ответа, сохранив их адреса во времени. Чем замкнётся эта фраза при повторе с начала?',
     'Поменяйтесь ролями с записью. Напойте нижний звук сопровождения в удобном регистре. Назовите высоту ответа на позиции ' +
       ((k % q.length) + 1) +
-      ' среди тоновых атак и звук сопровождения под ней.',
+      (voices[cell][0].some((n) => n > focus.m)
+        ? ' среди тоновых атак и звук сопровождения в этот момент.'
+        : ' среди тоновых атак и звук сопровождения под ней.'),
     'Дважды включите только опору. В первом такте пропойте мотив про себя, во втором вступите с ответом точно по счёту. На какой струне ждёт первая высота?',
     'Дайте партнёру только рисунок сопровождения. Сколько нот играет ведущая партия за оба такта? Повторы считайте отдельно. Пропустите паузы и глухие удары.',
     'Зациклите два такта, заменяя последнюю звучащую ноту ответа беззвучным движением. На каком расстоянии от конца цикла пришлось бы её взять?',

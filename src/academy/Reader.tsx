@@ -1,3 +1,8 @@
+import {LibraryMap} from '../school/atlas/LibraryMap';
+import {Pocket} from '../school/pocket/Pocket';
+import {Reading} from '../school/reading/Reading';
+import {Orchestra} from '../school/orchestra/Orchestra';
+import {Session} from '../school/session/Session';
 import {ImpulseLab} from '../school/impulses/ImpulseLab';
 import {Scene} from '../school/film/Scene';
 import {ChapterChart} from '../school/ChapterChart';
@@ -624,7 +629,14 @@ function Section({
               </button>
             </div>
           </div>
+          {shown && book.library && <LibraryMap book={book} index={index} open={to} />}
+          {shown && book.inAtlas && <p className="ac-related-index"><a href={book.inAtlas.href}>В энциклопедии · {book.inAtlas.title} ↗</a></p>}
+          {shown&&id==='p97'&&unit.project?.score&&<Pocket score={unit.project.score} cycle={unit.project.cycle} chapter={index} key={index} player={player}/>}
+          {shown&&id==='p96'&&<Reading chapter={index} key={index} player={player}/>}
+          {shown&&id==='p95'&&<p><a className="btn mini line" href={'/school/ear/?mode=degree&level='+(index<4?0:index<12?1:2)}>Узнать ступени на слух ↗</a></p>}
           {shown&&id==='p86'&&<ImpulseLab player={player} chapter={index} key={index}/>}
+          {shown&&unit.project?.cycle&&id==='p91'&&<Orchestra score={unit.project.cycle} key={index} chapter={index} player={player}/>}
+          {shown&&unit.project?.cycle&&id==='p89'&&<Session score={unit.project.cycle} key={index} chapter={index} player={player}/>}
           {shown&&unit.project?.cycle&&id==='p78'&&<Scene score={unit.project.cycle} key={index} player={player}/>}
           {shown&&unit.project?.score&&<ChapterChart project={unit.project} stop={()=>player.stop()}/>}
           {unit.project?.hands && <HandView set={unit.project.hands} />}

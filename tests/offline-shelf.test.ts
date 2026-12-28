@@ -135,7 +135,9 @@ it('Кириллица, номер дня, вопрос, отсутствие л
   expect(found('P04 задание 1')).toMatchObject([{ title: 'Задание 1', codes: [], page: 47 }]);
   expect(found('P21 День 90')).toMatchObject([{ page: 106, day: 90 }]);
   expect(found('Р04 стр. 65')).toEqual([]);
-  expect(found('P99 глава 2')).toEqual([]);
+  expect(found('P99 глава 2')).toMatchObject([{page:8,chapter:2}]);
+  expect(found('P100 глава 33')).toMatchObject([{page:163,chapter:33}]);
+  expect(found('P101 глава 2')).toEqual([]);
   expect(found('P04 99-A05')).toEqual([]);
 });
 it('В автономном атласе можно найти нужный бас, русское название и одну из трёх записей', () => {

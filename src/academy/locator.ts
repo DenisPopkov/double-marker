@@ -1,3 +1,4 @@
+import { byTerm, termKey } from '../school/atlas/directory';
 import type { BookDetails, ReaderPage } from './model';
 
 export type Destination = ReaderPage & { page: number; code?: string; audio?: string; form?: number };
@@ -62,8 +63,13 @@ export function locate(
     );
   }
   const words = text.split(' ');
+  const key = book.id === 'p100' ? termKey(text) : '';
+  const chapters = key
+    ? new Set(byTerm.filter((x) => termKey(x.term).includes(key)).map((x) => x.chapter))
+    : undefined;
   return pages.flatMap((p, i) => {
     const title = normalize(p.title);
-    return words.every((word) => title.includes(word)) ? [{ ...p, page: i + 1 }] : [];
+    const indexed = chapters?.has(p.chapter) && book.starts?.[p.chapter - 1] === i + 1;
+    return indexed || words.every((word) => title.includes(word)) ? [{ ...p, page: i + 1 }] : [];
   });
 }

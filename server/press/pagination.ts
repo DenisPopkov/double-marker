@@ -1,8 +1,9 @@
+import { byTerm } from '../../src/school/atlas/directory';
 import type { Work, Leaf } from './kit';
 import type { Clip, ReaderPage } from '../../src/academy/model';
 
 export type Page = {
-  kind: 'cover' | 'contents' | 'lesson' | 'sheet' | 'quiz' | 'keys';
+  kind: 'cover' | 'contents' | 'lesson' | 'sheet' | 'quiz' | 'keys' | 'subject' | 'volumes';
   index: number;
   sub: number;
   title: string;
@@ -51,6 +52,13 @@ export function paginate(w: Work) {
   runs(6, 'keys');
   append('key');
   append('end');
+  if (w.id === 'P100') {
+    for (let from = 0; from < byTerm.length; from += 50) {
+      const to = Math.min(byTerm.length, from + 50);
+      add('subject', 'Слова ' + (from + 1) + '–' + to, from, to);
+    }
+    add('volumes', 'Книги и главы');
+  }
   return pages;
 }
 export const starts = (pages: Page[]) => pages.flatMap((p, i) => (p.kind === 'lesson' ? [i + 1] : []));
@@ -73,7 +81,12 @@ export function audioIndex(w: Work) {
 // Detailed page references are loaded in the reader.
 export function readerPages(w: Work): ReaderPage[] {
   return paginate(w).map(({ kind, index, sub, title, sheet }) => {
-    const chapter = kind === 'quiz' || kind === 'keys' ? Math.floor(index / 2) + 1 : index + 1;
+    const chapter =
+      kind === 'subject' || kind === 'volumes'
+        ? 1
+        : kind === 'quiz' || kind === 'keys'
+          ? Math.floor(index / 2) + 1
+          : index + 1;
     const task = kind === 'quiz' || kind === 'keys' ? (index % 2) + 1 : 0;
     const codes: string[] = [];
     if (kind === 'lesson') w.units[index].audio.forEach((_, k) => codes.push(pad(chapter) + '-A' + pad(k + 1)));
@@ -92,7 +105,9 @@ export function readerPages(w: Work): ReaderPage[] {
       chapter,
       ...(codes.length ? { codes } : {}),
       ...(kind === 'quiz' ? { questions: [index + 1, sub] as [number, number] } : {}),
-      ...(kind === 'cover' || kind === 'contents' || kind === 'keys' ? { printOnly: true } : {}),
+      ...(kind === 'subject' || kind === 'volumes' || kind === 'cover' || kind === 'contents' || kind === 'keys'
+        ? { printOnly: true }
+        : {}),
       ...(task ? { task } : {}),
       ...(sheet ? { leaf: sub + 1 } : {}),
       ...(sheet?.journal ? { day: sheet.journal } : {}),

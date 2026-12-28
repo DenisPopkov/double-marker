@@ -1417,3 +1417,462 @@ references.P88 = [
     'https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening',
   ],
 ];
+references.P89 = [
+  ['Berklee · работа сессионного музыканта', 'https://www.berklee.edu/career-pathways/session-musician'],
+  [
+    'Focusrite · чистая гитара и усилитель',
+    'https://userguides.focusrite.com/hc/en-gb/articles/27308011149842-Choosing-the-right-approach',
+  ],
+  [
+    'Focusrite · прослушивание входа',
+    'https://support.focusrite.com/hc/en-gb/articles/207546305-What-is-direct-monitoring',
+  ],
+  [
+    'Ableton · экспорт групп и отдельных дорожек',
+    'https://help.ableton.com/hc/en-us/articles/360000843404-Importing-and-exporting-stems',
+  ],
+  ['Ableton · монтаж нескольких дублей', 'https://www.ableton.com/en/manual/comping/'],
+  [
+    'Ableton · перенос файлов проекта',
+    'https://help.ableton.com/hc/en-us/articles/209775645-Collect-All-and-Save',
+  ],
+  [
+    'Steinberg · несогласованные частоты дискретизации',
+    'https://helpcenter.steinberg.de/hc/en-us/articles/17081395391378-Cubase-Nuendo-Audio-file-is-played-back-too-high-too-low-too-fast-or-too-slow',
+  ],
+  [
+    'Microsoft · поля звукового формата',
+    'https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatex',
+  ],
+];
+references.P90 = [
+  ['Berklee · задачи аранжировщика', 'https://www.berklee.edu/career-pathways/arranger'],
+  [
+    'Berklee · словарь музыкальных терминов',
+    'https://college.berklee.edu/academics/undergraduate/core-music-curriculum/glossary-terms',
+  ],
+  [
+    'University of Puget Sound · средства контраста',
+    'https://musictheory.pugetsound.edu/mt21c/The-Elements-of-Music.html',
+  ],
+  [
+    'University of Puget Sound · куплет и припев',
+    'https://musictheory.pugetsound.edu/mt21c/VerseChorusForm.html',
+  ],
+  ['University of Puget Sound · голосоведение', 'https://musictheory.pugetsound.edu/mt21c/VoiceLeading.html'],
+  [
+    'University of Puget Sound · неаккордовые звуки',
+    'https://musictheory.pugetsound.edu/mt21c/NonChordTonesIntroduction.html',
+  ],
+  ['Yamaha · сложение сигналов и фаза', 'https://hub.yamaha.com/proaudio/recording/what-is-phase/'],
+];
+references.P91 = [
+  ['Berklee · работа с оркестровой партитурой', 'https://college.berklee.edu/courses/fs-621'],
+  [
+    'Steinberg · реальное звучание и запись транспонирующих инструментов',
+    'https://www.steinberg.help/r/dorico-se/6.2/en/dorico/topics/setup_mode/setup_mode_instruments_transposing_c.html',
+  ],
+  ['Vienna Symphonic Library · скрипка', 'https://www.vsl.co.at/academy/strings/violin'],
+  ['Vienna Symphonic Library · альт', 'https://www.vsl.co.at/academy/strings/viola'],
+  ['Vienna Symphonic Library · виолончель', 'https://www.vsl.co.at/academy/strings/cello'],
+  ['Vienna Symphonic Library · контрабас', 'https://www.vsl.co.at/academy/strings/double-bass'],
+  ['Vienna Symphonic Library · большая флейта', 'https://www.vsl.co.at/academy/woodwinds/concert-flute'],
+  ['Vienna Symphonic Library · кларнет in B♭', 'https://www.vsl.co.at/academy/woodwinds/clarinet'],
+  ['Vienna Symphonic Library · валторна in F', 'https://www.vsl.co.at/academy/brass/horn-f'],
+  ['Vienna Symphonic Library · труба in C', 'https://www.vsl.co.at/academy/brass/trumpet-c'],
+  ['Vienna Symphonic Library · литавры', 'https://www.vsl.co.at/academy/percussion/timpani'],
+  [
+    'Томас Госс · передача фразы между духовыми',
+    'https://orchestrationonline.com/woodwinds-optimal-registers-for-seamless-dovetailing-between-instruments-of-the-same-family/',
+  ],
+  [
+    'W3C · запись транспозиции в MusicXML',
+    'https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/transpose/',
+  ],
+  [
+    'W3C · структура партитуры MusicXML',
+    'https://www.w3.org/2021/06/musicxml40/tutorial/structure-of-musicxml-files/',
+  ],
+];
+references.P92 = [
+  ['Berklee · импровизация на гитаре', 'https://college.berklee.edu/improvisation-guitar'],
+  ['Fender · выразительные приёмы в соло', 'https://www.fender.com/articles/techniques/how-to-guitar-solo'],
+  ['Berklee · ритмическая работа импровизатора', 'https://college.berklee.edu/got-rhythm'],
+  [
+    'University of Puget Sound · преобразования мотива',
+    'https://musictheory.pugetsound.edu/mt21c/MelodicAlteration.html',
+  ],
+  [
+    'University of Puget Sound · определяющие ступени аккорда',
+    'https://musictheory.pugetsound.edu/mt21c/JazzChordVoicings.html',
+  ],
+  [
+    'University of Puget Sound · проходящие звуки',
+    'https://musictheory.pugetsound.edu/mt21c/PassingTones.html',
+  ],
+  [
+    'Yamaha · приёмы игры на электрогитаре',
+    'https://www.yamaha.com/en/musical_instrument_guide/electric_guitar/play/',
+  ],
+];
+references.P93 = [
+  [
+    'University of Puget Sound · виды контрапункта',
+    'https://musictheory.pugetsound.edu/mt21c/SpeciesCounterpoint.html',
+  ],
+  [
+    'Open Music Theory · интервалы и движение голосов',
+    'https://viva.pressbooks.pub/openmusictheory/chapter/species-counterpoint/',
+  ],
+  [
+    'Open Music Theory · первый вид контрапункта',
+    'https://viva.pressbooks.pub/openmusictheory/chapter/first-species-counterpoint/',
+  ],
+  [
+    'Open Music Theory · два звука на один',
+    'https://viva.pressbooks.pub/openmusictheory/chapter/second-species-counterpoint/',
+  ],
+  [
+    'Open Music Theory · четыре звука на один',
+    'https://viva.pressbooks.pub/openmusictheory/chapter/third-species-counterpoint/',
+  ],
+  [
+    'Open Music Theory · задержания',
+    'https://viva.pressbooks.pub/openmusictheory/chapter/fourth-species-counterpoint/',
+  ],
+  [
+    'Open Music Theory · смешанный контрапункт',
+    'https://viva.pressbooks.pub/openmusictheory/chapter/fifth-species-counterpoint/',
+  ],
+  ['Open Music Theory · виды движения', 'https://openmusictheory.github.io/motionTypes.html'],
+  [
+    'University of Puget Sound · подготовка и разрешение',
+    'https://musictheory.pugetsound.edu/mt21c/Suspension.html',
+  ],
+  ['Teoría · канон', 'https://www.teoria.com/en/reference/c/canon.php'],
+];
+references.P94 = [
+  [
+    'Puget Sound · терции, септимы и расположение голосов',
+    'https://musictheory.pugetsound.edu/mt21c/JazzChordVoicings.html',
+  ],
+  [
+    'Puget Sound · II–V–I, обороты и замены',
+    'https://musictheory.pugetsound.edu/mt21c/StandardChordProgressions.html',
+  ],
+  ['Puget Sound · надстройки и обозначения', 'https://musictheory.pugetsound.edu/mt21c/JazzChordBasics.html'],
+  [
+    'Puget Sound · подбор звукоряда к аккорду',
+    'https://musictheory.pugetsound.edu/mt21c/HowToDetermineChord-ScaleRelationships.html',
+  ],
+  [
+    'Berklee · модальная гармония',
+    'https://online.berklee.edu/takenote/harmonic-considerations-modal-harmony/',
+  ],
+  [
+    'Puget Sound · уменьшённые аккорды',
+    'https://musictheory.pugetsound.edu/mt21c/SecondaryDiminishedChordsInMajorAndMinor.html',
+  ],
+  ['Puget Sound · заимствованные аккорды', 'https://musictheory.pugetsound.edu/mt21c/ModeMixtureSection.html'],
+];
+references.P95 = [
+  [
+    'Foundations of Aural Skills · номера ступеней и пение',
+    'https://uen.pressbooks.pub/auralskills/chapter/solfege/',
+  ],
+  [
+    'Foundations of Aural Skills · запись мелодии на слух',
+    'https://uen.pressbooks.pub/auralskills/chapter/transcribing-pitches/',
+  ],
+  [
+    'Foundations of Aural Skills · смена тонального центра',
+    'https://uen.pressbooks.pub/auralskills/chapter/listening-for-modulation/',
+  ],
+  [
+    'Open Music Theory · тяготения',
+    'https://openmusictheory.github.io/tendencyTonesFunctionalDissonances.html',
+  ],
+  ['Open Music Theory · функции аккордов', 'https://openmusictheory.github.io/harmonicFunctions.html'],
+  ['Puget Sound · разновидности минора', 'https://musictheory.pugetsound.edu/mt21c/MinorScales.html'],
+  ['Puget Sound · типы каденций', 'https://musictheory.pugetsound.edu/mt21c/cadences.html'],
+];
+references.P96 = [
+  [
+    'Open Music Theory · высота, длительность и добавочные линейки',
+    'https://openmusictheory.github.io/basicNotation.html',
+  ],
+  ['Open Music Theory · ключевые знаки', 'https://openmusictheory.github.io/keySignatures'],
+  [
+    'Foundations of Aural Skills · зрительные ориентиры',
+    'https://uen.pressbooks.pub/auralskills/chapter/establishing-visual-anchor-points/',
+  ],
+  [
+    'Foundations of Aural Skills · чтение на инструменте',
+    'https://uen.pressbooks.pub/auralskills/chapter/sight-reading-on-an-instrument/',
+  ],
+  [
+    'Foundations of Aural Skills · сложный размер',
+    'https://uen.pressbooks.pub/auralskills/chapter/compound-meter/',
+  ],
+  ['Foundations of Aural Skills · синкопы', 'https://uen.pressbooks.pub/auralskills/chapter/syncopation/'],
+  [
+    'Steinberg · обозначения октав при ключе',
+    'https://www.steinberg.help/r/dorico-se/6.2/en/dorico/topics/notation_reference/notation_reference_clefs/notation_reference_clefs_transposing_c.html',
+  ],
+];
+references.P97 = [
+  [
+    'Yamaha · длительность басовых нот и работа с барабанщиком',
+    'https://hub.yamaha.com/guitars/bass/getting-your-bass-into-the-groove/',
+  ],
+  [
+    'Berklee · работа с партиями ударных по отдельности',
+    'https://online.berklee.edu/takenote/basic-funk-for-drums/',
+  ],
+  [
+    'Foundations of Aural Skills · совместный пульс',
+    'https://uen.pressbooks.pub/auralskills/chapter/moving-playing-together-as-a-group/',
+  ],
+];
+references.P98 = [
+  [
+    'Yamaha · комплект для группы и порядок проверки PA',
+    'https://mea.yamaha.com/en/audio/portable-pa/explore/pa-beginners-guide/setting/band-pa.html',
+  ],
+  [
+    'Yamaha · согласование инструмента с пультом через DI',
+    'https://hub.yamaha.com/proaudio/livesound/the-direct-path/',
+  ],
+  [
+    'Yamaha · источники и переключение фантомного питания',
+    'https://hub.yamaha.com/proaudio/livesound/tools-of-the-trade-mixer-and-phantom-power/',
+  ],
+  ['Yamaha · усиление на разных участках тракта', 'https://hub.yamaha.com/proaudio/livesound/gain-staging/'],
+  ['Yamaha · контроль каналов PFL и AFL', 'https://hub.yamaha.com/proaudio/livesound/using-solo/'],
+  [
+    'Yamaha · отбор до и после фейдера, эффекты и возвраты',
+    'https://hub.yamaha.com/proaudio/livesound/aux-sends-and-returns/',
+  ],
+  [
+    'Shure · чувствительность микрофона под углом',
+    'https://www.shure.com/en-US/insights/microphone-directionality-polar-pattern-basics',
+  ],
+  [
+    'Shure · микрофоны на сцене и обратная связь',
+    'https://www.shure.com/damfiles/default/global/documents/publications/en/performance-production/microphone_techniques_for_live_sound_reinforcement_english.pdf-3df433145fca686a736beeb5da588efa.pdf#page=10',
+  ],
+  [
+    'Yamaha · применение фильтров',
+    'https://hub.yamaha.com/proaudio/recording/recording-basics-practical-eq-techniques/',
+  ],
+  [
+    'Allen & Heath · настройка и вызов сцен на пультах SQ',
+    'https://support.allen-heath.com/hc/en-gb/articles/45946971277201-SQ-Saving-and-Recalling-Shows-Scenes-Libraries',
+  ],
+  [
+    'ВОЗ · стандарт безопасного прослушивания на мероприятиях',
+    'https://www.who.int/publications/i/item/9789240043114',
+  ],
+  [
+    'Allen & Heath · фильтры вызова настроек, раздел 11',
+    'https://www.allen-heath.com/content/uploads/2025/02/SQ_ReferenceGuide_V1_6_0_iss1.pdf#page=71',
+  ],
+  [
+    'Yamaha · время срабатывания гейта и порог',
+    'https://hub.yamaha.com/proaudio/pa-how-to/tools-of-the-trade-how-to-use-a-gate/',
+  ],
+  [
+    'Yamaha · параметры компрессии и динамической обработки',
+    'https://data.yamaha.com/en/download/files/2925871/#page=10',
+  ],
+  ['Yamaha · фаза и суммирование путей', 'https://hub.yamaha.com/proaudio/recording/what-is-phase/'],
+  ['Radial Engineering · питание активного DI J48', 'https://www.radialeng.com/product/j48/faq'],
+  [
+    'Yamaha · общая кнопка на входах 1–4 у MG10',
+    'https://data.yamaha.com/files/download/other_assets/8/1506958/MG10XU_owners_manual_En_B0.pdf#page=1',
+  ],
+];
+references.P99 = [
+  [
+    'Berklee PULSE · цели и дневник занятий',
+    'https://pulse.berklee.edu/content/practicepalooza/journal/PracticeTips.pdf#page=1',
+  ],
+  [
+    'Yamaha Music Educators · организация общей репетиции',
+    'https://hub.yamaha.com/music-educators/prof-dev/teaching-tips/rehearsals-routine/',
+  ],
+  [
+    'Yamaha Music Educators · планирование от даты выступления',
+    'https://hub.yamaha.com/music-educators/learn-peers/case-studies/wakeland-high-school-backward-planning/',
+  ],
+  [
+    'Frontiers in Psychology · знакомство с партией партнёра и координация в ансамбле',
+    'https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2013.00368/full',
+  ],
+  [
+    'Katz и Wiseheart · интервалы между занятиями и запоминание мелодии',
+    'https://pubmed.ncbi.nlm.nih.gov/43048724/',
+  ],
+  [
+    'CDC и NIOSH · профилактика нарушений слуха у музыкантов',
+    'https://www.cdc.gov/niosh/bulletin/2015/musicians-hearing-loss.html',
+  ],
+  [
+    'ВОЗ · организация безопасного прослушивания на мероприятиях',
+    'https://www.who.int/publications/i/item/9789240043114',
+  ],
+];
+references.P100 = [
+  [
+    'Yamaha · различие гитар и основы выбора',
+    'https://hub.yamaha.com/guitars/g-how-to/how-to-choose-your-first-guitar/',
+  ],
+  ['The Met · исторические инструменты и устройство гитары', 'https://www.metmuseum.org/it/essays/the-guitar'],
+  [
+    'UNSW · от колебания струны к слышимому звуку',
+    'https://newt.phys.unsw.edu.au/music/guitar/guitarintro.html',
+  ],
+  [
+    'Yamaha · исходное положение при игре на классической гитаре',
+    'https://www.yamaha.com/en/musical_instrument_guide/classical_guitar/play/',
+  ],
+  [
+    'Puget Sound · интервалы, гаммы и круг тональностей',
+    'https://musictheory.pugetsound.edu/hw/MusicTheory-Aug-2020.pdf#page=22',
+  ],
+  ['Fender · система CAGED', 'https://www.fender.com//articles/scales/major-guitar-scales'],
+  [
+    'Puget Sound · побочные доминанты',
+    'https://musictheory.pugetsound.edu/mt21c/SecondaryDominantsInMajorAndMinor.html',
+  ],
+  [
+    'Open Music Theory · аккорд и звукоряд в импровизации',
+    'https://viva.pressbooks.pub/openmusictheory/chapter/chord-scale-theory/',
+  ],
+  ['Fender · минорная пентатоника', 'https://www.fender.com/articles/scales/e-minor-pentatonic-scale'],
+  ['Fender · приёмы игры соло', 'https://www.fender.com//articles/techniques/how-to-guitar-solo'],
+  ['Fender · глушение ладонью', 'https://www.fender.com/articles/techniques/3-keys-to-ace-your-palm-muting'],
+  [
+    'Library of Congress · происхождение блюза',
+    'https://www.loc.gov/collections/songs-of-america/articles-and-essays/musical-styles/ethnic/african-american-song/',
+  ],
+  ['ЮНЕСКО · регги Ямайки', 'https://ich.unesco.org/en/RL/reggae-music-of-jamaica-01398'],
+  ['ЮНЕСКО · пение, танец и гитара во фламенко', 'https://ich.unesco.org/en/lists?RL=00363'],
+  ['Fender · квинтаккорд', 'https://www.fender.com/articles/chords/what-is-a-power-chord'],
+  ['Ableton · обработка и эффекты', 'https://www.ableton.com/en/manual/live-audio-effect-reference/'],
+  ['NIOSH · защита слуха музыкантов', 'https://www.cdc.gov/niosh/bulletin/2015/musicians-hearing-loss.html'],
+  ['Yamaha · посыл и возврат', 'https://hub.yamaha.com/proaudio/livesound/aux-sends-and-returns/'],
+];
+
+// The encyclopedia borrows individual references from other titles. Readers
+// can check the subject of their chapter without paging through all 99 books.
+const reading: (number | [number, number])[][] = [
+  [0, [24, 0], [25, 0], [26, 0]],
+  [1, [53, 0], [53, 1], [50, 1]],
+  [2, [49, 0], [52, 1]],
+  [
+    [39, 0],
+    [41, 0],
+    [41, 3],
+  ],
+  [3, [27, 0], [51, 1], [68, 3]],
+  [
+    [96, 0],
+    [96, 1],
+    [96, 3],
+  ],
+  [
+    [55, 3],
+    [55, 4],
+    [56, 0],
+  ],
+  [
+    [75, 0],
+    [75, 1],
+    [75, 5],
+  ],
+  [4, [95, 0], [95, 3]],
+  [4, [24, 3], [95, 2], [94, 4]],
+  [5, [95, 5], [94, 0]],
+  [
+    [95, 3],
+    [95, 4],
+    [95, 6],
+  ],
+  [6, [94, 0], [94, 2]],
+  [7, 8, [92, 0], [92, 4]],
+  [
+    [59, 0],
+    [59, 2],
+    [60, 0],
+    [60, 2],
+  ],
+  [
+    [61, 0],
+    [61, 1],
+    [28, 0],
+    [65, 0],
+  ],
+  [
+    [66, 0],
+    [66, 3],
+    [63, 0],
+    [63, 1],
+  ],
+  [9, [64, 0], [67, 0], [67, 4]],
+  [10, [62, 2], [76, 1], [77, 1]],
+  [11, [54, 13], [54, 15]],
+  [12, [54, 18], [70, 0], [70, 1], [71, 1]],
+  [13, [69, 1], [69, 2], [54, 25]],
+  [[72, 0], [73, 2], [74, 0], 15],
+  [14, [90, 2], [90, 3]],
+  [
+    [90, 0],
+    [93, 0],
+    [93, 1],
+  ],
+  [
+    [78, 3],
+    [89, 3],
+    [91, 0],
+    [91, 1],
+  ],
+  [
+    [79, 0],
+    [79, 3],
+    [80, 0],
+    [81, 0],
+  ],
+  [
+    [82, 0],
+    [83, 0],
+    [86, 0],
+    [86, 1],
+  ],
+  [15, [48, 19], [48, 22], [84, 6], [85, 8]],
+  [
+    [45, 5],
+    [87, 1],
+    [87, 3],
+    [87, 11],
+  ],
+  [
+    [97, 0],
+    [97, 1],
+    [97, 2],
+  ],
+  [
+    [57, 0],
+    [58, 0],
+    [58, 1],
+    [88, 7],
+  ],
+  [16, 17, [44, 0], [98, 4], [99, 1]],
+];
+export function sourcesFor(id: string, chapter: number) {
+  if (id !== 'P100') return references[id];
+  return reading[chapter - 1].map((entry) => {
+    const [volume, n] = typeof entry === 'number' ? [100, entry] : entry;
+    return references['P' + volume][n];
+  });
+}

@@ -1,5 +1,5 @@
 import {lessonChart,cycleFor} from './score-books';
-import { references } from '../press/series/sources';
+import { sourcesFor } from '../press/series/sources';
 import { photosFor } from './hands';
 import { demos } from './demos';
 import { termsFor } from './glossary';
@@ -26,7 +26,7 @@ export function project(work: Work, chapter: number): StudyProject {
     score:lessonChart(work,chapter),cycle:cycleFor(work,chapter),
     hands: photosFor(work.id.toLowerCase() + '-' + chapter),
     demo: demos[work.id.toLowerCase()],
-    sources: references[work.id],
+    sources: sourcesFor(work.id,chapter),
     terms: termsFor([...unit.prose, unit.example, unit.tryIt].join(' ')),
     assignment: unit.tryIt,
     repeat: sheet?.ask || unit.tasks[1].ask,

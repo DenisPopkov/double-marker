@@ -59,9 +59,16 @@ export type PlateMaker = (
   backing?: string,
   examples?: Clip[],
 ) => LineDrawing | undefined;
-export function timeline(a: Score, b: Tone[], tag: string, theme: 'line' | 'rhythm' | 'string' = 'line') {
+export function timeline(
+  a: Score,
+  b: Tone[],
+  tag: string,
+  theme: 'line' | 'rhythm' | 'string' = 'line',
+  sixteenths = false,
+  lead = 'А',
+) {
   const rows = [a.voices, b],
-    names = ['А', tag];
+    names = [lead, tag];
   const ticks = Math.max(a.ticks, duration(b));
   const desc = (r: Tone[]) =>
     r
@@ -78,12 +85,23 @@ export function timeline(a: Score, b: Tone[], tag: string, theme: 'line' | 'rhyt
           d,
       )
       .join(', ');
-  const dr = draw('Шкала в восьмых. А — ' + desc(rows[0]) + '. ' + names[1] + ' — ' + desc(rows[1]) + '.');
+  const dr = draw(
+    (sixteenths ? 'Сетка в шестнадцатых, длительности в восьмых. ' : 'Шкала в восьмых. ') +
+      lead +
+      ' — ' +
+      desc(rows[0]) +
+      '. ' +
+      names[1] +
+      ' — ' +
+      desc(rows[1]) +
+      '.',
+  );
   const dx = 568 / ticks;
-  for (let t = 0; t <= ticks; t++) {
+  for (let t = 0; t <= ticks; t += sixteenths ? 0.5 : 1) {
     const x = 64 + dx * t;
     path(dr, 'M' + x + ' 23V149', 8, 6, t % 2 === 0 ? 1.5 : 0.6);
-    if (t < ticks && (ticks <= 12 || t % 2 === 0)) label(dr, x + dx * 0.5, 17, String(t + 1));
+    if (t < ticks && (ticks <= 12 || t % 2 === 0))
+      label(dr, x + dx * (sixteenths ? 0.25 : 0.5), 17, String(t * (sixteenths ? 2 : 1) + 1));
   }
   rows.forEach((row, i) => {
     const y = 56 + 62 * i;

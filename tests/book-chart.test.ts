@@ -19,7 +19,7 @@ it('Книга → редактор сохраняет начала, длите�
       count++;
       assert(safeScore(c), frame);
       if (Number(w.id.slice(1)) < 49) continue;
-      const check = (cells: Cell[], events: Tone[]) => {
+      const check = (cells: Cell[], events: Tone[], track = 0) => {
         let at = 0;
         const test = events.flatMap(([ns, d, strength = 1, col]) => {
           const start = at;
@@ -43,7 +43,7 @@ it('Книга → редактор сохраняет начала, длите�
               ? x.fx
               : x.fx === 'dead'
                 ? '×'
-                : x.fingers.map(([s, f]) => pitch(s, f, c.tracks[0].tuning) + intervalOf(x.fx)),
+                : x.fingers.map(([s, f]) => pitch(s, f, c.tracks[track].tuning) + intervalOf(x.fx)),
             x.fx === 'pm' || x.fx === 'pmAccent' ? x.fx : false,
           ]),
           test,
@@ -52,7 +52,7 @@ it('Книга → редактор сохраняет начала, длите�
       };
       check(c.tracks[0].bars[0], u.audio[0].events);
       check(c.tracks[0].bars[1], u.sheets[1].audio[0].events);
-      for (const b of c.tracks[1].bars) check(b, u.sheets[3].audio[0].events);
+      for (const b of c.tracks[1].bars) check(b, u.sheets[3].audio[0].events, 1);
     }
   expect(count).toBeGreaterThanOrEqual(500);
 });

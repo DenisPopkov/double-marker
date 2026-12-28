@@ -51,6 +51,22 @@
 
 В [«Нити»](https://denispopkov.github.io/double-marker/read/nezavisimost-paltsev/?chapter=18) большой палец ведёт бас, а два других играют мелодию. Откройте разбор, послушайте обе партии по отдельности и соберите фразу в редакторе. Цифры в кружках подсказывают, каким пальцем прижать струну. В табулатуре на линиях стоят номера ладов.
 
+## Восемь тактов вместе
+
+| [Бас, ударные и гитара](https://denispopkov.github.io/double-marker/read/ritm-sektsiya/?chapter=18#pocket) | [Камерный ансамбль](https://denispopkov.github.io/double-marker/read/orkestrovka/?chapter=18#orchestra) |
+| :---: | :---: |
+| [![Пять партий с возможностью сдвинуть бас и отключить гитару](docs/screenshots/rhythm-panel.webp)](docs/screenshots/rhythm-panel.webp) | [![Шесть инструментов и восемь тактов пьесы «Трамвай на мосту»](docs/screenshots/desk-panel.webp)](docs/screenshots/desk-panel.webp) |
+
+[Откройте ритм-секцию](https://denispopkov.github.io/double-marker/read/ritm-sektsiya/?chapter=18#pocket). Уберите гитару и попробуйте сыграть её партию под бас и барабаны. Сдвиньте бас на 40 мс, верните его на место и сравните оба дубля. Можно выгрузить собственный микс в WAV.
+
+| Задача | Где попробовать |
+| --- | --- |
+| Передать запись звукорежиссёру | [«Полоса дождя»](https://denispopkov.github.io/double-marker/read/sessionnyy-gitarist/?chapter=18#session) с четырьмя синхронными дорожками в 24 битах |
+| Разобрать музыку для шести инструментов | [«Трамвай на мосту»](https://denispopkov.github.io/double-marker/read/orkestrovka/?chapter=18#orchestra) с партиями по отдельности и экспортом MusicXML |
+| Услышать ступень после каданса | [Слуховой тренажёр](https://denispopkov.github.io/double-marker/school/ear/?mode=degree&level=2) с переносом мелодии в другую тональность |
+| Прочитать незнакомые четыре такта | [Пюпитр](https://denispopkov.github.io/double-marker/read/chtenie-s-lista/?chapter=1#sight) с метрономом и подсказкой в табулатуре |
+| Найти объяснение и следующее упражнение | [Большая энциклопедия гитариста](https://denispopkov.github.io/double-marker/read/entsiklopediya-gitarista/?chapter=1#guide) с указателем из 198 тем и ссылками на все остальные книги |
+
 ## Внутри школы
 
 | [Первое занятие](https://denispopkov.github.io/double-marker/read/odna-nota/?chapter=1&intro=1) | [Мой маршрут](https://denispopkov.github.io/double-marker/academy/) |
@@ -63,13 +79,13 @@
 
 ### Материалы для самостоятельной работы
 
-- **88 книг** с иллюстрациями, вопросами и разбором ответов. В них 1 605 глав и 9 299 страниц.
+- **100 книг** с иллюстрациями, вопросами и разбором ответов. В них 1 858 глав и 10 808 страниц.
 - **100 уроков** в 10 тематических тетрадях и 4 подборках по уровням.
-- **14 127 аудиопримеров** и 88 видео с синхронной подсветкой.
-- **[27 занятий для печати](https://denispopkov.github.io/double-marker/api/downloads/practice.pdf)** с заданиями по нескольким книгам.
+- **17 163 аудиопримера** и 100 видео с синхронной подсветкой.
+- **[31 занятие для печати](https://denispopkov.github.io/double-marker/api/downloads/practice.pdf)** с заданиями по нескольким книгам.
 - **10 программ** с заданиями и проверкой результата.
 
-Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-88/DoubleMarker-Books.zip) или выберите комплект по номеру аудиопримеров. В [томе A](https://github.com/DenisPopkov/double-marker/releases/download/school-88/DoubleMarker-Complete-A.zip) записи к книгам P01–P58, в [томе B](https://github.com/DenisPopkov/double-marker/releases/download/school-88/DoubleMarker-Complete-B.zip) к P59–P88. В каждом томе есть все книги, видео и тетради. Распакуйте нужный ZIP в отдельную папку и откройте `index.html`. Для телефона можно выбрать лишь нужные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/).
+Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-100/DoubleMarker-Books.zip) или выберите комплект по номеру аудиопримеров. В [томе A](https://github.com/DenisPopkov/double-marker/releases/download/school-100/DoubleMarker-Complete-A.zip) записи к книгам P01–P58, в [томе B](https://github.com/DenisPopkov/double-marker/releases/download/school-100/DoubleMarker-Complete-B.zip) к P59–P100. В каждом томе есть все книги, видео и тетради. Распакуйте нужный ZIP в отдельную папку и откройте `index.html`. Для телефона можно выбрать лишь нужные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/).
 
 <br clear="right">
 

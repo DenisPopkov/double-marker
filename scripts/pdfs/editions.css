@@ -828,7 +828,7 @@ article.compact:not(.blank) .press-plate.is-table th {
   fill: #151515;
 }
 
-.paper .press-plate .board-map circle:is([r="16"],[r="18"]) {
+.paper .press-plate .board-map circle:is([r='16'], [r='18']) {
   fill: white;
   stroke: #111;
   stroke-width: 1.6px;
@@ -836,3 +836,102 @@ article.compact:not(.blank) .press-plate.is-table th {
 .paper .press-plate .study-drawing path[fill='#252728'] {
   fill: #151515;
 }
+
+/* P100. Keep each page address attached to its subject in the printed columns. */
+.press-book .contents100 .index-grid a {
+  font-size: 14px;
+  min-height: 32px;
+  padding: 4px 0;
+  grid-template-columns: 24px 1fr 31px;
+}
+.press-book .contents100 .block p {
+  font-size: 14.7px;
+  line-height: 1.32;
+}
+.press-book .contents100 .index-grid {
+  column-gap: 22px;
+}
+.press-book .atlas-idx h2 {
+  font-size: 42px;
+}
+.press-book .atlas-idx p {
+  font-size: 15px;
+  line-height: 1.36;
+}
+.atlas-links {
+  column-count: 2;
+  column-gap: 26px;
+  column-fill: balance;
+  margin-top: 18px;
+}
+.atlas-links.rev-list {
+  column-count: 3;
+  column-gap: 20px;
+}
+.atlas-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  break-inside: avoid;
+  border-bottom: 1px solid #b8b8b8;
+  color: #171717;
+  font-size: 15.8px;
+  line-height: 1.15;
+  min-height: 28px;
+  gap: 4px;
+}
+.atlas-links b {
+  font: 560 15px/1.15 var(--mono);
+  color: var(--key);
+}
+.atlas-links.rev-list a {
+  min-height: 21px;
+  font-size: 14px;
+}
+.refjump {
+  display: flex;
+  gap: 22px;
+  align-items: baseline;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.path-refs {
+  margin-top: 14px;
+  border-top: 1px solid #8d8d8d;
+}
+.path-refs h3 {
+  font-size: 14px;
+  margin: 9px 0 5px;
+}
+.path-refs > div {
+  padding: 1px 0;
+  font-size: 14.7px;
+  line-height: 1.22;
+}
+.path-refs b {
+  display: inline-block;
+  font: 580 13px/1.1 var(--mono);
+  color: var(--key);
+  min-width: 176px;
+}
+
+.press-book article.atlas-lesson.tight .path-refs {margin-top:11px;padding-top:7px}
+.press-book article.atlas-lesson.tight .path-refs h3 {font-size:14px;line-height:1.1;margin:0 0 5px}
+.press-book article.atlas-lesson.tight .block {padding:8px 13px;margin-top:10px}
+.press-book article.atlas-lesson.tight .block p {margin-top:3px}
+.press-book article.atlas-lesson.tight .staff-bar {width:72%}
+.press-book article.atlas-lesson.tight p {line-height:1.32}
+.press-book article.atlas-lesson.tight .path-refs {
+ display: grid;
+ grid-template-columns: repeat(3,minmax(0,1fr));
+ column-gap: 17px;
+}
+.press-book article.atlas-lesson.tight .path-refs h3 {grid-column:1/-1}
+.press-book article.atlas-lesson.tight .path-refs>div {font-size:14px;line-height:1.16}
+.press-book article.atlas-lesson.tight .path-refs b {display:block;margin-bottom:2px}
+.press-book article.atlas-lesson.tight .tag {margin: 12px 0 7px}
+.press-book article.atlas-lesson.tight .block h3 {margin:0}
+.press-book article.atlas-lesson.tight .matter>h3 {margin-top:10px;margin-bottom:2px}
+.press-book article.atlas-lesson.tight .matter>p {margin-top:6px}
+.press-book article.atlas-lesson.tight .matter>h2 {font-size:34px}

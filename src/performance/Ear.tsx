@@ -1,3 +1,4 @@
+import {degreeAudio} from './degrees';
 import {studyFetch} from '../lib/host';
 import {useEffect,useMemo,useState} from 'react';
 import {useAudio} from '../school/drills/audio';
@@ -76,10 +77,10 @@ export function Ear(){
  const ticket={topic:q.topic,id:q.id,level:q.level};
  const copy=queue.filter(t=>identifier(t)!==identifier(ticket));if(result.score!==100)copy.push(ticket);
  remember(copy.slice(-32));if(!storeLocal(errorsKey,copy.slice(-32)))warn('Не удалось сохранить повторение в этом браузере.');
- reportTool({tool:isBeat?'rhythm':'ear',exercise:topics[kind][0]+' · '+levels[q.level],detail:'Задание '+q.id+' · '+result.score+' из 100',score:result.score,bpm:['pulse','tune','find','progression'].includes(kind)?bpm:undefined})
+ reportTool({tool:isBeat?'rhythm':'ear',exercise:topics[kind][0]+' · '+levels[q.level],detail:'Задание '+q.id+' · '+result.score+' из 100',score:result.score,bpm:['pulse','tune','find','progression','degree'].includes(kind)?bpm:undefined})
  }
  return <div className="performance ear-lab">
- <header className="pf-head dark grain"><div className="wrap"><p className="eyebrow">Практика · 8 заданий на слух</p>
+ <header className="pf-head dark grain"><div className="wrap"><p className="eyebrow">Практика · {kinds.length} заданий на слух</p>
  <h1 className="display">Слуховой <em>практикум</em></h1>
  <p className="lead">Послушайте пример, соберите свой ответ и сравните оба варианта. Задания с ошибками можно пройти заново.</p></div></header>
  <div className="wrap ear-wrap">
@@ -87,12 +88,13 @@ export function Ear(){
  <div className="ear-main">
  <section>
  <div className="pf-options"><label>Сложность<select value={q.level} onChange={e=>{change(kind,+e.target.value);post([])}}>{levels.map((l,i)=><option key={l} value={i}>{l}</option>)}</select></label>
- {!isSingle&&<label>Темп · {bpm} уд/мин<input type="range" min={45} max={120} value={bpm} onChange={e=>{audio.stop();speed(+e.target.value)}}/></label>}
+ {(!isSingle||q.centre)&&<label>Темп · {bpm} уд/мин<input type="range" min={45} max={120} value={bpm} onChange={e=>{audio.stop();speed(+e.target.value)}}/></label>}
  <label>Громкость · {volume}%<input type="range" min={0} max={100} value={volume} onChange={e=>adjust(+e.target.value)}/></label></div>
  <h2 className="display subhead">{topics[kind][0]}</h2><p className="lead">{q.prompt}</p>
  <div className="ear-player actions">
  <button type="button" className="btn mini" disabled={blocked} onClick={()=>sound(q.answer,'Задание')}>{blocked?'Загружаем щипки…':played?'▶ Ещё раз':'▶ Послушать'}</button>
  {['pitch','tune','find'].includes(kind)&&<button type="button" className="btn mini line" onClick={()=>preview(60)}>Опора C4</button>}
+ {q.centre&&<button type="button" className="btn mini line" onClick={()=>preview(q.centre!.root+12)}>Напомнить тонику</button>}
  <button type="button" disabled={!audio.playing} className="btn mini line" onClick={audio.stop}>■ Стоп</button>
  <span role="status">{audio.playing}</span></div>
  {audio.fault&&<p role="alert">{audio.fault}</p>}
@@ -123,6 +125,7 @@ export function Ear(){
  <div className="actions">
  <button type="button" className="btn mini ink" onClick={()=>change(kind)}>Дальше →</button>
  {!good&&<button type="button" className="btn mini line" onClick={()=>sound(entry,'Ответ')}>Мой ответ</button>}
+ {q.centre&&<button type="button" className="btn mini line" onClick={()=>void audio.play({label:'На тон выше',render:rate=>degreeAudio(q.centre!,q.answer,bpm,rate,2)})}>Те же ступени на тон выше</button>}
  {part&&<button type="button" className="btn mini line" onClick={()=>{if(!sendScore(paper))warn('Хранилище вкладки недоступно.')}}>Открыть ноты</button>}
  {isFind&&<button type="button" className="btn mini line" onClick={()=>{if(!sendToListener(paper,0,0))warn('Не удалось передать упражнение.')}}>Сыграть с микрофоном</button>}
  </div></div>}

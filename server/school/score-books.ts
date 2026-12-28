@@ -75,7 +75,11 @@ function support(unit: Unit, fig: Bar): Cell[] | undefined {
     const fingers: Point[] = shape
       ? fingering(shape).flatMap((v, i): Point[] => (v === 'x' ? [] : [[6 - i, Number(v)]]))
       : [[Number(id[0]), Number(id.slice(1))]];
-    if (fingers.length !== notes.length || !fingers.every(([s, f], k) => pitch(s, f, fig.tuning) === notes[k]))
+    const low = row.audio[0]?.rhythmSection?.isolated ? 12 : 0;
+    if (
+      fingers.length !== notes.length ||
+      !fingers.every(([s, f], k) => pitch(s, f, fig.tuning) - low === notes[k])
+    )
       throw Error('Аппликатура опоры ' + unit.title);
     return [{ at: pos, len, fx: 'normal', fingers }];
   });
@@ -106,6 +110,11 @@ export function lessonChart(work: Work, n: number) {
     r.level = 62;
     r.voice = 'round';
     t.bars.push(melody(second.figure, second.audio[0]?.events));
+    if (work.id === 'P97') {
+      t.name = 'Гитара';
+      r.name = 'Бас · четыре низких струны';
+      r.tuning = r.tuning.map((m) => m - 12);
+    }
     if (work.id === 'P70' && n >= 18) {
       t.name = 'Бас · p';
       r.name = 'Аккорды · i m a';
@@ -141,6 +150,18 @@ const full = new WeakMap<Work, Chart>();
 const scores: Record<string, [string, number[]]> = {
   P55: ['Середина и возврат', [18, -18, -18, 18]],
   P56: ['Домашний концерт', [18, -18, 18, -18]],
+  P100: ['Обратный адрес', [31, -31, 32, -32, 31, -32, 33, -33]],
+  P99: ['По знаку', [18, -18, 19, -19, 18, -18, 20, -20]],
+  P98: ['Три минуты до выхода', [18, -18, 19, -19, 18, -18, 20, -20]],
+  P97: ['Третий выход', [18, -18, 19, -19, 18, -19, 20, -20]],
+  P96: ['До открытия', [18, -18, 19, -19, 18, -19, 20, -20]],
+  P95: ['Ключ от чердака', [18, -18, 19, -19, 18, -19, 20, -20]],
+  P94: ['Лестница у клуба', [18, -18, 19, -19, 18, -19, 20, -20]],
+  P93: ['Два фонаря', [18, -18, 19, -19, 18, -19, 20, -20]],
+  P92: ['На обратном пути', [18, -18, 19, -19, 18, 20, -18, -20]],
+  P91: ['Трамвай на мосту', [18, -18, 19, -19, 18, -18, 20, -20]],
+  P90: ['Сад на крыше', [18, -18, 19, -19, 18, -18, 20, -20]],
+  P89: ['Полоса дождя', [18, -18, 19, -19, 18, -18, 20, -20]],
   P88: ['Место у окна', [18, -18, 19, -19, 18, -18, 20, -20]],
   P87: ['Вторая комната', [18, -18, 19, -19, 18, -18, 20, -20]],
   P86: ['После щипка', [18, -18, 19, -19, 18, -19, 20, -20]],
@@ -185,7 +206,14 @@ export function cycleFor(work: Work, n: number) {
   const c = structuredClone(start);
   c.title = title;
   for (const [index, t] of c.tracks.entries()) {
-    if (work.id !== 'P61' && work.id !== 'P65' && work.id !== 'P66' && work.id !== 'P68' && work.id !== 'P70')
+    if (
+      work.id !== 'P97' &&
+      work.id !== 'P61' &&
+      work.id !== 'P65' &&
+      work.id !== 'P66' &&
+      work.id !== 'P68' &&
+      work.id !== 'P70'
+    )
       t.name = index ? 'Гитара 2 · опора' : 'Гитара 1 · тема';
     t.bars = order.map((k) => {
       const source = lessonChart(work, Math.abs(k));

@@ -318,7 +318,7 @@ export function registerCoach(app: FastifyInstance) {
       .strictObject({
         query: z.string().trim().min(2).max(100),
         context: z
-          .strictObject({ book: z.string().regex(/^p\d\d$/), chapter: z.int().min(1).max(99) })
+          .strictObject({ book: z.string().regex(/^p(?:0[1-9]|[1-9]\d|100)$/), chapter: z.int().min(1).max(99) })
           .optional(),
       })
       .parse(req.body);

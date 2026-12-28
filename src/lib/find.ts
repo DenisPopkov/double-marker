@@ -2,7 +2,7 @@
 export function queryTerms(value: string) {
   const normalized = value
     .trim()
-    .replace(/^(?:№\s*|[PР]\s*)?0?([1-9][0-9]?)$/i, (_, n) => 'P' + n.padStart(2, '0'));
+    .replace(/^(?:№\s*|[PР]\s*)?0?(100|[1-9][0-9]?)$/i, (_, n) => 'P' + n.padStart(2, '0'));
   return (
     normalized
       .slice(0, 3200)
@@ -25,7 +25,7 @@ export function searchable(title: string, text: string, phrases = '') {
 
 function wordScore(needle: string, words: string[]) {
   if (words.includes(needle)) return 3;
-  if (needle.length <= 1) return 0;
+  if (needle.length <= 1 || /^p\d+$/.test(needle)) return 0;
   if (words.some((w) => w.startsWith(needle))) return 2;
   // Match common case endings (гриф / грифе / грифа, ноты / ноту / нот).
   const stem = needle.replace(

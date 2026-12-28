@@ -88,7 +88,7 @@ export function favorites() {
     ? [
         ...new Set(
           items.filter(
-            (k) => typeof k === 'string' && /^(?:p\d\d\.\d{1,2}\.q?\d{1,3}|[a-z0-9-]{1,40})$/.test(k),
+            (k) => typeof k === 'string' && /^(?:p(?:0[1-9]|[1-9]\d|100)\.\d{1,2}\.q?\d{1,3}|[a-z0-9-]{1,40})$/.test(k),
           ),
         ),
       ].slice(-500)

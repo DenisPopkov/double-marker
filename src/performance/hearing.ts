@@ -1,3 +1,4 @@
+import {degreeTrial,degreeAudio,type DegreeSet} from './degrees';
 import {note,pitch,type Point,type PitchMove} from '../academy/model';
 import {phraseBuffer} from '../music/sequence';
 import {renderPluck,type Colour} from '../music/strings';
@@ -6,6 +7,7 @@ import {array,emptyScore,positionFor} from '../score/model';
 import {randomFrom} from '../score/studies';
 export const topics={
  pitch:['Нота','Какой звук прозвучал? Сверьтесь с опорным до.','Сначала пропойте путь от опоры до неизвестной ноты.'],
+ degree:['Ступени','Узнайте ступени после трёх аккордов.','Напойте верхний звук последнего аккорда. Это первая ступень. Сверьте с ней начало ответа.'],
  bank:['Тембр','Узнайте, какой щипок записан. Высота, длительность и громкость примеров выровнены.','Отдельно сравните шум в самом начале звука и окраску длинного хвоста.'],
  tune:['Мелодический диктант','Восстановите последовательность нот. Нажимайте ответы в том порядке, в котором услышали звуки.','Сначала поймайте направление и повторы. Затем уточните первый и последний звук.'],
  pulse:['Ритмический диктант','Сначала такт отсчёта. Отметьте удары струны во втором такте. Щелчки долей в ответ не входят.','Сперва отметьте совпадения с долями, затем промежутки между ними.'],
@@ -15,7 +17,7 @@ export const topics={
  move:['Техника игры','Как меняется высота после одного щипка?','Резкий скачок отличайте от плавного движения. Поймайте возврат звука в начальную точку.']
 } as const;
 export type Topic=keyof typeof topics;
-export type Trial={topic:Topic;level:number;id:number;answer:number[];names:string[];tones:number[];steps:number;prompt:string;clue:string};
+export type Trial={topic:Topic;centre?:DegreeSet;level:number;id:number;answer:number[];names:string[];tones:number[];steps:number;prompt:string;clue:string};
 const effects:[Colour,string,string][]=[
  ['plain','Чистый звук','Одна чёткая атака и свободный спад без повторов.'],
  ['overdrive','Перегруз','Верхние обертоны густые и шершавые уже в момент атаки.'],
@@ -41,6 +43,7 @@ const single={pitch:1,bank:1,move:1,fx:1};
 export function makeTrial(topic:Topic,level:number,id:number):Trial{
  const q:Trial={topic,id,level,answer:[],names:[],tones:[],steps:0,prompt:topics[topic][1],clue:topics[topic][2]};
  const pick=randomFrom(id),count=(base:number[])=>base[level];
+ if(topic==='degree')return {...q,...degreeTrial(level,id)};
  if(topic==='pulse'){
  q.steps=level===2?16:8;
  q.answer=array(q.steps).filter(i=>i===0||pick([false,false,true,true])&&(level>0||i%2===0||i===3));
@@ -64,7 +67,7 @@ export function makeTrial(topic:Topic,level:number,id:number):Trial{
  }
  return q
 }
-export const singleton=(q:Trial)=>Object.hasOwn(single,q.topic);
+export const singleton=(q:Trial)=>Object.hasOwn(single,q.topic)||q.topic==='degree'&&q.level!==2;
 export function verdict(q:Trial,entry:number[]){
  const rhythm=q.topic==='pulse',want=rhythm?array(q.steps):q.answer;
  const hits=want.map((i,x)=>rhythm?q.answer.includes(i)===entry.includes(i):entry[x]===i);
@@ -77,16 +80,17 @@ export function sheet(q:Trial,tempo:number){
  const row=c.tracks[0].bars[0];
  if(q.topic==='pulse'){
  for(const x of q.answer)row.push({at:x*16/q.steps,len:16/q.steps,fx:'normal',fingers:[[3,0]]});
- }else if(q.topic==='tune'||q.topic==='find'||q.topic==='pitch'){
+ }else if(q.topic==='tune'||q.topic==='find'||q.topic==='pitch'||q.topic==='degree'){
  let prev=2;
  q.answer.forEach((index,i)=>{const n=q.tones[index],pt=positionFor(n,c.tracks[0].tuning,[],prev) as Point;
- prev=pt[1];row.push({at:i*2,len:2,fx:'normal',fingers:[pt]})});
+ prev=pt[1];row.push({at:i*2,len:q.topic==='degree'&&q.answer.length===1?4:2,fx:'normal',fingers:[pt]})});
  }
  return c
 }
 export function choiceAt(q:Trial,string:number,fret:number){return q.tones.indexOf(pitch(string,fret))}
 export function voice(q:Trial,entry:number[],rate:number,bpm:number,sources:Float32Array[]=[]){
  const b=60/bpm;if(!entry.length)return new Float32Array(Math.round(b*rate));
+ if(q.centre)return degreeAudio(q.centre,entry,bpm,rate);
  if(q.topic==='progression')return phraseBuffer(entry.map((n,i)=>({notes:progressions[n][1],start:i*2*b,length:b*1.8})),b*2*entry.length,rate);
  if(q.topic==='pulse'){
  const hits=array(8).map(i=>({start:b*i,length:.062,notes:[i%4===0?86:81],level:i<4?.65:.29,colour:'muted' as const}));

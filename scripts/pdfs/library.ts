@@ -1,7 +1,8 @@
+import { scoreFiles } from './score-files';
 import { libraryParts } from '../../src/lib/volumes';
 import { impulseFiles } from './ir-files';
 import { stem, wave } from '../../src/school/film/signal';
-import { cycleFor } from '../../server/school/score-books';
+import { cycleFor, lessonChart } from '../../server/school/score-books';
 import { createReadStream, openSync, writeSync, closeSync } from 'node:fs';
 import { readFile, mkdtemp, rename, stat, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -40,7 +41,7 @@ function archive(file: string) {
         });
   const add = (name: string, b: Uint8Array) => {
     assert(
-      /^(?:index\.html|practice\.pdf|impulses\/(?:index\.html|DM-IR-[a-z0-9-]+\.wav)|film\/(?:signal\.mp4|(?:mix|theme|bed)\.wav)|lessons\/(?:index\.html|workbooks\/[TU]\d{2}-[a-z0-9-]+\.pdf)|notebooks\/P(?:\d{2}|100)\.pdf|demos\/P(?:\d{2}|100)\.mp4|tracks\/P4[56]\/(?:index\.html|README\.txt|[A-Z0-9_]+\.wav)|(?:books|paper)\/P(?:\d{2}|100)-[a-z0-9-]+\.pdf|audio\/P(?:\d{2}|100)\/(?:index\.(?:html|txt)|\d{2}-[ABQ]\d{2}\.wav))$/.test(
+      /^(?:index\.html|practice\.pdf|impulses\/(?:index\.html|DM-IR-[a-z0-9-]+\.wav)|(?:reading|pocket)\/index\.html|orchestra\/(?:index\.html|Tram\.wav|Tram-(?:score|cello|flute|guitar|clarinet|violin|horn)\.musicxml)|session\/(?:index\.html|README\.txt|Rain_T01_v01_(?:DI|AMP|BED|REF)\.wav)|film\/(?:signal\.mp4|(?:mix|theme|bed)\.wav)|lessons\/(?:index\.html|workbooks\/[TU]\d{2}-[a-z0-9-]+\.pdf)|notebooks\/P(?:\d{2}|100)\.pdf|demos\/P(?:\d{2}|100)\.mp4|tracks\/P4[56]\/(?:index\.html|README\.txt|[A-Z0-9_]+\.wav)|(?:books|paper)\/P(?:\d{2}|100)-[a-z0-9-]+\.pdf|audio\/P(?:\d{2}|100)\/(?:index\.(?:html|txt)|\d{2}-[ABQ]\d{2}\.wav))$/.test(
         name,
       ),
       name,
@@ -186,6 +187,14 @@ try {
     assert.equal(demo.toString('ascii', 4, 8), 'ftyp');
     full.add('demos/' + b.id + '.mp4', demo);
     if (b.id === 'P86') await impulseFiles(full.add);
+    if (b.id === 'P89' || b.id === 'P91' || b.id === 'P96') await scoreFiles(b.id, cycleFor(w, 18)!, full.add);
+    if (b.id === 'P97')
+      await scoreFiles(
+        b.id,
+        cycleFor(w, 18)!,
+        full.add,
+        w.units.map((_, i) => lessonChart(w, i + 1)!),
+      );
     if (b.id === 'P78') {
       const scene = cycleFor(w, 18)!;
       const theme = stem(scene, 0),

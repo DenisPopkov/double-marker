@@ -1,3 +1,5 @@
+import { byTerm, byBook, code } from '../../src/school/atlas/directory';
+import { chapterLinks } from '../../src/school/atlas/links';
 import React, { type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { mkdir, readFile, writeFile, rm, readdir } from 'node:fs/promises';
@@ -203,6 +205,11 @@ function Print({
       title: 'Указатель по первому ладу',
       page: pages.findIndex((p) => p.sheet?.section === 'Указатель · по позиции') + 1,
     });
+  if (w.id === 'P100')
+    toc.push(
+      { title: 'Предметный указатель', page: first('subject'), label: 'А' },
+      { title: 'Книги и главы', page: first('volumes'), label: '+' },
+    );
   toc.sort((a, b) => a.page - b.page);
   function body(p: Page, n: number) {
     const { kind, title, index: i, sub: j } = p,
@@ -272,8 +279,48 @@ function Print({
             </p>
           </div>
         </>,
-        'directory' + (toc.length > 18 ? ' dense' : ''),
+        'directory' + (toc.length > 18 ? ' dense' : '') + (w.id === 'P100' ? ' contents100' : ''),
       );
+    if (kind === 'subject' || kind === 'volumes') {
+      const byCode = kind === 'volumes';
+      return content(
+        n,
+        <>
+          <div className="tag">{byCode ? 'По коду книги' : 'По алфавиту'} · указатель</div>
+          <h2>{title}</h2>
+          <div className="refjump">
+            {pages.flatMap((x, k) =>
+              x.kind === 'subject' || x.kind === 'volumes'
+                ? [<React.Fragment key={k}>{anchor(k + 1, x.title.replace('Слова ', ''))}</React.Fragment>]
+                : [],
+            )}
+          </div>
+          <p>
+            {byCode
+              ? 'Слева код другой книги и глава в ней. Справа страница энциклопедии, где разобрана общая тема.'
+              : 'Выберите термин, чтобы открыть разбор и упражнение. У каждой главы есть три ссылки на книги по теме.'}
+          </p>
+          <div className={byCode ? 'atlas-links rev-list' : 'atlas-links'}>
+            {byCode
+              ? byBook.map((x) => (
+                  <a key={x.volume} href={'#p' + startsAt[x.chapter - 1]}>
+                    <span>
+                      {code(x.volume)} · гл. {pad(x.lesson)}
+                    </span>
+                    <b>{pad(startsAt[x.chapter - 1])}</b>
+                  </a>
+                ))
+              : byTerm.slice(i, j).map((x) => (
+                  <a key={x.term} href={'#p' + startsAt[x.chapter - 1]}>
+                    <span>{x.term}</span>
+                    <b>{pad(startsAt[x.chapter - 1])}</b>
+                  </a>
+                ))}
+          </div>
+        </>,
+        'atlas-idx',
+      );
+    }
     if (kind === 'lesson') {
       const extras = pages.flatMap((x, k) => (x.kind === 'sheet' && x.index === i ? k + 1 : []));
       return content(
@@ -311,6 +358,19 @@ function Print({
               </span>
             )}
           </div>
+          {w.id === 'P100' && (
+            <div className="path-refs">
+              <h3>Продолжить в библиотеке</h3>
+              {chapterLinks(i + 1).map((x) => (
+                <div key={x.id}>
+                  <b>
+                    {x.id} · гл. {pad(x.chapter)} · с. {x.page}
+                  </b>{' '}
+                  {x.name}
+                </div>
+              ))}
+            </div>
+          )}
           {(w.id === 'P20' || w.id === 'P21') && extras.length >= 10 && (
             <div className="page-index">
               {extras.map((n) => (
@@ -328,7 +388,7 @@ function Print({
             </div>
           )}
         </>,
-        'lesson',
+        w.id==='P100'?'lesson atlas-lesson':'lesson',
       );
     }
     if (kind === 'sheet') {
@@ -596,22 +656,23 @@ async function makePDF(content: ReactNode, path: string, title: string, show?: s
         }
       }
     }
+    const errors:string[]=[];
     for (const [i, e] of articles.entries()) {
       const matter = e.querySelector('.matter')!;
       const end = e.getBoundingClientRect().bottom - 98;
       if (matter.getBoundingClientRect().bottom > end) e.classList.add('compact');
       if (matter.getBoundingClientRect().bottom > end) e.classList.add('tight');
       if (matter.getBoundingClientRect().bottom > end + 6)
-        throw Error(
+        errors.push(
           document.title +
             ' стр. ' +
             (i + 1) +
             ' низ ' +
             Math.round(matter.getBoundingClientRect().bottom - end),
         );
-      for (const item of e.querySelectorAll<HTMLElement>('.matter,.press-plate,.chart-pan,td,th,.grips>div')) {
+      for (const item of e.querySelectorAll<HTMLElement>('.matter,.press-plate,.chart-pan,td,th,.grips>div,.atlas-links,.path-refs, .atlas-links>a')) {
         if (item.scrollWidth > item.clientWidth + 4)
-          throw Error(
+          errors.push(
             document.title +
               ' стр. ' +
               (i + 1) +
@@ -622,6 +683,7 @@ async function makePDF(content: ReactNode, path: string, title: string, show?: s
           );
       }
     }
+    if(errors.length)throw Error(errors.join('\n'));
     return articles.length;
   });
   let bytes: Buffer;

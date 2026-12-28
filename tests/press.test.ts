@@ -145,7 +145,7 @@ describe.each(works)('$id', (work) => {
           expect(duration).toBeGreaterThan(0);
           expect(
             pitches.every(
-              (p) => Number.isInteger(p) && p >= (id === 'p40' || id === 'p41' ? 20 : 36) && p <= 96,
+              (p) => Number.isInteger(p) && p >= (id === 'p40' || id === 'p41' ? 20 : id === 'p97' ? 28 : 36) && p <= 96,
             ),
           ).toBe(true);
         }

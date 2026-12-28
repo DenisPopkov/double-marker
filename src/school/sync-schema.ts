@@ -165,7 +165,7 @@ const records = new Map<string, z.ZodType>([
   ['dm.stand.v1',z.strictObject({speed:int(3,85),left:yes})],
   ['dm.monitor.v1',int(-200,500)],
   ['dm.band.marks.v1',z.strictObject({stars:z.array(z.string().regex(/^[a-z-]{1,50}$/)).max(300),done:z.array(z.string().regex(/^[a-z-]{1,50}\.[0-3]$/)).max(1200)})],
-  ['dm.ear.queue.v1',z.array(z.strictObject({topic:z.enum(['pitch','bank','tune','pulse','progression','find','fx','move']),level:int(0,2),id:int(1,10000000)})).max(32)],
+  ['dm.ear.queue.v1',z.array(z.strictObject({topic:z.enum(['pitch','degree','bank','tune','pulse','progression','find','fx','move']),level:int(0,2),id:int(1,10000000)})).max(32)],
   ['dm.runway.v1',z.array(z.strictObject({key:z.string().regex(/^[a-z0-9-]{1,28}:[0-2]:\d{2,3}:(touch|live)$/),points:int(0,100000),streak:int(0,1000),score:int(0,100),time:int(1,8640000000000000)})).max(160)],
   ['dm.intro.v1', intro],
   ['dm.lessons.v1', progress],

@@ -61,6 +61,7 @@ export type Tone = [
   motion?: PitchMove,
 ];
 export type Clip = {
+  rhythmSection?: { chapter: number; isolated: boolean };
   reference?: ['partial' | 'pair' | 'phase' | 'pitch' | 'upper' | 'sense' | 'pick' | 'decay', number];
   sourceBank?: 'direct' | 'nylon' | 'electric';
   process?: import('../../server/press/study-effects').StudyProcess;
@@ -164,6 +165,8 @@ export type BookDetails = {
   audioBytes?: number;
   paperBytes?: number;
   paper?: ReaderPage[];
+  library?: ReturnType<typeof import('../school/atlas/links').chapterLinks>[];
+  inAtlas?: { href:string; title:string };
   revision?: number;
   pages: number;
   bytes: number;

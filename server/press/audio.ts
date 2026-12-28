@@ -1,3 +1,4 @@
+import { bassPart, drumParts, slotCount } from '../../src/school/pocket/section';
 import { bodyHit, resonate } from '../../src/music/body';
 import { harmonic, orderOf } from '../../src/music/partials';
 import { referencePluck } from './partials';
@@ -83,8 +84,23 @@ export function playExample(
       }
     }
   }
-  if (part !== 'second') add(clip.events);
-  if (part !== 'first' && clip.second) add(clip.second);
+  if (clip.rhythmSection) {
+    const { chapter, isolated } = clip.rhythmSection;
+    const boost = (audio: Float32Array) => {
+      if (audio.length !== end) throw Error('Длина партии ритм-секции');
+      for (let i = 0; i < end; i++) mix[i] += audio[i];
+    };
+    if (!isolated && part !== 'second') add(clip.events);
+    if (isolated ? part !== 'second' : part !== 'first')
+      boost(bassPart(isolated ? clip.events : clip.second!, tempo, rate));
+    if (part !== 'first') {
+      const bars = Math.round((2 * end) / step / slotCount(chapter));
+      for (const track of drumParts(chapter, tempo, rate, bars)) boost(track);
+    }
+  } else {
+    if (part !== 'second') add(clip.events);
+    if (part !== 'first' && clip.second) add(clip.second);
+  }
   const processed = clip.process
     ? processStudy(
         mix.map((x) => (Math.tanh(x * 1.5) * 28000) / 32768),

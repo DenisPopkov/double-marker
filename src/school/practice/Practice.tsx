@@ -29,7 +29,7 @@ function initialSource() {
   const params = new URLSearchParams(location.search);
   const local = readLocal<Partial<Source>>(dataKey, {});
   const book = params.get('book') || local?.book || 'p01';
-  if (!/^p\d\d$/.test(book)) return { book: 'p01', chapter: 0, key: '' };
+  if (!/^p(?:0[1-9]|[1-9]\d|100)$/.test(book)) return { book: 'p01', chapter: 0, key: '' };
   const chapter = params.has('book') ? Number(params.get('chapter')) : local?.chapter;
   const key = params.has('book') ? params.get('clip') : local?.key;
   return {

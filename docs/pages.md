@@ -9,7 +9,7 @@ DM_LIBRARY_VOLUMES=1 npm run verify:downloads
 npm run build
 PUBLIC_SITE_URL=https://denispopkov.github.io \
 PUBLIC_PAGES_BASE=/double-marker \
-PUBLIC_RELEASE=https://github.com/DenisPopkov/double-marker/releases/download/school-88 \
+PUBLIC_RELEASE=https://github.com/DenisPopkov/double-marker/releases/download/school-100 \
 npm run build:pages
 ```
 
@@ -17,7 +17,7 @@ npm run build:pages
 
 - Адреса ссылок и ресурсов вычисляются при сборке. Для другого владельца или репозитория задайте все три параметра. Параметр `PUBLIC_RELEASE` указывает на каталог скачивания файлов конкретного релиза.
 - Статическая версия использует общие учебные обработчики в браузере. Книги, тетради, аудио для быстрого прослушивания и ролики выдаются как обычные файлы. Печатные развороты рисуются из PDF.
-- В отдельном релизе находятся пять подборок `DoubleMarker-Books.zip`, `DoubleMarker-Notebooks.zip`, `DoubleMarker-Workbooks.zip`, `DoubleMarker-Complete-A.zip` и `DoubleMarker-Complete-B.zip`. В обоих томах лежат книги, дополнительные файлы, видео, блокноты и автономная лаборатория импульсов. В A записи к P01–P58, в B к остальным книгам. Каждый том открывается сам по себе. Единый локальный `DoubleMarker-Complete.zip` остаётся доступным через Fastify. Для книги P01 архив записей называется `p01-audio.zip`, для программы first-set — `DoubleMarker-first-set.zip`. Файл `SHA256SUMS.txt` содержит контрольные суммы.
+- В отдельном релизе находятся пять подборок `DoubleMarker-Books.zip`, `DoubleMarker-Notebooks.zip`, `DoubleMarker-Workbooks.zip`, `DoubleMarker-Complete-A.zip` и `DoubleMarker-Complete-B.zip`. В обоих томах лежат книги, дополнительные файлы, видео, блокноты и автономные практикумы. Из распакованной папки откройте `index.html`. В P86 доступна лаборатория импульсов, в P89 сессия из четырёх дорожек, в P91 ансамбль с партитурой, в P96 пюпитр, в P97 микшер ритм-секции. В поиске можно ввести `P100 бенд` или `Р100 196`. В A записи к P01–P58, в B к остальным книгам. Каждый том открывается сам по себе. Единый локальный `DoubleMarker-Complete.zip` остаётся доступным через Fastify. Для книги P01 архив записей называется `p01-audio.zip`, для программы first-set — `DoubleMarker-first-set.zip`. Файл `SHA256SUMS.txt` содержит контрольные суммы.
 - На вложенных страницах используется общая карточка школы для предпросмотра ссылок. Обложки в каталоге и развороты для увеличения остаются у каждой книги. Кнопки скачивания открывают полные PDF. Печатные версии остаются отдельными файлами.
 - Сцена P78 в главах 18–20 строится по кадрам из исходника `src/school/film/harbour.ts`. Для обновления скачиваемой копии выполните `npm run books:film`. Для проверки потока MP4 используйте `npm run books:film -- --verify`. Две партии играют по тому же нотному тексту, что и редактор. В полной библиотеке есть немое видео и WAV в папке `film`.
 - Для проверки существующих фильмов и замены устаревших запустите `npm run books:demos -- --refresh`. Команда `npm run books:demos -- --verify` сверяет монтаж, звук, кадры и указатели в готовых роликах.
