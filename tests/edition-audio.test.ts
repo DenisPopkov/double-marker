@@ -20,7 +20,7 @@ function strength(data: Int16Array, rate: number, note: number) {
   return a * a + b * b - weight * a * b;
 }
 
-function listen(clip: Clip, part: 'first' | 'second', events: Tone[]) {
+function listen(clip: Clip, part: 'first' | 'second', events: Tone[]): Int16Array {
   // Filter tails, fade-ins and isolated harmonics intentionally alter the
   // fundamental or span rests. Check the source score separately in that case.
   if (clip.process || clip.reference || clip.sourceBank) {

@@ -121,7 +121,7 @@ it('В автономном указателе каждая страница и 
   }
   expect([pages, tracks]).toEqual([
     editions.reduce((a, b) => a + b.pages, 0),
-    editions.reduce((a, b) => a + b.facts!.tracks, 0),
+    editions.reduce((a, b) => a + b.facts!.tracks!, 0),
   ]);
 });
 it('Кириллица, номер дня, вопрос, отсутствие ложных совпадений и поиск без раскрытия ответов', () => {
