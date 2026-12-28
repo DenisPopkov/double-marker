@@ -80,7 +80,7 @@ export default function StudyPanel({ l, scene, rate, offline }: StudyProps) {
                 src={video}
                 controls
                 playsInline
-                preload="metadata"
+                preload={offline ? 'metadata' : 'none'}
                 width="960"
                 height="540"
                 aria-label={'Табулатура со звуком. ' + scene.title}

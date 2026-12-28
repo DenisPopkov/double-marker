@@ -11,6 +11,7 @@ test('Уроки по книгам · вход, повтор части, раз�
   await page.locator('[data-entry=practice-101] a').click();
   await expect(page.locator('[data-etude] h1')).toHaveText(l.title);
   const video = page.locator('.etude video');
+  await expect(video).toHaveAttribute('preload', 'none');
   await page.locator('[data-speed]').selectOption('0.75');
   await page.locator('[data-begin="1"]').click();
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(3.4);
