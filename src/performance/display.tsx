@@ -1,3 +1,4 @@
+import {executionFor,saveForComparison} from '../school/progress/capture';
 import {useEffect,useRef,useState} from 'react';
 import {note} from '../academy/model';
 import {reportTool} from '../school/tool-report';
@@ -38,6 +39,7 @@ export function TakeButtons({ctrl,game=false}:{ctrl:TakeControl;game?:boolean}){
 }
 export function Feedback({out,ctrl,adjust,isGame=false}:{out:Outcome;ctrl:TakeControl;adjust:(bpm:number,range?:[number,number])=>void;isGame?:boolean}){
  const {result:r,origin,tempo,phrase:p}=out;
+ const [stored,status]=useState('');
  const [saved,set]=useState(''),replay=ctrl.mode==='replay';
  const first=r.rows[r.focus];
  const advice=r.warning||(r.score===100?'Полный проход. Сыграйте ещё раз на четыре удара быстрее или уберите подсказки.':first.actual===undefined?'Подготовьте движение за одну долю до пропуска. Проговорите счёт и сыграйте только соседние атаки.':first.chord&&!first.inTune?'Зажмите форму заново и переберите струны по одной. Сверьте с подсказанными звуками и вернитесь к короткому удару.':!first.inTune?'Сравните с образцом одну высоту и проверьте её тюнером. Затем добавьте предыдущую ноту.':r.extra.length?'Отметьте в записи незапланированный удар. Проверьте глушение соседних струн и громкость фонового клика.':'Проговорите ритм на одной ноте. При постоянном сдвиге проверьте задержку устройства.');
@@ -53,8 +55,14 @@ export function Feedback({out,ctrl,adjust,isGame=false}:{out:Outcome;ctrl:TakeCo
  <div className="actions">
  {r.score<100&&<button className="btn mini ink" type="button" disabled={ctrl.busy} onClick={()=>adjust(r.next,[r.from,r.to])}>Разобрать атаки {r.from+1}–{r.to+1} · {r.next} уд/мин</button>}
  <button className="btn mini line" type="button" disabled={ctrl.busy} onClick={()=>adjust(r.next)}>Повторить · {r.next} уд/мин</button>
- {origin!=='demo'&&<button className="btn mini line" type="button" disabled={!!saved} onClick={()=>set(reportTool({tool:isGame?'race':'listener',exercise:p.title,score:r.score,bpm:tempo,detail:'В ритме '+r.inTime+' из '+r.rows.length+', высота '+r.inTune+', лишних '+r.extra.length+', серия '+r.best})?'В журнале':'Запись недоступна')}>{saved||'В журнал'}</button>}
+ {origin!=='demo'&&<button className="btn mini line" type="button" disabled={!!saved} onClick={()=>set(reportTool({tool:isGame?'race':'listener',exercise:p.title+(p.startIndex!==undefined?' · атаки '+(p.startIndex+1)+'–'+(p.startIndex+p.aims.length):''),execution:executionFor(out),score:r.score,bpm:tempo,detail:'В ритме '+r.inTime+' из '+r.rows.length+', высота '+r.inTune+', лишних '+r.extra.length+', серия '+r.best})?'В журнале':'Запись недоступна')}>{saved||'В журнал'}</button>}
+ {origin!=='demo'&&<button type="button" className="btn mini line" disabled={stored==='Сохранено'||stored==='Сохраняю…'} onClick={async()=>{
+ status('Сохраняю…');
+ try{await saveForComparison(out);status('Сохранено')}
+ catch{status('Не удалось сохранить звук. Проверьте свободное место и доступ к хранилищу браузера.')}
+ }}>Сохранить звук на устройстве</button>}
  </div>
+ {origin!=='demo'&&<p className="pf-save" role="status">{stored&&stored+' · '}<a href="/school/progress/" className="text-cta">Мой прогресс и сравнение записей ↗</a></p>}
  <div className="pf-table" tabIndex={0} role="region" aria-label="Результаты по атакам"><table><thead><tr><th>№</th><th>Цель</th><th>Сдвиг</th><th>Высота</th><th>Результат</th></tr></thead><tbody>
  {r.rows.map((row,i)=><tr key={i} className={row.ok?'good':'fix'}><td>{i+1}</td><td>{row.aim.name}</td>
  <td>{row.offset===undefined?'—':sign(row.offset)+' мс'}</td>

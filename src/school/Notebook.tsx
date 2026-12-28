@@ -310,7 +310,9 @@ export function BookTools({ chapter, player }: { chapter: Chapter; player: Playe
         <summary>Заняться практикой</summary>
         <div className="dm-book-practices">
           <a href={'/school/practice/?book=' + chapter.id + '&chapter=' + chapter.index}>Репетиция по TAB ↗</a>
-          <a href={'/school/coach/?book=' + chapter.id + '&chapter=' + chapter.index}>Спросить по главе ↗</a>
+          <a href={'/school/coach/?book=' + chapter.id + '&chapter=' + chapter.index + '&mode=short'}>
+            Спросить по главе ↗
+          </a>
           <a href="/school/doctor/">Разобрать ошибку ↗</a>
           {tunerBooks.includes(chapter.id) && <a href="/school/tuner/">Настроить гитару ↗</a>}
           {drillBooks.includes(chapter.id) && <a href="/school/drills/">Ритм и слух ↗</a>}

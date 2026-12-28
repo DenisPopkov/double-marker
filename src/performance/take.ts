@@ -8,7 +8,7 @@ import {beatTrack,practiceExample,type Phrase} from './phrases';
 import {attacks,judge,assessPhrase,type Assessment} from './assess';
 export type InputMode='idle'|'asking'|'live'|'reference'|'replay'|'decoding';
 type Source='file'|'live'|'demo';
-export type Outcome={result:Assessment;origin:Source;data:Clip;tempo:number;phrase:Phrase};
+export type Outcome={result:Assessment;origin:Source;data:Clip;tempo:number;tolerance:number;phrase:Phrase};
 export function useTake(p:Phrase,bpm:number,delay:number,tolerance:number,backing:boolean,onFinished?:(value:Outcome)=>void){
  const [mode,tell]=useState<InputMode>('idle'),[message,notice]=useState(''),[error,fail]=useState(''),[unavailable,warn]=useState(''),[position,seek]=useState(-6),[feedback,show]=useState(''),[out,set]=useState<Outcome>();
  const [lights,flash]=useState<boolean[]>([]);
@@ -23,7 +23,7 @@ export function useTake(p:Phrase,bpm:number,delay:number,tolerance:number,backin
  const job=new Session();active.current=job;return job;
  }
  function result(data:Clip,origin:Source,position?:number){
- const done={result:assessPhrase(data,p,bpm,position,tolerance),origin,data,tempo:bpm,phrase:p};
+ const done={result:assessPhrase(data,p,bpm,position,tolerance),origin,data,tempo:bpm,tolerance,phrase:p};
  set(done);latest.current?.(done);
  }
  function reject(job:Session,e:unknown){if(active.current===job){stop();fail(describeError(e))}}

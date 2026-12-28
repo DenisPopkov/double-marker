@@ -32,6 +32,7 @@
 | Разобраться в трудной главе | [Помощник по 100 книгам](https://denispopkov.github.io/double-marker/school/coach/) с объяснениями, страницами и упражнениями |
 | Понять, что учить дальше | [Карта из 49 навыков](https://denispopkov.github.io/double-marker/academy/) и [учебные программы](https://denispopkov.github.io/double-marker/programs/) |
 | Проверить строй и чистоту игры | [Тюнер](https://denispopkov.github.io/double-marker/school/tuner/), [проверка исполнения](https://denispopkov.github.io/double-marker/school/listener/) и [разбор ошибок](https://denispopkov.github.io/double-marker/school/doctor/) |
+| Сравнить два месяца занятий | [Динамика игры](https://denispopkov.github.io/double-marker/school/progress/) и [разбор графиков и аудиозаписей](docs/academy/statistics.md) |
 | Подобрать аккорд и записать идею | [Атлас аккордов](https://denispopkov.github.io/double-marker/school/chords/) и [редактор нот и табулатур](https://denispopkov.github.io/double-marker/school/score/) |
 | Услышать разницу между эффектами | [Сравнение 864 тембров](https://denispopkov.github.io/double-marker/school/compare/) и [лаборатория звука](https://denispopkov.github.io/double-marker/school/rig/) |
 | Сыграть с аккомпанементом | [300 пьес с минусовками](https://denispopkov.github.io/double-marker/school/band/) и [студия](https://denispopkov.github.io/double-marker/school/studio/) |

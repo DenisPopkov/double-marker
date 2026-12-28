@@ -1,0 +1,413 @@
+.gp-wrap {
+  overflow-wrap: anywhere;
+}
+.gp-wrap :is(.gp-body, .gp-duo, .gp-layout, .gp-filter, .gp-plots, .gp-counts, aside, .gp-links, fieldset) {
+  display: grid;
+  gap: clamp(16px, 2vw, 30px);
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.gp-wrap :is(.gp-body, .gp-layout, .gp-filter, .gp-duo, .gp-plots) > * {
+  min-width: 0;
+}
+.gp-wrap .dm-band > .wrap {
+  padding-block: clamp(34px, 4vw, 64px);
+}
+.gp-wrap .gp-links {
+  gap: 16px;
+}
+.gp-wrap .gp-body {
+  padding-block: var(--gap) 72px;
+}
+.gp-wrap .gp-layout {
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+.gp-wrap h2 {
+  margin-bottom: 15px;
+  font-size: clamp(33px, 3.25vw, 53px);
+}
+.gp-wrap h3 {
+  font-size: clamp(23px, 2vw, 31px);
+}
+.gp-wrap .gp-demo {
+  padding: 12px 18px;
+  font-weight: 650;
+  background: var(--yellow);
+}
+.gp-wrap .gp-counts {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--ink);
+  gap: 1px;
+  border-block: 2px solid var(--ink);
+  margin-bottom: 1vw;
+}
+.gp-wrap .gp-counts div {
+  padding: 14px clamp(14px, 2vw, 28px);
+  background: var(--paper);
+  display: flex;
+  gap: 8px 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.gp-counts b {
+  font: 500 clamp(45px, 4.1vw, 74px)/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.gp-counts span,
+.gp-plot .gp-big small,
+.gp-ends,
+.gp-axis {
+  font: 550 13px/1.4 var(--mono);
+  text-transform: uppercase;
+}
+.gp-wrap .gp-duo,
+.gp-wrap .gp-plots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 22px);
+}
+.gp-wrap .gp-filter {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  margin-block: 24px;
+}
+.gp-wrap .gp-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+.gp-wrap label {
+  font-size: 15px;
+  font-weight: 650;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+.gp-wrap :is(input:not([type='range']), select) {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  font: 450 16px/1.32 var(--body);
+  min-height: 48px;
+  padding: 10px 13px;
+  border: 1px solid #736e65;
+  background: #fffbf3;
+  border-radius: 4px;
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
+.gp-wrap :is(input, select, summary):focus-visible,
+.gp-wrap .gp-scroll:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.gp-wrap input[type='range'] {
+  appearance: auto;
+  display: block;
+  width: 100%;
+  height: 30px;
+  margin: 6px 0;
+  accent-color: currentColor;
+  cursor: pointer;
+}
+.gp-wrap .gp-plot {
+  background: #fffaf0;
+  border-top: 5px solid currentColor;
+  padding: clamp(16px, 1.55vw, 25px);
+  color: var(--blue);
+}
+.gp-wrap .gp-plot[data-kind='bpm'] {
+  color: #aa390c;
+}
+.gp-scoreline,
+.gp-ends {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.gp-scoreline h3,
+.gp-ends,
+.gp-axis,
+.gp-small {
+  color: var(--ink);
+}
+.gp-scoreline b {
+  font-size: 16px;
+}
+.gp-big {
+  font: 550 clamp(48px, 5vw, 78px)/1.15 var(--display);
+  margin-block: 9px;
+  letter-spacing: -0.025em;
+}
+.gp-plot .gp-big small {
+  letter-spacing: 0;
+}
+.gp-art {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 8px;
+}
+.gp-art svg {
+  width: 100%;
+  height: clamp(135px, 11vw, 175px);
+  overflow: visible;
+  cursor: crosshair;
+}
+.gp-hair {
+  stroke: #938f83;
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+.gp-ends {
+  margin: 4px 0 0 39px;
+}
+.gp-axis {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.gp-wrap .gp-small,
+.gp-wrap .gp-wave p {
+  font-size: 15px;
+  color: #53504a;
+  line-height: 1.5;
+}
+.gp-plot .gp-small {
+  margin-top: 7px;
+}
+.gp-wrap .gp-plots + p {
+  margin-top: 12px;
+}
+.gp-wrap .gp-blank,
+.gp-wrap .gp-record,
+.gp-wrap .gp-months,
+.gp-wrap .gp-table,
+.gp-wrap .gp-duos {
+  margin-top: 26px;
+}
+.gp-wrap .gp-blank,
+.gp-wrap .gp-record,
+.gp-next,
+.gp-coach,
+.gp-wrap .gp-slot,
+.gp-period {
+  background: #eae5d7;
+  padding: clamp(18px, 2.15vw, 32px);
+}
+.gp-wrap .gp-blank {
+  min-height: 265px;
+  border-top: 5px solid var(--orange);
+  background-color: #fffcf5;
+}
+.gp-wrap .gp-record {
+  border-left: 5px solid var(--blue);
+  background: #e4e8ef;
+}
+.gp-wrap .gp-blank > :not(:first-child),
+.gp-wrap .gp-record p,
+.gp-wrap .gp-slot p + p,
+.gp-wrap .gp-period p,
+.gp-months > p,
+.gp-wrap aside p:not(:first-child) {
+  margin-top: 10px;
+}
+.gp-wrap .gp-coach,
+.gp-wrap .gp-next {
+  border-top: 5px solid var(--ink);
+}
+.gp-coach .dm-tag,
+.gp-next .dm-tag,
+.gp-duos .dm-tag {
+  color: #8d310e;
+  margin-bottom: 12px;
+}
+.gp-wrap aside h2,
+.gp-duos h2 {
+  font-size: clamp(31px, 2.8vw, 45px);
+}
+.gp-wrap aside :is(.dm-under, details),
+.gp-finding {
+  margin-top: 18px;
+}
+.gp-wrap aside .dm-under {
+  display: inline-block;
+}
+.gp-wrap .gp-finding {
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+}
+.gp-wrap .gp-finding + .gp-finding {
+  margin-bottom: 18px;
+}
+.gp-wrap details {
+  border-block: 1px solid var(--line);
+}
+.gp-wrap summary {
+  cursor: pointer;
+  font-weight: 620;
+  font-size: 16px;
+}
+.gp-wrap aside details {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.gp-wrap .gp-next {
+  background: #fffbf2;
+  border-top-color: var(--orange);
+}
+.gp-ladder {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-block: 15px;
+}
+.gp-ladder a {
+  display: grid;
+  gap: 6px;
+  text-decoration: none;
+  min-height: 44px;
+  font: 500 15px/1.4 var(--mono);
+}
+.gp-ladder [aria-current] {
+  font-weight: 800;
+  color: var(--blue);
+}
+.gp-ladder i {
+  display: block;
+  height: 9px;
+  background: #e0ddd5;
+}
+.gp-ladder i i {
+  background: currentColor;
+}
+.gp-months .gp-duo,
+.gp-duos .gp-duo,
+.gp-wrap .gp-duos > p {
+  margin-block: 16px;
+}
+.gp-period h4 {
+  font: 550 45px/1.1 var(--display);
+  margin-top: 15px;
+}
+.gp-period p {
+  font-size: 16px;
+}
+.gp-wrap .gp-scroll {
+  max-width: 100%;
+  overflow: auto;
+  max-height: 470px;
+  margin-block: 10px;
+}
+.gp-scroll table {
+  font-size: 15px;
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 560px;
+  line-height: 1.4;
+}
+.gp-scroll :is(th, td) {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  overflow-wrap: normal;
+}
+.gp-scroll td:last-child {
+  overflow-wrap: anywhere;
+  min-width: 170px;
+}
+.gp-wrap .gp-duos {
+  padding-top: var(--gap);
+  border-top: 2px solid;
+}
+.gp-wrap .gp-slot fieldset {
+  padding: 0;
+  gap: 16px;
+  border: 0;
+  margin: 18px 0 0;
+}
+.gp-slot input::file-selector-button {
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  margin-right: 7px;
+  cursor: pointer;
+}
+.gp-wrap .gp-slot input[type='file'] {
+  padding: 6px;
+  font-size: 14px;
+}
+.gp-wave svg {
+  background: #dfe2df;
+  color: var(--blue);
+}
+.gp-wave + label input {
+  max-width: 180px;
+}
+.gp-wrap .gp-slot:nth-child(2) svg {
+  color: #993608;
+  background: #eee0cc;
+}
+.gp-wrap .gp-erase {
+  padding: 12px;
+  background: #ffdf9f;
+}
+.gp-wrap .gp-erase .dm-options,
+.gp-wrap .tk-actions {
+  margin-top: 13px;
+}
+.gp-wrap .tk-compare {
+  border-left-color: #ad4118;
+  padding: 20px;
+}
+.dm-school.gp-wrap .tk-actions button:not(.btn) {
+  border: 1px solid;
+  padding: 12px 20px;
+  border-radius: 5px;
+  font: 600 16px/1.4 var(--body);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.dm-school.gp-wrap .tk-actions button[aria-pressed='true'],
+.dm-school.gp-wrap .tk-actions button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (max-width: 1040px) {
+  .gp-wrap .gp-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gp-wrap aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+@media (max-width: 680px) {
+  .gp-wrap :is(aside, .gp-duo, .gp-plots, .gp-filter) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gp-wrap .gp-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gp-counts span {
+    font-size: 12px;
+  }
+  .gp-art svg {
+    height: 155px;
+  }
+  .gp-wrap .gp-counts div {
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+  }
+  .gp-wrap .gp-slot .dm-options button,
+  .gp-wrap .gp-blank a {
+    white-space: normal;
+    max-width: 100%;
+  }
+}

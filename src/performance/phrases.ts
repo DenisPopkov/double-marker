@@ -1,7 +1,7 @@
 import {note,standard} from '../academy/model';
 import {phraseBuffer,type Attack} from '../music/sequence';
 export type Aim={name:string;frets:[number,number][];notes:number[];at:number;beats:number};
-export type Phrase={key:string;title:string;guide:string;tempo:number;beats:number;aims:Aim[];tier:number};
+export type Phrase={key:string;title:string;guide:string;tempo:number;beats:number;aims:Aim[];tier:number;startIndex?:number};
 const shapes:Record<string,string>={Em:'022000',Am:'x02210',C:'x32010',D:'xx0232',G:'320003',E:'022100',A:'x02220',Dm:'xx0231','A5':'x022xx','E5':'022xxx','D5':'xx023x','F/A':'xxx211','Am³':'xxx210','G³':'xxx003'};
 const stock:[string,string,string,number,string,number][]=[
  ['single','Одна струна','Считайте вслух по четыре. 0 — открытая первая, 1 и 3 — номера ладов на ней.',60,'10 11 13 11 10:2 13 10',0],
@@ -33,7 +33,7 @@ return {key,title,guide,tempo,beats:cursor,aims,tier};
 export const phrases=stock.map(decodePhrase);
 export function segment(p:Phrase,from:number,to:number){
  const a=p.aims[from]?.at??0,b=p.aims[to];if(!b||b.at<a)return p;
- return {...p,beats:b.at+b.beats-a,aims:p.aims.slice(from,to+1).map(t=>({...t,at:t.at-a}))};
+ return {...p,startIndex:(p.startIndex??0)+from,beats:b.at+b.beats-a,aims:p.aims.slice(from,to+1).map(t=>({...t,at:t.at-a}))};
 }
 export function phraseEvents(p:Phrase,bpm:number,lead=0):Attack[]{
  return p.aims.map(t=>({notes:t.notes,length:Math.max(.045,t.beats*.91*60/bpm),start:(lead+t.at)*60/bpm,level:.66}))

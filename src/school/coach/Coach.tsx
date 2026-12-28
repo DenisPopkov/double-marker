@@ -49,7 +49,7 @@ export function Coach() {
     save('');
     view(0);
   }
-  async function ask(s: string, scope = context) {
+  async function ask(s: string, scope = context, short = false) {
     const query = s.trim();
     if (query.length < 2 || query.length > 100 || busy) return;
     reset();
@@ -63,7 +63,7 @@ export function Coach() {
     try {
       const answer = await api<Answer>('/api/school/coach', { query, context: scope }, ctrl.signal);
       if (ctrl.signal.aborted) return;
-      if (answer.card?.guide) {
+      if (answer.card?.guide && !short) {
         if (/^(дай (еще |ещё )?упражнение|другое упражнение)/i.test(query)) view(5);
         else if (/^помоги с трудностью/i.test(query)) view(6);
         else if (
@@ -102,7 +102,7 @@ export function Coach() {
             }
             const scope = { book: id, chapter };
             focus(scope);
-            void ask('О чём эта глава?', scope);
+            void ask('О чём эта глава?', scope, query.get('mode') === 'short');
           }
         }
       } catch (e) {

@@ -1,0 +1,11 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Progress } from '../../../school/progress/Progress';
+---
+
+<Site
+  title="Динамика занятий"
+  description="История темпа и точности игры, сравнение двух записей, прогноз следующей проверки и рекомендации по вашему журналу."
+>
+  <Progress client:load />
+</Site>

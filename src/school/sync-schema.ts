@@ -1,3 +1,4 @@
+import { validExecution } from './progress/execution';
 import { paragraphKey, preferencesKey } from './reader/ink';
 import { possibleStages } from './stages';
 // Only these local learning records may move between browsers via a JSON file.
@@ -236,14 +237,40 @@ const records = new Map<string, z.ZodType>([
     'dm.school.run.v1',
     z
       .array(
-        z.strictObject({
-          at: int(1, 8640000000000000),
-          tool: z.enum(['tuner', 'ear', 'rhythm', 'harmony', 'practice', 'band', 'studio', 'listener', 'race']),
-          exercise: z.string().min(1).max(100),
-          detail: z.string().max(160),
-          score: int(0, 100).optional(),
-          bpm: int(1, 500).optional(),
-        }),
+        z
+          .strictObject({
+            at: int(1, 8640000000000000),
+            tool: z.enum([
+              'tuner',
+              'ear',
+              'rhythm',
+              'harmony',
+              'practice',
+              'band',
+              'studio',
+              'listener',
+              'race',
+            ]),
+            exercise: z.string().min(1).max(100),
+            detail: z.string().max(160),
+            score: int(0, 100).optional(),
+            bpm: int(1, 500).optional(),
+            execution: z
+              .strictObject({
+                ref: z.string().regex(/^[a-z0-9-]{1,42}$/),
+                tolerance: int(1, 500),
+                count: int(1, 20000),
+                pulse: int(0, 20000),
+                judged: int(0, 20000),
+                inTune: int(0, 20000),
+                missed: int(0, 20000),
+                extra: int(0, 20000),
+                uncertain: yes,
+              })
+              .refine(validExecution)
+              .optional(),
+          })
+          .refine((row) => !row.execution || row.score !== undefined),
       )
       .max(240),
   ],

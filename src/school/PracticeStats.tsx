@@ -21,6 +21,9 @@ export function PracticeStats() {
     return (
       <div className="dm-reports">
         <h3>Результаты тренажёров</h3>
+        <a className="dm-under" href="/school/progress/">
+          Графики темпа, точность и сравнение записей ↗
+        </a>
         <p>Здесь появятся сохранённые попытки. Начните с упражнения в любой книге.</p>
         <a className="dm-under" href="/school/practice/">
           Открыть практику по TAB ↗
@@ -30,6 +33,9 @@ export function PracticeStats() {
   return (
     <div className="dm-reports">
       <h3>Результаты тренажёров</h3>
+      <a className="dm-under" href="/school/progress/">
+        Графики темпа, точность и сравнение записей ↗
+      </a>
       {focus && (
         <div className="run-tip">
           <b>Что повторить · {toolLinks[focus.tool][0]}</b>
@@ -50,6 +56,7 @@ export function PracticeStats() {
             {latest.bpm ? ' · ' + latest.bpm + ' BPM' : ''}
           </p>
           <small>{latest.detail}</small>
+          {latest.execution?.uncertain && <p>Оценка исключена из графика из-за качества сигнала.</p>}
           {last !== undefined && (
             <div className="run-points">
               <div role="img" aria-label={'Результаты в процентах · ' + points.map((r) => r.score).join(', ')}>
@@ -64,8 +71,8 @@ export function PracticeStats() {
         </div>
       ))}
       <p className="dm-caption">
-        Полоски показывают до восьми последних оценок одного упражнения в том же темпе. Записи звука в этот
-        журнал не попадают.
+        Полоски показывают до восьми последних оценок одного упражнения в том же темпе и с тем же допуском.
+        Записи звука в этот журнал не попадают.
       </p>
       <details>
         <summary>Все попытки · {items.length}</summary>
@@ -80,7 +87,11 @@ export function PracticeStats() {
                 </time>
                 <b>
                   {row.exercise}
-                  {row.score === undefined ? '' : ' · ' + row.score + '%'}
+                  {row.execution?.uncertain
+                    ? ' · Сигнал неразборчив'
+                    : row.score === undefined
+                      ? ''
+                      : ' · ' + row.score + '%'}
                 </b>
                 <small>{row.detail}</small>
               </li>
