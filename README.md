@@ -33,6 +33,10 @@
 | Услышать разницу между эффектами | [Лаборатория звука](https://denispopkov.github.io/double-marker/school/rig/) и [оборудование](https://denispopkov.github.io/double-marker/gear/) |
 | Сыграть с аккомпанементом | [300 пьес с минусовками](https://denispopkov.github.io/double-marker/school/band/) и [студия](https://denispopkov.github.io/double-marker/school/studio/) |
 
+## Попробуйте этюд
+
+В [«Нити»](https://denispopkov.github.io/double-marker/read/nezavisimost-paltsev/?chapter=18) большой палец ведёт бас, а два других играют мелодию. Откройте разбор, послушайте обе партии по отдельности и соберите фразу в редакторе. Цифры в кружках подсказывают, каким пальцем прижать струну. В табулатуре на линиях стоят номера ладов.
+
 ## Внутри школы
 
 | [Первое занятие](https://denispopkov.github.io/double-marker/read/odna-nota/?chapter=1&intro=1) | [Мой маршрут](https://denispopkov.github.io/double-marker/academy/) |
@@ -45,12 +49,13 @@
 
 ### Материалы для самостоятельной работы
 
-- **59 книг** с иллюстрациями, вопросами и разбором ответов. В них 1 025 глав и 5 848 страниц.
+- **68 книг** с иллюстрациями, вопросами и разбором ответов. В них 1 205 глав и 6 919 страниц.
 - **100 уроков** в 10 тематических тетрадях и 4 подборках по уровням.
-- **7 167 аудиопримеров** и 59 видео с синхронной подсветкой.
+- **9 327 аудиопримеров** и 68 видео с синхронной подсветкой.
+- **[20 занятий для печати](https://denispopkov.github.io/double-marker/api/downloads/practice.pdf)** с заданиями по нескольким книгам.
 - **10 программ** с заданиями и проверкой результата.
 
-Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-59/DoubleMarker-Books.zip) или [полный комплект с аудио и видео](https://github.com/DenisPopkov/double-marker/releases/download/school-59/DoubleMarker-Complete.zip). Распакуйте архив целиком и откройте `index.html`. Для телефона можно выбрать лишь нужные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/).
+Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-68/DoubleMarker-Books.zip) или [полный комплект с аудио и видео](https://github.com/DenisPopkov/double-marker/releases/download/school-68/DoubleMarker-Complete.zip). Распакуйте архив целиком и откройте `index.html`. Для телефона можно выбрать лишь нужные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/).
 
 <br clear="right">
 

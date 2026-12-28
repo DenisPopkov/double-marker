@@ -1,7 +1,7 @@
 /** Keep learner data in the same portable, root-relative format on both editions. */
 export const publicBase = import.meta.env?.PUBLIC_PAGES_BASE || '';
 export const publicRelease =
-  import.meta.env?.PUBLIC_RELEASE || 'https://github.com/DenisPopkov/double-marker/releases/download/school-59';
+  import.meta.env?.PUBLIC_RELEASE || 'https://github.com/DenisPopkov/double-marker/releases/download/school-68';
 const downloads: Record<string, string> = {
   'books.zip': 'Books',
   'complete.zip': 'Complete',

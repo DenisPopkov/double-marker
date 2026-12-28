@@ -1,3 +1,5 @@
+import { bodyNames, bodyRow } from '../../music/body';
+import { tabPoint, explainTouch } from '../../music/partials';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { note } from '../../academy/model';
 import type { Hit, Score, Slot } from './model';
@@ -12,11 +14,22 @@ const techniques = {
   vibrato: 'вибрато',
 };
 function cue(h: Hit) {
+  if (h.drum) return bodyNames[h.drum];
   if (h.noise) return 'Глухой удар';
   const m = h.motion;
-  const action = m ? ' · ' + techniques[m.kind] + (m.kind === 'vibrato' ? '' : ' к ' + note(m.to)) : '';
+  const action =
+    m?.kind === 'release' && m.to < h.note
+      ? ' · рычаг вниз до ' + note(m.to) + ' и обратно'
+      : m
+        ? ' · ' + techniques[m.kind] + (m.kind === 'vibrato' ? '' : ' к ' + note(m.to))
+        : '';
   return (
-    (h.string ? h.string + ' стр., ' + (h.fret === 0 ? 'открытая' : h.fret + ' лад') + ' · ' : '') +
+    (h.string
+      ? h.string +
+        ' стр., ' +
+        (h.harmonic ? explainTouch(h.fret ?? 0, h.harmonic) : h.fret === 0 ? 'открытая' : h.fret + ' лад') +
+        ' · '
+      : '') +
     note(h.note) +
     action
   );
@@ -74,6 +87,7 @@ export function Roll({
           {score.cells.map((s, i) => {
             const mark = first === i && last === i ? 'A·B' : first === i ? 'A' : last === i ? 'B' : '';
             const noise = s.attack.some((h) => h.noise);
+            const drum = s.attack.find((h) => h.drum)?.drum;
             const ring = tab
               ? score.cells
                   .slice(0, i)
@@ -101,11 +115,11 @@ export function Roll({
                     const h = s.attack.find((h) => h.string === k + 1),
                       sustain = ring.find((t) => t.string === k + 1);
                     const value = h
-                      ? h.fret
+                      ? (h.drum ?? tabPoint(h.fret ?? 0, h.harmonic))
                       : sustain
                         ? '—'
-                        : noise && k === Math.floor(strings.length / 2)
-                          ? '×'
+                        : noise && k === (drum ? bodyRow(drum) - 1 : Math.floor(strings.length / 2))
+                          ? (drum ?? '×')
                           : '';
                     return (
                       <span key={k}>
@@ -113,7 +127,15 @@ export function Roll({
                           <i data-lane={(h || sustain)?.lane}>
                             {value}
                             {h?.motion && (
-                              <sup>{h.motion.kind === 'vibrato' ? '~' : h.motion.to > h.note ? '↗' : '↘'}</sup>
+                              <sup>
+                                {h.motion.kind === 'release' && h.motion.to < h.note
+                                  ? '↘↗'
+                                  : h.motion.kind === 'vibrato'
+                                    ? '~'
+                                    : h.motion.to > h.note
+                                      ? '↗'
+                                      : '↘'}
+                              </sup>
                             )}
                           </i>
                         )}

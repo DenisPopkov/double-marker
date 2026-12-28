@@ -27,6 +27,7 @@ export function request(
   app: App,
   url: string,
   options: {
+    remoteAddress?: string;
     method?: 'GET' | 'POST' | 'HEAD';
     headers?: Record<string, string>;
     body?: Record<string, unknown>;
@@ -35,6 +36,7 @@ export function request(
   const host = '127.0.0.1:4375';
   return app.inject({
     url,
+    remoteAddress: options.remoteAddress ?? '127.0.0.1',
     method: options.method ?? (options.body ? 'POST' : 'GET'),
     headers: { host, origin: 'http://' + host, ...options.headers },
     payload: options.body,

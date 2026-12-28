@@ -17,8 +17,8 @@ export const fold = (s: string) =>
 
 export function shelfQuery(raw: string) {
   const text = fold(raw);
-  const symbol = raw.replace(/(?:^|\s)[pр]\d{1,2}(?=\s|$)/iu, ' ').trim();
-  const match = text.match(/(?:^|\s)[pр](\d{1,2})(?=\s|$)/);
+  const symbol = raw.replace(/(?:^|\s)[pр](?:100|\d{1,2})(?=\s|$)/iu, ' ').trim();
+  const match = text.match(/(?:^|\s)[pр](100|\d{1,2})(?=\s|$)/);
   const id = match ? 'p' + match[1].padStart(2, '0') : '';
   const term = match ? text.replace(match[0], ' ').trim().replace(/\s+/g, ' ') : text;
   const precise =

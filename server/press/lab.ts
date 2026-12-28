@@ -1,3 +1,5 @@
+import { bodyHit } from '../../src/music/body';
+import { intervalOf } from '../../src/music/partials';
 import { seconds, standard, tones, pitch, type Clip, type Figure, type Point } from '../../src/academy/model';
 import { soundtrack, type Unit } from './kit';
 import { p12 } from './voice';
@@ -26,8 +28,9 @@ export function recording(clip: Clip, fig: Figure): Recording {
         // unpitched strike and must not match an ordinary pitched note.
         const [s, f, duration, mark] = fig.beats[i % fig.beats.length];
         if (d !== duration) return false;
+        if (bodyHit(mark)) return (strength ?? 0) < 0 && clip.events[i][3] === mark;
         if (mark === 'x') return (strength ?? 0) < 0 && ns.length === 1;
-        return (strength ?? 0) >= 0 && same(ns, s ? [pitch(s, f, fig.tuning)] : []);
+        return (strength ?? 0) >= 0 && same(ns, s ? [pitch(s, f, fig.tuning) + intervalOf(mark)] : []);
       })
     )
       markers = clip.events.map((_, i) => i % fig.beats.length);
@@ -42,18 +45,32 @@ export function recording(clip: Clip, fig: Figure): Recording {
       ns.length === 1 ? (positions[index] === ns[0] ? index : positions.indexOf(ns[0])) : -1,
     );
   }
-  if (fig.kind === 'bar' && fig.meter === '6/8' && clip.events.length === 6 && markers.length === 6 && clip.events.every(([ns,d])=>d===1&&ns.length===1)) {
+  if (
+    fig.kind === 'bar' &&
+    fig.meter === '6/8' &&
+    clip.events.length === 6 &&
+    markers.length === 6 &&
+    clip.events.every(([ns, d]) => d === 1 && ns.length === 1)
+  ) {
     const accents = clip.events.flatMap(([, , strength], i) => ((strength ?? 0) > 1 ? [i] : []));
-    if(same(accents,[0,3])||same(accents,[0,2,4]))return { ...audioCard(clip), markers, grouping: { meter: accents.length === 2 ? '6/8' : '3/4', accents } };
+    if (same(accents, [0, 3]) || same(accents, [0, 2, 4]))
+      return {
+        ...audioCard(clip),
+        markers,
+        grouping: { meter: accents.length === 2 ? '6/8' : '3/4', accents },
+      };
   }
   return { ...audioCard(clip), markers };
 }
 
 // A single 6/8 score is not a choice between two recordings.
-export function comparison(clips:Clip[],figure:Figure){
-    const tracks=clips.map(c=>recording(c,figure));
-    const pulse=tracks.length===2 && tracks.every(c=>c.grouping) && tracks[0]?.grouping?.meter!==tracks[1]?.grouping?.meter;
-    return pulse ? tracks : tracks.map(({grouping:_,...card})=>card);
+export function comparison(clips: Clip[], figure: Figure) {
+  const tracks = clips.map((c) => recording(c, figure));
+  const pulse =
+    tracks.length === 2 &&
+    tracks.every((c) => c.grouping) &&
+    tracks[0]?.grouping?.meter !== tracks[1]?.grouping?.meter;
+  return pulse ? tracks : tracks.map(({ grouping: _, ...card }) => card);
 }
 
 export function sessionExample(

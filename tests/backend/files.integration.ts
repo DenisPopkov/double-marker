@@ -27,12 +27,14 @@ const pdfs = [
 
 it('Все ссылки возвращают полные PDF. Проверка каждого байта без авторизации', async () => {
   expect(pdfs).toHaveLength(editions.length + packs.length);
-  for (const { id, file } of pdfs) {
+  // Each loopback reader downloads one title. The limit itself is covered separately.
+  for (const [i, { id, file }] of pdfs.entries()) {
+    const remoteAddress = '127.0.2.' + (i + 1);
     const source = await readFile(file);
     expect(source.subarray(0, 5).toString()).toBe('%PDF-');
     const url = '/api/editions/' + id + '/file';
     for (const method of ['GET', 'HEAD'] as const) {
-      const reply = await request(server.app, url, { method });
+      const reply = await request(server.app, url, { method, remoteAddress });
       expect(reply.statusCode, id).toBe(200);
       expect(reply.headers['content-type']).toBe('application/pdf');
       expect(reply.headers['content-length']).toBe(String(source.length));
@@ -43,9 +45,9 @@ it('Все ссылки возвращают полные PDF. Проверка 
   }
 });
 
-async function checkMedia(url: string, file: string, type: string) {
+async function checkMedia(url: string, file: string, type: string, remoteAddress?: string) {
   const size = (await stat(file)).size;
-  const head = await request(server.app, url, { method: 'HEAD' });
+  const head = await request(server.app, url, { method: 'HEAD', remoteAddress });
   expect(head.statusCode, url).toBe(200);
   expect(head.headers['content-length']).toBe(String(size));
   expect(head.headers['content-type']).toBe(type);
@@ -60,6 +62,7 @@ async function checkMedia(url: string, file: string, type: string) {
       await handle.read(block, 0, count, start);
       const range = start === 0 ? 'bytes=0-174' : 'bytes=-175';
       const reply = await request(server.app, url, {
+        remoteAddress,
         headers: { range, ...(head.headers.etag ? { 'if-range': head.headers.etag } : {}) },
       });
       expect(reply.statusCode, url).toBe(206);
@@ -72,15 +75,16 @@ async function checkMedia(url: string, file: string, type: string) {
   }
 }
 it('Работают печатные версии, блокноты, WAV, видео и проекты для монтажа всех книг', async () => {
-  for (const book of editions) {
+  for (const [i, book] of editions.entries()) {
+    const reader = '127.0.3.' + (i + 1);
     const id = sku(book);
     const prefix = '/api/editions/' + id + '/';
-    await checkMedia(prefix + 'print.pdf', 'private/paper/' + id + '-print.pdf', 'application/pdf');
-    await checkMedia(prefix + 'notebook.pdf', 'private/notebooks/' + id + '.pdf', 'application/pdf');
-    await checkMedia(prefix + 'audio.zip', 'private/audio/' + id + '.zip', 'application/zip');
-    await checkMedia(prefix + 'demo.mp4', 'private/demos/' + id + '.mp4', 'video/mp4');
+    await checkMedia(prefix + 'print.pdf', 'private/paper/' + id + '-print.pdf', 'application/pdf', reader);
+    await checkMedia(prefix + 'notebook.pdf', 'private/notebooks/' + id + '.pdf', 'application/pdf', reader);
+    await checkMedia(prefix + 'audio.zip', 'private/audio/' + id + '.zip', 'application/zip', reader);
+    await checkMedia(prefix + 'demo.mp4', 'private/demos/' + id + '.mp4', 'video/mp4', reader);
     if (['p45', 'p46'].includes(id))
-      await checkMedia(prefix + 'tracks.zip', 'private/tracks/' + id + '.zip', 'application/zip');
+      await checkMedia(prefix + 'tracks.zip', 'private/tracks/' + id + '.zip', 'application/zip', reader);
   }
 });
 it('Доступны все форматы раздела скачиваний, в том числе возобновление большого архива', async () => {
@@ -148,4 +152,14 @@ it('Неизвестные номера и неподходящие формат
     expect(reply.statusCode, p).toBe(404);
     expect(reply.headers['content-disposition']).toBeUndefined();
   }
+});
+
+it('Лимит скачивания общего архива действует отдельно для каждого читателя', async () => {
+  const url = downloadLink('complete.zip');
+  const head = (remoteAddress: string) => request(server.app, url, { method: 'HEAD', remoteAddress });
+  for (let i = 0; i < 45; i++) expect((await head('127.0.4.1')).statusCode).toBe(200);
+  const blocked = await head('127.0.4.1');
+  expect(blocked.statusCode).toBe(429);
+  expect(Number(blocked.headers['retry-after'])).toBeGreaterThan(0);
+  expect((await head('127.0.4.2')).statusCode).toBe(200);
 });

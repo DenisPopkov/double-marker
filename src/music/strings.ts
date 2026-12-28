@@ -1,7 +1,10 @@
+import { harmonic, centsOf, type PartialMark } from './partials';
 import { frequency } from './guitar';
 
 export type Colour =
+  | PartialMark
   | 'plain'
+  | 'tap'
   | 'quiet'
   | 'muted'
   | 'round'
@@ -29,20 +32,25 @@ export interface SoundOption {
 export function renderPluck({ midi, colour }: SoundOption, rate = 44100, ringSeconds = 0) {
   // Long notes in the study scores need the fundamental through the full
   // written value. Standalone guitar and pedal examples keep the same release.
-  const ring = colour === 'plain' ? ringSeconds : 0;
+  const flute = harmonic(colour);
+  const ring = flute || colour === 'tap' || colour === 'plain' ? ringSeconds : 0;
   const tail = Math.max(2.3, ring);
-  const base = frequency(midi);
+  const base = frequency(midi) * (flute ? 2 ** (centsOf(colour) / 1200) : 1);
   const echo = colour === 'echo' || colour === 'dotted' || colour === 'stack' || colour === 'stutter';
   const hall = colour === 'reverb';
   const length = Math.round(rate * (echo ? 3.45 : hall ? 3.1 : tail + 0.05));
   const samples = new Float32Array(length);
   const original = new Float32Array(length);
   const gains =
-    colour === 'bright'
-      ? [1, 0.69, 0.6, 0.49, 0.31, 0.26, 0.12, 0.18, 0.09, 0.14, 0.08, 0.07]
-      : colour === 'round'
-        ? [1, 0.28, 0.09, 0.026, 0.009]
-        : [1, 0.63, 0.22, 0.1, 0.15, 0.07, 0.024, 0.047, 0.02, 0.012];
+    colour === 'tap'
+      ? [0.86, 0.31, 0.2, 0.11, 0.047, 0.03]
+      : flute
+        ? [0.92, 0.135, 0.038, 0.009]
+        : colour === 'bright'
+          ? [1, 0.69, 0.6, 0.49, 0.31, 0.26, 0.12, 0.18, 0.09, 0.14, 0.08, 0.07]
+          : colour === 'round'
+            ? [1, 0.28, 0.09, 0.026, 0.009]
+            : [1, 0.63, 0.22, 0.1, 0.15, 0.07, 0.024, 0.047, 0.02, 0.012];
   const tau = Math.PI * 2;
   let seed = 2219;
   let max = 0;
@@ -56,7 +64,7 @@ export function renderPluck({ midi, colour }: SoundOption, rate = 44100, ringSec
   for (let i = 0; i < Math.min(length, rate * tail); i++) {
     const t = i / rate;
     const u = colour === 'vibrato' ? t + 0.00125 * Math.sin(tau * 4.6 * t) : t;
-    const attack = Math.min(1, t / 0.003);
+    const attack = Math.min(1, t / (colour === 'tap' ? 0.0008 : 0.003));
     const release = muted ? Math.exp(-55 * Math.max(0, t - 0.145)) : 1;
     let v = 0;
     if (colour !== 'attack') {
@@ -66,7 +74,10 @@ export function renderPluck({ midi, colour }: SoundOption, rate = 44100, ringSec
         v += Math.sin(phase + 0.15 * k) * gains[k] * Math.exp(-damping * t * (1 + k * 0.24));
       }
     }
-    v += noise() * (colour === 'attack' ? 0.32 : 0.13) * Math.exp(-91 * t);
+    v +=
+      noise() *
+      (colour === 'attack' ? 0.32 : colour === 'tap' ? 0.18 : flute ? 0.032 : 0.13) *
+      Math.exp(-91 * t);
     let y = v * attack * release * Math.min(1, (tail - t) * 20);
     if (drive) y = Math.tanh(y * drive);
     original[i] = y;

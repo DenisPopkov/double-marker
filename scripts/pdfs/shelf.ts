@@ -83,6 +83,8 @@ export async function shelf(mode: Mode) {
   const pages = editions.reduce((a, b) => a + b.pages, 0);
   const sum = (k: 'sheets' | 'tracks' | 'tasks') => editions.reduce((s, b) => s + b.facts![k]!, 0);
   const chapters = editions.reduce((s, b) => s + b.contents.length, 0);
+  const sections = ['Основы звука и занятий', 'Техника игры', 'Музыкальные стили', 'Оборудование', 'Профессия и справочники'];
+  const section=(id:string)=>{const n=Number(id.slice(1));return n<49?'':n<59?sections[0]:n<69?sections[1]:n<79?sections[2]:n<89?sections[3]:sections[4]};
   const original = new Set(editions.map(sku).filter((id) => Object.hasOwn(baseline, id)));
   const title = 'Полное собрание';
   const { assets, licenses } = await sheetFonts();
@@ -103,7 +105,7 @@ export async function shelf(mode: Mode) {
       const series = original.has(id) ? 'first' : 'new';
       const revision = (series === 'first' ? 'Первая серия' : 'Вторая серия') + ' · Редакция ' + f.revision;
       const level = levelText(b.level);
-      return `<article style="--ink:${art.colour}" id="${b.id}" data-ed="${f.revision}" data-series="${series}" data-intro="${Number(inStart(id))}" data-search="${escape([b.topic, b.level, b.format, f.series, f.tool, ...b.keywords].join(' '))}">
+      return `<article style="--ink:${art.colour}" id="${b.id}" data-ed="${f.revision}" data-series="${series}" data-section="${section(id)}" data-intro="${Number(inStart(id))}" data-search="${escape([b.topic, b.level, b.format, f.series, f.tool, ...b.keywords].join(' '))}">
      <a href="${pdf}" class="picture" aria-label="${escape(b.title)} · PDF"><span>${b.id}</span><img width="250" height="220" src="data:image/webp;base64,${cover}" alt=""><small>${escape(groupFor(b))}</small></a>
      <div class="copy">
       <div class="meta"><span>${revision}</span><span>${b.level}</span></div>
@@ -176,13 +178,17 @@ export async function shelf(mode: Mode) {
  <div class="lead"><div><p class="category">Гитара · от первых нот до аранжировки</p><h1>Полное <span>собрание</span></h1></div>
  <div class="figures"><span><b>${pages.toLocaleString('ru-RU')}</b>страниц</span><span><b>${chapters}</b>глав</span><span><b>${sound ? sum('tracks').toLocaleString('ru-RU') : sum('sheets')}</b>${sound ? 'записей' : 'листов практики'}</span></div></div>
  </div></header><main>
- ${local ? '<div class="extras"><a href="workbooks.html" class="notebooks">Рабочие тетради · 100 уроков ↗</a><a href="practice.html">14 занятий с гитарой ↗</a></div>' : sound ? '<div class="extras"><a href="lessons/index.html" class="notebooks">Рабочие тетради · 100 уроков ↗</a><a href="practice.pdf">14 занятий с гитарой ↗</a></div>' : ''}
+ ${local ? '<div class="extras"><a href="workbooks.html" class="notebooks">Рабочие тетради · 100 уроков ↗</a><a href="practice.html">С чего начать занятие ↗</a></div>' : sound ? '<div class="extras"><a href="lessons/index.html" class="notebooks">Рабочие тетради · 100 уроков ↗</a><a href="practice.pdf">С чего начать занятие ↗</a></div>' : ''}
  <nav aria-label="Поиск по книгам" hidden>
  <div class="tags">${[
    ['all', 'Все ' + editions.length],
    ['intro', 'Старт'],
    ['first', 'Первая серия · ' + original.size],
    ['new', 'Вторая серия · ' + (editions.length - original.size)],
+   ...sections.flatMap(tag=>{
+     const count=editions.filter(b=>section(b.id)===tag).length;
+     return count?[[tag,tag+' · '+count]]:[]
+   }),
    ['1', 'Редакция 1 · ' + editions.filter((b) => b.facts!.revision === 1).length],
    ['2', 'Редакция 2 · ' + editions.filter((b) => b.facts!.revision === 2).length],
    ['3', 'Редакция 3 · ' + editions.filter((b) => b.facts!.revision === 3).length],

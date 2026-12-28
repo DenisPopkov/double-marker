@@ -70,7 +70,9 @@ export function meta(raw: string, title: string, description: string, language =
   const image =
     origin +
     '/share/' +
-    (path === '/' ? 'home' : path.slice(1).replace(/\/$/, '').replaceAll('/', '-').replace('.html', '')) +
+    (path === '/' || (env.PUBLIC_PAGES_BASE && slug)
+      ? 'home'
+      : path.slice(1).replace(/\/$/, '').replaceAll('/', '-').replace('.html', '')) +
     '.jpg';
   const item = {
     '@type': type,

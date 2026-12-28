@@ -156,7 +156,7 @@ const issues = doctorIndex.map((d) => ({
 }));
 export function lookUp(text: string, limit = 8): SearchResult {
   const query = norm(text);
-  const ref = query.match(/^[pрп]\s*0?([1-9]\d?)\s+(?:(?:с|стр|страница)\s*)?(\d{1,4})$/u);
+  const ref = query.match(/^[pрп]\s*0?(100|[1-9]\d?)\s+(?:(?:с|стр|страница)\s*)?(\d{1,4})$/u);
   const exact = !!ref;
   const q = tokens(query).slice(0, 14),
     scores = new Map<number, number>();

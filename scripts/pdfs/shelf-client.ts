@@ -114,6 +114,7 @@ function filter() {
       key === 'all' ||
       (key === 'intro' && b.card.dataset.intro === '1') ||
       b.card.dataset.series === key ||
+      b.card.dataset.section === key ||
       b.card.dataset.ed === key;
     const { show, hits } = eligible ? pageMatches(b.book, b.summary, query) : { show: false, hits: [] };
     b.card.hidden = !show;

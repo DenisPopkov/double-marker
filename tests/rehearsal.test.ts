@@ -1,3 +1,4 @@
+import { intervalOf } from '../src/music/partials';
 import { it, expect } from 'vitest';
 import { editions, sku } from '../src/data/catalog';
 import { practiceIndex, practiceScore } from '../server/school/rehearsal';
@@ -27,7 +28,7 @@ it('Маркировка ладов и атаки совпадают во все
           if (
             !h.noise &&
             s.kind !== 'notes' &&
-            s.strings[s.strings.length - h.string!] + h.fret! + s.capo !== h.note
+            s.strings[s.strings.length - h.string!] + h.fret! + intervalOf(h.harmonic) + s.capo !== h.note
           )
             throw Error(meta.code);
         }

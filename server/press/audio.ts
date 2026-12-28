@@ -1,4 +1,6 @@
-import {referencePluck} from './partials';
+import { bodyHit, resonate } from '../../src/music/body';
+import { harmonic, orderOf } from '../../src/music/partials';
+import { referencePluck } from './partials';
 import { processStudy } from './study-effects';
 import { sampleNote, type Timbre } from './sample-bank';
 import type { Clip, Tone } from '../../src/academy/model';
@@ -10,11 +12,23 @@ import { renderPluck } from '../../src/music/strings';
 const rate = 24000;
 const plucks = new Map<number, Float32Array>();
 function pluck(n: number, samples: number, colour: Tone[3] = 'plain') {
+  if (bodyHit(colour)) return resonate(colour, rate);
   const ring =
-    colour !== 'plain' || n < 0 || samples / rate <= 1
+    (colour !== 'plain' && colour !== 'tap' && !harmonic(colour)) || n < 0 || samples / rate <= 1
       ? 0
       : Math.min(32, 2 ** Math.ceil(Math.log2(samples / rate)));
-  const key = n + 128 * ring + (colour === 'muted' ? 8192 : colour === 'overdrive' ? 16384 : 0);
+  const key =
+    n +
+    128 * ring +
+    (colour === 'tap'
+      ? 24576
+      : colour === 'muted'
+        ? 8192
+        : colour === 'overdrive'
+          ? 16384
+          : harmonic(colour)
+            ? 32768 * orderOf(colour)
+            : 0);
   if (!plucks.has(key))
     plucks.set(
       key,
@@ -28,7 +42,7 @@ export function playExample(
   clip: Clip,
   part: Part = 'both',
   tempo = clip.bpm,
-  click:number|number[] = 0,
+  click: number | number[] = 0,
   timbre: Timbre = 'model',
 ) {
   // Keep the reference timbre identical across an A/B experiment.
@@ -38,17 +52,29 @@ export function playExample(
   const mix = new Float32Array(end);
   function add(events: Tone[]) {
     let pos = 0;
-    for (const [notes, length, volume = 1, colour, motion] of events) {
+    for (let e = 0; e < events.length; e++) {
+      const [notes, length, volume = 1, colour, motion] = events[e];
       const start = Math.round(pos * step);
       pos += length;
+      const travel = Math.round(pos * step) - start;
+      if (
+        motion?.carry &&
+        events[e + 1]?.[0][0] === motion.to &&
+        !events[e + 1]?.[4] &&
+        events[e + 1]?.[0].length === 1 &&
+        !clip.reference
+      )
+        pos += events[++e][1];
       const stop = Math.round(pos * step);
       for (const [j, note] of notes.entries()) {
-        const wave = clip.reference && volume>=0? referencePluck(clip.reference,note,stop-start,rate):
-          timbre !== 'model' && volume >= 0 && note >= 0 && stop > start
-            ? sampleNote(timbre, note, stop - start, colour, motion)
-            : motion
-              ? renderGesture(note, motion, stop - start, rate)
-              : pluck(volume < 0 ? -1 : note, stop - start, colour);
+        const wave =
+          clip.reference && volume >= 0
+            ? referencePluck(clip.reference, note, stop - start, rate)
+            : timbre !== 'model' && !harmonic(colour) && volume >= 0 && note >= 0 && stop > start
+              ? sampleNote(timbre, note, stop - start, colour, motion, travel)
+              : motion
+                ? renderGesture(note, motion, stop - start, rate, travel)
+                : pluck(volume < 0 ? -1 : note, stop - start, colour);
         const at = start + j * Math.round(0.007 * rate);
         const duration = Math.min(wave.length, stop - at);
         const gain = (volume < 0 ? 2 : volume) / Math.sqrt(notes.length);
@@ -67,10 +93,12 @@ export function playExample(
       )
     : undefined;
   if (processed) mix.fill(0);
-  if (Array.isArray(click)||click > 0) {
-    const pulses=Array.isArray(click)?click:Array.from({length:Math.ceil((end-.5)/step/click)},(_,i)=>i*click);
-    for(const n of pulses) {
-      if(n<0||n*step>=end-.5)continue;
+  if (Array.isArray(click) || click > 0) {
+    const pulses = Array.isArray(click)
+      ? click
+      : Array.from({ length: Math.ceil((end - 0.5) / step / click) }, (_, i) => i * click);
+    for (const n of pulses) {
+      if (n < 0 || n * step >= end - 0.5) continue;
       const tick = Math.round(n * step);
       for (let i = 0; i < rate * 0.045 && i + tick < end; i++) {
         const t = i / rate;

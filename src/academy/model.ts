@@ -19,18 +19,31 @@ export type LineDrawing = {
 export type Figure =
   | { kind: 'map'; name: string; points: Point[]; tuning: number[]; max: number; paired?: boolean }
   | { kind: 'grips'; name: string; chords: { name: string; shape: string; tones: string }[] }
-  | { kind: 'bar'; name: string; strokes?: (import('./strokes').Stroke|null)[]; beats: Beat[]; meter: string; accents: number[]; tuning: number[] }
+  | {
+      kind: 'bar';
+      name: string;
+      left?: (number | null)[];
+      palm?: boolean[];
+      strokes?: (import('./strokes').Stroke | null)[];
+      beats: Beat[];
+      meter: string;
+      accents: number[];
+      tuning: number[];
+    }
   | { kind: 'wheel'; name: string; from: number; to: number; keys: string[] }
   | { kind: 'table'; name: string; cols: string[]; rows: string[][]; drawing?: LineDrawing };
 export function countAt(time: number, meter: string) {
   if (meter === '6/8') return ['1', 'и', 'а', '2', 'и', 'а'][time];
-  if(meter.endsWith('/8'))return time%1?'и':String(time+1);
+  if (meter.endsWith('/8')) return time % 1 ? 'и' : String(time + 1);
   const sub = time % 2;
   return sub ? ['', 'е', 'и', 'а'][sub * 2] : String(time / 2 + 1);
 }
 // Leave room for coincident attacks when the two stems meet in Web Audio.
 export const duetGain = 0.8;
 export type PitchMove = {
+  /** Continue into the following written note on the same string, without a second pluck. */
+  carry?: boolean;
+  swing?: number;
   kind: 'hammer' | 'pull' | 'slide' | 'glide' | 'bend' | 'release' | 'vibrato';
   to: number;
 };
@@ -38,11 +51,17 @@ export type Tone = [
   notes: number[],
   length: number,
   accent?: number,
-  colour?: 'plain' | 'muted' | 'overdrive',
+  colour?:
+    | 'plain'
+    | 'tap'
+    | 'muted'
+    | 'overdrive'
+    | import('../music/partials').PartialMark
+    | import('../music/body').BodyMark,
   motion?: PitchMove,
 ];
 export type Clip = {
-  reference?: ['partial'|'pair'|'phase'|'pitch'|'upper'|'sense'|'pick'|'decay', number];
+  reference?: ['partial' | 'pair' | 'phase' | 'pitch' | 'upper' | 'sense' | 'pick' | 'decay', number];
   sourceBank?: 'direct' | 'nylon' | 'electric';
   process?: import('../../server/press/study-effects').StudyProcess;
   label: string;

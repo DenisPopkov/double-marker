@@ -1,3 +1,5 @@
+import { bodyHit } from '../../src/music/body';
+import { harmonic, intervalOf } from '../../src/music/partials';
 import {
   standard,
   tones,
@@ -96,6 +98,8 @@ export function soundtrack(fig: Figure): Clip[] {
       const sequence = fig.beats.map(([s, f, d, m]): Tone => {
         const stressed = fig.accents.includes(pos);
         pos += d;
+        if (bodyHit(m)) return [[pitch(s, f, fig.tuning)], d, -1, m];
+        if (harmonic(m)) return [[pitch(s, f, fig.tuning) + intervalOf(m)], d, stressed ? 1.3 : 0.75, m];
         return [s ? [pitch(s, f, fig.tuning)] : [], d, m === 'x' ? -1 : stressed ? 1.3 : 0.75];
       });
       return [clip('Сыграть такт', sequence, 72)];

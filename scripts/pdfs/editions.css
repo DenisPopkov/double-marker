@@ -833,3 +833,6 @@ article.compact:not(.blank) .press-plate.is-table th {
   stroke: #111;
   stroke-width: 1.6px;
 }
+.paper .press-plate .study-drawing path[fill='#252728'] {
+  fill: #151515;
+}

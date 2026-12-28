@@ -152,19 +152,26 @@ function neck(
   const fretX = (f: number) => orient(f === 0 ? 18 : 46 + (f - first + 0.5) * fretStep);
   const yOf = (s: number) => top + (s - 1) * dy;
   const all = [...event.sustained, ...event.attack];
-  const notes = all.map((p) => {
-    const motion = p.motion && !preparing;
-    const ratio = progress(p, time);
-    const bend = p.motion && ['bend', 'vibrato', 'release'].includes(p.motion.kind);
-    const shift = motion
-      ? gesturePitch(p.note, p.motion!, ratio, (ratio * (p.end - p.start) * 30) / bpm) - p.note
-      : 0;
-    const fret = bend ? p.fret : p.fret + shift;
-    const offsetY = bend ? ((p.string < (strings + 1) / 2 ? 1 : -1) * Math.min(12, dy * 0.4) * shift) / 2 : 0;
-    if (fret > 0 && (fret < first - 0.01 || fret > first + count - 1 + 0.01))
-      throw Error('Лад вышел за диаграмму');
-    return { p, ratio, fret, x: fretX(fret), y: yOf(p.string) + offsetY, offsetY };
-  });
+  const notes = all
+    .filter((p) => !p.drum)
+    .map((p) => {
+      const motion = p.motion && !preparing;
+      const ratio = progress(p, time);
+      const bend = p.motion && ['bend', 'vibrato', 'release'].includes(p.motion.kind);
+      const shift = motion
+        ? gesturePitch(p.note, p.motion!, ratio, (ratio * (p.end - p.start) * 30) / bpm) - p.note
+        : 0;
+      const fret = bend ? p.fret : p.fret + shift;
+      const offsetY =
+        p.motion?.kind === 'release' && p.motion.to < p.note
+          ? 0
+          : bend
+            ? ((p.string < (strings + 1) / 2 ? 1 : -1) * Math.min(12, dy * 0.4) * shift) / 2
+            : 0;
+      if (fret > 0 && (fret < first - 0.01 || fret > first + count - 1 + 0.01))
+        throw Error('Лад вышел за диаграмму');
+      return { p, ratio, fret, x: fretX(fret), y: yOf(p.string) + offsetY, offsetY };
+    });
   const label = lefty ? 'ДЛЯ ЛЕВШИ' : 'ДЛЯ ПРАВШИ';
   text(label, x0 + width / 2, 451, 21, ash, 360, mono, 500);
   rect(x0, top - 15, width, dy * (strings - 1) + 30, '#272621', 5);
@@ -264,15 +271,20 @@ function score(b: Brush, scene: DemoScene, current: DemoEvent, time: number, pre
         line(mid, yAt(p.string), tail, yAt(p.string), 5, '#d16439');
         disc(tail, yAt(p.string), 3.5, '#d16439');
       }
-      const number = p.motion
-        ? p.motion.kind === 'vibrato'
-          ? p.fret + '~'
-          : String(p.fret) +
-            (({ hammer: 'h', pull: 'p', bend: 'b', release: 'b' } as Record<string, string>)[p.motion.kind] ??
-              (p.motion.to > p.note ? '↗' : '↘')) +
-            String(p.fret + p.motion.to - p.note) +
-            (p.motion.kind === 'release' ? 'r' : '')
-        : String(p.fret);
+      const number = p.drum
+        ? p.drum
+        : p.motion
+          ? p.motion.kind === 'release' && p.motion.to < p.note
+            ? p.fret + '∨'
+            : p.motion.kind === 'vibrato'
+              ? p.fret + '~'
+              : String(p.fret) +
+                (({ hammer: 'h', pull: 'p', bend: 'b', release: 'b' } as Record<string, string>)[
+                  p.motion.kind
+                ] ?? (p.motion.to > p.note ? '↗' : '↘')) +
+                String(p.fret + p.motion.to - p.note) +
+                (p.motion.kind === 'release' ? 'r' : '')
+          : String(p.fret);
       const w = Math.min(xAt(evt.until) - xAt(evt.at) - 3, p.motion ? 98 : number.length > 1 ? 45 : 33);
       const a = active && !preparing;
       rect(mid - w / 2, yAt(p.string) - 16, w, 32, a ? ink : cell, 6);
@@ -597,13 +609,19 @@ const { values: args } = parseArgs({
   options: {
     id: { type: 'string' },
     verify: { type: 'boolean' },
+    refresh: { type: 'boolean' },
     layout: { type: 'boolean' },
   },
 });
 const ids = args.id?.toLowerCase().split(',') ?? Object.keys(demos);
-if (!ids.length || ids.some((id) => !Object.hasOwn(demos, id)) || (args.verify && args.layout))
+if (
+  !ids.length ||
+  ids.some((id) => !Object.hasOwn(demos, id)) ||
+  (args.verify && (args.layout || args.refresh)) ||
+  (args.refresh && args.layout)
+)
   throw Error(
-    'Укажите --id p01,p02 либо пропустите его для полной серии. Для проверки используйте --verify или --layout.',
+    'Укажите --id p01,p02 либо пропустите его для полной серии. Выберите один режим: --refresh, --verify или --layout.',
   );
 if (!args.verify && !args.layout) await mkdir(dir, { recursive: true, mode: 0o700 });
 let totalBytes = 0,
@@ -618,12 +636,20 @@ for (const id of ids) {
   const audio = pcm(scene);
   const intermediate = join(dir, '.' + id + '.' + process.pid + '.part.mp4');
   try {
-    if (!args.verify) {
-      checkLayout(id, scene);
-      await encode(intermediate, id, scene, audio);
+    if (!args.verify) checkLayout(id, scene);
+    let bytes: number | undefined;
+    if (args.refresh) {
+      try {
+        if (await stat(file).catch(() => null)) bytes = await verify(file, id, scene, audio);
+      } catch {
+        console.info('Обновляю ' + id + ' после проверки кадров, звука и редакции');
+      }
     }
-    const bytes = await verify(args.verify ? file : intermediate, id, scene, audio);
-    if (!args.verify) await rename(intermediate, file);
+    if (bytes === undefined) {
+      if (!args.verify) await encode(intermediate, id, scene, audio);
+      bytes = await verify(args.verify ? file : intermediate, id, scene, audio);
+      if (!args.verify) await rename(intermediate, file);
+    }
     totalBytes += bytes;
     totalSeconds += demos[id].seconds;
     console.log(

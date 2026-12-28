@@ -1,4 +1,4 @@
-// Fourteen cross-book sessions. The same exercise and check appear in Markdown, the local guide and the paper handout.
+// Cross-book sessions. The same exercise and check appear in Markdown, the local guide and the paper handout.
 import { strict as assert } from 'node:assert';
 import { existsSync } from 'node:fs';
 import { readFile, stat, writeFile, mkdtemp, rename, rm } from 'node:fs/promises';
@@ -44,7 +44,7 @@ const entries = md
   .split(/^## /m)
   .slice(1)
   .filter((s) => /^\d+\. /.test(s));
-assert.equal(entries.length, 14);
+assert(entries.length >= 14);
 const observations: [string, string[], string[]][] = [
   [
     'Сыграйте ми на двух струнах. Отметьте место каждой ноты и опишите начало звука.',
@@ -116,6 +116,36 @@ const observations: [string, string[], string[]][] = [
     ['Отрезок', 'Дубль', 'Граница', 'Что слышно'],
     ['Начало', 'Конец'],
   ],
+  [
+    'Сверьте два способа получить октаву. Запишите, к чему и когда прикасаетесь.',
+    ['Способ', 'Касание', 'Граница', 'Что слышно'],
+    ['Флажолет', 'Прижим'],
+  ],
+  [
+    'Сравните два исполнения одного ритма, меняя только акценты.',
+    ['Вариант', 'Счёт', 'Акценты', 'Где вступить'],
+    ['Первый', 'Второй'],
+  ],
+  [
+    'Зафиксируйте момент первого расхождения. После отдыха начните с него.',
+    ['Дубль', 'Такт', 'Первая ошибка', 'Что помогло'],
+    ['Исходный', 'После отдыха'],
+  ],
+  [
+    'Сравните начало и окончание каждой ноты. Выберите удобный способ перехода.',
+    ['Ход', 'Первый звук', 'Второй звук', 'Шум'],
+    ['Попеременно', 'В одну сторону'],
+  ],
+  [
+    'Сосчитайте отдельно изменения высоты и начальные атаки.',
+    ['Запись', 'Атаки', 'Путь высоты', 'Последний звук'],
+    ['Слайд', 'Рычаг'],
+  ],
+  [
+    'Зафиксируйте момент снятия каждого голоса и сверяйтесь с ним при повторе.',
+    ['Такт', 'Последний бас', 'Верх', 'Момент тишины'],
+    ['Седьмой', 'Восьмой'],
+  ],
 ];
 assert.equal(observations.length, entries.length);
 const links: string[] = [];
@@ -132,7 +162,7 @@ for (const [i, text] of entries.entries()) {
     assert(task && check);
     const refs = [];
     for (const entry of sources.trim().split(' и ')) {
-      const m = entry.match(/^\[([PТ]\d\d) · (\d+)\]\(([^#]+\.pdf)#page=(\d+)\)$/u);
+      const m = entry.match(/^\[([PТ](?:\d\d|100)) · (\d+)\]\(([^#]+\.pdf)#page=(\d+)\)$/u);
       assert(m && m[2] === m[4], entry);
       refs.push(await reference(m[1], Number(m[2]), m[3]));
     }
@@ -145,7 +175,7 @@ for (const [i, text] of entries.entries()) {
     <thead><tr>${columns.map((col) => '<th scope="col">' + escape(col) + '</th>').join('')}</tr></thead>
     <tbody>${labels.map((label) => '<tr><th scope="row">' + escape(label) + '</th>' + '<td></td>'.repeat(columns.length - 1) + '</tr>').join('')}</tbody></table>`;
   sheets.push(`<section id="${id}" aria-labelledby="name-${id}">
- <div class="heading"><span class="imprint">Двойная метка</span><span>Занятие ${num(i + 1)} / 14</span></div>
+ <div class="heading"><span class="imprint">Двойная метка</span><span>Занятие ${num(i + 1)} / ${entries.length}</span></div>
  <h2 id="name-${id}">${name}</h2><ol>${steps.join('')}</ol>${log}
  <div class="note"><h3>После игры</h3><p>Запишите, что изменилось во второй попытке. В следующий раз проверьте тот же фрагмент без подсказки.</p>
  <div class="ruled"><span>Дата</span><span>Темп или время</span><span>Первая попытка</span><span>Что изменю</span><span>Вторая попытка</span></div></div>
@@ -158,8 +188,8 @@ const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <title>${title} · Двойная метка</title><style>${assets}\n${css}</style></head>
 <body><header id="top"><div class="wrap">
 <div class="mast"><span class="imprint">Двойная метка</span><div><a href="books.html">Книги</a><a href="workbooks.html">Тетради</a></div></div>
-<div class="intro"><div><span>14 занятий с гитарой</span><h1>С чего начать <em>занятие</em></h1></div>
-<div><p>Выберите задачу и сыграйте первый дубль. Измените одну вещь, затем сыграйте ещё раз в том же темпе.</p><a class="print" href="${printFile}">Листы для печати <small>PDF · 14 страниц ↓</small></a></div></div>
+<div class="intro"><div><span>Практика · ${entries.length} занятий</span><h1>С чего начать <em>занятие</em></h1></div>
+<div><p>Выберите задачу и сыграйте первый дубль. Измените одну вещь, затем сыграйте ещё раз в том же темпе.</p><a class="print" href="${printFile}">Листы для печати <small>PDF · ${entries.length} стр. ↓</small></a></div></div>
 </div></header>
 <main class="wrap"><aside><nav aria-label="Выбрать занятие">${links.join('')}</nav>
 <p>Ссылки открывают PDF в новой вкладке. Если просмотрщик начинает с обложки, введите номер страницы вручную.</p>
@@ -186,7 +216,7 @@ try {
   const bytes = await tab.pdf({ format: 'A4', preferCSSPageSize: true, printBackground: true });
   const pdf = await PDFDocument.load(bytes);
   assert.equal(pdf.getPageCount(), sheets.length, 'Проверьте разрывы листов');
-  pdf.setTitle(title + ' · 14 занятий с гитарой');
+  pdf.setTitle(title + ' · Практика с гитарой');
   pdf.setAuthor('Двойная метка');
   const tmp = await mkdtemp('private/.practice-');
   try {
@@ -196,7 +226,9 @@ try {
   } finally {
     await rm(tmp, { recursive: true, force: true });
   }
-  console.log('14 занятий · ' + used.size + ' изданий · ' + pdf.getPageCount() + ' листов A4');
+  console.log(
+    'Занятий · ' + entries.length + ' · ' + used.size + ' изданий · ' + pdf.getPageCount() + ' листов A4',
+  );
 } finally {
   await browser.close();
 }

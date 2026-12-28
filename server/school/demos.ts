@@ -1,4 +1,5 @@
-import {seriesMovies} from './series-movies'
+import { bodyHit, type BodyMark } from '../../src/music/body';
+import { seriesMovies } from './series-movies';
 import { fingering, note, standard, type Clip, type PitchMove, type Tone } from '../../src/academy/model';
 import { workById } from '../press';
 import { audioIndex, readerPages } from '../press/pagination';
@@ -460,6 +461,7 @@ const selections: Record<string, Selection> = {
 export const sampleRate = 24000;
 export const framesPerSecond = 24;
 export type DemoPoint = {
+  drum?: BodyMark;
   string: number;
   fret: number;
   note: number;
@@ -509,17 +511,23 @@ function points(code: string, capo: number, tuning: number[] = standard) {
 // Merge the exact note boundaries of the two voices. An already ringing bass
 // remains visible in both diagrams without a second attack in the TAB.
 function syncTab(id: string, spec: Selection, clip: Clip) {
-  type Attack = { midi: number; until: number; motion?: PitchMove };
+  type Attack = { midi: number; until: number; motion?: PitchMove; drum?: BodyMark };
   const at = new Map<number, Attack[]>();
   const voice = (tones: Tone[]) => {
     let offset = 0;
-    for (const [notes, length, , , motion] of tones) {
+    for (const [notes, length, , shade, motion] of tones) {
       const key = scoreKey(offset);
       if (!at.has(key)) at.set(key, []);
       offset += length;
       if (Math.abs(scoreKey(offset) / 96 - offset) > 1e-6 || length <= 0)
         throw Error('Неизвестная длительность ' + id);
-      for (const midi of notes) at.get(key)!.push({ midi, until: scoreKey(offset) / 96, motion });
+      for (const midi of notes)
+        at.get(key)!.push({
+          midi,
+          until: scoreKey(offset) / 96,
+          motion,
+          ...(bodyHit(shade) ? { drum: shade } : {}),
+        });
     }
     return scoreKey(offset);
   };
@@ -540,16 +548,26 @@ function syncTab(id: string, spec: Selection, clip: Clip) {
       const j = pending.findIndex((q) => q.midi === p.note);
       if (j < 0) throw Error(id + ' · проверьте ' + shapes[i] + ' · неверная высота ' + note(p.note));
       const [event] = pending.splice(j, 1);
-      if (event.motion && (p.fret + event.motion.to - p.note < 0 || p.fret + event.motion.to - p.note > 24))
+      if (
+        event.motion &&
+        !(event.motion.kind === 'release' && event.motion.to < p.note) &&
+        (p.fret + event.motion.to - p.note < 0 || p.fret + event.motion.to - p.note > 24)
+      )
         throw Error('Неизвестный приём ' + id);
-      return { ...p, start, end: event.until, motion: event.motion };
+      return {
+        ...p,
+        start,
+        end: event.until,
+        motion: event.motion,
+        ...(event.drum ? { drum: event.drum } : {}),
+      };
     });
     if (pending.length) throw Error('Потеряна нота ' + id + ' · ' + shapes[i]);
     const sustained = ringing.filter((point) => point.end > start);
     ringing = [...sustained, ...attack];
     if (new Set(ringing.map((p) => p.string)).size !== ringing.length)
       throw Error('На одной струне звучат две разные ноты ' + id);
-    const label = labels?.[i] ?? (attack.length ? attack.map((p) => note(p.note)).join('+') : '·');
+    const label = labels?.[i] ?? (attack.length ? attack.map((p) => p.drum ?? note(p.note)).join('+') : '·');
     states.push({ at: start, until: (times[i + 1] ?? duration) / 96, attack, sustained, label, cue: cues[i] });
   }
   return { duration: duration / 96, tab: states };

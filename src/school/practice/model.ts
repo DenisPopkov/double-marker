@@ -3,11 +3,13 @@ export type Slot = { at: number; until: number; attack: Hit[]; label: string; cu
 export type Hit = {
   string?: number;
   fret?: number;
+  harmonic?: import('../../music/partials').PartialMark;
   note: number;
   motion?: PitchMove;
   end: number;
   lane: number;
   noise?: boolean;
+  drum?: import('../../music/body').BodyMark;
 };
 export type Entry = {
   id: string;

@@ -48,7 +48,10 @@ references.P25 = [
     'Focusrite · задержка аудио',
     'https://support.focusrite.com/hc/en-gb/articles/207546885-What-is-latency-in-audio',
   ],
-  ['BOSS · выбор выхода GX-10', 'https://static.roland.com/manuals/gx-10_parameter/en-US/96801419161324299.html'],
+  [
+    'BOSS · выбор выхода GX-10',
+    'https://static.roland.com/manuals/gx-10_parameter/en-US/96801419161324299.html',
+  ],
   [
     'BOSS · типы кабинетов GX-10',
     'https://static.roland.com/manuals/gx-10_parameter/en-US/161212299162208907.html',
@@ -74,10 +77,7 @@ references.P44 = [
     'Yamaha · план сцены и проверка каналов',
     'https://hub.yamaha.com/proaudio/livesound/seven-ways-to-ensure-a-smooth-sound-check/',
   ],
-  [
-    'Shure · сценический мониторинг',
-    'https://help.shure.com/en-US/insights/in-ear-monitoring-basics',
-  ],
+  ['Shure · сценический мониторинг', 'https://help.shure.com/en-US/insights/in-ear-monitoring-basics'],
   ['Shure · микрофон и обратная связь', 'https://pubs.shure.com/view/guide/PE585V/en-US.pdf#page=2'],
   [
     'ВОЗ · защита слуха',
@@ -376,129 +376,426 @@ references.P48.push(
   ],
 );
 references.P49 = [
- ['UNSW · волны, натяжение и гармоники струны', 'https://www.phys.unsw.edu.au/jw/strings.html'],
- ['UNSW · как излучает гитара', 'https://www.phys.unsw.edu.au/music/guitar/guitarintro.html'],
- ['UNSW · децибелы и выбор отсчёта', 'https://www.animations.physics.unsw.edu.au/jw/dB.htm'],
- ['UNSW · высоты реальных гармоник', 'https://phys.unsw.edu.au/jw/harmonics.html'],
- ['Yamaha · магнитный датчик', 'https://www.yamaha.com/en/musical_instrument_guide/electric_guitar/mechanism/mechanism002.html'],
+  ['UNSW · волны, натяжение и гармоники струны', 'https://www.phys.unsw.edu.au/jw/strings.html'],
+  ['UNSW · как излучает гитара', 'https://www.phys.unsw.edu.au/music/guitar/guitarintro.html'],
+  ['UNSW · децибелы и выбор отсчёта', 'https://www.animations.physics.unsw.edu.au/jw/dB.htm'],
+  ['UNSW · высоты реальных гармоник', 'https://phys.unsw.edu.au/jw/harmonics.html'],
+  [
+    'Yamaha · магнитный датчик',
+    'https://www.yamaha.com/en/musical_instrument_guide/electric_guitar/mechanism/mechanism002.html',
+  ],
 ];
-references.P50=[
- ['Martin · анатомия корпуса, грифа и крепление струн (PDF)','https://www.martinguitar.com/on/demandware.static/-/Library-Sites-MartinSharedLibrary/default/pdf/2022-care-and-feeding-guide.pdf#page=8'],
- ['Yamaha · детали классической гитары','https://www.yamaha.com/en/musical_instrument_guide/classical_guitar/mechanism/'],
- ['Yamaha · разновидности электрогитар','https://www.yamaha.com/en/musical_instrument_guide/electric_guitar/mechanism/'],
- ['UNSW · конструкция акустической гитары','https://www.phys.unsw.edu.au/music/guitaracoustics/construction.html'],
- ['Fender · устройство колков','https://www.fender.com/articles/setup/what-are-tuning-pegs-and-why-do-you-need-them'],
- ['Fender · разные узлы регулировки','https://support.fender.com/hc/en-gb/articles/42584722527003-How-often-should-I-have-a-set-up-adjustment-done-on-my-instrument'],
- ['Taylor · датчик под порожком','https://www.taylorguitars.com/guitars/acoustic/features/electronics/claria-pickup-system'],
- ['Taylor · датчики за порожком (PDF)','https://www.taylorguitars.com/sites/default/files/2449-ES2-Tech-Sheet-2014.pdf#page=1'],
+references.P50 = [
+  [
+    'Martin · анатомия корпуса, грифа и крепление струн (PDF)',
+    'https://www.martinguitar.com/on/demandware.static/-/Library-Sites-MartinSharedLibrary/default/pdf/2022-care-and-feeding-guide.pdf#page=8',
+  ],
+  [
+    'Yamaha · детали классической гитары',
+    'https://www.yamaha.com/en/musical_instrument_guide/classical_guitar/mechanism/',
+  ],
+  [
+    'Yamaha · разновидности электрогитар',
+    'https://www.yamaha.com/en/musical_instrument_guide/electric_guitar/mechanism/',
+  ],
+  [
+    'UNSW · конструкция акустической гитары',
+    'https://www.phys.unsw.edu.au/music/guitaracoustics/construction.html',
+  ],
+  [
+    'Fender · устройство колков',
+    'https://www.fender.com/articles/setup/what-are-tuning-pegs-and-why-do-you-need-them',
+  ],
+  [
+    'Fender · разные узлы регулировки',
+    'https://support.fender.com/hc/en-gb/articles/42584722527003-How-often-should-I-have-a-set-up-adjustment-done-on-my-instrument',
+  ],
+  [
+    'Taylor · датчик под порожком',
+    'https://www.taylorguitars.com/guitars/acoustic/features/electronics/claria-pickup-system',
+  ],
+  [
+    'Taylor · датчики за порожком (PDF)',
+    'https://www.taylorguitars.com/sites/default/files/2449-ES2-Tech-Sheet-2014.pdf#page=1',
+  ],
 ];
-references.P50.push(['Floyd Rose · взаимное влияние струн','https://www.floydrose.com/blogs/tech-talk/string-tuning-instructions'],['Fender · выбор датчиков','https://www.fender.com/articles/instruments/electric-guitar-pickup-types-how-to-choose-your-pickup'],['Fender · взаимодействие уровня и тембра','https://www.fender.com/articles/maintenance/how-a-treble-bleed-circuit-can-affect-your-tone']);
-references.P51=[
- ['BAPAM · руководство для инструменталистов (PDF)','https://www.bapam.org.uk/wp-content/uploads/2021/03/BAPAM-Factsheet_Performance-Health-Guide-for-Instrumentalists.pdf'],
- ['BAPAM · разминка и перерывы','https://www.bapam.org.uk/dont-cramp-your-style/'],
- ['BAPAM · изменение нагрузки','https://www.bapam.org.uk/return-to-play/'],
- ['NHS · симптомы перегрузки и обращение за помощью','https://www.nhs.uk/conditions/repetitive-strain-injury-rsi/'],
- ['OpenStax · движения суставов','https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements'],
- ['Lang, Schieber · исследование независимости пальцев','https://pubmed.ncbi.nlm.nih.gov/15212429/'],
- ['American Society for Surgery of the Hand · работа сгибателей','https://www.assh.org/handcare/blog/what-is-a-flexor-tendon-injury'],
+references.P50.push(
+  [
+    'Floyd Rose · взаимное влияние струн',
+    'https://www.floydrose.com/blogs/tech-talk/string-tuning-instructions',
+  ],
+  [
+    'Fender · выбор датчиков',
+    'https://www.fender.com/articles/instruments/electric-guitar-pickup-types-how-to-choose-your-pickup',
+  ],
+  [
+    'Fender · взаимодействие уровня и тембра',
+    'https://www.fender.com/articles/maintenance/how-a-treble-bleed-circuit-can-affect-your-tone',
+  ],
+);
+references.P51 = [
+  [
+    'BAPAM · руководство для инструменталистов (PDF)',
+    'https://www.bapam.org.uk/wp-content/uploads/2021/03/BAPAM-Factsheet_Performance-Health-Guide-for-Instrumentalists.pdf',
+  ],
+  ['BAPAM · разминка и перерывы', 'https://www.bapam.org.uk/dont-cramp-your-style/'],
+  ['BAPAM · изменение нагрузки', 'https://www.bapam.org.uk/return-to-play/'],
+  [
+    'NHS · симптомы перегрузки и обращение за помощью',
+    'https://www.nhs.uk/conditions/repetitive-strain-injury-rsi/',
+  ],
+  [
+    'OpenStax · движения суставов',
+    'https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements',
+  ],
+  ['Lang, Schieber · исследование независимости пальцев', 'https://pubmed.ncbi.nlm.nih.gov/15212429/'],
+  [
+    'American Society for Surgery of the Hand · работа сгибателей',
+    'https://www.assh.org/handcare/blog/what-is-a-flexor-tendon-injury',
+  ],
 ];
-references.P50.push(['Yamaha · когда тюнер отключает выход','https://ca.yamaha.com/files/download/other_assets/0/742580/system63_en_om_r3.pdf#page=1'],['Yamaha · сталь и классика','https://faq.yamaha.com/ca/s/article/000001182']);
-references.P52=[
- ['University of Puget Sound · деление длительностей','https://musictheory.pugetsound.edu/mt21c/Tuplets.html'],
- ['UNSW · частоты и номера нот','https://www.phys.unsw.edu.au/jw/notes.html'],
- ['UNSW · акустика, строй и интервалы','https://www.phys.unsw.edu.au/jw/musFAQ.html'],
- ['UNSW · волны на струне','https://www.phys.unsw.edu.au/jw/strings.html']
+references.P50.push(
+  [
+    'Yamaha · когда тюнер отключает выход',
+    'https://ca.yamaha.com/files/download/other_assets/0/742580/system63_en_om_r3.pdf#page=1',
+  ],
+  ['Yamaha · сталь и классика', 'https://faq.yamaha.com/ca/s/article/000001182'],
+);
+references.P52 = [
+  [
+    'University of Puget Sound · деление длительностей',
+    'https://musictheory.pugetsound.edu/mt21c/Tuplets.html',
+  ],
+  ['UNSW · частоты и номера нот', 'https://www.phys.unsw.edu.au/jw/notes.html'],
+  ['UNSW · акустика, строй и интервалы', 'https://www.phys.unsw.edu.au/jw/musFAQ.html'],
+  ['UNSW · волны на струне', 'https://www.phys.unsw.edu.au/jw/strings.html'],
 ];
-references.P53=[
- ['The Met · ренессанс, виуэла и барочные строи','https://www.metmuseum.org/essays/the-guitar'],
- ['The Met · пять хоров и перевязные лады','https://blog.metmuseum.org/guitarheroes/guitar-ca-1630/'],
- ['The Met · переделки венецианской гитары','https://www.metmuseum.org/art/collection/search/503385'],
- ['The Met · Торрес, Фуэнтес, Рамирес и Эрнандес','https://www.metmuseum.org/essays/the-spanish-guitar'],
- ['The Met · ранняя работа Мартина','https://www.metmuseum.org/art/collection/search/503933'],
- ['The Met · венская школа в США','https://www.metmuseum.org/exhibitions/listings/2014/early-guitars'],
- ['РНММ · семиструнка И. Я. Краснощёкова','https://music-museum.ru/about/news/70-let-nazad-kollekcziya-muzeya-muzyiki-popolnilas-unikalnoj-semistrunnoj-gitaroj.html'],
- ['Олег Тимофеев · Андрей Сихра и русская школа (PDF)','https://international.uiowa.edu/sites/international.uiowa.edu/files/2022-04/WHAT%27S%20IN%20A%20WORD%20THE%20TRANSLATOR%27S%20CHALLENGE.pdf#page=13'],
- ['Три версии происхождения русской семиструнной гитары (PDF)','https://www.gramota.net/article/hss20130742/pdf#page=2'],
- ['Martin · схема пружин','https://www.martinguitar.com/blog-categories/from-the-factory/blog-010825-exploring-bracing-and-its-impact-on-tone.html'],
- ['Martin · заказ Мейджора Кеалакаи','https://www.martinguitar.com/10CMK1.html'],
- ['The Met · арктоп Д’Анджелико','https://blog.metmuseum.org/guitarheroes/archtop-guitar-1932/'],
- ['The Met · гавайская A-22','https://www.metmuseum.org/art/collection/search/729575'],
- ['The Met · узлы Vivi-Tone','https://www.metmuseum.org/art/collection/search/718444'],
- ['Fender · Telecaster и Stratocaster','https://www.fender.com/articles/instruments/stratocaster-or-telecaster-understanding-the-basic-differences'],
- ['Fender · ранняя сборка Stratocaster','https://www.fender.com/articles/behind-the-scenes/the-history-of-the-fender-stratocaster-the-1950s'],
- ['The Met · прототип Les Paul','https://www.metmuseum.org/art/collection/search/843062'],
- ['BOSS · каталог компактных педалей','https://www.boss.info/us/promos/40th_anniversary_compact_pedals/'],
- ['BOSS · исходные приборы и модели PX-1','https://www.boss.info/us/products/px-1/articles/'],
+references.P53 = [
+  ['The Met · ренессанс, виуэла и барочные строи', 'https://www.metmuseum.org/essays/the-guitar'],
+  ['The Met · пять хоров и перевязные лады', 'https://blog.metmuseum.org/guitarheroes/guitar-ca-1630/'],
+  ['The Met · переделки венецианской гитары', 'https://www.metmuseum.org/art/collection/search/503385'],
+  ['The Met · Торрес, Фуэнтес, Рамирес и Эрнандес', 'https://www.metmuseum.org/essays/the-spanish-guitar'],
+  ['The Met · ранняя работа Мартина', 'https://www.metmuseum.org/art/collection/search/503933'],
+  ['The Met · венская школа в США', 'https://www.metmuseum.org/exhibitions/listings/2014/early-guitars'],
+  [
+    'РНММ · семиструнка И. Я. Краснощёкова',
+    'https://music-museum.ru/about/news/70-let-nazad-kollekcziya-muzeya-muzyiki-popolnilas-unikalnoj-semistrunnoj-gitaroj.html',
+  ],
+  [
+    'Олег Тимофеев · Андрей Сихра и русская школа (PDF)',
+    'https://international.uiowa.edu/sites/international.uiowa.edu/files/2022-04/WHAT%27S%20IN%20A%20WORD%20THE%20TRANSLATOR%27S%20CHALLENGE.pdf#page=13',
+  ],
+  [
+    'Три версии происхождения русской семиструнной гитары (PDF)',
+    'https://www.gramota.net/article/hss20130742/pdf#page=2',
+  ],
+  [
+    'Martin · схема пружин',
+    'https://www.martinguitar.com/blog-categories/from-the-factory/blog-010825-exploring-bracing-and-its-impact-on-tone.html',
+  ],
+  ['Martin · заказ Мейджора Кеалакаи', 'https://www.martinguitar.com/10CMK1.html'],
+  ['The Met · арктоп Д’Анджелико', 'https://blog.metmuseum.org/guitarheroes/archtop-guitar-1932/'],
+  ['The Met · гавайская A-22', 'https://www.metmuseum.org/art/collection/search/729575'],
+  ['The Met · узлы Vivi-Tone', 'https://www.metmuseum.org/art/collection/search/718444'],
+  [
+    'Fender · Telecaster и Stratocaster',
+    'https://www.fender.com/articles/instruments/stratocaster-or-telecaster-understanding-the-basic-differences',
+  ],
+  [
+    'Fender · ранняя сборка Stratocaster',
+    'https://www.fender.com/articles/behind-the-scenes/the-history-of-the-fender-stratocaster-the-1950s',
+  ],
+  ['The Met · прототип Les Paul', 'https://www.metmuseum.org/art/collection/search/843062'],
+  ['BOSS · каталог компактных педалей', 'https://www.boss.info/us/promos/40th_anniversary_compact_pedals/'],
+  ['BOSS · исходные приборы и модели PX-1', 'https://www.boss.info/us/products/px-1/articles/'],
 ];
-references.P53.push(['The Met · гитара Сеговии и разница дат','https://www.metmuseum.org/art/collection/search/503283'], ['The Met · лютня из Египта','https://www.metmuseum.org/art/collection/search/473395']);
-references.P54=[
- ["Library of Congress · менуэт и запись движения","https://www.loc.gov/collections/dance-instruction-manuals-from-1490-to-1920/articles-and-essays/western-social-dance-an-overview-of-the-collection/baroque-dance/"],
- ["Library of Congress · танцевальные залы XIX века","https://www.loc.gov/collections/dance-instruction-manuals-from-1490-to-1920/articles-and-essays/western-social-dance-an-overview-of-the-collection/nineteenth-century-social-dance/"],
- ["ЮНЕСКО · фаду в Лиссабоне","https://ich.unesco.org/en/RL/fado-urban-popular-song-of-portugal-00563/"],
- ["ЮНЕСКО · фламенко","https://ich.unesco.org/en/lists?RL=00363"],
- ["Journal of Jazz Studies · счёт фламенко (PDF)","https://jjs.libraries.rutgers.edu/index.php/jjs/article/download/113/89#page=10"],
- ["ЮНЕСКО · танго","https://ich.unesco.org/en/RL?RL=00258"],
- ["ЮНЕСКО · самба-де-рода","https://ich.unesco.org/en/RL/samba-de-roda-of-reconcavo-of-bahia-00101"],
- ["Library of Congress · синкопы в регтайме","https://www.loc.gov/collections/songs-of-america/articles-and-essays/musical-styles/popular-songs-of-the-day/ragtime/"],
- ["Library of Congress · афроамериканская песня","https://www.loc.gov/collections/songs-of-america/articles-and-essays/musical-styles/ethnic/african-american-song/"],
- ["Library of Congress · блюз","https://www.loc.gov/collections/songs-of-america/articles-and-essays/musical-styles/popular-songs-of-the-day/blues/"],
- ["NPS · коллективная импровизация в Новом Орлеане","https://home.nps.gov/jazz/learn/historyculture/jazz_history.htm"],
- ["Library of Congress · госпел","https://www.loc.gov/collections/songs-of-america/articles-and-essays/musical-styles/ritual-and-worship/african-american-gospel/"],
- ["Library of Congress · Томас Эндрю Дорси","https://www.loc.gov/programs/national-recording-preservation-board/recording-registry/descriptions-and-essays/"],
- ["Library of Congress · блюграсс","https://www.loc.gov/collections/songs-of-america/articles-and-essays/musical-styles/popular-songs-of-the-day/bluegrass/"],
- ["University of Ghana · хайлайф и театр (PDF)","https://ugspace.ug.edu.gh/bitstreams/68c7ab26-b208-4ff7-890d-0509f36d3200/download#page=83"],
- ["Rock Hall · Чак Берри","https://rockhall.com/inductees/chuck-berry/"],
- ["Library of Congress · американская музыка в Британии","https://loc.gov/exhibits/british/brit-7.html"],
- ["Rock Hall · Джеймс Браун","https://library.rockhall.com/james_brown"],
- ["Rock Hall · Бутси Коллинз о первой доле (PDF)","https://rockhall.com/wp-content/uploads/2024/03/Parliament_Funkadelic_1997.pdf#page=5"],
- ["ЮНЕСКО · регги на Ямайке","https://ich.unesco.org/en/RL/reggae-music-of-jamaica-01398"],
- ["Rock Hall · Black Sabbath","https://library.rockhall.com/black_sabbath"],
- ["Rock Hall · Ramones","https://rockhall.com/inductees/ramones/"],
- ["Rock Hall · клуб CBGB (PDF)","https://rockhall.com/wp-content/uploads/2024/03/Ramones_2002.pdf#page=10"],
- ["NMAAHC · афиша вечеринки в Бронксе","https://nmaahc.si.edu/object/nmaahc_2020.54.1.2"],
- ["Library of Congress · диджейская техника брейков","https://blogs.loc.gov/loc/2021/01/citizen-dj-noah-webster-and-the-value-of-copyright/"],
- ["State of Sound · Фрэнки Наклз (PDF)","https://online-exhibits.presidentlincoln.illinois.gov/resources/2def82ee-1949-4f14-b84c-11ad8f7ad591/state-of-sound-exhibit-catalog-small.pdf#page=15"],
- ["Detroit Historical Society · Хуан Аткинс","https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/atkins-juan"],
+references.P53.push(
+  ['The Met · гитара Сеговии и разница дат', 'https://www.metmuseum.org/art/collection/search/503283'],
+  ['The Met · лютня из Египта', 'https://www.metmuseum.org/art/collection/search/473395'],
+);
+references.P54 = [
+  [
+    'Library of Congress · менуэт и запись движения',
+    'https://www.loc.gov/collections/dance-instruction-manuals-from-1490-to-1920/articles-and-essays/western-social-dance-an-overview-of-the-collection/baroque-dance/',
+  ],
+  [
+    'Library of Congress · танцевальные залы XIX века',
+    'https://www.loc.gov/collections/dance-instruction-manuals-from-1490-to-1920/articles-and-essays/western-social-dance-an-overview-of-the-collection/nineteenth-century-social-dance/',
+  ],
+  ['ЮНЕСКО · фаду в Лиссабоне', 'https://ich.unesco.org/en/RL/fado-urban-popular-song-of-portugal-00563/'],
+  ['ЮНЕСКО · фламенко', 'https://ich.unesco.org/en/lists?RL=00363'],
+  [
+    'Journal of Jazz Studies · счёт фламенко (PDF)',
+    'https://jjs.libraries.rutgers.edu/index.php/jjs/article/download/113/89#page=10',
+  ],
+  ['ЮНЕСКО · танго', 'https://ich.unesco.org/en/RL?RL=00258'],
+  ['ЮНЕСКО · самба-де-рода', 'https://ich.unesco.org/en/RL/samba-de-roda-of-reconcavo-of-bahia-00101'],
+  [
+    'Library of Congress · синкопы в регтайме',
+    'https://www.loc.gov/collections/songs-of-america/articles-and-essays/musical-styles/popular-songs-of-the-day/ragtime/',
+  ],
+  [
+    'Library of Congress · афроамериканская песня',
+    'https://www.loc.gov/collections/songs-of-america/articles-and-essays/musical-styles/ethnic/african-american-song/',
+  ],
+  [
+    'Library of Congress · блюз',
+    'https://www.loc.gov/collections/songs-of-america/articles-and-essays/musical-styles/popular-songs-of-the-day/blues/',
+  ],
+  [
+    'NPS · коллективная импровизация в Новом Орлеане',
+    'https://home.nps.gov/jazz/learn/historyculture/jazz_history.htm',
+  ],
+  [
+    'Library of Congress · госпел',
+    'https://www.loc.gov/collections/songs-of-america/articles-and-essays/musical-styles/ritual-and-worship/african-american-gospel/',
+  ],
+  [
+    'Library of Congress · Томас Эндрю Дорси',
+    'https://www.loc.gov/programs/national-recording-preservation-board/recording-registry/descriptions-and-essays/',
+  ],
+  [
+    'Library of Congress · блюграсс',
+    'https://www.loc.gov/collections/songs-of-america/articles-and-essays/musical-styles/popular-songs-of-the-day/bluegrass/',
+  ],
+  [
+    'University of Ghana · хайлайф и театр (PDF)',
+    'https://ugspace.ug.edu.gh/bitstreams/68c7ab26-b208-4ff7-890d-0509f36d3200/download#page=83',
+  ],
+  ['Rock Hall · Чак Берри', 'https://rockhall.com/inductees/chuck-berry/'],
+  ['Library of Congress · американская музыка в Британии', 'https://loc.gov/exhibits/british/brit-7.html'],
+  ['Rock Hall · Джеймс Браун', 'https://library.rockhall.com/james_brown'],
+  [
+    'Rock Hall · Бутси Коллинз о первой доле (PDF)',
+    'https://rockhall.com/wp-content/uploads/2024/03/Parliament_Funkadelic_1997.pdf#page=5',
+  ],
+  ['ЮНЕСКО · регги на Ямайке', 'https://ich.unesco.org/en/RL/reggae-music-of-jamaica-01398'],
+  ['Rock Hall · Black Sabbath', 'https://library.rockhall.com/black_sabbath'],
+  ['Rock Hall · Ramones', 'https://rockhall.com/inductees/ramones/'],
+  ['Rock Hall · клуб CBGB (PDF)', 'https://rockhall.com/wp-content/uploads/2024/03/Ramones_2002.pdf#page=10'],
+  ['NMAAHC · афиша вечеринки в Бронксе', 'https://nmaahc.si.edu/object/nmaahc_2020.54.1.2'],
+  [
+    'Library of Congress · диджейская техника брейков',
+    'https://blogs.loc.gov/loc/2021/01/citizen-dj-noah-webster-and-the-value-of-copyright/',
+  ],
+  [
+    'State of Sound · Фрэнки Наклз (PDF)',
+    'https://online-exhibits.presidentlincoln.illinois.gov/resources/2def82ee-1949-4f14-b84c-11ad8f7ad591/state-of-sound-exhibit-catalog-small.pdf#page=15',
+  ],
+  [
+    'Detroit Historical Society · Хуан Аткинс',
+    'https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/atkins-juan',
+  ],
 ];
-references.P55=[
- ["Границы формы и восстановление по памяти у 22 пианистов","https://pubmed.ncbi.nlm.nih.gov/11814308/"],
- ["Чаффин и Имре · наблюдение за подготовкой пианистки","https://pubmed.ncbi.nlm.nih.gov/12137137/"],
- ["Финни и Палмер · слуховая обратная связь на занятии и при проверке","https://pubmed.ncbi.nlm.nih.gov/12699143/"],
- ["Рёдигер и Карпике · извлечение из памяти в опытах с прозой","https://pubmed.ncbi.nlm.nih.gov/16507066/"],
- ["Интервалы между попытками в опытах на фортепиано","https://pubmed.ncbi.nlm.nih.gov/28800631/"],
+references.P55 = [
+  ['Границы формы и восстановление по памяти у 22 пианистов', 'https://pubmed.ncbi.nlm.nih.gov/11814308/'],
+  ['Чаффин и Имре · наблюдение за подготовкой пианистки', 'https://pubmed.ncbi.nlm.nih.gov/12137137/'],
+  [
+    'Финни и Палмер · слуховая обратная связь на занятии и при проверке',
+    'https://pubmed.ncbi.nlm.nih.gov/12699143/',
+  ],
+  ['Рёдигер и Карпике · извлечение из памяти в опытах с прозой', 'https://pubmed.ncbi.nlm.nih.gov/16507066/'],
+  ['Интервалы между попытками в опытах на фортепиано', 'https://pubmed.ncbi.nlm.nih.gov/28800631/'],
 ];
-references.P56=[
- ["Саморегуляция и самостоятельные решения музыканта","https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1859878/full"],
- ["Чередование заданий в занятиях кларнетистов","https://pubmed.ncbi.nlm.nih.gov/27588014/"],
- ["BAPAM · руководство по нагрузке для инструменталистов (PDF)","https://www.bapam.org.uk/wp-content/uploads/2021/03/BAPAM-Factsheet_Performance-Health-Guide-for-Instrumentalists.pdf#page=4"],
- ["BAPAM · разогрев перед игрой","https://www.bapam.org.uk/dont-cramp-your-style/"],
- ["Fender · открытые струны гитары","https://www.fender.com/articles/setup/tuning-tip-standard-tuning"],
+references.P56 = [
+  [
+    'Саморегуляция и самостоятельные решения музыканта',
+    'https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1859878/full',
+  ],
+  ['Чередование заданий в занятиях кларнетистов', 'https://pubmed.ncbi.nlm.nih.gov/27588014/'],
+  [
+    'BAPAM · руководство по нагрузке для инструменталистов (PDF)',
+    'https://www.bapam.org.uk/wp-content/uploads/2021/03/BAPAM-Factsheet_Performance-Health-Guide-for-Instrumentalists.pdf#page=4',
+  ],
+  ['BAPAM · разогрев перед игрой', 'https://www.bapam.org.uk/dont-cramp-your-style/'],
+  ['Fender · открытые струны гитары', 'https://www.fender.com/articles/setup/tuning-tip-standard-tuning'],
 ];
-references.P57=[
- ["Center for Music Learning · работа над трудным местом","https://cml.music.utexas.edu/online-resources/intelligent-music-practice/10-tips-for-effective-practice"],
- ["Center for Music Learning · время на обдумывание (PDF)","https://cml.music.utexas.edu/sites/default/files/documents/paleseduke2022.pdf#page=3"],
- ["Начало и окончание фрагментов в занятиях пианистов","https://pubmed.ncbi.nlm.nih.gov/11814308/"],
- ["Исследование чередования фрагментов у кларнетистов","https://pubmed.ncbi.nlm.nih.gov/27588014/"],
- ["BAPAM · нагрузка инструменталиста (PDF)","https://www.bapam.org.uk/wp-content/uploads/2021/03/BAPAM-Factsheet_Performance-Health-Guide-for-Instrumentalists.pdf#page=4"],
+references.P57 = [
+  [
+    'Center for Music Learning · работа над трудным местом',
+    'https://cml.music.utexas.edu/online-resources/intelligent-music-practice/10-tips-for-effective-practice',
+  ],
+  [
+    'Center for Music Learning · время на обдумывание (PDF)',
+    'https://cml.music.utexas.edu/sites/default/files/documents/paleseduke2022.pdf#page=3',
+  ],
+  ['Начало и окончание фрагментов в занятиях пианистов', 'https://pubmed.ncbi.nlm.nih.gov/11814308/'],
+  ['Исследование чередования фрагментов у кларнетистов', 'https://pubmed.ncbi.nlm.nih.gov/27588014/'],
+  [
+    'BAPAM · нагрузка инструменталиста (PDF)',
+    'https://www.bapam.org.uk/wp-content/uploads/2021/03/BAPAM-Factsheet_Performance-Health-Guide-for-Instrumentalists.pdf#page=4',
+  ],
 ];
-references.P58=[
- ["Диапазон темпов, ритм и движение у начинающих на клавишах","https://pmc.ncbi.nlm.nih.gov/articles/PMC5832267/"],
- ["Перемежение задач у десяти кларнетистов","https://pubmed.ncbi.nlm.nih.gov/27588014/"],
- ["Center for Music Learning · выбор задачи на занятие","https://cml.music.utexas.edu/online-resources/intelligent-music-practice/10-tips-for-effective-practice"],
- ["BAPAM · возвращение к игре и признаки перегрузки","https://www.bapam.org.uk/return-to-play/"],
+references.P58 = [
+  [
+    'Диапазон темпов, ритм и движение у начинающих на клавишах',
+    'https://pmc.ncbi.nlm.nih.gov/articles/PMC5832267/',
+  ],
+  ['Перемежение задач у десяти кларнетистов', 'https://pubmed.ncbi.nlm.nih.gov/27588014/'],
+  [
+    'Center for Music Learning · выбор задачи на занятие',
+    'https://cml.music.utexas.edu/online-resources/intelligent-music-practice/10-tips-for-effective-practice',
+  ],
+  ['BAPAM · возвращение к игре и признаки перегрузки', 'https://www.bapam.org.uk/return-to-play/'],
 ];
-references.P59=[
- ["Fender · как удерживать медиатор","https://www.fender.com/articles/techniques/get-a-grip-how-to-hold-a-pick"],
- ["Berklee · атака и тембр","https://online.berklee.edu/takenote/signature-tone-and-picking/"],
- ["Трой Грейди · выход из плоскости струн","https://troygrady.com/reference/escape-motion-reference/escape-motion-concepts/"],
- ["Трой Грейди · выход в одну сторону","https://troygrady.com/reference/picking-style/single-escape-picking/"],
- ["Трой Грейди · дуговая траектория","https://troygrady.com/reference/escape-motion-reference/dbx-motion/"],
- ["BAPAM · работа с нагрузкой","https://www.bapam.org.uk/return-to-play/"],
+references.P59 = [
+  [
+    'Fender · как удерживать медиатор',
+    'https://www.fender.com/articles/techniques/get-a-grip-how-to-hold-a-pick',
+  ],
+  ['Berklee · атака и тембр', 'https://online.berklee.edu/takenote/signature-tone-and-picking/'],
+  [
+    'Трой Грейди · выход из плоскости струн',
+    'https://troygrady.com/reference/escape-motion-reference/escape-motion-concepts/',
+  ],
+  [
+    'Трой Грейди · выход в одну сторону',
+    'https://troygrady.com/reference/picking-style/single-escape-picking/',
+  ],
+  ['Трой Грейди · дуговая траектория', 'https://troygrady.com/reference/escape-motion-reference/dbx-motion/'],
+  ['BAPAM · работа с нагрузкой', 'https://www.bapam.org.uk/return-to-play/'],
 ];
-references.P60=[
- ["Фрэнк Гамбале · подход к свипу","https://www.frankgambale.com/faq.htm"],
- ["Трой Грейди · наклон медиатора и смежные струны","https://troygrady.com/reference/pickslanting-reference/pickslanting-and-sweeping/"],
- ["Трой Грейди · переходы в одном направлении","https://troygrady.com/reference/picking-style/usx-economy/"],
- ["Траектории над струнами","https://troygrady.com/reference/escape-motion-reference/escape-motion-concepts/"],
- ["BAPAM · признаки перегрузки","https://www.bapam.org.uk/return-to-play/"],
+references.P60 = [
+  ['Фрэнк Гамбале · подход к свипу', 'https://www.frankgambale.com/faq.htm'],
+  [
+    'Трой Грейди · наклон медиатора и смежные струны',
+    'https://troygrady.com/reference/pickslanting-reference/pickslanting-and-sweeping/',
+  ],
+  ['Трой Грейди · переходы в одном направлении', 'https://troygrady.com/reference/picking-style/usx-economy/'],
+  [
+    'Траектории над струнами',
+    'https://troygrady.com/reference/escape-motion-reference/escape-motion-concepts/',
+  ],
+  ['BAPAM · признаки перегрузки', 'https://www.bapam.org.uk/return-to-play/'],
+];
+references.P61 = [
+  [
+    'Pickup Music · первые упражнения с медиатором, средним и безымянным пальцами',
+    'https://www.pickupmusic.com/blog/beginners-guide-to-hybrid-picking',
+  ],
+  [
+    'Fundamental Changes · аппликатура, большие интервалы и атака',
+    'https://www.fundamental-changes.com/hybrid-picking-part-1/',
+  ],
+  [
+    'Yamaha · тембр акустической гитары, атака пальцем и медиатором',
+    'https://hub.yamaha.com/guitars/g-acoustic/acoustic-guitar-tonality/',
+  ],
+];
+references.P62 = [
+  [
+    'JustinGuitar · контроль лишних струн при исполнении мелодий',
+    'https://www.justinguitar.com/guitar-lessons/string-muting-techniques-im-134',
+  ],
+  [
+    'JustinGuitar · глухой удар при игре аккордами',
+    'https://www.justinguitar.com/guitar-lessons/muting-strings-deliberately-b2-804',
+  ],
+  ['JustinGuitar · полная остановка струн', 'https://www.justinguitar.com/guitar-lessons/all-stop-mute-b2-903'],
+  ['Fender · приглушение у подставки', 'https://www.fender.com/play/lessons/glossary-palm-muting'],
+  [
+    'TrueFire · глушение на акустической гитаре',
+    'https://blog.truefire.com/guitar-lessons/acoustic-palm-muting/',
+  ],
+];
+references.P63 = [
+  [
+    'UNSW · Джо Вулф о гармониках и отклонениях реальных струн от модели',
+    'https://phys.unsw.edu.au/jw/harmonics.html',
+  ],
+  [
+    'Bradford Werner · натуральные и искусственные флажолеты',
+    'https://www.thisisclassicalguitar.com/lesson-harmonics-classical-guitar/',
+  ],
+  [
+    'JustinGuitar · классическое исполнение',
+    'https://www.justinguitar.com/guitar-lessons/classical-harmonics-te-505',
+  ],
+  [
+    'JustinGuitar · чередование с обычными нотами',
+    'https://www.justinguitar.com/guitar-lessons/harp-harmonics-intro-te-506',
+  ],
+  ['Guitar Tricks · медиаторный флажолет', 'https://www.guitartricks.com/lesson/14117'],
+  [
+    'Guitar Tricks · натуральные и ударные флажолеты',
+    'https://www.guitartricks.com/blog/10-things-to-know-about-playing-natural-harmonics',
+  ],
+  ['Mohamad, Dixon, Harte · влияние расположения звукоснимателя', 'https://pubmed.ncbi.nlm.nih.gov/29289089/'],
+];
+references.P64 = [
+  [
+    'JustinGuitar · основные движения и глушение при игре слайдом',
+    'https://www.justinguitar.com/guitar-lessons/essential-slide-guitar-techniques-te-801',
+  ],
+  ['Fender · подготовка гитары и выбор строя', 'https://www.fender.com//articles/techniques/slide-guitar'],
+  [
+    'TrueFire · открытые строи и настройка',
+    'https://blog.truefire.com/guitar-lessons/open-tunings-for-guitar/',
+  ],
+  ['D’Addario · стеклянные слайды и размеры', 'https://www.daddario.com/products/glass-guitar-slide'],
+];
+references.P65 = [
+  ['Vicki Genfan · перкуссия на корпусе', 'https://blog.truefire.com/guitar-lessons/acoustic-body-percussion/'],
+  ['Keith Murray · роль большого пальца', 'https://blog.truefire.com/guitar-lessons/3-percussive-thumb/'],
+  [
+    'JustinGuitar · акцент на второй и четвёртой долях',
+    'https://www.justinguitar.com/guitar-lessons/the-backbeat-hit-bg-1405',
+  ],
+  [
+    'Justin King · перкуссионная игра на акустической гитаре',
+    'https://acousticguitar.com/5-minute-lesson-percussive-guitar-techniques-with-justin-king/',
+  ],
+];
+references.P66 = [
+  ['Guitar Tricks · основы тэппинга', 'https://www.guitartricks.com/lesson/19178'],
+  ['Andy Guitar · игра двумя руками', 'https://www.andyguitar.co.uk/videos/lesson-6-two-hand-tapping'],
+  ['Andy Guitar · трезвучия с тэппингом', 'https://www.andyguitar.co.uk/videos/lesson-4-tapping-triads-1'],
+  ['Fender · восходящее легато', 'https://www.fender.com/play/lessons/glossary-hammer-on'],
+  [
+    'Fender · соединение хаммера и срыва',
+    'https://www.fender.com/play/courses/bass-show-off-hammer-ons/lessons/bass-show-me-hammer-ons',
+  ],
+];
+references.P67 = [
+  [
+    'Fender · как работает пульсация громкости',
+    'https://www.fender.com/articles/parts-and-accessories/pedal-board-primer-get-to-know-tremolo',
+  ],
+  [
+    'Fender · конструкции рычагов и изменение высоты',
+    'https://www.fender.com//articles/techniques/pitch-control-a-tremolo-primer',
+  ],
+  [
+    'Floyd Rose · последовательные проверки строя',
+    'https://www.floydrose.com/blogs/tech-talk/string-tuning-instructions',
+  ],
+  ['Floyd Rose · почему меняется строй', 'https://www.floydrose.com/blogs/tech-talk/troubleshooting-tips'],
+  [
+    'This is Classical Guitar · тремоло на одной струне',
+    'https://www.thisisclassicalguitar.com/tremolo-for-classical-guitar/',
+  ],
+  [
+    'Adam Del Monte · подготовка пальцев',
+    'https://www.thisisclassicalguitar.com/classical-guitar-tremolo-lesson-with-adam-del-monte/',
+  ],
+];
+references.P68 = [
+  ['Lang и Schieber · исследование совместного движения пальцев', 'https://pubmed.ncbi.nlm.nih.gov/15212429/'],
+  ['BAPAM · перерывы и самочувствие музыканта', 'https://www.bapam.org.uk/dont-cramp-your-style/'],
+  [
+    'NHS · симптомы перегрузки и обращение за помощью',
+    'https://www.nhs.uk/conditions/repetitive-strain-injury-rsi/',
+  ],
+  [
+    'Bradford Werner · опорный палец',
+    'https://www.thisisclassicalguitar.com/fixed-position-exercise-left-hand/',
+  ],
+  [
+    'Bradford Werner · восходящее и нисходящее легато',
+    'https://www.thisisclassicalguitar.com/lesson-slurs-for-classical-guitar/',
+  ],
+  [
+    'Bradford Werner · чередование при щипке',
+    'https://www.thisisclassicalguitar.com/no-1-right-hand-walking-exercise/',
+  ],
 ];

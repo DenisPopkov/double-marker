@@ -48,7 +48,12 @@ async function copy(from: string, path: string) {
   await copyFile(from, file);
 }
 await rm(stage, { recursive: true, force: true });
-await cp('.work/press-build', stage, { recursive: true });
+// Free editions already include the exact PDFs in api/editions. Keep the
+// lightweight page previews for zoom, and avoid unused sample PDFs on Pages.
+await cp('.work/press-build', stage, {
+  recursive: true,
+  filter: (from) => !/(?:^|\/)(?:previews|samples)\/[^/]+\.pdf$/i.test(from),
+});
 await emit('.nojekyll', '');
 await emit('robots.txt', 'User-agent: *\nDisallow: /\n');
 const manifest = JSON.parse(await readFile('public/app.webmanifest', 'utf8'), (_k, v) =>
@@ -61,9 +66,13 @@ for await (const file of glob('**/*.{html,css,js,mjs}', { cwd: stage })) {
   if (file.endsWith('.html')) {
     pages++;
     assert(raw.includes('noindex, nofollow'), file);
+    assert(
+      !/\/(?:previews|samples)\/[^/"']+\.pdf/i.test(html(raw)),
+      file + ' · ссылка на отсутствующий образец',
+    );
     assert(raw.includes('rel="canonical" href="' + site + '/'), file);
     const image = raw.match(/property="og:image" content="([^"]+)"/)?.[1];
-    if (image) {
+    if (image && (file === 'index.html' || !image.endsWith('/share/home.jpg'))) {
       assert(image.startsWith(site + '/share/'));
       const url = '/' + file.replace(/index\.html$/, '');
       const title = raw.match(/<title>([^<]+)<\/title>/)?.[1] || 'Двойная метка';

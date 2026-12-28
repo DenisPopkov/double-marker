@@ -1,6 +1,8 @@
-import {strokes} from './strokes';
-import {accidentals,spelling,eighthGroup} from './notation';
-import {stringTone,noteTone} from '../music/colour-key';
+import { bodyHit, bodyNames } from '../music/body';
+import { tabPoint, explainTouch, harmonic, intervalOf } from '../music/partials';
+import { strokes } from './strokes';
+import { accidentals, spelling, eighthGroup } from './notation';
+import { stringTone, noteTone } from '../music/colour-key';
 import { Fragment } from 'react';
 import { countAt, note, pitch, fingering, type Figure } from './model';
 
@@ -98,7 +100,7 @@ export function Plate({
                     );
                   })}
                   {rows(6).map((j) => (
-                    <text key={j} x={27 + 25 * j} y={179} fill={stringTone(6-j)} fontSize={12}>
+                    <text key={j} x={27 + 25 * j} y={179} fill={stringTone(6 - j)} fontSize={12}>
                       {6 - j}
                     </text>
                   ))}
@@ -275,10 +277,10 @@ function Board({
         ))}
       {rows(6).map((i) => (
         <g key={i} transform={'translate(0,' + (45 + 36 * i) + ')'}>
-          <text x={12} y={6} fontSize="16" fill={stringTone(i+1)}>
+          <text x={12} y={6} fontSize="16" fill={stringTone(i + 1)}>
             {i + 1}
           </text>
-          <text x={46} y={5} fontSize="15" fill={noteTone(fig.tuning[5-i])}>
+          <text x={46} y={5} fontSize="15" fill={noteTone(fig.tuning[5 - i])}>
             {note(fig.tuning[5 - i])}
           </text>
           <path d={'M65 0H' + ((end - start) * 44 + 107)} stroke="currentColor" strokeWidth={1 + i * 0.46} />
@@ -297,7 +299,9 @@ function Board({
                   r={i === active ? 18 : 16}
                   fill={
                     i === active
-                      ? fig.paired?colours[1]:'#fddd29'
+                      ? fig.paired
+                        ? colours[1]
+                        : '#fddd29'
                       : fig.paired
                         ? colours[1]
                         : noteTone(value)
@@ -306,7 +310,7 @@ function Board({
               )}
               <text
                 y="5"
-                fill={!fig.paired&&i === active ? '#161616' : '#fff'}
+                fill={!fig.paired && i === active ? '#161616' : '#fff'}
                 fontSize={note(value).length === 2 ? 15 : 12}
               >
                 {note(value)}
@@ -319,28 +323,40 @@ function Board({
 }
 function Staff({ bar, active, hide }: { bar: Extract<Figure, { kind: 'bar' }>; active: number; hide: string }) {
   const size = bar.beats.reduce((a, b) => a + b[2], 0);
-  const dx = Math.max(bar.beats.some(b=>b[2]===.5)?74:54, 418 / size);
+  const dx = Math.max(bar.beats.some((b) => b[2] === 0.5) ? 74 : 54, 418 / size);
   const width = dx * size + 97;
   const times = bar.beats.map((_, i) => bar.beats.slice(0, i).reduce((s, b) => s + b[2], 0));
   const xAt = (t: number) => 94 + t * dx;
   const accentAt = (i: number) => hide !== 'count' && bar.beats[i][0] > 0 && bar.accents.includes(times[i]);
   const yAt = (i: number) =>
-    98 - 6 * (spelling(pitch(bar.beats[i][0], bar.beats[i][1], bar.tuning)) - spelling(52));
-  const signs=accidentals(bar.beats,bar.tuning);
+    98 -
+    6 *
+      (spelling(pitch(bar.beats[i][0], bar.beats[i][1], bar.tuning) + intervalOf(bar.beats[i][3])) -
+        spelling(52));
+  const rises = bar.beats.some((b) => harmonic(b[3]));
+  const signs = accidentals(bar.beats, bar.tuning);
   const joined = (i: number) =>
     i >= 0 &&
     bar.beats[i]?.[0] &&
     bar.beats[i + 1]?.[0] &&
     bar.beats[i][2] <= 1 &&
     bar.beats[i + 1][2] === bar.beats[i][2] &&
-    eighthGroup(times[i],bar.meter,bar.accents) === eighthGroup(times[i+1],bar.meter,bar.accents);
+    eighthGroup(times[i], bar.meter, bar.accents) === eighthGroup(times[i + 1], bar.meter, bar.accents);
   const ticks = Array.from(new Set([...rows(size), ...times])).sort((a, b) => a - b);
   return (
     <div className="chart-pan">
       <svg
         className="staff-bar"
         role="img"
-        viewBox={bar.strokes?'0 -33 '+width+' 322':'0 0 ' + width + ' 289'}
+        viewBox={
+          rises
+            ? '0 -54 ' + width + ' 343'
+            : bar.strokes && (bar.palm || bar.left)
+              ? '0 -60 ' + width + ' 349'
+              : bar.strokes || bar.palm || bar.left
+                ? '0 -33 ' + width + ' 322'
+                : '0 0 ' + width + ' 289'
+        }
         aria-label={
           bar.meter +
           ' · ' +
@@ -351,11 +367,34 @@ function Staff({ bar, active, hide }: { bar: Extract<Figure, { kind: 'bar' }>; a
               const sound =
                 hide === 'tab'
                   ? 'звук'
-                  : mark === 'x'
-                    ? 'приглушённый удар по струне ' + s
-                    : 'струна ' + s + ' лад ' + f;
-              const stroke=bar.strokes?.[i];
-              return sound + ' на ' + length + (accentAt(i) ? ' с акцентом' : '')+(stroke?', '+strokes[stroke]:'');
+                  : bodyHit(mark)
+                    ? bodyNames[mark]
+                    : mark === 'x'
+                      ? 'приглушённый удар по струне ' + s
+                      : harmonic(mark)
+                        ? 'струна ' + s + ', ' + explainTouch(f, mark)
+                        : 'струна ' + s + ' лад ' + f;
+              const stroke = bar.strokes?.[i];
+              return (
+                sound +
+                (mark === 'D'
+                  ? ', рычаг на полтона вниз и обратно'
+                  : mark === 'W'
+                    ? ', вибрато'
+                    : mark === 'S'
+                      ? ', скольжение к следующей ноте'
+                      : mark === 'H'
+                        ? ', хаммер'
+                        : mark === 'P'
+                          ? ', пулл-офф'
+                          : '') +
+                ' на ' +
+                length +
+                (accentAt(i) ? ' с акцентом' : '') +
+                (stroke ? ', ' + strokes[stroke] : '') +
+                (bar.left?.[i] && hide !== 'tab' ? ', палец на грифе ' + bar.left[i] : '') +
+                (bar.palm?.[i] ? ', приглушение ладонью' : '')
+              );
             })
             .join(', ')
         }
@@ -435,19 +474,32 @@ function Staff({ bar, active, hide }: { bar: Extract<Figure, { kind: 'bar' }>; a
           const up = top + bottom <= 148 ? -1 : 1,
             end = (up === 1 ? top : bottom) - up * 34;
           const tabY = 157 + (s - 1) * 16;
-          const muted = m === 'x';const stroke=bar.strokes?.[i];
+          const muted = m === 'x' || bodyHit(m);
+          const stroke = bar.strokes?.[i];
           return (
             <g key={i} fill="currentColor">
               {hide !== 'score' &&
                 (!s ? (
-                  <g data-rest={d} transform={'translate('+x+' 0)'}>
-                    {d>=4?<rect x="-9" y={d>=8?62:68} width="18" height="6"/>:d<=1.5?
-                     <g stroke="currentColor" strokeWidth={2} fill="none">
-                       <path d={d<1?'M-5 60q6 7 14 -4l-10 33M-8 72q6 7 13 -4':'M-7 70q6 7 14 -4l-8 22'}/>
-                       <circle cx={d<1?-5:-7} cy={d<1?60:70} r={2.6} fill="currentColor"/>
-                       {d<1&&<circle cx={-8} cy={72} r={2.6} fill="currentColor"/>}
-                     </g>:<path stroke="currentColor" strokeWidth={3} fill="none" d="M-4 54l9 12 -9 10 8 10q-15 -7 -6 8"/>}
-                    {[.75,1.5,3,6].includes(d)&&<circle cx={14} cy={80} r={2.4}/>}
+                  <g data-rest={d} transform={'translate(' + x + ' 0)'}>
+                    {d >= 4 ? (
+                      <rect x="-9" y={d >= 8 ? 62 : 68} width="18" height="6" />
+                    ) : d <= 1.5 ? (
+                      <g stroke="currentColor" strokeWidth={2} fill="none">
+                        <path
+                          d={d < 1 ? 'M-5 60q6 7 14 -4l-10 33M-8 72q6 7 13 -4' : 'M-7 70q6 7 14 -4l-8 22'}
+                        />
+                        <circle cx={d < 1 ? -5 : -7} cy={d < 1 ? 60 : 70} r={2.6} fill="currentColor" />
+                        {d < 1 && <circle cx={-8} cy={72} r={2.6} fill="currentColor" />}
+                      </g>
+                    ) : (
+                      <path
+                        stroke="currentColor"
+                        strokeWidth={3}
+                        fill="none"
+                        d="M-4 54l9 12 -9 10 8 10q-15 -7 -6 8"
+                      />
+                    )}
+                    {[0.75, 1.5, 3, 6].includes(d) && <circle cx={14} cy={80} r={2.4} />}
                   </g>
                 ) : (
                   <>
@@ -455,20 +507,45 @@ function Staff({ bar, active, hide }: { bar: Extract<Figure, { kind: 'bar' }>; a
                       ...rows(5)
                         .map((j) => 110 + j * 12)
                         .filter((t) => t <= y),
-                      ...rows(4)
+                      ...rows(rises ? 8 : 4)
                         .map((j) => 38 - j * 12)
                         .filter((t) => t >= y),
                     ].map((t) => (
                       <path key={t} d={'M' + (x - 14) + ' ' + t + 'h28'} stroke="currentColor" />
                     ))}
-                    {signs[i] && <g transform={'translate('+(x-18)+' '+y+')'} data-accidental={signs[i]} stroke="currentColor" fill="none" strokeWidth="1.5">
-                       {signs[i]==='♯'?<><path d="M-2.6 -10v22M2.6 -12v22"/><path d="M-5 -2l10 -3M-5 5l10 -3" strokeWidth={3}/></>:<><path d="M-3 -12v17M3 -5v17"/><path d="M-3 -2l6 -2M-3 4l6 -2" strokeWidth={2.5}/></>}
-                    </g>}
+                    {signs[i] && (
+                      <g
+                        transform={'translate(' + (x - 18) + ' ' + y + ')'}
+                        data-accidental={signs[i]}
+                        stroke="currentColor"
+                        fill="none"
+                        strokeWidth="1.5"
+                      >
+                        {signs[i] === '♯' ? (
+                          <>
+                            <path d="M-2.6 -10v22M2.6 -12v22" />
+                            <path d="M-5 -2l10 -3M-5 5l10 -3" strokeWidth={3} />
+                          </>
+                        ) : (
+                          <>
+                            <path d="M-3 -12v17M3 -5v17" />
+                            <path d="M-3 -2l6 -2M-3 4l6 -2" strokeWidth={2.5} />
+                          </>
+                        )}
+                      </g>
+                    )}
                     {muted ? (
                       <path
                         d={'M' + (x - 6) + ' ' + (y - 6) + 'l12 12m0 -12l-12 12'}
                         stroke="currentColor"
                         strokeWidth="3"
+                      />
+                    ) : harmonic(m) ? (
+                      <path
+                        d={'M' + x + ' ' + (y - 7) + 'l7 7 -7 7 -7 -7Z'}
+                        fill={d >= 4 ? '#fffdf7' : 'currentColor'}
+                        strokeWidth="2"
+                        stroke="currentColor"
                       />
                     ) : (
                       <ellipse
@@ -489,7 +566,9 @@ function Staff({ bar, active, hide }: { bar: Extract<Figure, { kind: 'bar' }>; a
                         strokeWidth="2"
                       />
                     )}
-                    {[.75,1.5,3,6].includes(d) && <circle cx={x + 14} cy={y%12===2?y-6:y} r="2.4" />}
+                    {[0.75, 1.5, 3, 6].includes(d) && (
+                      <circle cx={x + 14} cy={y % 12 === 2 ? y - 6 : y} r="2.4" />
+                    )}
                     {leading && <rect x={x + up * 7 - 1} y={end - 2} height={5} width={dx * d + 2} />}
                     {leading && d === 0.5 && (
                       <rect
@@ -500,39 +579,150 @@ function Staff({ bar, active, hide }: { bar: Extract<Figure, { kind: 'bar' }>; a
                         width={dx * d + 2}
                       />
                     )}
-                    {d <= 1.5 && !leading && !following && (<>
-{d<1&&<path data-flag="2" d={'M'+(x+7*up)+' '+(end+9*up)+'q16 '+up*9+' 10 '+up*19+'q2 '+(-up*7)+' -10 '+(-up*13)+'Z'}/>}
+                    {d <= 1.5 && !leading && !following && (
+                      <>
+                        {d < 1 && (
+                          <path
+                            data-flag="2"
+                            d={
+                              'M' +
+                              (x + 7 * up) +
+                              ' ' +
+                              (end + 9 * up) +
+                              'q16 ' +
+                              up * 9 +
+                              ' 10 ' +
+                              up * 19 +
+                              'q2 ' +
+                              -up * 7 +
+                              ' -10 ' +
+                              -up * 13 +
+                              'Z'
+                            }
+                          />
+                        )}
 
-                      <path
-                        d={
-                          'M' +
-                          (x + 7 * up) +
-                          ' ' +
-                          end +
-                          'q15 ' +
-                          up * 12 +
-                          ' 9 ' +
-                          up * 23 +
-                          'q3 ' +
-                          -up * 8 +
-                          ' -9 ' +
-                          -up * 14 +
-                          'Z'
-                        }
-                      /></>
+                        <path
+                          d={
+                            'M' +
+                            (x + 7 * up) +
+                            ' ' +
+                            end +
+                            'q15 ' +
+                            up * 12 +
+                            ' 9 ' +
+                            up * 23 +
+                            'q3 ' +
+                            -up * 8 +
+                            ' -9 ' +
+                            -up * 14 +
+                            'Z'
+                          }
+                        />
+                      </>
                     )}
                   </>
                 ))}
               {s > 0 && hide !== 'tab' && (
-                <text x={x} y={tabY + 6} fill={stringTone(s)} fontSize="20" stroke="#fffdf7" strokeWidth="5" paintOrder="stroke">
-                  {muted ? 'x' : f}
+                <text
+                  x={x}
+                  y={tabY + 6}
+                  fill={stringTone(s)}
+                  fontSize={harmonic(m) ? 15 : 20}
+                  stroke="#fffdf7"
+                  strokeWidth="5"
+                  paintOrder="stroke"
+                >
+                  {bodyHit(m) ? m : muted ? 'x' : tabPoint(f, m)}
                 </text>
               )}
-              {stroke && <g transform={'translate('+x+' -17)'} data-pick={stroke}>
-                {stroke==='d'||stroke==='u'?<path d={stroke==='d'?'M-8 9V-8H8V9M-8 -6H8':'M-8 -9L0 8L8 -9'} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>:<text y="6" fontSize="20">{stroke}</text>}
-              </g>}
+              {hide !== 'tab' && s > 0 && bar.beats[i + 1]?.[0] === s && ['S', 'H', 'P'].includes(m ?? '') && (
+                <g transform={'translate(' + x + ' ' + tabY + ')'}>
+                  {m === 'S' ? (
+                    <path
+                      d={
+                        bar.beats[i + 1][1] > f
+                          ? 'M15 7L' + (dx * d - 14) + ' -7'
+                          : 'M15 -7L' + (dx * d - 14) + ' 7'
+                      }
+                      stroke="currentColor"
+                      fill="none"
+                      strokeWidth="2.7"
+                    />
+                  ) : (
+                    <>
+                      <path
+                        d={'M10 -4q' + (dx * d * 0.5 - 10) + ' -17 ' + (dx * d - 20) + ' 0'}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                      />
+                      <text
+                        x={dx * d * 0.5}
+                        y={-4}
+                        fontSize="14"
+                        fontWeight="bold"
+                        stroke="#fffdf7"
+                        strokeWidth="4"
+                        paintOrder="stroke"
+                      >
+                        {m}
+                      </text>
+                    </>
+                  )}
+                </g>
+              )}
+              {m === 'D' && hide !== 'tab' && (
+                <path
+                  transform={'translate(' + x + ' 138)'}
+                  d="M-12 -7l6 9h12l6 -9"
+                  stroke="currentColor"
+                  strokeWidth="2.3"
+                  fill="none"
+                />
+              )}
+              {m === 'W' && hide !== 'tab' && (
+                <path
+                  transform={'translate(' + x + ' 139)'}
+                  d="M-10 0l5 -5 5 5 5 -5 5 5"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  fill="none"
+                />
+              )}
+              {bar.left?.[i] != null && hide !== 'tab' && (
+                <g transform={'translate(' + x + ' ' + (bar.strokes ? -43 : -15) + ')'} data-left={bar.left[i]}>
+                  <circle r="11" fill="#fffdf7" stroke="currentColor" strokeWidth="1.7" />
+                  <text y="5.3" fontSize="16" fontWeight={700}>
+                    {bar.left[i]}
+                  </text>
+                </g>
+              )}
+              {bar.palm?.[i] && (
+                <text x={x} y={bar.strokes ? -39 : -11} textAnchor="middle" fontSize="15" fontWeight={700}>
+                  PM
+                </text>
+              )}
+              {stroke && (
+                <g transform={'translate(' + x + ' -17)'} data-pick={stroke}>
+                  {stroke === 'd' || stroke === 'u' ? (
+                    <path
+                      d={stroke === 'd' ? 'M-8 9V-8H8V9M-8 -6H8' : 'M-8 -9L0 8L8 -9'}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  ) : (
+                    <text y="6" fontSize="20">
+                      {stroke}
+                    </text>
+                  )}
+                </g>
+              )}
               {accentAt(i) && (
-                <text className="staff-accent" x={x} y={16} fontSize="17" fill="#b33a0e">
+                <text className="staff-accent" x={x} y={rises ? -36 : 16} fontSize="17" fill="#b33a0e">
                   &gt;
                 </text>
               )}

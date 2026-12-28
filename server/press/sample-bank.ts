@@ -14,6 +14,7 @@ export function sampleNote(
   len: number,
   colour: Tone[3],
   motion?: PitchMove,
+  travel = len,
 ) {
   const notes = mapping[bank];
   const key = notes.reduce((a, b) => (Math.abs(a - n) <= Math.abs(b - n) ? a : b));
@@ -35,7 +36,17 @@ export function sampleNote(
     const v = pcm[a] + (pcm[a + 1] - pcm[a]) * (x - a);
     const envelope = colour === 'muted' ? Math.exp(-Math.max(0, i / 24000 - 0.085) * 36) : 1;
     out[i] = envelope * (colour === 'overdrive' ? 0.28 * Math.tanh(v * 5.6) : v);
-    x += motion ? 2 ** ((gesturePitch(n, motion, i / len, i / 24000) - base) / 12) : ratio;
+    x += motion
+      ? 2 **
+        ((gesturePitch(
+          n,
+          motion,
+          motion.carry ? i / (motion.kind === 'glide' ? travel : travel * 2) : i / len,
+          i / 24000,
+        ) -
+          base) /
+          12)
+      : ratio;
   }
   return out;
 }

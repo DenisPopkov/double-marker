@@ -1,11 +1,14 @@
-import {editions} from '../src/data/catalog'
+import { editions } from '../src/data/catalog';
 // Each entry is built from the published editions. Never list a directory from a URL.
 export const archives = [
   {
     key: 'books.zip',
     file: 'DoubleMarker-Books.zip',
     title: 'Книги в PDF',
-    description: 'Учебники с оглавлениями и иллюстрациями · '+editions.length+'. Внутри есть указатель с поиском по главам.',
+    description:
+      'Учебники с оглавлениями и иллюстрациями · ' +
+      editions.length +
+      '. Внутри есть указатель с поиском по главам.',
   },
   {
     key: 'workbooks.zip',
@@ -22,9 +25,9 @@ export const archives = [
   {
     key: 'practice.pdf',
     file: 'DoubleMarker-Practice.pdf',
-    title: '14 занятий с гитарой',
+    title: 'С чего начать занятие',
     description:
-      'Листы для двух недель практики. Выберите задачу, сыграйте первый дубль и сравните его со второй попыткой.',
+      'Практические задания со ссылками на страницы книг и тетрадей. Выберите задачу, сыграйте первый дубль и сравните его со второй попыткой.',
   },
   {
     key: 'complete.zip',

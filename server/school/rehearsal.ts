@@ -1,3 +1,5 @@
+import { bodyHit } from '../../src/music/body';
+import { intervalOf, harmonic } from '../../src/music/partials';
 import { demoScene, demos } from './demos';
 import { earFirst } from './ear-pages';
 import { workById } from '../press';
@@ -77,9 +79,13 @@ function placement(hits: Hit[], strings: number[], busy: number[], center: numbe
     const { note: n, motion } = hits[j];
     for (let s = 1; s <= strings.length; s++) {
       if (busy.includes(s) || plan.includes(s)) continue;
-      const fret = n - strings[strings.length - s];
+      const fret = n - intervalOf(hits[j].harmonic) - strings[strings.length - s];
       if (!Number.isInteger(fret) || fret < 0 || fret > 22) continue;
-      if (motion && (motion.to < strings[strings.length - s] || motion.to - strings[strings.length - s] > 24))
+      if (
+        motion &&
+        !(motion.kind === 'release' && motion.to < n) &&
+        (motion.to < strings[strings.length - s] || motion.to - strings[strings.length - s] > 24)
+      )
         continue;
       const l = fret ? Math.min(low, fret) : low,
         h = fret ? Math.max(high, fret) : high;
@@ -92,7 +98,7 @@ function placement(hits: Hit[], strings: number[], busy: number[], center: numbe
   if (best)
     hits.forEach((h, i) => {
       h.string = best![i];
-      h.fret = h.note - strings[strings.length - h.string];
+      h.fret = h.note - intervalOf(h.harmonic) - strings[strings.length - h.string];
     });
   return !!best;
 }
@@ -108,7 +114,7 @@ function timed(clip: Clip) {
   const strikes = new Map<number, Hit[]>();
   for (const [lane, events] of [clip.events, clip.second || []].entries()) {
     let now = 0;
-    for (const [notes, beats, strength, , motion] of events) {
+    for (const [notes, beats, strength, shade, motion] of events) {
       const end = now + beats,
         key = Math.round(now * 1e6) / 1e6;
       const current = strikes.get(key) || [];
@@ -118,6 +124,8 @@ function timed(clip: Clip) {
           end,
           lane,
           ...(motion ? { motion } : {}),
+          ...(bodyHit(shade) ? { drum: shade } : {}),
+          ...(harmonic(shade) ? { harmonic: shade } : {}),
           ...((strength ?? 0) < 0 || n < 0 ? { noise: true } : {}),
         });
       strikes.set(key, current);
@@ -158,9 +166,16 @@ export function practiceScore(id: string, chapter: number, key: string): Score {
         return {
           note: p.note,
           string: p.string,
-          fret: p.fret,
+          fret: match?.harmonic
+            ? p.note -
+              (scene.strings ?? standard)[(scene.strings ?? standard).length - p.string] -
+              scene.capo -
+              intervalOf(match.harmonic)
+            : p.fret,
+          ...(match?.harmonic ? { harmonic: match.harmonic } : {}),
           end: p.end,
           lane: match?.lane ?? 0,
+          ...(p.drum ? { noise: true, drum: p.drum } : {}),
           motion: p.motion,
         };
       }),
@@ -181,7 +196,7 @@ export function practiceScore(id: string, chapter: number, key: string): Score {
     center = 3;
   for (const [i, [at, attack]] of timeline.entries()) {
     const until = timeline[i + 1]?.[0] ?? duration;
-    const label = attack.map((h) => (h.noise ? '×' : note(h.note))).join(' + ') || '·';
+    const label = attack.map((h) => h.drum ?? (h.noise ? '×' : note(h.note))).join(' + ') || '·';
     const exact = clip.second ? [] : explicit(figure, markers?.[i]);
     const pitched = attack.filter((h) => !h.noise);
     const busy = cells.flatMap((c) =>
@@ -191,7 +206,11 @@ export function practiceScore(id: string, chapter: number, key: string): Score {
       if (
         exact.length === pitched.length &&
         exact.every(
-          ([s, f], i) => s > 0 && f >= 0 && f <= 24 && strings[strings.length - s] + f === pitched[i].note,
+          ([s, f], i) =>
+            s > 0 &&
+            f >= 0 &&
+            f <= 24 &&
+            strings[strings.length - s] + f + intervalOf(pitched[i].harmonic) === pitched[i].note,
         )
       ) {
         pitched.forEach((h, i) => {
