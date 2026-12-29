@@ -1,0 +1,35 @@
+---
+import Site from '../../../../components/layout/Site.astro';
+import { lessonCards } from '../../../../../scripts/listening/cards';
+import { pageBody } from '../../../../../scripts/listening/page';
+import '../../../../../scripts/listening/style.css';
+const cards = lessonCards();
+---
+
+<Site
+  title="Проверка на слух по книгам"
+  description="117 заданий из 44 гитарных книг. Сверяйте записи с нотами, сравнивайте ритм и силу щипка. Подберите листы для ученика и отдельно распечатайте ответы."
+>
+  <Fragment set:html={pageBody(cards)} />
+</Site>
+
+<script>
+  import { mount } from '../../../../../scripts/listening/player';
+  import { prepareRecordings } from '../../../../performance/card-sound';
+  mount(prepareRecordings);
+</script>
+
+<style is:global>
+  @media print {
+    body:has(#ear-pack) > :not(#content) {
+      display: none !important;
+    }
+    html:has(#ear-pack),
+    body:has(#ear-pack),
+    #content:has(#ear-pack) {
+      padding: 0 !important;
+      margin: 0 !important;
+      background: white !important;
+    }
+  }
+</style>

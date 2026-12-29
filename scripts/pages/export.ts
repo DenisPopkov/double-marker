@@ -5,6 +5,8 @@ import { dirname, join } from 'node:path';
 import { strict as assert } from 'node:assert';
 import { publishBooks } from './publish-books';
 import { bundle } from './bundle';
+import { listeningBundle } from '../listening/archive';
+import { earPacket } from '../../src/data/ear-packet';
 import { offlineApp } from '../offline-app';
 import { makePoster } from '../share';
 import { mapSiteUrl } from '../../src/lib/host';
@@ -97,6 +99,7 @@ for await (const file of glob('**/*.{html,css,js,mjs}', { cwd: stage })) {
 assert(pages > 200);
 await bundle(stage);
 await publishBooks(stage);
+await emit(earPacket.file.slice(1), await listeningBundle());
 await offlineApp(stage, base);
 for await (const file of glob('*/*.pcm', { cwd: 'server/press/instruments' }))
   await copy('server/press/instruments/' + file, 'instruments/' + file);

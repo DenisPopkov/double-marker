@@ -33,6 +33,7 @@ export function Plate({
 }) {
   const left = useLeft();
   const word = left ? leftText : (s: string) => s;
+  const description = describeFigure(fig, left, hide, blank);
   const axis = left && fig.kind === 'table' && fig.drawing ? geometry(fig.drawing) : undefined;
   return (
     <figure className={'press-plate is-' + fig.kind}>
@@ -140,7 +141,11 @@ export function Plate({
               className="study-drawing"
               role="img"
               data-reversed={axis ? 'spatial' : undefined}
-              aria-label={word(fig.drawing.alt)}
+              aria-label={
+                fig.drawing.reading && description
+                  ? [description.intro, ...description.lines].join(' ')
+                  : word(fig.drawing.alt)
+              }
             >
               {fig.drawing.paths.map(([d, s, f = 6, w = 2], i) =>
                 axis?.split && i === 14 ? (
@@ -273,7 +278,7 @@ export function Plate({
       )}
       <Steps
         staticNotes={staticNotes}
-        description={describeFigure(fig, left, hide, blank)}
+        description={description}
         active={fig.kind === 'grips' ? selected : active}
       />
     </figure>

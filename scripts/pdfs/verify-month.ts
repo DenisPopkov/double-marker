@@ -1,10 +1,9 @@
 import { strict as assert } from 'node:assert';
 import { readFile } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
-import { createCanvas } from '@napi-rs/canvas';
+import { scanCode } from './scan-code';
 import { PDFDocument } from 'pdf-lib';
-import { getDocument, type PDFPageProxy } from 'pdfjs-dist/legacy/build/pdf.mjs';
-import jsQR from 'jsqr';
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { month } from '../../server/school/month';
 import { dayPage, monthFile, monthSheets } from '../../src/data/month-book';
 import { preparation } from '../../src/pathway/preparation';
@@ -23,30 +22,6 @@ const numbered = (a: number[]) => [...a].sort((x, y) => x - y);
 const expected = new Map<string, boolean | string>();
 const codes = new Set<string>();
 let links = 0;
-
-// Crop the printed QR code from the PDF itself, independently of the SVG generator.
-async function scan(page: PDFPageProxy, bounds: number[], href: string) {
-  const scale = 3;
-  const [left, bottom, right, top] = bounds;
-  const w = Math.ceil((right - left) * scale),
-    h = Math.ceil((top - bottom) * scale);
-  assert(w > 175 && Math.abs(w - h) < 3, 'Размер кода');
-  const canvas = createCanvas(w, h);
-  const ctx = canvas.getContext('2d');
-  try {
-    await page.render({
-      canvas: null,
-      canvasContext: ctx as unknown as CanvasRenderingContext2D,
-      viewport: page.getViewport({ scale, offsetX: -left * scale, offsetY: -(page.view[3] - top) * scale }),
-      background: '#fff',
-    }).promise;
-    const qr = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
-    assert.equal(qr?.data, href, 'QR-код на странице ' + page.pageNumber);
-    codes.add(href);
-  } finally {
-    canvas.height = canvas.width = 1;
-  }
-}
 
 const job = getDocument({
   data: new Uint8Array(await readFile('public' + monthFile)),
@@ -123,7 +98,8 @@ try {
     async function verifyQR(href: string) {
       const a = annotations.find((a) => a.url === href && a.rect[3] - a.rect[1] > 50);
       assert(a, at + ' · Отсутствует ссылка на коде');
-      await scan(page, a.rect, href);
+      await scanCode(page, a.rect, href);
+      codes.add(href);
     }
     if (n === 1) {
       includes('Первые 30 дней с гитарой');

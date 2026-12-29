@@ -147,8 +147,7 @@ const seo = meta(
       import { trackReturn } from '../../pathway/resume';
       trackReturn();
       import { initLens } from '../../pathway/lens';
-      if (!document.documentElement.lang.startsWith('en'))
-        window.addEventListener('load', () => setTimeout(initLens, 100), { once: true });
+      if (!document.documentElement.lang.startsWith('en')) initLens();
       import { setupMotion } from '../../motion/main';
       import { initShelf } from '../../academy/shelf';
       setupMotion();

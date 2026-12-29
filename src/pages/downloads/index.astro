@@ -1,4 +1,5 @@
 ---
+import { earPacket } from '../../data/ear-packet';
 import LeftFiles from '../../components/books/LeftFiles.astro';
 import { editions } from '../../data/catalog';
 import { monthFile, monthSheets } from '../../data/month-book';
@@ -107,10 +108,44 @@ const illustrations = ['cut-p42', 'etch-hands', 'cut-p21', 'etch-rhythm', 'etch-
         <p>
           Нужна одна книга? В <a href="/books/">каталоге</a> у каждого издания есть свой PDF. Аудио, видео и
           материалы для печати вы найдёте на странице книги.
-          Для старта скачайте <a href={monthFile} download>«Первые 30 дней с гитарой» · PDF, {monthSheets} стр., {monthSize}</a>.
         </p>
       </div>
-      <LeftFiles/>
+      <div class="handouts">
+        <article>
+          <span class="eyebrow">Первый месяц · 30 занятий</span>
+          <h3>Первые 30 дней с гитарой</h3>
+          <p>На каждый день есть схема, четыре шага, поля для записей и QR-код для перехода к уроку.</p>
+          <div>
+            <a class="btn ink mini" href={monthFile} download>
+              PDF · {monthSheets} стр. · {monthSize} ↓
+              <span class="sr-only"> · Скачать тетрадь первого месяца</span>
+            </a>
+            <a href="/school/month/" class="text-cta">
+              Календарь занятий ↗
+            </a>
+          </div>
+        </article>
+        <article>
+          <span class="eyebrow">
+            {earPacket.tasks} заданий · {earPacket.books} книги
+          </span>
+          <h3>Проверка на слух</h3>
+          <p>
+            В архиве есть записи, листы ученика и отдельный PDF с ответами. Откройте index.html для занятий без
+            сети.
+          </p>
+          <div>
+            <a class="btn ink mini" href={earPacket.file} download>
+              ZIP · {earPacket.recordings + earPacket.clicks} WAV ↓
+              <span class="sr-only"> · Скачать проверку на слух с записями</span>
+            </a>
+            <a href={earPacket.route} class="text-cta">
+              Открыть задания ↗
+            </a>
+          </div>
+        </article>
+      </div>
+      <LeftFiles />
       <ul>
         {smaller.map((f, i) => (
           <li>
@@ -163,6 +198,54 @@ const illustrations = ['cut-p42', 'etch-hands', 'cut-p21', 'etch-rhythm', 'etch-
   </section>
 </Site>
 <style>
+  .handouts {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 26px 0;
+  }
+  .handouts article {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: start;
+    padding: clamp(18px, 2.7vw, 36px);
+    background: #fffdf7;
+    border: 1px solid #211f193f;
+    border-top: 5px solid var(--orange);
+  }
+  .handouts article + article {
+    border-top-color: var(--yellow);
+  }
+  .handouts h3 {
+    font-size: clamp(24px, 2vw, 33px);
+    letter-spacing: -0.035em;
+  }
+  .handouts article p {
+    font-size: 17px;
+    line-height: 1.52;
+  }
+  .handouts article .eyebrow {
+    color: var(--ink);
+    font-size: 13px;
+  }
+  .handouts article div {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    gap: 10px 21px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .handouts .text-cta {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  @media (max-width: 760px) {
+    .handouts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   .parts {
     display: grid;
     gap: 12px;

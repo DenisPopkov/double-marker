@@ -95,6 +95,18 @@ export const sight: PlateMaker = (k, a) => {
       '.' +
       (k === 15 ? ' Вторая атака продолжается под лигой.' : ''),
   );
+  // Preserve the unaltered score, including rests. The quiz audio may deliberately change it.
+  d.reading = {
+    meter: bar.meter,
+    keySigns: key ? 'Фа-диез и до-диез при ключе.' : undefined,
+    events: bar.voices.map(([notes, eighths], i) => ({
+      midi: notes[0] ?? null,
+      eighths,
+      sign: key || !sign[i] ? undefined : flat ? '♭' : sign[i] === '♮' ? '♮' : '♯',
+      flat: (flat && notes[0] % 12 === 10) || undefined,
+      tied: (k === 15 && i === 1) || undefined,
+    })),
+  };
   const stroke = (x: number, y: number, w: number) => path(d, 'M' + x + ' ' + y + 'h' + w, 0, 6, 1.3);
   for (let j = 0; j < 5; j++) stroke(6, 50 + j * 12, 646);
   path(d, 'M6 50V98M652 50V98', 0, 6, 2);
@@ -189,7 +201,14 @@ export const sight: PlateMaker = (k, a) => {
       at = x + 8 * up,
       end = (up === 1 ? high : low) - up * 34;
     path(d, 'M' + at + ' ' + (y - 2 * up) + 'V' + end, 0, 6, 2);
-    if (len===1&&first===last)path(d,'M'+at+' '+end+'q15 '+(up*12)+' 9 '+(up*23)+'q3 '+(-up*8)+' -9 '+(-up*14)+'Z',0,0,1);
+    if (len === 1 && first === last)
+      path(
+        d,
+        'M' + at + ' ' + end + 'q15 ' + up * 12 + ' 9 ' + up * 23 + 'q3 ' + -up * 8 + ' -9 ' + -up * 14 + 'Z',
+        0,
+        0,
+        1,
+      );
     if (link(i)) {
       const dx = notes[i + 1].x - x;
       path(d, 'M' + at + ' ' + end + 'h' + dx, 0, 6, 5);

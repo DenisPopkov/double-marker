@@ -6,7 +6,8 @@ import { leftFiles } from '../../src/school/orientation/editions';
 import { shots, sessions, license } from '../../src/school/hands/scenes';
 import { courseRoot, courseUrl, courseChecksums } from '../../src/lib/courses';
 import { academySets, setLink } from '../../src/data/academy-sets';
-import { stat } from 'node:fs/promises';
+import { stat, readFile } from 'node:fs/promises';
+import { earPacket } from '../../src/data/ear-packet';
 import { dayPage, monthFile } from '../../src/data/month-book';
 import { bookForProduct, editions, sku } from '../../src/data/catalog';
 import { readPath } from '../../src/data/presentation';
@@ -208,6 +209,26 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
     for (const url of data.links) {
       const dest = new URL(url);
       if (
+        route === earPacket.route &&
+        url.startsWith('https://denispopkov.github.io/double-marker' + route + '#n')
+      ) {
+        expect(dest.hash).toMatch(/^#n[0-9]{3}$/);
+        expect(data.ids).toContain(dest.hash.slice(1));
+        continue;
+      }
+      if (route === earPacket.route && dest.protocol === 'blob:') {
+        expect(dest.origin).toBe(origin);
+        const row = page.locator('#ear-pack .recording').filter({
+          has: page.locator('a[download][href="' + url + '"]'),
+        });
+        const [file] = await Promise.all([page.waitForEvent('download'), row.locator('a[download]').click()]);
+        expect(file.suggestedFilename()).toMatch(/^p\d+-\d+-[QB]\d+(-click)?\.wav$/);
+        const path = await file.path();
+        expect((await readFile(path!)).toString('ascii', 0, 4)).toBe('RIFF');
+        await file.delete();
+        continue;
+      }
+      if (
         route.startsWith('/en/programs/') &&
         url.startsWith('https://denispopkov.github.io/double-marker' + route + '#')
       ) {
@@ -268,11 +289,18 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
       expect(Number(license.headers()['content-length']), route).toBe((await stat('public' + route)).size);
       continue;
     }
-    if (route === monthFile) {
+    if (route === monthFile || route === earPacket.sheets || route === earPacket.answers) {
       const response = await checkFileLink(request, route);
       expect(response.status(), route).toBe(200);
       expect(response.headers()['content-type']).toContain('application/pdf');
-      expect(Number(response.headers()['content-length'])).toBe((await stat('public' + monthFile)).size);
+      expect(Number(response.headers()['content-length'])).toBe((await stat('public' + route)).size);
+      continue;
+    }
+    if (route === earPacket.file) {
+      const response = await checkFileLink(request, route);
+      expect(response.status(), route).toBe(200);
+      expect(response.headers()['content-type']).toContain('application/zip');
+      expect(Number(response.headers()['content-length'])).toBe((await stat('dist' + earPacket.file)).size);
       continue;
     }
     if (!found.has(route)) {

@@ -58,6 +58,7 @@ export const schoolScreens = new Map([
   ['/school/device/', '#device-state'],
   ['/academy/', '.jm-task'],
   ['/school/ear/', '.ear-lab'],
+  ['/school/ear/cards/', '#ear-pack.ready article:not([hidden])'],
   ['/school/generator/', '.study-gen'],
   ['/school/chords/', '.atlas'],
   ['/school/score/', '.score-editor'],

@@ -1,4 +1,4 @@
-import {useWording} from '../orientation/useLeft';
+import { useWording } from '../orientation/useLeft';
 import { useEffect, useState, useMemo, useRef } from 'react';
 import { countText } from '../../data/topics';
 import { download } from '../practice/recording';
@@ -41,7 +41,7 @@ const summary = (v: Syllabus) =>
   countText(v.steps.length, 'занятие', 'занятия', 'занятий') + ' · ' + homeworkTime(v) + ' мин';
 const blankPlan = (p: Syllabus) => !p.title && !p.goal && !p.group && !p.steps.length;
 export function Teacher({ books, samples }: Props) {
-  const word=useWording();
+  const word = useWording();
   const [desk, set] = useState(emptyDesk),
     [active, open] = useState(-1);
   const [seed, choose] = useState<Selection>();
@@ -243,9 +243,14 @@ export function Teacher({ books, samples }: Props) {
               Соберите программу из {total.toLocaleString('ru-RU')} глав. Назначьте ученику работу на дом и
               распечатайте комплект с упражнениями.
             </p>
-            <a className="dm-under" href="/programs/">
-              Готовые программы ↗
-            </a>
+            <div className="tc-shortcuts">
+              <a className="dm-under" href="/programs/">
+                Готовые программы ↗
+              </a>
+              <a className="dm-under" href="/school/ear/cards/">
+                Задания на слух для печати ↗
+              </a>
+            </div>
           </div>
           <div className="tc-medal" aria-hidden="true">
             <span>

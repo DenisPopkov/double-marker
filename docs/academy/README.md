@@ -30,7 +30,7 @@
 | 9 | [Редактор нот и табулатур](https://denispopkov.github.io/double-marker/school/score/) | Запишите два голоса на разных дорожках и распечатайте партии. Перед обменом проверьте [ограничения MIDI, MusicXML и Guitar Pro](performance.md#ноты). |
 | 10 | [Аккорды](https://denispopkov.github.io/double-marker/school/chords/) | Сравните варианты одного аккорда по растяжке и баррэ. Подберите ближайшую форму следующего аккорда. |
 | 11 | [Генератор упражнений](https://denispopkov.github.io/double-marker/school/generator/) | Выберите технику, тональность, число тактов и темп. Отправьте удачный вариант в редактор. |
-| 12 | [Слуховой практикум](https://denispopkov.github.io/double-marker/school/ear/) | Восстановите ритм или мелодию. Смените тип упражнения и узнайте на слух эффект, тембр или последовательность аккордов. |
+| 12 | [Слуховой практикум](https://denispopkov.github.io/double-marker/school/ear/) | Восстановите ритм или мелодию. Сравните [два ритмических задания](https://denispopkov.github.io/double-marker/school/ear/cards/?cards=056,104) или выберите из [117 карточек](https://denispopkov.github.io/double-marker/school/ear/cards/) свой пример. |
 | 13 | [300 пьес и минусовок](https://denispopkov.github.io/double-marker/school/band/) | Найдите подходящий темп и стиль. Отключите солирующую партию и придумайте свой ответ поверх аккомпанемента. |
 
 ## Книги
@@ -65,7 +65,7 @@
 | 27 | [Динамика игры](https://denispopkov.github.io/double-marker/school/progress/) | Откройте пример отчёта, затем сравните два собственных дубля. [Работа с графиками и записями](statistics.md). |
 | 28 | [Достижения](https://denispopkov.github.io/double-marker/school/achievements/) | Выберите добровольное испытание или оформите личный сертификат пройденной программы. Пропускать дни можно. |
 | 29 | [Курсы без сети](https://denispopkov.github.io/double-marker/school/courses/) | Скачайте ZIP выбранной программы и распакуйте его целиком. [Как запустить упражнения, видео и звук](courses.md). |
-| 30 | [Преподавательская](https://denispopkov.github.io/double-marker/school/teacher/) | Составьте программу из глав разных книг. Выгрузите ученический лист и ответы отдельно. [Готовая неделя с заданиями](teacher.md). |
+| 30 | [Преподавательская](https://denispopkov.github.io/double-marker/school/teacher/) | Составьте программу из глав разных книг. Выгрузите ученический лист и ответы отдельно. [Готовая неделя](teacher.md) и [карточки для урока](teacher.md#задания-на-слух). |
 
 ## Удобство, самопроверка и новые форматы
 

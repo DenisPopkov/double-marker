@@ -32,6 +32,7 @@ function peaks(option: SoundOption) {
       {examples.options.map((opt) => (
         <button
           type="button"
+          disabled
           aria-pressed="false"
           aria-label={'Послушать — ' + opt.label}
           data-tone={JSON.stringify(opt)}
@@ -47,7 +48,7 @@ function peaks(option: SoundOption) {
         </button>
       ))}
     </div>
-    <p class="note">Учебный синтез звука. Повторное нажатие остановит пример.</p>
+    <p class="note">Чтобы послушать примеры, включите JavaScript.</p>
     <span class="sr-only" role="status"></span>
   </figure>
 )}
@@ -92,6 +93,14 @@ function peaks(option: SoundOption) {
           msg.textContent = error.textContent;
         }
       });
+    // Enable playback once the surrounding diagrams have their zoom buttons.
+    const enable = () => {
+      desk.querySelector<HTMLElement>('.note')!.textContent =
+        'Учебный синтез звука. Повторное нажатие остановит пример.';
+      for (const button of controls) button.disabled = false;
+    };
+    if (document.readyState === 'complete') enable();
+    else document.addEventListener('DOMContentLoaded', enable, { once: true });
     window.addEventListener('pagehide', () => {
       stop();
       player.release();
@@ -136,7 +145,11 @@ function peaks(option: SoundOption) {
     letter-spacing: -0.02em;
     border-radius: 3px;
   }
-  button:hover {
+  button:disabled {
+    cursor: default;
+    opacity: 0.7;
+  }
+  button:enabled:hover {
     border-color: var(--tint);
   }
   .toggle {

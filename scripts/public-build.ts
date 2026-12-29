@@ -1,4 +1,6 @@
 import { materials } from '../server/school/english/files';
+import { listeningBundle } from './listening/archive';
+import { earPacket } from '../src/data/ear-packet';
 import { offlineApp } from './offline-app';
 import { announcement, checkFreeText } from './content-check';
 import { existsSync } from 'node:fs';
@@ -46,6 +48,8 @@ const previews = new Set(
 const full = new Map(editions.filter((b) => inStart(b.id)).map((b) => ['samples/' + b.id + '.pdf', b.pages]));
 if (full.size !== 2) throw Error('Неверный состав Старта');
 full.set(monthFile.slice(1), monthSheets);
+full.set(earPacket.sheets.slice(1), earPacket.tasks);
+full.set(earPacket.answers.slice(1), earPacket.tasks);
 // Permit only the generated classroom scores and recordings in this public directory.
 const practiceFiles = new Map(materials().files);
 for await (const source of glob(staged + '**/*', { exclude: [staged + 'share/*'] })) {
@@ -139,6 +143,7 @@ await writeFile(
 );
 if (practiceFiles.size) throw Error('Неполный комплект материалов на английском');
 if (previews.size || full.size) throw Error('Не все образцы на месте');
+await writeFile(staged.slice(0, -1) + earPacket.file, await listeningBundle());
 await offlineApp(staged);
 {
   const src = staged.slice(0, -1),

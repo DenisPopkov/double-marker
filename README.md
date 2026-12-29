@@ -70,6 +70,14 @@
 
 [![Звуковая проверка с подсветкой текущей ноты](docs/screenshots/ear-trace.webp)](https://denispopkov.github.io/double-marker/read/ritm-sektsiya/?chapter=3&task=2)
 
+[Сравните две версии этой записи](https://denispopkov.github.io/double-marker/school/ear/cards/?cards=056,104). В карточке № 056 метроном отмечает каждую восьмую, в № 104 он звучит вдвое реже. Сыграйте фразу под оба варианта. Удалось сохранить ровный ритм, когда щелчков стало меньше?
+
+В [подборке из 44 книг](https://denispopkov.github.io/double-marker/school/ear/cards/) есть 117 заданий. Можно замедлять запись, повторять трудное место и собирать листы для урока. В каждом PDF номер страницы совпадает с номером задания.
+
+[Листы ученика · PDF](https://denispopkov.github.io/double-marker/handouts/listening-sheets.pdf) · [Ответы и разборы · PDF](https://denispopkov.github.io/double-marker/handouts/listening-answers.pdf) · [Весь комплект с записями · ZIP, 13,8 МБ](https://denispopkov.github.io/double-marker/handouts/listening.zip)
+
+[![Сверка с нотами. Сравните такт с записью и отметьте, что изменилось](docs/screenshots/ear-cards.webp)](https://denispopkov.github.io/double-marker/school/ear/cards/?cards=001,055,056,093,104#n093)
+
 [Как устроены слуховые задания и что исправили в книгах](docs/academy/editorial.md)
 
 ## Если гриф смотрит вправо
@@ -311,6 +319,8 @@ npm start
 | `npm run verify:studies` | Видео, синхронизацию нот со звуком и автономные уроки |
 | `npm run pdf:month` | Собрать тетрадь первого месяца из уроков, упражнений и схем |
 | `npm run verify:month` | Проверить 64 страницы, QR-коды, переходы и сохранение ответов в PDF |
+| `npm run pdf:listening` | Собрать два комплекта листов с QR-кодами из карточек и звуковых архивов книг |
+| `npm run verify:listening` | После `npm run build` проверить архив, 135 WAV, печать, формы и занятия без сети |
 | `npm run verify:downloads` | Распаковать файлы по очереди и сверить их с оригиналами |
 | `npm run build:pages` | Статическую версию в `.work/pages` после [подготовки двух томов](docs/pages.md) |
 

@@ -1,4 +1,4 @@
-import { countAt, fingering, note, pitch, type Figure } from '../../academy/model';
+import { countAt, fingering, note, pitch, type Figure, type LineDrawing } from '../../academy/model';
 import { accidentals, spelling } from '../../academy/notation';
 import { strokes } from '../../academy/strokes';
 import { bodyHit, bodyNames } from '../../music/body';
@@ -43,13 +43,18 @@ const durations: Record<number, string> = {
   16: 'целая',
 };
 export const durationName = (ticks: number) => durations[ticks] || ticks + '/16';
-export function spokenNote(midi: number) {
+function namedPitch(midi: number, flat: boolean) {
   const number = Math.floor(midi / 12) - 1;
-  return names[midi % 12] + ' ' + (octaves[number] ?? 'октавы ' + number) + ' (' + note(midi) + ')';
+  const latin = note(midi, flat);
+  const name = flat && latin.includes('♭') ? names[(midi + 1) % 12] + '-бемоль' : names[midi % 12];
+  return name + ' ' + (octaves[number] ?? 'октавы ' + number) + ' (' + latin + ')';
+}
+export function spokenNote(midi: number) {
+  return namedPitch(midi, false);
 }
 // Input is the written pitch on the treble staff. E4 is the lowest line.
-export function staffPlace(written: number) {
-  const offset = spelling(written) - spelling(64);
+export function staffPlace(written: number, flat = false) {
+  const offset = spelling(written) + (flat && note(written, true).includes('♭') ? 1 : 0) - spelling(64);
   if (offset >= 0 && offset <= 8)
     return offset % 2 === 0
       ? 1 + offset / 2 + '-я линия снизу'
@@ -63,9 +68,15 @@ export function staffPlace(written: number) {
     ? count + '-я добавочная ' + (high ? 'сверху' : 'снизу')
     : (high ? 'над ' : 'под ') + count + '-й добавочной ' + (high ? 'сверху' : 'снизу');
 }
-export function pitches(midi: number) {
+export function pitches(midi: number, flat = false) {
   return (
-    'На стане ' + spokenNote(midi + 12) + ', ' + staffPlace(midi + 12) + '. Звучит ' + spokenNote(midi) + '.'
+    'На стане ' +
+    namedPitch(midi + 12, flat) +
+    ', ' +
+    staffPlace(midi + 12, flat) +
+    '. Звучит ' +
+    namedPitch(midi, flat) +
+    '.'
   );
 }
 export function where(string: number, fret: number) {
@@ -81,6 +92,27 @@ const techniques: Record<string, string> = {
 function timeLabel(time: number, meter: string) {
   const syllable = countAt(time, meter);
   return syllable ? 'Счёт «' + syllable + '»' : 'Начало на шестнадцатой ' + (1 + Math.round(time * 2));
+}
+export function describeReading(staff: NonNullable<LineDrawing['reading']>): Description {
+  let time = 0;
+  const lines = staff.events.map(({ midi, eighths, sign, flat, tied }) => {
+    const start = timeLabel(time, staff.meter) + '. ';
+    time += eighths;
+    const span = durationName(eighths * 2);
+    if (midi === null) return start + 'Пауза — ' + span + '.';
+    const symbol =
+      sign === '♮' ? 'Бекар отменяет диез. ' : sign === '♭' ? 'Бемоль. ' : sign === '♯' ? 'Диез. ' : '';
+    const length = tied
+      ? 'Две восьмые под лигой. Держите звук четверть без повторного щипка. '
+      : 'Длительность — ' + span + '. ';
+    return start + length + symbol + pitches(midi, flat);
+  });
+  const intro =
+    'Такт В. Размер ' +
+    staff.meter +
+    '. Скрипичный ключ с восьмёркой снизу. Гитара звучит на октаву ниже записи.' +
+    (staff.keySigns ? ' ' + staff.keySigns : '');
+  return { title: 'Такт В по нотам', intro, lines };
 }
 export function describeBar(bar: Bar, hide = '', only = false): Description {
   const score = hide !== 'score',
@@ -176,6 +208,7 @@ export function describeFigure(fig: Figure, left = false, hide = '', blank = fal
       };
     case 'table':
       if (!fig.drawing) return;
+      if (fig.drawing.reading) return describeReading(fig.drawing.reading);
       return {
         title: 'Рисунок словами',
         intro: text(fig.drawing.alt),

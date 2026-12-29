@@ -1,12 +1,12 @@
-import { useState, useRef } from 'react';
-import {useLeft} from './orientation/useLeft';
+import { useEffect, useState, useRef } from 'react';
+import { useLeft } from './orientation/useLeft';
 import { setHand } from './profile';
 import type { HandPhoto } from './hand-photos';
 import './hands.css';
 type HandVideo = HandPhoto & { poster: string; seconds: number };
 export type PictureSet = { photos: HandPhoto[]; videos?: HandVideo[] };
 export function Handed() {
-  const left=useLeft();
+  const left = useLeft();
   return (
     <button
       className="dm-left"
@@ -23,6 +23,8 @@ export function Handed() {
 export function HandView({ set }: { set: PictureSet }) {
   const [index, pick] = useState(0);
   const [slow, change] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const vid = useRef<HTMLVideoElement>(null);
   const image = set.photos[index],
     video = set.videos?.[index - set.photos.length],
@@ -98,6 +100,11 @@ export function HandView({ set }: { set: PictureSet }) {
               <a href={'/school/hands/?lesson=' + lessonFor(item.src)}>Посмотреть с трёх ракурсов ↗</a>
             </p>
           </figcaption>
+          {image && mounted && (
+            <button type="button" className="dm-lens-trigger" aria-haspopup="dialog">
+              Фото крупнее ↗
+            </button>
+          )}
         </figure>
       </div>
     </details>

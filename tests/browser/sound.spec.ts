@@ -95,3 +95,63 @@ test('если Web Audio недоступен, вопрос и практика 
   await page.locator('.quiz summary').click();
   await expect(page.locator('.quiz details p')).toBeVisible();
 });
+
+test('графики и кнопки занимают своё место до первого выбора звука', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.addEventListener('load', () => {
+      const el = document.querySelector<HTMLElement>('[data-tone]');
+      if (el) el.dataset.initialY = String(el.getBoundingClientRect().y + scrollY);
+    });
+  });
+  await page.goto('/lessons/pedals-05/');
+  const panel = page.locator('[data-listening]');
+  const first = panel.locator('[data-tone]').first();
+  await expect(first).toBeEnabled();
+  const zoom = panel.locator('.dm-lens-trigger');
+  await expect(zoom).toBeVisible();
+  const distance = await first.evaluate((el) =>
+    Math.abs(Number((el as HTMLElement).dataset.initialY) - el.getBoundingClientRect().y - scrollY),
+  );
+  expect(distance).toBeLessThan(1);
+  const labels = await panel.locator('[data-tone] > span').allTextContents();
+  const original = await panel
+    .locator('[data-tone] > svg path')
+    .evaluateAll((els) => els.map((p) => p.getAttribute('d')));
+  await zoom.focus();
+  await page.keyboard.press('Enter');
+  const lens = page.getByRole('dialog', { name: 'Просмотр крупным планом' });
+  await expect(lens.locator('.lens-wave > span')).toHaveText(labels);
+  await expect(lens.locator('.lens-content button,.lens-content [data-tone]')).toHaveCount(0);
+  const paths = lens.locator('.lens-wave > svg path');
+  expect(await paths.evaluateAll((els) => els.map((p) => p.getAttribute('d')))).toEqual(original);
+  const width = () => paths.first().evaluate((p) => p.getBoundingClientRect().width);
+  const before = await width();
+  expect(before).toBeGreaterThan(100);
+  await page.keyboard.press('+');
+  await expect(lens.locator('output')).toHaveText('125%');
+  expect(await width()).toBeGreaterThan(before);
+  await page.keyboard.press('Escape');
+  await expect(zoom).toBeFocused();
+  await expect(panel.locator('[aria-pressed=true]')).toHaveCount(0);
+});
+
+test('пока обработчик звука загружается, примеры не обещают воспроизведение', async ({ page }) => {
+  let resume!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  await page.route(/\/Listening\.astro_[^/]+\.js$/, async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await page.goto('/lessons/pedals-05/', { waitUntil: 'commit' });
+  const panel = page.locator('[data-listening]');
+  try {
+    await expect(panel.locator('[data-tone]:disabled')).toHaveCount(3);
+    await expect(panel.locator('.note')).toContainText('JavaScript');
+  } finally {
+    resume();
+  }
+  await expect(panel.locator('[data-tone]:enabled')).toHaveCount(3);
+  await expect(panel.locator('.note')).toContainText('Повторное нажатие');
+});

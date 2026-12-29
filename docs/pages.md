@@ -9,6 +9,8 @@ DM_LIBRARY_VOLUMES=1 npm run books:library
 DM_LIBRARY_VOLUMES=1 npm run verify:downloads
 npm run verify:left
 npm run build
+npm run verify:month
+npm run verify:listening
 PUBLIC_SITE_URL=https://denispopkov.github.io \
 PUBLIC_PAGES_BASE=/double-marker \
 PUBLIC_RELEASE=https://github.com/DenisPopkov/double-marker/releases/download/school-500 \
@@ -46,6 +48,12 @@ DM_LIBRARY_VOLUMES=1 npm run verify:downloads
 При переходе к помощнику из главы или по запросу вроде «P100 гл. 33» браузер получает данные выбранной книги и модуль упражнений. Десять встроенных вопросов и восемь подсказок на странице поиска используют общий файл `study/questions.bin`. Свободный поиск по всей библиотеке загружает полную версию (`school-full.js`). Она же откроет книгу, если основной файл повреждён или ещё не появился на сервере. По сети передаются имена статических ресурсов. Текст вопроса, выбранные варианты и заметки остаются в браузере. Ключи доступны в материалах открытого проекта. В самой читалке их показывает действие проверки или разбора.
 
 После `npm run build:pages` выполните `npm run verify:pages`. Проверка сравнит данные глав, партитуры, задания, подсказки и ответы с локальным изданием. Для полной сверки звука запустите `DM_VERIFY_WAV=all npm run verify:pages`. Понадобятся исходные архивы `private/audio/`. В завершение Chromium и WebKit запросят одну книгу десять раз параллельно и откроют другую при имитации повреждённого файла. Проверка использует временный сервер на петлевом интерфейсе.
+
+## Листы для занятий
+
+В каталоге `handouts/` находятся [тетрадь первого месяца](https://denispopkov.github.io/double-marker/handouts/first-month.pdf), [слуховые задания](https://denispopkov.github.io/double-marker/handouts/listening-sheets.pdf), [ответы](https://denispopkov.github.io/double-marker/handouts/listening-answers.pdf) и [архив с записями](https://denispopkov.github.io/double-marker/handouts/listening.zip). PDF входят в исходники. Для обновления печатных листов выполните `npm run pdf:month` и `npm run pdf:listening` перед сборкой. ZIP из 135 WAV, двух PDF и автономной страницы собирается автоматически из локальных архивов книг. Обе версии сайта получают одинаковый ZIP.
+
+В напечатанных листах ссылки и QR-коды указывают на публичную школу. На локальном сайте подборка для ученика тоже открывается по этому адресу. Если меняете владельца или имя проекта, проверьте адреса в `scripts/listening/`, `scripts/pdfs/` и заново выпустите PDF.
 
 ## Издания для левшей и размер сайта
 

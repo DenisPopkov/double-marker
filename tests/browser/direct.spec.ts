@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { editions, sku } from '../../src/data/catalog';
 import { bookPath, readPath } from '../../src/data/presentation';
+import { earPacket } from '../../src/data/ear-packet';
+import { monthFile } from '../../src/data/month-book';
 import { lessons } from '../../src/data/lessons';
 import { packs, packPath, packFlow } from '../../src/data/packs';
 import { academySets, setLink } from '../../src/data/academy-sets';
@@ -126,9 +128,11 @@ test('Без JavaScript · оглавления всех программ и ф�
     await expect(button).toHaveAccessibleName('Скачать «' + title + '» · ' + (await button.innerText()).trim());
   }
   const hrefs = await files.evaluateAll((nodes) => nodes.map((a) => a.getAttribute('href')).sort());
-  expect(hrefs).toEqual(
-    ['books.zip', 'complete.zip', 'notebooks.zip', 'practice.pdf', 'studies.zip', 'workbooks.zip'].map(
+  expect(hrefs).toEqual([
+    ...['books.zip', 'complete.zip', 'notebooks.zip', 'practice.pdf', 'studies.zip', 'workbooks.zip'].map(
       (name) => '/api/downloads/' + name,
     ),
-  );
+    monthFile,
+    earPacket.file,
+  ]);
 });

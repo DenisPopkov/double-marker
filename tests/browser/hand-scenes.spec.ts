@@ -186,3 +186,48 @@ test('Занятие с преподавателем · ссылки, пары �
   await expect(page.locator('#my-takes input[type=file]')).toHaveCount(2);
   expect(external).toEqual([]);
 });
+
+test('Урок с фотографиями · открытая галерея сохраняется при медленном запуске, крупный план следует за выбором', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  let resume!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  await page.route(/\/HandView\.[^/]+\.js$/, async (route) => {
+    await gate;
+    await route.continue();
+  });
+  const gallery = page.locator('details.dm-hands');
+  const zoom = gallery.getByRole('button', { name: 'Фото крупнее ↗' });
+  await page.goto('/lessons/hands-05/', { waitUntil: 'commit' });
+  const heading = gallery.locator('summary');
+  const original = await heading.elementHandle();
+  try {
+    await heading.click();
+    await expect(gallery.locator('img')).toBeVisible();
+    await expect(gallery.locator('button.dm-lens-trigger')).toHaveCount(0);
+  } finally {
+    resume();
+  }
+  await expect(zoom).toBeVisible();
+  expect(await original.evaluate((el) => el.isConnected)).toBe(true);
+  const choices = gallery.getByRole('group').locator('button');
+  const before = await gallery.locator('img').getAttribute('alt');
+  await choices.last().click();
+  await expect(gallery.locator('video')).toBeVisible();
+  await expect(gallery.locator('button.dm-lens-trigger')).toHaveCount(0);
+  await choices.nth(1).click();
+  await expect(gallery.locator('img')).not.toHaveAttribute('alt', before!);
+  const selected = await gallery.locator('img').getAttribute('alt');
+  await zoom.focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Просмотр крупным планом' });
+  await expect(dialog.locator('img')).toHaveAttribute('alt', selected!);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(zoom).toBeFocused();
+  expect(errors).toEqual([]);
+});

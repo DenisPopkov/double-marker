@@ -559,6 +559,11 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 24px 44px;
 }
+.tc-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
 .tc-app .dm-band .dm-under {
   display: inline-block;
   margin-top: 15px;

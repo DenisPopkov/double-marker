@@ -20,6 +20,8 @@
     "pdf": "npm run pdf:editions",
     "pdf:month": "tsx scripts/pdfs/first-month.tsx && npm run verify:month",
     "verify:month": "tsx scripts/pdfs/verify-month.ts",
+    "pdf:listening": "tsx scripts/listening/verify.ts --paper",
+    "verify:listening": "tsx scripts/listening/verify.ts",
     "books:left": "tsx scripts/pdfs/left-library.ts",
     "prepare:left": "npm run pdf:left && npm run pdf:left-workbooks && npm run pdf:left-index && npm run pdf:left-previews",
     "pdf:left-previews": "tsx scripts/pdfs/editions.tsx --left-previews",
