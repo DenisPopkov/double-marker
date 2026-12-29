@@ -1,3 +1,6 @@
+import hints from '../data/term-hints.json';
+import { Voice } from './glossary/Voice';
+import { urlFor } from './glossary/model';
 import { Pen } from './reader/Appearance';
 import { paint, colors, refId, inks, inkOf, type RangeMark, type Ink } from './reader/ink';
 import { useEffect, useRef, useState, useContext } from 'react';
@@ -78,6 +81,7 @@ export function Definition({ term, close }: { term: Term; close: () => void }) {
       void context.current?.close();
     };
   }, []);
+  const entry = (hints as Record<string, string>)[term.name];
   const tones = term.notes.filter(Boolean),
     low = Math.min(...tones),
     range = Math.max(3, Math.max(...tones) - low);
@@ -98,6 +102,16 @@ export function Definition({ term, close }: { term: Term; close: () => void }) {
         <p className="eyebrow">Словарь гитариста</p>
         <h3>{term.name}</h3>
         <p>{term.brief}</p>
+        {entry && (
+          <Voice
+            id={entry}
+            name={term.name}
+            before={() => {
+              void context.current?.close();
+              context.current = null;
+            }}
+          />
+        )}
         <svg viewBox="0 0 300 85" aria-label="Контур высоты звуков" role="img">
           {[12, 32, 52, 72].map((y) => (
             <path key={y} d={'M0 ' + y + 'h300'} stroke="currentColor" opacity=".2" />
@@ -137,6 +151,11 @@ export function Definition({ term, close }: { term: Term; close: () => void }) {
         >
           ▶ Послушать пример
         </button>
+        {entry && (
+          <a className="dm-open-entry" href={urlFor(entry)}>
+            Статья и упражнения ↗
+          </a>
+        )}
         {failed && <p role="alert">Звук недоступен в этом браузере.</p>}
       </div>
     </dialog>

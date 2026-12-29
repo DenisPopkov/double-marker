@@ -1,3 +1,4 @@
+import { atlasLookup, hintFor } from '../glossary/model';
 import { useState, useRef, useEffect } from 'react';
 import type { BookDetails } from '../../academy/model';
 import { byTerm, directory, termKey } from './directory';
@@ -108,10 +109,15 @@ export function LibraryMap({ book, index, open }: Props) {
         )}
         <div className="lm-find">
           {results.slice(0, expanded ? results.length : 12).map(({ term, chapter }) => (
-            <button key={term} onClick={() => jump(chapter)}>
-              {term}
-              {route(chapter)}
-            </button>
+            <div className="lm-term" key={term}>
+              <button onClick={() => jump(chapter)}>
+                {term}
+                {route(chapter)}
+              </button>
+              <a href={hintFor(atlasLookup(term))} aria-label={'Словарь · ' + term}>
+                Словарь ↗
+              </a>
+            </div>
           ))}
         </div>
         {results.length > 12 && (

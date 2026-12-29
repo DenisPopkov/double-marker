@@ -1,0 +1,13 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Glossary } from '../../../school/glossary/Glossary';
+import { words } from '../../../../server/school/terms/public';
+import { sections } from '../../../../server/school/terms/groups';
+---
+
+<Site
+  title="Музыкальный словарь"
+  description="Найдите гитарный термин, послушайте определение и примеры. Проверьте себя на инструменте и откройте главу с упражнениями."
+>
+  <Glossary client:load words={words} sections={Object.keys(sections)} />
+</Site>

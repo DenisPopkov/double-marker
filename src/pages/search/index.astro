@@ -2,6 +2,8 @@
 import { DeepSearch } from '../../school/DeepSearch';
 import Site from '../../components/layout/Site.astro';
 import Icon from '../../components/ui/Icon.astro';
+import { glossary } from '../../../server/school/terms/rows';
+import { urlFor } from '../../school/glossary/model';
 import { results } from '../../data/search';
 ---
 
@@ -37,6 +39,16 @@ import { results } from '../../data/search';
           <a href={'?q=' + encodeURIComponent(topic)}>{topic}</a>
         ))}
       </div>
+      <nav class="find-words" aria-label="Статьи словаря" hidden>
+        <a href="/school/glossary/">Словарь со звуком ↗</a>
+        <div>
+          {glossary.map((w) => (
+            <a hidden href={urlFor(w.id)} data-other={w.aliases}>
+              {w.name}
+            </a>
+          ))}
+        </div>
+      </nav>
       <DeepSearch client:load />
       <div class="bar">
         <span class="label" role="status" aria-live="polite" data-found>
@@ -94,6 +106,33 @@ import { results } from '../../data/search';
   const count = document.querySelector<HTMLElement>('[data-found]')!;
   const empty = document.querySelector<HTMLElement>('.empty')!;
   const more = document.querySelector<HTMLButtonElement>('[data-more]')!;
+  const words = document.querySelector<HTMLElement>('.find-words')!;
+  const links = [...words.querySelectorAll<HTMLAnchorElement>('a[data-other]')].map((el) => ({
+    el,
+    index: searchable(el.textContent, el.dataset.other ?? ''),
+    names: [el.textContent, ...(el.dataset.other ?? '').split(', ')].map((t) =>
+      t.toLowerCase().replaceAll('ё', 'е'),
+    ),
+  }));
+  function glossaryMatches(query: string) {
+    const q = query.toLowerCase().replaceAll('ё', 'е');
+    const hits = q
+      ? links
+          .map((row) => ({
+            el: row.el,
+            score: row.names.includes(q) ? 10000 : q.length >= 3 ? matchScore(q, row.index) : 0,
+          }))
+          .filter((x) => x.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 5)
+      : [];
+    const visible = new Set(hits.map((h) => h.el));
+    for (const { el } of links) el.hidden = !visible.has(el);
+    const box = words.querySelector('div')!;
+    for (const { el } of hits) box.append(el);
+    words.hidden = !hits.length;
+    return hits.length;
+  }
   let limit = 16;
   function search(updateUrl = true, mode: 'reset' | 'expand' = 'reset') {
     if (mode === 'reset') limit = 16;
@@ -109,7 +148,8 @@ import { results } from '../../data/search';
       fragment.append(el);
     }
     pool.replaceChildren(fragment);
-    empty.hidden = n > 0;
+    const extra = glossaryMatches(query);
+    empty.hidden = n + extra > 0;
     more.hidden = n <= limit;
     if (mode === 'expand') pool.querySelectorAll<HTMLAnchorElement>('a')[limit - 16]?.focus();
     count.textContent = (query ? 'Найдено материалов' : 'Все материалы') + ' · ' + n;
@@ -129,7 +169,10 @@ import { results } from '../../data/search';
     e.preventDefault();
     search();
     field.blur();
-    document.querySelector<HTMLAnchorElement>('.hit:not([hidden])')?.focus();
+    (
+      document.querySelector<HTMLAnchorElement>('.hit:not([hidden])') ??
+      words.querySelector<HTMLAnchorElement>('a[data-other]:not([hidden])')
+    )?.focus();
   });
   form.addEventListener('reset', (e) => {
     e.preventDefault();
@@ -156,6 +199,30 @@ import { results } from '../../data/search';
   });
 </script>
 <style>
+  .find-words,
+  .find-words > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+  }
+  .find-words {
+    margin-block: 18px;
+    padding-block: 14px;
+    border-block: 1px solid var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .find-words > div a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: var(--blue);
+  }
+  .find-words[hidden],
+  .find-words a[hidden] {
+    display: none;
+  }
+
   [data-more]:not([hidden]) {
     display: flex;
     margin: 32px auto 0;

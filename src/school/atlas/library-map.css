@@ -128,3 +128,29 @@
   text-underline-offset: 3px;
   text-decoration: underline;
 }
+
+.library-map .lm-term {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+.library-map .lm-term button {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  border-radius: 6px 0 0 6px;
+}
+.library-map .lm-term a {
+  display: flex;
+  align-items: center;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.82em;
+  max-width: 43%;
+  border-left: 0;
+  color: #ffdc76;
+}
+.library-map .lm-term a:hover {
+  background: #ffdc76;
+  color: #171a1f;
+}

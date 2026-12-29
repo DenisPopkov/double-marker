@@ -46,6 +46,14 @@
 
 [Откройте главу про интервалы](https://denispopkov.github.io/double-marker/read/intervaly/?chapter=1). На панели «Вид текста» выберите тему, шрифт и интервал. Выделите фразу и нажмите на цвет. [Все заметки](https://denispopkov.github.io/double-marker/school/notes/) можно отфильтровать, распечатать и забрать в TXT. [Как работают пометки и перенос](docs/academy/reader.md).
 
+## Как это звучит?
+
+В [музыкальном словаре](https://denispopkov.github.io/double-marker/school/glossary/) есть 365 озвученных определений, упражнения и ссылки на главы. Сравните [унисон](https://denispopkov.github.io/double-marker/school/glossary/?word=unison) с [октавой](https://denispopkov.github.io/double-marker/school/glossary/?word=octave) или послушайте, что делает [хорус](https://denispopkov.github.io/double-marker/school/glossary/?word=chorus-effect).
+
+[![Словарь гитариста с поиском и звуковыми примерами](docs/screenshots/glossary.webp)](https://denispopkov.github.io/double-marker/school/glossary/)
+
+[Три упражнения со словарём](docs/academy/glossary.md) · [Знаки в табах](https://denispopkov.github.io/double-marker/school/glossary/?word=tab) · [Как выбрать кабель](https://denispopkov.github.io/double-marker/school/glossary/?word=cable)
+
 ## Два такта на слух
 
 [![Видеоурок с синхронной табулатурой, разбором и управлением повтором](docs/screenshots/study.webp)](https://denispopkov.github.io/double-marker/lessons/practice-469/?ear=1)
@@ -204,6 +212,7 @@ npm start
 | `npm run check` | Типы и шаблоны Astro |
 | `npm test` | Задания, нотные события, звуковые примеры и учебные данные |
 | `npm run test:api` | Упражнения, ответы, загрузку и возобновление скачиваний |
+| `npm run verify:terms` | [Словарь](docs/academy/glossary.md) и все 365 записей определений |
 | `npm run verify:courses` | [Распакованные курсы](docs/academy/courses.md) в двух браузерах без сети |
 | `npm run verify:voice` | [Аудиокниги](docs/academy/voice.md), метки глав и совпадение с рукописями |
 | `npm run verify:studies` | Видео, синхронизацию нот со звуком и автономные уроки |

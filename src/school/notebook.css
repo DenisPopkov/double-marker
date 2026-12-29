@@ -269,3 +269,20 @@
   text-underline-offset: 4px;
   padding: 8px 0;
 }
+
+.dm-definition .dm-open-entry,
+.dm-definition .dm-hint-speech button {
+  display: block;
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  color: #2046a8;
+  font: 600 16px/1.55 var(--body);
+  cursor: pointer;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dm-definition .dm-hint-speech span {
+  margin-right: 8px;
+}
