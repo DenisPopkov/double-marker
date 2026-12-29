@@ -1,0 +1,431 @@
+.aw-wrap .dm-band {
+  overflow: hidden;
+}
+.aw-wrap .dm-band .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(45px, 4.3vw, 75px);
+}
+.aw-wrap .dm-band h1 {
+  font-size: clamp(45px, 5.75vw, 94px);
+}
+.aw-wrap .dm-band a {
+  display: inline-block;
+  margin-top: 20px;
+}
+.aw-medal {
+  width: 100%;
+  position: absolute;
+  right: 0;
+  max-width: 42%;
+  height: 98%;
+  z-index: -1;
+  pointer-events: none;
+}
+.aw-main {
+  padding-bottom: clamp(55px, 6.5vw, 98px);
+}
+.aw-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 2px solid;
+  margin-bottom: clamp(33px, 3.5vw, 66px);
+}
+.aw-wrap .aw-nav button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  background: transparent;
+  text-align: left;
+  font: 600 clamp(20px, 1.9vw, 34px)/1.22 var(--display);
+  padding: clamp(17px, 1.65vw, 33px);
+  color: var(--ink);
+  border-right: 1px solid currentColor;
+}
+.aw-nav button:first-child {
+  border-left: 1px solid;
+}
+.aw-wrap .aw-nav button[aria-pressed='true'] {
+  background: var(--yellow);
+}
+.aw-nav b {
+  display: inline-block;
+  white-space: nowrap;
+  font: 500 clamp(13px, 1.12vw, 17px)/1.5 var(--mono);
+}
+.aw-nav button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline-offset: -5px;
+}
+.aw-wrap .aw-nav button:hover {
+  box-shadow: inset 0 -5px 0 var(--ink);
+}
+.aw-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.aw-title > div {
+  max-width: min(720px, 64%);
+}
+.aw-title p {
+  margin-top: 13px;
+}
+.aw-wrap .aw-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 18px 32px;
+  margin: 30px 0;
+}
+.aw-controls > span {
+  font-size: 15px;
+  padding-bottom: 10px;
+}
+.aw-controls label,
+.aw-form label {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  font: 600 16px/1.4 var(--body);
+}
+.aw-controls label:has(input[type='checkbox']) {
+  padding: 12px 0;
+  cursor: pointer;
+}
+.aw-wrap .aw-controls select,
+.aw-form input {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+}
+.aw-wrap .aw-controls select {
+  min-width: min(100%, 230px);
+  width: 230px;
+  font-weight: 400;
+}
+.aw-wrap .aw-programs select {
+  width: min(100%, 470px);
+  min-width: min(100%, 385px);
+}
+.aw-wrap .aw-controls select,
+.aw-wrap .aw-form input {
+  font-size: 16px;
+  min-height: 48px;
+}
+.aw-wrap .aw-form input::placeholder {
+  color: #686057;
+  opacity: 1;
+}
+.aw-message:empty {
+  display: none;
+}
+.aw-message:not(:empty) {
+  border-left: 5px solid var(--blue);
+  margin: 0 0 22px;
+  background: #ebeffb;
+  padding: 12px 18px;
+}
+.aw-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 18px;
+}
+.aw-card,
+.aw-wait {
+  border-top: 5px solid;
+  background: #fffaf0;
+  padding: clamp(19px, 2.1vw, 35px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 17px;
+  font-size: clamp(16px, 1.13vw, 18px);
+}
+.aw-top {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.aw-grid .aw-stamp {
+  width: clamp(52px, 5vw, 80px);
+  height: auto;
+}
+.aw-top .dm-tag,
+.aw-wait .dm-tag,
+.aw-form .dm-tag {
+  font-size: 13px;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+.aw-card h3,
+.aw-wait h3,
+.aw-form h3 {
+  font-size: clamp(23px, 2vw, 36px);
+  line-height: 1.16;
+}
+.aw-card[data-done='true'] {
+  border-color: #376417;
+  background: #f5f9df;
+}
+.aw-card[data-active='true'] {
+  border-color: var(--blue);
+}
+.aw-where,
+.aw-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px 18px;
+  flex-wrap: wrap;
+}
+.aw-where {
+  gap: 5px 14px;
+}
+.aw-where .dm-under {
+  padding: 3px 0;
+  font-size: 15px;
+  color: var(--blue);
+}
+.aw-state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+}
+.aw-state b {
+  font-weight: 500;
+}
+.aw-track {
+  display: flex;
+  width: 100%;
+  gap: 5px;
+}
+.aw-track i {
+  flex: 1;
+  height: 6px;
+  background: #dbd6ca;
+}
+.aw-track i[data-done='true'] {
+  background: var(--blue);
+}
+.aw-card[data-done='true'] .aw-track i {
+  background: #376417;
+}
+.aw-skills .aw-actions {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.aw-actions .dm-under {
+  padding: 6px 0;
+  font-size: 15px;
+}
+.aw-wrap details {
+  margin-top: 29px;
+}
+.aw-wrap details p {
+  max-width: 78ch;
+}
+.aw-note {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+.aw-wait {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: 30px;
+}
+.aw-wait .aw-stamp {
+  width: 100px;
+}
+.aw-wait .aw-track {
+  max-width: 430px;
+  margin: 18px 0;
+}
+.aw-wait p {
+  max-width: 68ch;
+}
+.aw-diploma {
+  display: grid;
+  grid-template-columns: minmax(295px, 1fr) minmax(0, 1.75fr);
+  gap: clamp(24px, 3.5vw, 64px);
+  border-top: 4px solid;
+  padding-top: 30px;
+  align-items: start;
+}
+.aw-form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  justify-items: start;
+}
+.aw-form label {
+  width: 100%;
+}
+.aw-sheet {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 7px 28px #110e0317;
+  aspect-ratio: 297/210;
+}
+.aw-programs .aw-controls label {
+  width: min(100%, 510px);
+}
+@media (max-width: 1120px) {
+  .aw-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .aw-wait {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .aw-wait .aw-stamp {
+    display: none;
+  }
+  .aw-diploma {
+    grid-template-columns: minmax(275px, 1fr) minmax(0, 1.5fr);
+  }
+  .aw-title > div {
+    max-width: 60%;
+  }
+}
+@media (max-width: 850px) {
+  .aw-wrap .aw-nav button {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .aw-diploma {
+    grid-template-columns: 1fr;
+  }
+  .aw-form {
+    max-width: 37em;
+  }
+  .aw-wrap .dm-band .wrap {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .aw-title > div {
+    max-width: 100%;
+  }
+  .aw-medal {
+    max-width: 35%;
+  }
+}
+@media (max-width: 700px) {
+  .aw-wrap .dm-band .wrap {
+    grid-template-columns: 1fr;
+  }
+  .aw-wrap .dm-band p:not(.dm-tag) {
+    max-width: 37ch;
+  }
+  .aw-medal {
+    max-width: 36%;
+    height: 135px;
+    top: 12px;
+    right: -4%;
+  }
+  .aw-wrap .dm-band h1 {
+    font-size: clamp(38px, 7.5vw, 48px);
+    max-width: 60%;
+    line-height: 1.05;
+  }
+  .aw-grid,
+  .aw-wait {
+    grid-template-columns: 1fr;
+  }
+  .aw-wait .btn {
+    justify-self: start;
+  }
+  .aw-wrap .aw-nav button {
+    font-size: clamp(16px, 3.7vw, 20px);
+    padding: 14px 8px;
+  }
+  .aw-nav b {
+    font-size: 12px;
+  }
+  .aw-card {
+    padding: 24px 20px;
+  }
+  .aw-wrap .aw-controls {
+    gap: 13px 16px;
+    margin-block: 22px;
+  }
+  .aw-wrap .aw-controls label,
+  .aw-wrap .aw-controls select {
+    width: 100%;
+  }
+  .aw-controls > span {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 455px) {
+  .aw-wrap .aw-nav button {
+    min-height: 54px;
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 5px;
+    padding: 11px 14px;
+    font-size: 20px;
+    border-left: 1px solid;
+    border-bottom: 1px solid;
+  }
+  .aw-nav {
+    grid-template-columns: 1fr;
+    margin-bottom: 27px;
+    border-bottom: 1px solid;
+  }
+  .aw-nav b {
+    font-size: 14px;
+  }
+  .aw-medal {
+    top: 45px;
+  }
+  .aw-wrap .dm-band h1 {
+    font-size: clamp(31px, 9.3vw, 40px);
+    max-width: 64%;
+  }
+  .aw-wrap .dm-band .wrap {
+    padding-block: 31px;
+  }
+  .aw-wrap .aw-top {
+    gap: 12px;
+  }
+}
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  html:has(.aw-sheet),
+  body:has(.aw-sheet) {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+  body:has(.aw-sheet) :not(.aw-sheet):not(:has(.aw-sheet)) {
+    display: none !important;
+  }
+  body:has(.aw-sheet) :has(.aw-sheet) {
+    display: contents !important;
+  }
+  body:has(.aw-sheet) .aw-sheet {
+    display: block !important;
+    width: 296mm !important;
+    height: 209.3mm !important;
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    break-inside: avoid;
+  }
+}

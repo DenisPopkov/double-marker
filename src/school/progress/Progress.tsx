@@ -289,6 +289,9 @@ export function Progress() {
             <a className="dm-under" href="/school/#results">
               Мой журнал ↗
             </a>
+            <a className="dm-under" href="/school/achievements/">
+              Достижения ↗
+            </a>
             <a className="dm-under" href="#takes">
               Сравнить записи ↓
             </a>

@@ -71,6 +71,11 @@ const count = card.stages.length;
             Отметки сохраняются в браузере. <a href="/school/#sync">Перенести прогресс</a>
           </p>
           <p role="status" data-plan-status></p>
+          <p>
+            <a href={'/school/achievements/?program=' + plan.id} data-certificate>
+              Как получить сертификат
+            </a>
+          </p>
         </div>
       </div>
       <ol class="pr-stages">
@@ -217,6 +222,8 @@ const count = card.stages.length;
     meter.querySelector('[data-done]')!.textContent = String(count);
     meter.querySelector('progress')!.value = count;
     meter.hidden = false;
+    meter.querySelector('[data-certificate]')!.textContent =
+      next < 0 ? 'Получить сертификат ↗' : 'Как получить сертификат';
     root.querySelector('[data-cta]')!.textContent =
       next < 0 ? 'Повторить программу' : count ? 'Продолжить занятия' : 'Начать занятия';
     status.textContent = next < 0 ? 'Программа пройдена. Сравните первую запись с итоговой.' : '';

@@ -43,6 +43,7 @@ export const routes = [
 ];
 export const schoolScreens = new Map([
   ['/school/progress/', '.gp-wrap'],
+  ['/school/achievements/', '.aw-wrap'],
   ['/school/audiobooks/', '.vb-library'],
   ['/school/notes/', '.rd-search'],
   ['/school/device/', '#device-state'],

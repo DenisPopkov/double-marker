@@ -69,7 +69,7 @@ return <button type="button" key={i} className={done?'jm-done':prev?'jm-prev':''
 <div className="jm-proof"><h3 className="label">Как понять, что получилось</h3><p>{current.check}</p></div>
 <div className="actions"><button type="button" className={'btn '+(state.done[id]?'line':'')} onClick={()=>commit(mark(state,id))} aria-pressed={!!state.done[id]}>{state.done[id]?'✓ Освоено · снять отметку':'У меня получилось'}</button>
 {(id%7===6||skills.filter(s=>s.level===level).every(s=>state.done[s.id]))?<a className="text-cta" href="#exam">Проверка ↓</a>:<button type="button" className="text-cta" onClick={()=>select(id+1)}>Дальше →</button>}</div>
-<small role="status">{warn?'Сохранение недоступно. Отметки останутся до перезагрузки.':'Прогресс сохраняется в этом браузере.'}</small></article>
+<small role="status">{warn?'Сохранение недоступно. Отметки останутся до перезагрузки.':'Прогресс сохраняется в этом браузере.'}</small>{state.done[id]&&!warn&&<a className="text-cta" href={'/school/achievements/?skill='+id}>Мой значок ↗</a>}</article>
 <div className="jm-edges">{!!current.needs.length&&<div><strong>{needs.length?'Стоит повторить':'Уже в основе'}</strong>{(immediate.length?immediate:current.needs).map(i=>jump(i))}{indirect.length>0&&<details><summary>Ещё по теме · {indirect.length}</summary>{indirect.map(i=>jump(i))}</details>}</div>}
 <div><strong>Что дальше</strong>{skills.filter(s=>s.needs.includes(id)).slice(0,4).map(s=>jump(s.id))}<a href="#exam">Проверка уровня {level} ↓</a></div></div>
 </div></div>

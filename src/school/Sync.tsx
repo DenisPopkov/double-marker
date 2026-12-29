@@ -42,6 +42,7 @@ const labels: Record<string, string> = {
   'dm.school.log.v1': 'История занятий',
   'dm.school.saved.v1': 'Избранное',
   'dm.school.run.v1': 'Попытки в мастерских',
+  'dm.awards.v1': 'Добровольные испытания',
   'dm.school.programs.v1': 'Этапы учебных программ',
 };
 function label(key: string) {
@@ -138,6 +139,11 @@ function description(key: string, value: unknown): string {
       'уровень ' + value.level,
     ].join(' · ');
   if(key==='dm.pathway.v1')return 'Навыков '+counts(value.done)+' из 49 · итоговых работ '+counts(value.exams)+' из 7';
+  if (key === 'dm.awards.v1') {
+    const all = Object.values(value);
+    const active = all.filter((v) => v === 'active').length;
+    return 'В работе · ' + active + '. Получено наград · ' + (all.length - active);
+  }
   if (key === 'dm.month.v1') {
     const days = isRecord(value.done)
       ? Object.entries(value.done).map(([day, date]) => 'День ' + day + ' · ' + date)

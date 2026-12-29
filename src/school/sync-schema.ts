@@ -1,3 +1,4 @@
+import { awardKey, goals } from './achievements/marks';
 import { validExecution } from './progress/execution';
 import { paragraphKey, preferencesKey } from './reader/ink';
 import { possibleStages } from './stages';
@@ -163,6 +164,7 @@ const shelf = z
   .refine((items) => new Set(items).size === items.length);
 const records = new Map<string, z.ZodType>([
   ['dm.shelf.v1', shelf],
+  [awardKey, z.partialRecord(z.enum(goals), z.union([date, z.literal('active')]))],
   [
     'dm.workbooks.v1',
     z

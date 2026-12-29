@@ -481,6 +481,7 @@ export function Dashboard() {
                   </a>
                 ))}
                 <a href="/school/progress/">Динамика занятий ↗</a>
+                <a href="/school/achievements/">Достижения и сертификаты ↗</a>
                 <a href="/tools/">Все тренажёры ↗</a>
                 <a href="/search/">Найти материал ↗</a>
                 <a href="/library/">Моя полка ↗</a>

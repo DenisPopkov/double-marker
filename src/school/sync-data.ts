@@ -1,3 +1,4 @@
+import {awardKey, joinMarks} from './achievements/marks';
 import {
   fits,
   isRecord,
@@ -115,6 +116,7 @@ function combineLists(a: unknown[], b: unknown[]) {
 }
 function combine(key: string, a: unknown, b: unknown): unknown {
   let merged: unknown;
+  if (key === awardKey) merged = joinMarks(a, b);
  if(key==='dm.pathway.v1'&&isRecord(a)&&isRecord(b)&&isRecord(a.done)&&isRecord(b.done)&&isRecord(a.exams)&&isRecord(b.exams)){
  merged={active:a.active,done:{...b.done,...a.done},exams:{...b.exams,...a.exams}};
  }

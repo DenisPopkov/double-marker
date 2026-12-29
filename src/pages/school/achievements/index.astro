@@ -1,0 +1,13 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Achievements } from '../../../school/achievements/Achievements';
+import { academySets } from '../../../data/academy-sets';
+const plans = academySets.map(({ id, title, level }) => ({ id, title, level }));
+---
+
+<Site
+  title="Мои достижения"
+  description="Выбирайте испытания для игры на гитаре, отмечайте навыки на карте и получайте сертификаты по 30 бесплатным программам."
+>
+  <Achievements programs={plans} client:load />
+</Site>
