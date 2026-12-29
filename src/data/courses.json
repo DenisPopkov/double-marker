@@ -9,10 +9,10 @@
     "lessons": 30,
     "tools": 34,
     "file": "DoubleMarker-Course-first-set.zip",
-    "size": 118105104,
-    "unpacked": 161722144,
+    "size": 118167923,
+    "unpacked": 161953317,
     "files": 233,
-    "sha256": "2ee67d38f6f00fbb58e4106e8155d8033e9f11619761d02d58e09d503ffb0532"
+    "sha256": "c1026bd2ee9717082f37bea43d67c50eb575d8e9e4063a97f14513e527d1eb3e"
   },
   {
     "id": "days-set",
@@ -99,10 +99,10 @@
     "lessons": 40,
     "tools": 34,
     "file": "DoubleMarker-Course-tone-set.zip",
-    "size": 107691247,
-    "unpacked": 148437482,
+    "size": 107948578,
+    "unpacked": 149118089,
     "files": 233,
-    "sha256": "3ba15179ec6abef35f88f7a2195e60c7992881f31457141e0582004490115532"
+    "sha256": "ee95e985bef668544900356b70e4dc332a29c73d14210046e07f30b17edbada8"
   },
   {
     "id": "studio-set",
@@ -114,10 +114,10 @@
     "lessons": 10,
     "tools": 34,
     "file": "DoubleMarker-Course-studio-set.zip",
-    "size": 111261372,
-    "unpacked": 152041916,
+    "size": 111471248,
+    "unpacked": 152492433,
     "files": 204,
-    "sha256": "599ea24e2f90c223a80d40d002e68ea82185feeeb10dc9fafcabd763a83c7156"
+    "sha256": "eac71bc6eab8402308c68ad56d39e5a32bb7939e4513654213b889ffd005a34e"
   },
   {
     "id": "composer-set",
@@ -444,9 +444,9 @@
     "lessons": 500,
     "tools": 34,
     "file": "DoubleMarker-Course-all-set.zip",
-    "size": 1356676227,
-    "unpacked": 1752351033,
+    "size": 1357741145,
+    "unpacked": 1754746418,
     "files": 2199,
-    "sha256": "14aafbe3e2e2049f149d2fe17f735904c14aa2daedb7ee01513d3f680f451486"
+    "sha256": "d479bb21b5848c4884218cc1419c27789c636a92d1258ee87b703fb7734281e7"
   }
 ]

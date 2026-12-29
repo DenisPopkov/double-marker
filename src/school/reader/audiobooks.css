@@ -164,3 +164,32 @@
     gap: 6px;
   }
 }
+
+.vb-downloads {
+  margin: 2em 0;
+}
+.vb-downloads h2 {
+  font: 700 clamp(23px, 4vw, 34px)/1.2 var(--body);
+}
+.vb-downloads ul {
+  padding: 0;
+  list-style: none;
+}
+.vb-downloads li {
+  border-top: 1px solid #20232544;
+}
+.vb-downloads a {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  padding: 13px 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.vb-downloads a:hover {
+  text-decoration: underline;
+}
+.vb-downloads small {
+  font-family: var(--mono);
+}

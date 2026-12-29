@@ -105,7 +105,7 @@ async function cover(pack: Pack) {
       : '';
   return `<section class="sheet cover">
     <img src="${await plate(pack)}" alt="">
-    <header>${imprint}<span>Рабочая тетрадь · ${left ? 'Для левшей' : 'Ред. ' + workbookRevision}</span><span class="tag">${serial(pack)}</span></header>
+    <header>${imprint}<span>${left ? 'Для левшей' : 'Рабочая тетрадь'} · Ред. ${workbookRevision}</span><span class="tag">${serial(pack)}</span></header>
     <h1><span>${text(pack.title)}</span></h1>
     <div class="seal ${corner}">
       <svg viewBox="0 0 140 140" aria-hidden="true"><polygon points="${burst}"/></svg>
@@ -246,12 +246,20 @@ async function fit(page: Page) {
       throw new Error('Текст обложки заходит на гравюру');
     }
     const warnings: string[] = [];
+    const imprint = document.querySelector<HTMLElement>('.cover header')!;
+    const columns = Array.from(imprint.children, (el) => el.getBoundingClientRect());
+    if (columns.some((col, i) => i > 0 && col.left - columns[i - 1].right < 12))
+      warnings.push('Слишком тесный заголовок на обложке');
     const pages = document.querySelectorAll<HTMLElement>('.sheet');
     for (const [i, sheet] of pages.entries()) {
       const box = sheet.getBoundingClientRect();
       const bottom = box.bottom - parseFloat(getComputedStyle(sheet).paddingBottom);
       const footer = sheet.querySelector('footer');
       if (sheet.classList.contains('lesson')) {
+        const aid = sheet.querySelector<HTMLElement>('.drawing, .aid-grid');
+        const image = aid?.querySelector('img');
+        if (sheet.id.startsWith('lesson-') && (!aid || aid.offsetHeight < 45 || (image && !image.naturalWidth)))
+          warnings.push('Нет рисунка или таблицы · ' + sheet.id);
         const h = sheet.querySelector<HTMLElement>('h2')!;
         for (let size = 42; size >= 32; size--) {
           sheet.style.setProperty('--title-size', size + 'px');
@@ -282,7 +290,7 @@ async function fit(page: Page) {
       }
       if (footer && footer.getBoundingClientRect().bottom > bottom + 1) warnings.push('Колонтитул ' + (i + 1));
       for (const item of sheet.querySelectorAll<HTMLElement>(
-        '.entry,.headline,.counter,.steps li,.field-example,.study td,.study th,.field-quiz,.reason',
+        '.entry,.headline,.counter,.steps li,.field-example,.study td,.study th,.field-quiz,.reason,.drawing,.aid-grid td,.aid-grid th',
       )) {
         const below = item.matches('.headline') ? parseFloat(getComputedStyle(item).marginBottom) : 0;
         if (item.scrollHeight > item.clientHeight + below + 1 || item.scrollWidth > item.clientWidth + 1) {

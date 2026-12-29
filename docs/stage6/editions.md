@@ -9,7 +9,7 @@
 | [Собрание книг](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Books.zip) | Все основные PDF и автономное оглавление |
 | [Полное собрание](https://denispopkov.github.io/double-marker/downloads/) | Цветные и экономные PDF, плееры с аудиопримерами, видео, тетради к книгам, проекты с партиями, уроки и занятия по нескольким книгам |
 | [Тетради к книгам](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Notebooks.zip) | Листы с QR-ссылками на главы и итоговые проекты |
-| [Тетради и сборники](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Workbooks.zip) | 10 тематических PDF, 4 сборника по уровню и [поиск по 100 урокам](workshops.md) |
+| [Тетради и сборники](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/DoubleMarker-Workbooks.zip) | 10 тематических PDF, 4 сборника по уровню и [поиск по 100 урокам](workshops.md) |
 | [С чего начать занятие](practice.md) | Задачи по всей библиотеке и [листы для печати](https://denispopkov.github.io/double-marker/api/downloads/practice.pdf) |
 | [Обзор сайта](../../README.md#внутри-школы) | Галерея и ссылки на разделы школы |
 

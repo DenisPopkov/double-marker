@@ -62,7 +62,7 @@
 
 ## Если гриф смотрит вправо
 
-Откройте [Am](https://denispopkov.github.io/double-marker/chords/am/), нажмите **Вид → Леворукая гитара** и сыграйте аккорд по схеме. В этой постановке шестая струна справа. [Памятка для левшей](docs/academy/left.md) · [Выбор PDF](https://denispopkov.github.io/double-marker/downloads/#left-handed) · [100 книг и 14 тетрадей одной папкой](https://github.com/DenisPopkov/double-marker/releases/download/left-100/DoubleMarker-Left.zip).
+Откройте [Am](https://denispopkov.github.io/double-marker/chords/am/), нажмите **Вид → Леворукая гитара** и сыграйте аккорд по схеме. В этой постановке шестая струна справа. [Памятка для левшей](docs/academy/left.md) · [Выбор PDF](https://denispopkov.github.io/double-marker/downloads/#left-handed) · [100 книг и 14 тетрадей одной папкой](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/DoubleMarker-Left.zip).
 
 ## Посмотрите на руки
 
@@ -150,7 +150,7 @@
 
 Для планирования занятий скачайте отдельные таблицы в CSV с прямыми ссылками на материалы.
 
-[100 книг и 14 тетрадей](https://github.com/DenisPopkov/double-marker/releases/download/guide-351/catalog.csv) · [500 уроков с темой и длительностью](https://github.com/DenisPopkov/double-marker/releases/download/guide-351/lessons.csv) · [30 программ на двух языках](https://github.com/DenisPopkov/double-marker/releases/download/courses-30-v2/programs.csv)
+[100 книг и 14 тетрадей](https://github.com/DenisPopkov/double-marker/releases/download/guide-351/catalog.csv) · [500 уроков с темой и длительностью](https://github.com/DenisPopkov/double-marker/releases/download/guide-351/lessons.csv) · [30 программ на двух языках](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/programs.csv)
 
 | [Первое занятие](https://denispopkov.github.io/double-marker/read/odna-nota/?chapter=1&intro=1) | [Мой маршрут](https://denispopkov.github.io/double-marker/academy/) |
 | :---: | :---: |
@@ -169,19 +169,19 @@
 - **100 книг** с иллюстрациями, вопросами и разбором ответов. В них 1 858 глав и 10 808 страниц.
 - **[100 аудиокниг](https://denispopkov.github.io/double-marker/school/audiobooks/)** на русском. Слушайте с нужного абзаца, меняйте скорость и переходите к упражнениям. Синтезированную озвучку можно [скачать в MP3](https://github.com/DenisPopkov/double-marker/releases/tag/voice-100).
 - **[Читалка](docs/academy/reader.md)** со светлой, тёмной и бумажной темами. Выделите важные фразы и соберите [конспект из нескольких книг](https://denispopkov.github.io/double-marker/school/notes/).
-- **[500 уроков](https://denispopkov.github.io/double-marker/lessons/)**. Первые 100 собраны в тетрадях, ещё 400 посвящены практике по пятидесяти книгам.
+- **[500 уроков](https://denispopkov.github.io/double-marker/lessons/)**. Первые 100 собраны в [рабочих тетрадях](docs/stage6/workshops.md), ещё 400 посвящены практике по пятидесяти книгам.
 - **17 163 аудиопримера** и **500 видео** с подсветкой нот и табулатур. В каждой книге есть своя демонстрация, остальные входят в видеопрактикум.
 - **[31 занятие для печати](https://denispopkov.github.io/double-marker/api/downloads/practice.pdf)** с заданиями по нескольким книгам.
 - **[30 программ](https://denispopkov.github.io/double-marker/programs/)** и 201 этап с заданием и проверкой результата.
 
-Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Books.zip) или выберите [том с записями](https://github.com/DenisPopkov/double-marker/releases/tag/library-100). В каждом томе есть все книги, тетради, 100 демонстраций и пять практикумов. Для начала достаточно одного тома.
+Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Books.zip) или выберите [том с записями](https://github.com/DenisPopkov/double-marker/releases/tag/workbooks-3). В каждом томе есть все книги, тетради, 100 демонстраций и пять практикумов. Для начала достаточно одного тома.
 
 | Скачать | Записи к книгам | Размер |
 | --- | --- | ---: |
-| [Том A](https://github.com/DenisPopkov/double-marker/releases/download/library-100/DoubleMarker-Complete-A.zip) | P01–P58 | 1,58 ГБ |
-| [Том B](https://github.com/DenisPopkov/double-marker/releases/download/library-100/DoubleMarker-Complete-B.zip) | P59–P100 | 1,62 ГБ |
+| [Том A](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/DoubleMarker-Complete-A.zip) | P01–P58 | 1,58 ГБ |
+| [Том B](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/DoubleMarker-Complete-B.zip) | P59–P100 | 1,62 ГБ |
 
-Распакуйте каждый ZIP в отдельную папку и откройте `index.html`. Попробуйте найти `P100 бенд` или пройти практикум P96 «Чтение с листа» по одному шагу. На телефоне можно выбрать отдельные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/). [Контрольные суммы томов](https://github.com/DenisPopkov/double-marker/releases/download/library-100/SHA256SUMS.txt).
+Распакуйте каждый ZIP в отдельную папку и откройте `index.html`. Попробуйте найти `P100 бенд` или пройти практикум P96 «Чтение с листа» по одному шагу. На телефоне можно выбрать отдельные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/). [Контрольные суммы томов](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/SHA256SUMS.txt).
 
 <br clear="right">
 
@@ -192,7 +192,19 @@
 
 [Выбрать аудиокнигу](https://denispopkov.github.io/double-marker/school/audiobooks/) · [Как устроено прослушивание](docs/academy/voice.md)
 
+Если JavaScript отключён, ниже первых карточек есть раздел «Скачать запись без плеера». Найдите книгу по номеру или названию через поиск браузера. Рядом со ссылкой указаны продолжительность и размер MP3.
+
 </details>
+
+### Два занятия на бумаге
+
+[**Скачать 14 тетрадей · ZIP, 21 МБ**](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/DoubleMarker-Workbooks.zip) · [Выбрать тему или уровень](docs/stage6/workshops.md) · [Для левшей](docs/academy/left.md)
+
+На одно занятие отведено три страницы. Сначала попробуйте сами, затем сравните два примера и решите задачу. В каждом из 100 уроков есть схема, фотография или таблица. Можно открыть прямо в браузере одну из страниц ниже.
+
+| [Сыграть октаву на двух струнах](https://denispopkov.github.io/double-marker/api/editions/notes/book.pdf#page=15) | [Понять, что передаёт кабель](https://denispopkov.github.io/double-marker/api/editions/cables/book.pdf#page=24) |
+| :---: | :---: |
+| [![Три пары нот, упражнение и разбор ошибки](docs/screenshots/workbook-octave.webp)](docs/screenshots/workbook-octave.webp) | [![Разница между TS и TRS и задача про балансный выход](docs/screenshots/workbook-trs.webp)](docs/screenshots/workbook-trs.webp) |
 
 ### Курс в одной папке
 
@@ -202,7 +214,7 @@
 | --- | --- |
 | [![Подбор программы по теме и размеру](docs/screenshots/courses.webp)](https://denispopkov.github.io/double-marker/school/courses/) | [![План «Моя первая гитара» в распакованной папке](docs/screenshots/course-folder.webp)](docs/academy/courses.md) |
 
-[Моя первая гитара · 118,2 МБ](https://github.com/DenisPopkov/double-marker/releases/download/courses-30-v2/DoubleMarker-Course-first-set.zip) · [Полная академия · 1,36 ГБ](https://github.com/DenisPopkov/double-marker/releases/download/courses-30-v2/DoubleMarker-Course-all-set.zip) · [Инструкция и проверка](docs/academy/courses.md)
+[Моя первая гитара · 118,2 МБ](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/DoubleMarker-Course-first-set.zip) · [Полная академия · 1,36 ГБ](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/DoubleMarker-Course-all-set.zip) · [Инструкция и проверка](docs/academy/courses.md)
 
 ### Мой учебник
 

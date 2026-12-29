@@ -1,10 +1,10 @@
 # Целая программа без подключения
 
-[Выбрать курс](https://denispopkov.github.io/double-marker/school/courses/) · [Все 30 архивов](https://github.com/DenisPopkov/double-marker/releases/tag/courses-30-v2) · [Контрольные суммы](https://github.com/DenisPopkov/double-marker/releases/download/courses-30-v2/SHA256SUMS.txt)
+[Выбрать курс](https://denispopkov.github.io/double-marker/school/courses/) · [Все 30 архивов](https://github.com/DenisPopkov/double-marker/releases/tag/workbooks-3) · [Контрольные суммы](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/courses.sha256)
 
-На компьютере выберите размер, уровень и тему. Для начала подойдёт [«Моя первая гитара»](https://github.com/DenisPopkov/double-marker/releases/download/courses-30-v2/DoubleMarker-Course-first-set.zip) с семью этапами, четырьмя книгами и 290 аудиопримерами. [«Полная академия»](https://github.com/DenisPopkov/double-marker/releases/download/courses-30-v2/DoubleMarker-Course-all-set.zip) включает 100 книг, 500 уроков, 500 видео, 1 858 глав и 17 163 аудиопримера. Для архива и распакованной папки вместе оставьте около 3,2 ГБ.
+На компьютере выберите размер, уровень и тему. Для начала подойдёт [«Моя первая гитара»](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/DoubleMarker-Course-first-set.zip) с семью этапами, четырьмя книгами и 290 аудиопримерами. [«Полная академия»](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/DoubleMarker-Course-all-set.zip) включает 100 книг, 500 уроков, 500 видео, 1 858 глав и 17 163 аудиопримера. Для архива и распакованной папки вместе оставьте около 3,2 ГБ.
 
-[Таблица 30 программ в CSV](https://github.com/DenisPopkov/double-marker/releases/download/courses-30-v2/programs.csv) поможет сравнить размер ZIP и распакованной папки до загрузки. Рядом с русскими программами есть ссылки на английские версии.
+[Таблица 30 программ в CSV](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/programs.csv) поможет сравнить размер ZIP и распакованной папки до загрузки. Рядом с русскими программами есть ссылки на английские версии.
 
 ## Перед поездкой
 
@@ -44,14 +44,18 @@
 
 ```sh
 file=DoubleMarker-Course-first-set.zip
-base=https://github.com/DenisPopkov/double-marker/releases/download/courses-30-v2
+base=https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3
 curl -fL --retry 3 -C - -o "$file" "$base/$file"
-curl -fLsS "$base/SHA256SUMS.txt" | grep -F "  $file" | shasum -a 256 -c -
+curl -fLsS "$base/courses.sha256" | grep -F "  $file" | shasum -a 256 -c -
 ```
 
 При совпадении появится имя файла и `OK`. Если команда `shasum` не установлена, используйте `sha256sum -c -` в последней части строки. При несовпадении не распаковывайте ZIP. Убедитесь, что выбраны один выпуск и правильное имя файла.
 
 </details>
+
+## В каких программах обновились тетради
+
+В программы «Моя первая гитара», «Полная академия», «Гитарный звук» и «Домашняя студия» вошли [тетради третьей редакции](../stage6/workshops.md). Если у вас уже есть работающий курс, можно [скачать только 14 PDF с указателем](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/DoubleMarker-Workbooks.zip) и хранить рядом с курсом. Остальные 26 программ используют прежние файлы. Таблица и список контрольных сумм охватывают все 30 архивов.
 
 ## Отметки и файлы
 

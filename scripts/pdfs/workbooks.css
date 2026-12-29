@@ -138,6 +138,7 @@ footer {
 }
 
 .cover header {
+  white-space: nowrap;
   padding-bottom: 15px;
   border-width: 3px;
   font-size: 15px;
@@ -506,6 +507,38 @@ footer {
   border-bottom: 1px solid var(--rule);
 }
 
+.aid-grid {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--spacing);
+  font-size: 14.25px;
+  line-height: 1.25;
+  text-align: left;
+}
+.aid-grid caption {
+  text-align: left;
+  font-weight: 700;
+  color: #2044a4;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+.aid-grid th,
+.aid-grid td {
+  padding: 5px 8px;
+  border: 1px solid var(--rule);
+  vertical-align: top;
+  text-align: left;
+}
+.aid-grid th {
+  font-weight: 620;
+}
+.aid-grid thead {
+  background: #eeeff5;
+}
+.aid-grid th:first-child {
+  min-width: 14%;
+  white-space: nowrap;
+}
 .drawing {
   display: grid;
   grid-template-columns: 56% 1fr;

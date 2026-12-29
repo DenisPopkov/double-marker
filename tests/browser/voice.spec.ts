@@ -126,3 +126,46 @@ test('Кнопка паузы доступна после прокрутки н�
   await zone(page).locator('.rd-transport button[aria-expanded]').click();
   await expect(part(page, 2)).toBeInViewport();
 });
+
+test('Аудиокниги · ранний выбор фильтра на медленном соединении не теряется', async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>((done) => {
+    release = done;
+  });
+  const bundle = /\/Audiobooks\.[^/]+\.js$/;
+  await page.route(bundle, async (route) => {
+    await gate;
+    await route.continue();
+  });
+  const load = page.goto('/school/audiobooks/');
+  const order = page.getByRole('combobox', { name: 'Показать', exact: true });
+  try {
+    await expect(order).toBeDisabled();
+    await expect(page.getByRole('searchbox', { name: 'Книга или глава' })).toBeDisabled();
+    await expect(page.locator('.vb-downloads a[download]')).toHaveCount(records.length);
+  } finally {
+    release();
+    await load;
+  }
+  await order.selectOption('started');
+  await expect(order).toHaveValue('started');
+  await expect(page.locator('.vb-book')).toHaveCount(0);
+  await expect(page.locator('.vb-downloads')).toHaveCount(0);
+});
+
+test.describe('Аудиокниги без JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('Все MP3 доступны напрямую, даже если библиотека не запустилась', async ({ page }) => {
+    await page.goto('/school/audiobooks/');
+    const links = page.locator('.vb-downloads a[download]');
+    await expect(links).toHaveCount(records.length);
+    expect(await links.evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')))).toEqual(
+      records.map((b) => '/api/editions/' + b.id + '/speech.mp3'),
+    );
+    await page.setViewportSize({ width: 320, height: 720 });
+    await expect(links.last()).toBeVisible();
+    expect(
+      await page.locator('.vb-downloads').evaluate((el) => el.scrollWidth - el.clientWidth),
+    ).toBeLessThanOrEqual(1);
+  });
+});

@@ -32,7 +32,9 @@ test('Каждый архив соответствует текущим книг
     expect(meta.unpacked).toBeGreaterThan(meta.size);
     expect(meta.size).toBeLessThan(2e9);
     expect(courseUrl(plan.id)).toBe(
-      'https://github.com/DenisPopkov/double-marker/releases/download/courses-30-v2/DoubleMarker-Course-' +
+      'https://github.com/DenisPopkov/double-marker/releases/download/' +
+        (lessonsCount ? 'workbooks-3' : 'courses-30-v2') +
+        '/DoubleMarker-Course-' +
         plan.id +
         '.zip',
     );

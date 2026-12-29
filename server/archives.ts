@@ -14,7 +14,7 @@ export const archives = [
     key: 'workbooks.zip',
     file: 'DoubleMarker-Workbooks.zip',
     title: 'Рабочие тетради',
-    description: '100 уроков в двух подборках. Десять тетрадей по темам и четыре по уровню подготовки.',
+    description: '100 уроков со схемами, фотографиями и таблицами. Выберите одну из десяти тем или свой уровень подготовки.',
   },
   {
     key: 'notebooks.zip',

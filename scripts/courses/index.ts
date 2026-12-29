@@ -28,11 +28,11 @@ const { onlineIndex } = await import('../review/online');
 const programs = onlineIndex()['programs.csv'];
 for (const item of list) assert(programs.includes(item.sha256));
 await writeFile('private/courses/programs.csv', programs);
+const checksums = list.map((t) => t.sha256 + '  ' + t.file + '\n').join('');
+await writeFile('private/courses/courses.sha256', checksums);
 await writeFile(
   'private/courses/SHA256SUMS.txt',
-  list.map((t) => t.sha256 + '  ' + t.file + '\n').join('') +
-    createHash('sha256').update(programs).digest('hex') +
-    '  programs.csv\n',
+  checksums + createHash('sha256').update(programs).digest('hex') + '  programs.csv\n',
 );
 console.log(
   list.length,

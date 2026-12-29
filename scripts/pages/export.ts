@@ -24,7 +24,14 @@ const release = process.env.PUBLIC_RELEASE!;
 const site = process.env.PUBLIC_SITE_URL! + base;
 assert(base && release && site.startsWith('https://'));
 const link = (path: string) =>
-  mapSiteUrl(path, base, release, process.env.PUBLIC_VOLUMES, process.env.PUBLIC_STUDIES);
+  mapSiteUrl(
+    path,
+    base,
+    release,
+    process.env.PUBLIC_VOLUMES,
+    process.env.PUBLIC_STUDIES,
+    process.env.PUBLIC_WORKBOOKS,
+  );
 const css = (s: string) =>
   s.replace(/url\((["']?)(\/[^)"']+)\1\)/g, (_, q, path) => 'url(' + q + link(path) + q + ')');
 const astro = (s: string) => s.replace(/(["'\x60(])\/_astro\//g, '$1' + base + '/_astro/');

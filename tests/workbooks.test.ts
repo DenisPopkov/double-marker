@@ -1,3 +1,4 @@
+import { workbookArt, workbookArtText } from '../scripts/pdfs/workbook-art';
 import { readFile, readdir } from 'node:fs/promises';
 import { describe, expect, it } from 'vitest';
 import { brand } from '../src/config/brand';
@@ -86,4 +87,23 @@ describe('Печатные тетради из private/workbooks', () => {
       );
     }
   });
+});
+
+it('На первой странице каждого урока есть наглядный пример, который можно проверить в печати', () => {
+  const lessons = packs.filter((p) => p.kind === 'topic').flatMap((p) => p.items);
+  const kinds = new Map(lessons.map((l) => [l.id, workbookArt(l.id).kind]));
+  expect(kinds.size).toBe(100);
+  for (const id of kinds.keys()) {
+    const text = workbookArtText(id);
+    expect(text.length, id).toBeGreaterThan(0);
+    expect(
+      text.every((s) => s.trim().length > 0),
+      id,
+    ).toBe(true);
+  }
+  for (const id of ['notes-04', 'notes-05', 'amps-01']) expect(kinds.get(id), id).toBe('diagram');
+  for (const id of ['guitars-04', 'guitars-10', 'hands-01', 'hands-04'])
+    expect(kinds.get(id), id).toBe('table');
+  expect(workbookArtText('cables-08').join(' ')).toContain('Balanced Out');
+  expect(() => workbookArt('example')).toThrow('Нет наглядного примера');
 });

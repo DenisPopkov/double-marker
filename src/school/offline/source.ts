@@ -1,3 +1,4 @@
+import { workbookRevision } from '../../data/workbook-layout';
 import {editionFile,leftFiles} from '../orientation/editions';
 import {siteUrl,studyFetch} from '../../lib/host';
 import { api } from '../../lib/api';
@@ -8,7 +9,12 @@ export type Edition = { book: string; title: string; version: number; practice: 
 export type Choice = { title: string; part: string; url: string; kind: 'pdf' | 'wav' };
 export async function available(signal: AbortSignal): Promise<Edition[]> {
   const list = await api<IndexEntry[]>('/api/editions', undefined, signal);
-  return list.map(({ id, title, kind }) => ({ book: id, title, version: 1, practice: kind === 'book' }));
+  return list.map(({ id, title, kind }) => ({
+    book: id,
+    title,
+    version: kind === 'workbook' ? workbookRevision : 1,
+    practice: kind === 'book',
+  }));
 }
 export function choices(book: Edition,left=false): Choice[] {
   const id = book.book;

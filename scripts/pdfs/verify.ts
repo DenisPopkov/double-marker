@@ -6,7 +6,14 @@ import { resolve, sep } from 'node:path';
 import { paginate, offset, pad } from '../../server/press/pagination';
 import { note, pitch, type Figure } from '../../src/academy/model';
 import type { Work } from '../../server/press/kit';
-import { type Pack, workbookStart, workbookPages, workbookTocPages } from '../../src/data/packs';
+import { workbookArtText } from './workbook-art';
+import {
+  type Pack,
+  workbookRevision,
+  workbookStart,
+  workbookPages,
+  workbookTocPages,
+} from '../../src/data/packs';
 import { studyFor } from '../../server/workshops';
 
 // Check the actual selectable text, independently of the renderer. A matching
@@ -259,13 +266,28 @@ export async function verifyWorkbook(pack: Pack, bytes: Uint8Array, left = false
   const pages = await textOf(bytes, undefined, pack);
   if (pages.length !== workbookPages(pack)) throw Error('Число страниц ' + pack.id);
   const verify = (n: number, values: string[]) => checkPage(pack.id, pages, n, values);
-  let count = verify(1, [pack.title, pack.description, left ? 'Для левшей' : 'Ред. 2']);
+  let count = verify(1, [
+    pack.title,
+    pack.description,
+    'Ред. ' + workbookRevision,
+    ...(left ? ['Для левшей'] : []),
+  ]);
   const perIndex = Math.ceil(pack.items.length / workbookTocPages(pack.items.length));
   for (const [i, l] of pack.items.entries()) {
     const n = workbookStart(pack.items.length, i);
     const f = studyFor(l.id, left);
     count += verify(2 + Math.floor(i / perIndex), [l.title]);
-    count += verify(n, ['1 из 3', l.title, l.lead, ...l.body, ...l.steps, l.question, l.answer, l.mistake]);
+    count += verify(n, [
+      '1 из 3',
+      l.title,
+      l.lead,
+      ...l.body,
+      ...workbookArtText(l.id),
+      ...l.steps,
+      l.question,
+      l.answer,
+      l.mistake,
+    ]);
     count += verify(n + 1, ['2 из 3', f.title, f.premise, ...f.cases.flat(), ...f.table.flat(), f.point]);
     count += verify(n + 2, [
       '3 из 3',

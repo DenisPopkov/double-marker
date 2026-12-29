@@ -29,7 +29,9 @@ const resume = (b: RecordBook) => {
   return position && Number.isInteger(position) && position > 0 && position < b.duration ? position : 0;
 };
 export function Audiobooks({ books }: { books: RecordBook[] }) {
-  const [times, setTimes] = useState<Record<string, number>>({});
+  // Server HTML arrives before the filters have handlers. Only enable them
+  // once the first local listening positions have been read.
+  const [times, setTimes] = useState<Record<string, number> | null>(null);
   const [q, search] = useState(''),
     [series, filter] = useState(''),
     [order, sort] = useState('all');
@@ -48,7 +50,7 @@ export function Audiobooks({ books }: { books: RecordBook[] }) {
   const match = (s: string) => needle.split(' ').every((piece) => normalized(s).includes(piece));
   const available = books
     .filter((b) => !series || b.series === series)
-    .filter((b) => order !== 'started' || times[b.id])
+    .filter((b) => order !== 'started' || times?.[b.id])
     .flatMap((b) => {
       const chapters = b.chapters.map((label, i) => ({ label, n: i + 1 })).filter(({ label }) => match(label));
       return match(b.title + ' ' + b.id) || chapters.length ? [{ b, chapters }] : [];
@@ -91,11 +93,12 @@ export function Audiobooks({ books }: { books: RecordBook[] }) {
         </div>
       </header>
       <div className="wrap rd-archive">
-        <div className="rd-search">
+        <div className="rd-search" aria-busy={!times}>
           <label>
             Книга или глава
             <input
               type="search"
+              disabled={!times}
               maxLength={128}
               value={q}
               onChange={(e) => {
@@ -108,6 +111,7 @@ export function Audiobooks({ books }: { books: RecordBook[] }) {
           <label>
             Серия
             <select
+              disabled={!times}
               value={series}
               onChange={(e) => {
                 filter(e.target.value);
@@ -123,6 +127,7 @@ export function Audiobooks({ books }: { books: RecordBook[] }) {
           <label>
             Показать
             <select
+              disabled={!times}
               value={order}
               onChange={(e) => {
                 sort(e.target.value);
@@ -137,6 +142,7 @@ export function Audiobooks({ books }: { books: RecordBook[] }) {
           </label>
           <button
             type="button"
+            disabled={!times}
             onClick={() => {
               filter('');
               sort('all');
@@ -163,7 +169,7 @@ export function Audiobooks({ books }: { books: RecordBook[] }) {
           </p>
         )}
         {available.slice(0, limit).map(({ b, chapters }) => {
-          const position = times[b.id] || 0;
+          const position = times?.[b.id] || 0;
           const ch = b.starts.filter((v) => position >= v).length;
           return (
             <article className="vb-book" key={b.id}>
@@ -213,7 +219,25 @@ export function Audiobooks({ books }: { books: RecordBook[] }) {
             </article>
           );
         })}
-        {available.length > limit && (
+        {!times && (
+          <section className="vb-downloads" aria-label="Все аудиокниги в MP3">
+            <h2>Скачать запись без плеера</h2>
+            <p>Выберите книгу по номеру или найдите её название через поиск на странице.</p>
+            <ul>
+              {books.map((book) => (
+                <li key={book.id}>
+                  <a download={'DoubleMarker-' + book.id + '.mp3'} href={voicePath(book.id)}>
+                    {book.id.toUpperCase()} · {book.title}{' '}
+                    <small>
+                      MP3 · {playTime(book.duration)} · {fileSize(book.size)} ↓
+                    </small>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {times && available.length > limit && (
           <div className="vb-more">
             <button type="button" onClick={() => show(limit + 12)}>
               Ещё {Math.min(12, available.length - limit)}

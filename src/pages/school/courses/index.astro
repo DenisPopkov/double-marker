@@ -6,7 +6,7 @@ import { academySets, setLink } from '../../../data/academy-sets';
 import { programArt } from '../../../data/program-art';
 import { bookForProduct } from '../../../data/catalog';
 import { countText } from '../../../data/topics';
-import { courseData, courseUrl, courseSize, courseRoot } from '../../../lib/courses';
+import { courseData, courseUrl, courseSize, courseRoot, courseChecksums } from '../../../lib/courses';
 const main = courseData('all-set');
 const levels = [...new Set(academySets.map((p) => p.level))].filter((v) => v !== 'Все уровни');
 const cards = academySets.map((p) => {
@@ -201,9 +201,9 @@ const cards = academySets.map((p) => {
         <details>
           <summary>Как увеличить текст и выбрать леворукую гитару</summary>
           <p>
-            Распакуйте курс и нажмите «Вид» рядом с планом занятий. Здесь можно усилить контраст, увеличить шрифт и
-            раскрыть описание нот. Выберите «Леворукая гитара», чтобы развернуть схемы. Где нужна адаптация,
-            ссылки на книги и печатные листы откроют PDF для левшей из той же папки.
+            Распакуйте курс и нажмите «Вид» рядом с планом занятий. Здесь можно усилить контраст, увеличить
+            шрифт и раскрыть описание нот. Выберите «Леворукая гитара», чтобы развернуть схемы. Где нужна
+            адаптация, ссылки на книги и печатные листы откроют PDF для левшей из той же папки.
           </p>
         </details>
         <details>
@@ -217,8 +217,11 @@ const cards = academySets.map((p) => {
         <details>
           <summary>Как сравнить программы в таблице</summary>
           <p>
-            Скачайте <a download href={courseRoot + 'programs.csv'}>таблицу всех 30 программ в CSV</a>.
-            В ней указаны уровни, число недель, размеры архивов и распакованных папок. Есть ссылки на русские
+            Скачайте{' '}
+            <a download href={courseRoot + 'programs.csv'}>
+              таблицу всех 30 программ в CSV
+            </a>
+            . В ней указаны уровни, число недель, размеры архивов и распакованных папок. Есть ссылки на русские
             и английские планы занятий и на каждый комплект без сети.
           </p>
         </details>
@@ -233,7 +236,7 @@ const cards = academySets.map((p) => {
           <p>
             Если архив не распаковывается, проверьте SHA-256 скачанного файла по строке в карточке курса или
             скачайте{' '}
-            <a download href={courseRoot + 'SHA256SUMS.txt'}>
+            <a download href={courseChecksums}>
               список всех контрольных сумм
             </a>
             .

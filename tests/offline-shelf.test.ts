@@ -2,7 +2,7 @@ import { it, expect, vi } from 'vitest';
 import { formatIndex } from '../server/materials';
 import { practiceIndex } from '../server/school/rehearsal';
 import { available, choices, copy, sound } from '../src/school/offline/source';
-import { packs } from '../src/data/packs';
+import { packs, workbookRevision } from '../src/data/packs';
 import { shelf, volumeIndex } from '../scripts/pdfs/shelf';
 import { pageMatches, shelfQuery, type VolumeIndex } from '../scripts/pdfs/shelf-locator';
 import { atlasDirectory } from '../server/press/books/atlas';
@@ -26,6 +26,7 @@ it('Для автономного чтения можно выбрать каж�
     expect(all.filter((item) => !item.practice).map((item) => item.book)).toEqual(packs.map((pack) => pack.id));
     const urls = new Set<string>();
     for (const item of all) {
+      expect(item.version).toBe(item.practice ? 1 : workbookRevision);
       const files = choices(item);
       const names = item.practice ? ['file', 'notebook.pdf', 'print.pdf'] : ['file'];
       expect(files.map((file) => file.url)).toEqual(
@@ -135,8 +136,8 @@ it('Кириллица, номер дня, вопрос, отсутствие л
   expect(found('P04 задание 1')).toMatchObject([{ title: 'Задание 1', codes: [], page: 47 }]);
   expect(found('P21 День 90')).toMatchObject([{ page: 106, day: 90 }]);
   expect(found('Р04 стр. 65')).toEqual([]);
-  expect(found('P99 глава 2')).toMatchObject([{page:8,chapter:2}]);
-  expect(found('P100 глава 33')).toMatchObject([{page:163,chapter:33}]);
+  expect(found('P99 глава 2')).toMatchObject([{ page: 8, chapter: 2 }]);
+  expect(found('P100 глава 33')).toMatchObject([{ page: 163, chapter: 33 }]);
   expect(found('P101 глава 2')).toEqual([]);
   expect(found('P04 99-A05')).toEqual([]);
 });

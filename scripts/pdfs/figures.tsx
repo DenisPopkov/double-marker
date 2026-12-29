@@ -1,4 +1,4 @@
-import { labVisuals } from '../../src/data/lab-plates';
+import { workbookArt } from './workbook-art';
 import { renderToStaticMarkup } from 'react-dom/server';
 import sharp from 'sharp';
 import {
@@ -9,8 +9,7 @@ import {
   parts,
   plugs,
 } from '../../src/components/learn/Drawings';
-import { photos, tuningExamples, cableExamples } from '../../src/data/lesson-photos';
-import { diagrams } from '../../src/data/study-diagrams';
+import { photos } from '../../src/data/lesson-photos';
 import { OPEN_MIDI, formatNote } from '../../src/music/guitar';
 
 const pictures: Record<string, string> = {};
@@ -24,10 +23,36 @@ for (const key of new Set(Object.values(photos).map((p) => p[0]))) {
 }
 
 export function drawing(id: string) {
-  const art = diagrams[id] ?? labVisuals[id];
-  const photo = photos[id];
-  // Keep the book compact. Repeated photographs stay on the primary lesson.
-  if (art)
+  const aid = workbookArt(id);
+  if (aid.kind === 'table') {
+    const { name, cols, rows } = aid.table;
+    return renderToStaticMarkup(
+      <table className="aid-grid">
+        <caption>{name}</caption>
+        <thead>
+          <tr>
+            {cols.map((c) => (
+              <th key={c} scope="col">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([first, ...cells]) => (
+            <tr key={first}>
+              <th scope="row">{first}</th>
+              {cells.map((s, i) => (
+                <td key={i}>{s}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>,
+    );
+  }
+  if (aid.kind === 'diagram') {
+    const art = aid.diagram;
     return renderToStaticMarkup(
       <div className="drawing">
         <div
@@ -42,7 +67,8 @@ export function drawing(id: string) {
         </div>
       </div>,
     );
-  if (id === 'guitars-01')
+  }
+  if (aid.kind === 'parts')
     return renderToStaticMarkup(
       <div className="drawing parts">
         <GuitarDrawing />
@@ -55,30 +81,27 @@ export function drawing(id: string) {
         </div>
       </div>,
     );
-  if (id === 'hands-07')
+  if (aid.kind === 'finger')
     return renderToStaticMarkup(
       <div className="drawing">
         <FingerDrawing />
         <div>
-          <b>Прижатие струны</b>
-          <p>
-            Поставьте палец рядом с металлической полоской, чуть ближе к головке грифа. Струна должна коснуться
-            металла.
-          </p>
+          <b>{aid.title}</b>
+          <p>{aid.legend}</p>
         </div>
       </div>,
     );
-  if (id === 'sound-07')
+  if (aid.kind === 'winding')
     return renderToStaticMarkup(
       <div className="drawing">
         <WindingDrawing />
         <div>
-          <b>Струна с обмоткой</b>
-          <p>Слева показана готовая струна. Справа часть обмотки условно снята, чтобы показать сердечник.</p>
+          <b>{aid.title}</b>
+          <p>{aid.legend}</p>
         </div>
       </div>,
     );
-  if (cableExamples.includes(id))
+  if (aid.kind === 'plugs')
     return renderToStaticMarkup(
       <div className="drawing plugs">
         <div>
@@ -90,15 +113,12 @@ export function drawing(id: string) {
           ))}
         </div>
         <div>
-          <b>Штекеры 6,35 мм</b>
-          <p>
-            На штекере TS одна изолирующая полоска, на TRS две. По форме штекера нельзя определить назначение
-            кабеля.
-          </p>
+          <b>{aid.title}</b>
+          <p>{aid.legend}</p>
         </div>
       </div>,
     );
-  if (tuningExamples.includes(id))
+  if (aid.kind === 'tuning')
     return renderToStaticMarkup(
       <div className="drawing tuning">
         <div>
@@ -111,19 +131,16 @@ export function drawing(id: string) {
           ))}
         </div>
         <div>
-          <b>Стандартный строй</b>
-          <p>Струны от толстой до тонкой. Число возле буквы означает октаву.</p>
+          <b>{aid.title}</b>
+          <p>{aid.legend}</p>
         </div>
       </div>,
     );
-  if (photo && !['hands-01', 'hands-04', 'pedals-03'].includes(id)) {
-    const [key, alt, caption] = photo;
-    return renderToStaticMarkup(
-      <div className={'drawing shot shot-' + key}>
-        <img data-dm-reflect={key !== 'boss' ? '' : undefined} loading="eager" alt={alt} src={pictures[key]} />
-        <p>{caption}</p>
-      </div>,
-    );
-  }
-  return '';
+  const [key, alt, caption] = aid.photo;
+  return renderToStaticMarkup(
+    <div className={'drawing shot shot-' + key}>
+      <img data-dm-reflect={key !== 'boss' ? '' : undefined} loading="eager" alt={alt} src={pictures[key]} />
+      <p>{caption}</p>
+    </div>,
+  );
 }

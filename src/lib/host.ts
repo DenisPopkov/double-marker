@@ -1,9 +1,8 @@
+import { schoolFiles, workbookFiles, workbookProgram } from './material-releases';
 import { releaseAudio } from '../school/reader/listening';
 /** Keep learner data in the same portable, root-relative format on both editions. */
 export const publicBase = import.meta.env?.PUBLIC_PAGES_BASE || '';
-export const publicRelease =
-  import.meta.env?.PUBLIC_RELEASE ||
-  'https://github.com/DenisPopkov/double-marker/releases/download/school-500';
+export const publicRelease = import.meta.env?.PUBLIC_RELEASE || schoolFiles;
 const downloads: Record<string, string> = {
   'books.zip': 'Books',
   'complete-a.zip': 'Complete-A',
@@ -12,7 +11,14 @@ const downloads: Record<string, string> = {
   'workbooks.zip': 'Workbooks',
   'studies.zip': 'Studies',
 };
-export function mapSiteUrl(url: string, base: string, release: string, volumes = release, studies = release) {
+export function mapSiteUrl(
+  url: string,
+  base: string,
+  release: string,
+  volumes = release,
+  studies = release,
+  workbooks = release === schoolFiles ? workbookFiles : release,
+) {
   if (!base || !url?.startsWith('/') || url.startsWith('//') || url.startsWith(base + '/')) return url;
   const voice = /^\/api\/editions\/(p(?:0[1-9]|[1-9]\d|100))\/speech\.mp3$/.exec(url);
   if (voice) return releaseAudio + '/' + voice[1] + '.mp3';
@@ -24,11 +30,17 @@ export function mapSiteUrl(url: string, base: string, release: string, volumes =
   const archive = /^\/api\/downloads\/([a-z-]+\.zip)$/.exec(url);
   if (archive && Object.hasOwn(downloads, archive[1])) {
     const root =
-      archive[1] === 'studies.zip' ? studies : archive[1].startsWith('complete-') ? volumes : release;
+      archive[1] === 'workbooks.zip'
+        ? workbooks
+        : archive[1] === 'studies.zip'
+          ? studies
+          : archive[1].startsWith('complete-')
+            ? volumes
+            : release;
     return root + '/DoubleMarker-' + downloads[archive[1]] + '.zip';
   }
   const plan = /^\/api\/school\/programs\/([a-z-]+)\/files\.zip$/.exec(url);
-  if (plan) return release + '/DoubleMarker-' + plan[1] + '.zip';
+  if (plan) return (workbookProgram(plan[1]) ? workbooks : release) + '/DoubleMarker-' + plan[1] + '.zip';
   if (url === '/samples/P04.pdf') return base + '/api/editions/p04/book.pdf';
   return base + url;
 }
@@ -41,6 +53,7 @@ export function siteUrl<T extends string | undefined | null>(url: T): T {
           publicRelease,
           import.meta.env?.PUBLIC_VOLUMES,
           import.meta.env?.PUBLIC_STUDIES,
+          import.meta.env?.PUBLIC_WORKBOOKS,
         )
       : url
   ) as T;

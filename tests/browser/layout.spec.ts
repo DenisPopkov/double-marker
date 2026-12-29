@@ -4,7 +4,7 @@ import { studySources } from '../../server/school/english';
 import { sources as reports } from '../../server/school/history';
 import { leftFiles } from '../../src/school/orientation/editions';
 import { shots, sessions, license } from '../../src/school/hands/scenes';
-import { courseRoot, courseUrl } from '../../src/lib/courses';
+import { courseRoot, courseUrl, courseChecksums } from '../../src/lib/courses';
 import { academySets, setLink } from '../../src/data/academy-sets';
 import { stat } from 'node:fs/promises';
 import { bookForProduct, editions, sku } from '../../src/data/catalog';
@@ -144,7 +144,7 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
     [
       '/downloads/',
       new Set([
-        'https://github.com/DenisPopkov/double-marker/releases/download/left-100/DoubleMarker-Left.zip',
+        'https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/DoubleMarker-Left.zip',
       ]),
     ],
     [
@@ -158,11 +158,7 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
     ],
     [
       '/school/courses/',
-      new Set([
-        ...academySets.map((s) => courseUrl(s.id)),
-        courseRoot + 'programs.csv',
-        courseRoot + 'SHA256SUMS.txt',
-      ]),
+      new Set([...academySets.map((s) => courseUrl(s.id)), courseRoot + 'programs.csv', courseChecksums]),
     ],
     ...academySets.map((s) => [setLink(s.id), new Set([courseUrl(s.id)])] as [string, Set<string>]),
     ['/school/chain/', new Set([photoInfo('jack').href, photoInfo('jack').terms])],

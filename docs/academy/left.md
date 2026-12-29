@@ -14,7 +14,7 @@
 
 ## Занятия без сети
 
-[Скачать полку для левшей · ZIP, 328 МБ](https://github.com/DenisPopkov/double-marker/releases/download/left-100/DoubleMarker-Left.zip) · [Контрольная сумма](https://github.com/DenisPopkov/double-marker/releases/download/left-100/SHA256SUMS.txt)
+[Скачать полку для левшей · ZIP, 329,4 МБ](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/DoubleMarker-Left.zip) · [Контрольная сумма](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/SHA256SUMS.txt)
 
 Распакуйте и откройте **index.html**. Можно ввести «Р 50», найти книгу по названию или оставить только адаптированные издания. Внутри 100 цветных книг, 100 версий для чёрно-белой печати и 14 тетрадей. Изменения понадобились для 56 книг и 8 тетрадей. В остальных материалах одни и те же страницы подходят для обеих постановок. Номера страниц, глав и файлов совпадают в обеих версиях.
 

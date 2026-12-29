@@ -1,3 +1,4 @@
+import { workbookStart } from './workbook-layout';
 import { topics, levels, two, type Topic, type TopicId } from './topics';
 import { lessons, forTopic, type Lesson } from './lessons';
 import type { Level } from './lessons/schema';
@@ -81,10 +82,6 @@ export const packPath = (p: Pack) => '/packs/' + p.id + '/';
 export const packPdf = (p: Pack) => '/api/editions/' + p.id + '/file';
 export const packType = (p: Pack) => (p.kind === 'level' ? 'По уровню' : 'По теме');
 
-export const workbookTocPages = (count: number) => Math.ceil(count / 21);
-export const workbookRevision = 2;
-export const pagesPerLesson = 3;
-export const workbookStart = (count: number, index: number) =>
-  2 + workbookTocPages(count) + pagesPerLesson * index;
+export { pagesPerLesson, workbookRevision, workbookTocPages, workbookStart } from './workbook-layout';
 export const workbookPages = (p: Pack) => workbookStart(p.items.length, p.items.length) - 1;
 export const packFlow = (p: Pack) => (p.kind === 'level' ? p.id : 'pack-' + p.id);

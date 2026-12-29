@@ -1,6 +1,14 @@
 import { readFile, stat } from 'node:fs/promises';
 import sharp from 'sharp';
-import { type Pack, packs, topicPacks, levelPacks, workbookPages, workbookStart } from '../../src/data/packs';
+import {
+  type Pack,
+  packs,
+  topicPacks,
+  levelPacks,
+  workbookRevision,
+  workbookPages,
+  workbookStart,
+} from '../../src/data/packs';
 import { lessons } from '../../src/data/lessons';
 import { lessonCount, two } from '../../src/data/topics';
 import { fileSize } from '../../src/lib/file-size';
@@ -68,7 +76,7 @@ export async function workbookShelf(owner: boolean) {
  <style>${assets}${skin}</style></head><body>
  <header id="top"><div>
   <div class="brand"><strong>Двойная метка</strong>
-   ${owner ? '<a href="books.html">К книгам серии P ↗</a>' : '<span>Редакция 2 · PDF</span>'}
+   ${owner ? '<a href="books.html">К книгам серии P ↗</a>' : '<span>Редакция ' + workbookRevision + ' · PDF</span>'}
   </div>
   <div class="head">
    <div><p class="eyebrow">От первого щипка до записи</p><h1>Тетради <span>гитариста</span></h1></div>

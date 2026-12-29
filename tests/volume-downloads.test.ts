@@ -1,3 +1,7 @@
+import { academySets } from '../src/data/academy-sets';
+import { packs } from '../src/data/packs';
+import { courseUrl } from '../src/lib/courses';
+import { schoolFiles, workbookFiles } from '../src/lib/material-releases';
 import { expect, it } from 'vitest';
 import { mapSiteUrl } from '../src/lib/host';
 import { libraryParts } from '../src/lib/volumes';
@@ -37,4 +41,22 @@ it('обновляет видеопрактикум без переноса то
   expect(route('/api/downloads/complete-b.zip')).toBe('/library/DoubleMarker-Complete-B.zip');
   expect(route('/api/downloads/books.zip')).toBe('/files/DoubleMarker-Books.zip');
   expect(route('/api/school/programs/first-set/files.zip')).toBe('/files/DoubleMarker-first-set.zip');
+});
+
+it('использует обновлённые архивы только для программ с тетрадями', () => {
+  const ids = new Set(packs.map((pack) => pack.id));
+  const route = (url: string) => mapSiteUrl(url, '/double-marker', schoolFiles);
+  expect(route('/api/downloads/workbooks.zip')).toBe(workbookFiles + '/DoubleMarker-Workbooks.zip');
+  for (const plan of academySets) {
+    const url = '/api/school/programs/' + plan.id + '/files.zip';
+    const withWorkbooks = plan.parts.some((id) => ids.has(id));
+    expect(route(url)).toBe(
+      (withWorkbooks ? workbookFiles : schoolFiles) + '/DoubleMarker-' + plan.id + '.zip',
+    );
+    expect(courseUrl(plan.id).startsWith(workbookFiles + '/')).toBe(withWorkbooks);
+    expect(mapSiteUrl(url, '', schoolFiles)).toBe(url);
+    expect(mapSiteUrl(url, '/books', '/pdf', '/tomes', '/studies', '/notepads')).toBe(
+      (withWorkbooks ? '/notepads' : '/pdf') + '/DoubleMarker-' + plan.id + '.zip',
+    );
+  }
 });

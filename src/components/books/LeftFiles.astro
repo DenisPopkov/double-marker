@@ -2,6 +2,7 @@
 import { packs } from '../../data/packs';
 import { editions, sku } from '../../data/catalog';
 import { leftFiles, editionFile } from '../../school/orientation/editions';
+import { leftLibrary } from '../../lib/material-releases';
 import { fileSize } from '../../lib/file-size';
 const workshops = packs.filter((p) => leftFiles(p.id));
 const collection = editions.filter((b) => leftFiles(sku(b)));
@@ -24,11 +25,8 @@ const collection = editions.filter((b) => leftFiles(sku(b)));
     каталога остаются исходные издания.
   </p>
   <p>
-    <a
-      class="btn ink"
-      href="https://github.com/DenisPopkov/double-marker/releases/download/left-100/DoubleMarker-Left.zip"
-    >
-      Вся полка для левшей · ZIP, 328 МБ ↓
+    <a class="btn ink" href={leftLibrary}>
+      Вся полка для левшей · ZIP, 329,4 МБ ↓
     </a>
   </p>
   <p>
