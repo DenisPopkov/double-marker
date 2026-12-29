@@ -1,3 +1,5 @@
+import { lookUp } from '../../server/school/find';
+import { searchTopics } from '../../src/school/results';
 import { atlasDirectory } from '../../server/press/books/atlas';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { writeFile, mkdir } from 'node:fs/promises';
@@ -30,7 +32,7 @@ export async function publishBooks(destination: string) {
   async function pack(
     name: string,
     paths: string[],
-    extra: Partial<Pick<Package, 'keys' | 'chapters' | 'atlas' | 'questions'>> = {},
+    extra: Partial<Pick<Package, 'keys' | 'chapters' | 'atlas' | 'matches' | 'questions'>> = {},
   ) {
     const result: Package = { v: version, name, pages: {}, ...extra };
     for (const path of paths) {
@@ -82,7 +84,10 @@ export async function publishBooks(destination: string) {
   }
   for (const [name, paths] of reviews) await pack(name, paths);
   await pack('shelf', ['/api/editions', '/api/school/me']);
-  await pack('questions', [], { questions: Object.fromEntries(prompts.map((q) => [q, answer(q)])) });
+  await pack('questions', [], {
+    matches: Object.fromEntries(searchTopics.map((q) => [q, lookUp(q)])),
+    questions: Object.fromEntries(prompts.map((q) => [q, answer(q)])),
+  });
   await pack('doctor', ['/api/school/doctor', ...doctorIndex.map((s) => '/api/school/doctor/' + s.id)]);
   await pack(
     'programs',

@@ -1,12 +1,7 @@
-import type { ChapterRef } from '../../src/school/coach/types';
 import { lessonItem } from '../../src/data/studies';
+import { chapterRef } from './coach-reference';
+export { chapterRef };
 
-// Printed pages are calculated at runtime. These are editorial references
-// by volume and chapter, so re-pagination doesn't break the links.
-export function chapterRef(ref: string): ChapterRef {
-  const [book, n] = ref.split('.');
-  return { book: 'p' + book.padStart(2, '0'), chapter: Number(n) };
-}
 const lessons: Record<string, string[]> = {
   sound: ['49.1', '49.12', '49.3', '49.12', '49.9', '47.4', '49.7', '49.5', '49.6', '49.2'],
   guitars: ['50.1', '1.1', '50.7', '48.2', '48.1', '50.15', '50.16', '40.1', '41.1', '24.1'],

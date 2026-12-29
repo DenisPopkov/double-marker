@@ -49,3 +49,48 @@ test('Практикум звука проверяет четыре кабеля
   await expect(page.locator('.dm-calc')).toContainText('2,67 мс');
   await noOverflow(page);
 });
+
+test('Поиск внутри глав можно повторить, сменить тему по ссылке и очистить вместе с каталогом', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 812 });
+  const start = 'почему дребезжат струны';
+  const calls: string[] = [];
+  let send!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    send = resolve;
+  });
+  await page.route('**/api/school/find', async (route) => {
+    const { query } = route.request().postDataJSON();
+    calls.push(query);
+    if (calls.length === 1) {
+      await gate;
+      await route.fulfill({ status: 503, json: {} });
+    } else await route.continue();
+  });
+  await page.goto('/search/?q=' + encodeURIComponent(start));
+  const field = page.locator('#topic');
+  const empty = page.locator('.find .empty');
+  await expect.poll(() => calls.length).toBe(1);
+  await expect(page.locator('.dm-query')).toContainText('Ищу внутри книг и уроков');
+  await expect(empty).toBeHidden();
+  send();
+  await expect(page.locator('.dm-query [role=alert]')).toBeVisible();
+  await noOverflow(page);
+  await page.getByRole('button', { name: 'Повторить поиск' }).click();
+  await expect(field).toHaveValue(start);
+  const first = page.locator('.dm-deep a').first();
+  const issue = page.locator('.dm-deep a[href*="issue=buzz"]');
+  await expect(issue).toContainText('Струна дребезжит');
+  await expect(empty).toBeHidden();
+  await page.locator('.quick a').filter({ hasText: 'Медиатор' }).click();
+  await expect(field).toHaveValue('Медиатор');
+  await expect(first).toContainText(/медиатор/i);
+  await expect(issue).toHaveCount(0);
+  expect(calls).toEqual([start, start, 'Медиатор']);
+  await page.getByRole('button', { name: 'Очистить поиск' }).click();
+  await expect(field).toHaveValue('');
+  await expect(page.locator('.dm-deep')).toHaveCount(0);
+  await expect(page.locator('[data-found]')).toContainText('Все материалы');
+  await noOverflow(page);
+});

@@ -226,3 +226,34 @@ test('Полка · 114 изданий на выбор, личная копия 
   await expect(page.locator('.of-view')).toHaveCount(0);
   await expect(action(page, 'Открыть полку')).toBeVisible();
 });
+
+test('Помощник останавливает ожидание, оставляет текст и принимает следующий вопрос', async ({ page }) => {
+  let send!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    send = resolve;
+  });
+  let requests = 0;
+  await page.route('**/api/school/coach', async (route) => {
+    if (++requests === 1) {
+      await gate;
+      await route.fulfill({ json: { card: { title: 'Старый ответ' }, also: [] } });
+    } else await route.continue();
+  });
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/school/coach/');
+  await action(page, 'Как держать медиатор?').click();
+  await expect.poll(() => requests).toBe(1);
+  await fits(page);
+  await action(page, 'Остановить поиск').click();
+  const field = page.locator('[name="question"]');
+  await expect(field).toHaveValue('Как держать медиатор?');
+  await expect(action(page, 'Найти ответ ↗')).toBeEnabled();
+  await field.fill('Что такое октава?');
+  await field.press('Enter');
+  const heading = page.locator('.co-result h2');
+  await expect(heading).toHaveText('Октава');
+  send();
+  await page.unrouteAll({ behavior: 'wait' });
+  expect(requests).toBe(2);
+  await expect(heading).toHaveText('Октава');
+});

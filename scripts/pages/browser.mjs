@@ -116,12 +116,25 @@ try {
         'study/p04.bin',
         'study/p100.bin',
       ]);
+      const direct = await p.evaluate(async () => {
+        const reply = await window.task('/api/school/coach', { query: 'Объясни проще П100 главу 33' });
+        return reply.card.guide.page;
+      });
+      assert.equal(direct, 163);
       const pick = await p.evaluate(async () => {
         const reply = await window.task('/api/school/coach', { query: 'Как держать медиатор?' });
         return reply.card.title;
       });
       assert.equal(pick, 'Медиатор');
-      assert(seen.includes('study/questions.bin'));
+      const topics = await p.evaluate(async () => {
+        const requests = ['Медиатор', 'Кабели', 'Педали'].map((query) =>
+          window.task('/api/school/find', { query }),
+        );
+        return (await Promise.all(requests)).map((result) => result.hits.length);
+      });
+      assert(topics.every((n) => n > 0));
+      assert.equal(seen.filter((s) => s === 'study/questions.bin').length, 1);
+      assert(!seen.includes('school-full.js'));
       const audio = await p.evaluate(async (path) => {
         const [ans, wav, a, t, s, program, r] = await Promise.all([
           task(path + '/answers/1', { reveal: true }),

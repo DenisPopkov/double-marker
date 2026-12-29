@@ -1,3 +1,5 @@
+import { searchTopics, type SearchResult } from '../../src/school/results';
+import { explicitChapter } from '../../server/school/coach-reference';
 import type { ChapterDetails } from '../../server/school/coach-section';
 import type { Unit } from '../../server/press/kit';
 import type { LabAudio, LessonKey } from '../../server/interactive';
@@ -12,6 +14,7 @@ export type Package = {
   chapters?: { entry: Unit; lab?: LabAudio; coach?: ChapterDetails }[];
   atlas?: import('../../src/academy/model').AtlasCard[];
   keys?: Record<string, LessonKey>;
+  matches?: Record<string, SearchResult>;
   questions?: Record<string, Answer>;
 };
 export type RequestGroup = { name: string; action?: true };
@@ -26,17 +29,26 @@ export function groupFor({ url, method, body }: Query): RequestGroup | undefined
   if (get && /^\/api\/school\/rig\/[a-z]+\/[123]\.wav$/.test(path)) return { name: '', action: true };
   if (post && /^\/api\/lessons\/[\w-]+\/fieldwork$/.test(path)) return { name: 'field', action: true };
   if (get && path === '/api/editions/p20/lookup') return { name: 'atlas', action: true };
-  if (post && path === '/api/school/coach' && body) {
+  if (post && (path === '/api/school/coach' || path === '/api/school/find') && body) {
     // Keep the message in the worker. Every suggested question shares one
     // file. An explicit book takes precedence, even for a familiar question.
     try {
       const input = JSON.parse(body);
-      if (
-        typeof input?.query === 'string' &&
-        !Object.hasOwn(input, 'context') &&
-        prompts.includes(input.query.trim())
-      )
-        return { name: 'questions', action: true };
+      if (path === '/api/school/find') {
+        if (
+          typeof input?.query === 'string' &&
+          Object.keys(input).length === 1 &&
+          searchTopics.includes(input.query.trim())
+        )
+          return { name: 'questions', action: true };
+        return;
+      }
+      if (typeof input?.query === 'string' && !Object.hasOwn(input, 'context')) {
+        const q = input.query.trim();
+        if (prompts.includes(q)) return { name: 'questions', action: true };
+        const ref = explicitChapter(q);
+        if (ref) return { name: ref.book, action: true };
+      }
       const id: unknown = input?.context?.book;
       if (typeof id === 'string' && /^p(?:0[1-9]|[1-9][0-9]|100)$/.test(id)) return { name: id, action: true };
     } catch {

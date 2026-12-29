@@ -224,7 +224,12 @@ export function Coach() {
               <button type="submit" className="btn ink" disabled={busy || message.trim().length < 2}>
                 {busy ? 'Ищу…' : 'Найти ответ ↗'}
               </button>
-              {message && (
+              {busy && (
+                <button type="button" className="dm-under" onClick={reset}>
+                  Остановить поиск
+                </button>
+              )}
+              {message && !busy && (
                 <button
                   type="button"
                   className="dm-under"

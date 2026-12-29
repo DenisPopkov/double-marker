@@ -42,7 +42,10 @@ async function serve({ path, method, body }: RequestData): Promise<Result> {
           file,
         ]);
         const reply = await code.practice(query, source);
-        if (url.pathname === '/api/school/coach' && reply.status === 404)
+        if (
+          reply.status === 404 &&
+          (url.pathname === '/api/school/coach' || url.pathname === '/api/school/find')
+        )
           throw Error('Проверьте версию помощника');
         return reply;
       }

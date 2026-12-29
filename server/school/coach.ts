@@ -1,3 +1,4 @@
+import { explicitChapter } from './coach-reference';
 import type { FastifyInstance } from 'fastify';
 import { works } from '../press';
 import { paginate } from '../press/pagination';
@@ -217,10 +218,8 @@ function selectAnswer(question: string, context?: ChapterRef): Answer {
     !/гитар|музык|струн/.test(q)
   )
     return { also: [] };
-  const explicit = q.match(
-    /^(?:объясни(?: проще)?\s+)?[pрп]\s*0?(100|[1-9]\d?)\s*[,·. -]?\s*(?:гл(?:ава|аву)?[. ]*)0?([1-9]\d?)[?.!]*$/,
-  );
-  if (explicit) return selectAnswer('Объясни проще', chapterRef(explicit[1] + '.' + explicit[2]));
+  const explicit = explicitChapter(q);
+  if (explicit) return selectAnswer('Объясни проще', explicit);
   const hits = lookUp(question, 12).hits;
   let card: Card | undefined;
   const triggers: [RegExp, string][] = [

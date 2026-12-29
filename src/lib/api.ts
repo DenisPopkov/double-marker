@@ -1,4 +1,4 @@
-import {studyFetch} from './host';
+import { publicBase, studyFetch } from './host';
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -15,7 +15,10 @@ export const problem = (error: unknown) =>
 
 export async function api<T>(path: `/api/${string}`, body?: unknown, signal?: AbortSignal): Promise<T> {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 25_000);
+  // The first free-form question on Pages may need the full local index.
+  // A new query, clearing the input or leaving the page still cancels it.
+  const coldSearch = publicBase && (path === '/api/school/find' || path === '/api/school/coach');
+  const timer = window.setTimeout(() => controller.abort(), coldSearch ? 60_000 : 25_000);
   const abort = () => controller.abort();
   if (signal?.aborted) controller.abort();
   else signal?.addEventListener('abort', abort, { once: true });

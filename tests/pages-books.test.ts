@@ -1,3 +1,5 @@
+import { lookUp } from '../server/school/find';
+import { searchTopics } from '../src/school/results';
 import { chapterDetails, answer } from '../server/school/coach';
 import { expect, it } from 'vitest';
 import { encodePackage, decodePackage, groupFor, version } from '../scripts/pages/packages';
@@ -48,6 +50,28 @@ it('Ключи не выдаются по адресу другой книги, 
   expect(result.value).toMatchObject({ right: true, why: book.units[0].tasks[0].why });
 });
 
+it('Быстрые темы поиска возвращают те же главы и уроки, что и полная библиотека', async () => {
+  const build = (query: unknown, context?: unknown) => ({
+    ...get('/api/school/find', 'POST'),
+    body: JSON.stringify({ query, context }),
+  });
+  const matches = Object.fromEntries(searchTopics.map((q) => [q, lookUp(q)]));
+  const source = decodePackage(encodePackage({ name: 'questions', v: version, pages: {}, matches }));
+  for (const q of searchTopics) {
+    const request = build(' ' + q + ' ');
+    expect(groupFor(request)).toEqual({ name: 'questions', action: true });
+    const reply = await practice(request, source);
+    expect(reply.status).toBe(200);
+    expect(JSON.stringify(reply.value)).toBe(JSON.stringify(lookUp(q)));
+    expect(groupFor(build(q, {}))).toBeUndefined();
+  }
+  for (const q of [null, 'constructor', '__proto__', 'Мой текст', 17, searchTopics])
+    expect(groupFor(build(q))).toBeUndefined();
+  expect((await practice(build(searchTopics[0]), { ...source, matches: {} })).status).toBe(404);
+  expect((await practice(build('constructor'), source)).status).toBe(404);
+  expect((await practice(build('Медиатор', {}), source)).status).toBe(400);
+});
+
 it('Частые вопросы открываются одним файлом и не заменяют ответ по выбранной главе', async () => {
   const build = (query: unknown, context?: unknown) => ({
     ...get('/api/school/coach', 'POST'),
@@ -70,6 +94,45 @@ it('Частые вопросы открываются одним файлом �
   expect((await practice(build(prompts), source)).status).toBe(400);
   for (const q of [null, {}, prompts, 'Что за звук?', 'Мой текст', '__proto__'])
     expect(groupFor(build(q))).toBeUndefined();
+});
+
+it('Явная ссылка на главу открывает нужную книгу, произвольный текст остаётся в поиске', async () => {
+  const ask = (query: string, context?: unknown) => ({
+    ...get('/api/school/coach', 'POST'),
+    body: JSON.stringify({ query, context }),
+  });
+  const book = 'p100';
+  const work = works.find((w) => w.id === 'P100')!;
+  const source = {
+    name: book,
+    v: version,
+    pages: {},
+    chapters: work.units.map((entry, i) => ({ entry, coach: chapterDetails({ book, chapter: i + 1 }) })),
+  };
+  for (const query of [
+    'P100 гл. 33',
+    'объясни П100 главу 33',
+    '  Р100, глава 03!',
+    'P 100 гл. 99',
+    'объясни проще P100 · гл 5',
+  ]) {
+    const request = ask(query);
+    expect(groupFor(request)).toEqual({ name: book, action: true });
+    const response = await practice(request, source);
+    expect(response.status).toBe(200);
+    expect(JSON.stringify(response.value)).toBe(JSON.stringify(answer(query)));
+    expect(groupFor(ask(query, { book: 'p01', chapter: 2 }))).toEqual({ name: 'p01', action: true });
+  }
+  for (const q of [
+    'P100 с. 33',
+    'Расскажи про P100 гл. 33',
+    'P101 глава 1',
+    'P100 гл. 33/произвольный',
+    'P100 гл. 0',
+  ])
+    expect(groupFor(ask(q))).toBeUndefined();
+  expect(groupFor(ask('P1 гл. 4'))?.name).toBe('p01');
+  expect(groupFor(ask('P100 гл. 33', null))).toBeUndefined();
 });
 
 it('Разбор получает только код выбранной книги и сверяет его с данными главы', async () => {

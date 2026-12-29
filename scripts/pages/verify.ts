@@ -55,6 +55,9 @@ for (const file of await readdir(directory)) {
       await check(data, path, { reveal: true });
     }
   }
+  if (data.matches) {
+    for (const query of Object.keys(data.matches)) await check(data, '/api/school/find', { query });
+  }
   if (data.questions) {
     for (const query of Object.keys(data.questions)) await check(data, '/api/school/coach', { query });
   }
@@ -73,6 +76,7 @@ for (const file of await readdir(directory)) {
       'Как сварить компот?',
     ])
       await check(data, '/api/school/coach', { query, context: { book: id, chapter: i + 1 } });
+    await check(data, '/api/school/coach', { query: work.id + ' гл. ' + (i + 1) });
     const { tasks, sheets } = (data.pages[path] as import('../../src/academy/model').Chapter).unit;
     for (const row of [...tasks, ...sheets])
       for (const key of ['answer', 'correct', 'why', 'hints'])

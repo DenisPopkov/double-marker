@@ -1,3 +1,4 @@
+import { findEndpoint } from './find-endpoint';
 import { recallCard } from './recall';
 import { registerCoach } from './coach';
 import { registerBand } from './band';
@@ -20,10 +21,7 @@ export async function registerSchool(app: FastifyInstance) {
   registerMedia(app);
   registerBand(app);
   registerCoach(app);
-  app.post('/api/school/find', throttle(120), async (req) => {
-    const { query } = z.strictObject({ query: z.string().trim().min(2).max(100) }).parse(req.body);
-    return lookUp(query);
-  });
+  findEndpoint(app, lookUp);
   app.get('/api/school/programs/:id', throttle(120), async (req) => {
     const { id } = z.object({ id: z.string().regex(/^[a-z]+-set$/) }).parse(req.params);
     return programFor(id);

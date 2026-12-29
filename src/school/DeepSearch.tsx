@@ -5,6 +5,8 @@ import './deep.css';
 export function DeepSearch() {
   const [q, set] = useState(''),
     [expanded, show] = useState(false),
+    [attempt, retry] = useState(0),
+    [state, status] = useState<'loading' | 'error' | 'ready'>('ready'),
     [result, save] = useState<SearchResult>();
   useEffect(() => {
     const field = document.getElementById('topic') as HTMLInputElement | null;
@@ -25,22 +27,46 @@ export function DeepSearch() {
   useEffect(() => {
     save(undefined);
     show(false);
-    if (q.length < 2) return;
+    if (q.length < 2) {
+      status('ready');
+      return;
+    }
+    status('loading');
     const c = new AbortController();
     const timer = window.setTimeout(
       () =>
         api<SearchResult>('/api/school/find', { query: q }, c.signal)
           .then((r) => {
-            if (!c.signal.aborted) save(r);
+            if (!c.signal.aborted) {
+              save(r);
+              status('ready');
+            }
           })
-          .catch(() => {}),
+          .catch(() => {
+            if (!c.signal.aborted) status('error');
+          }),
       210,
     );
     return () => {
       clearTimeout(timer);
       c.abort();
     };
-  }, [q]);
+  }, [q, attempt]);
+  if (state === 'loading')
+    return (
+      <p className="dm-deep dm-query" role="status">
+        Ищу внутри книг и уроков…
+      </p>
+    );
+  if (state === 'error')
+    return (
+      <div className="dm-deep dm-query">
+        <p role="alert">Не удалось открыть тексты книг и уроков. Поиск по названиям и словарю доступен.</p>
+        <button type="button" onClick={() => retry((n) => n + 1)}>
+          Повторить поиск
+        </button>
+      </div>
+    );
   if (!result?.hits.length) return null;
   return (
     <section className="dm-deep">

@@ -20,6 +20,19 @@
 .dm-deep h2 {
   font: 600 clamp(24px, 2.2vw, 40px)/1.2 var(--display);
 }
+.find:has(.dm-deep) .empty {
+  display: none;
+}
+.dm-deep.dm-query {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-block: 14px;
+}
+.dm-query p {
+  flex: 1 1 28rem;
+  margin: 0;
+}
 .dm-deep button {
   cursor: pointer;
   color: var(--blue);
