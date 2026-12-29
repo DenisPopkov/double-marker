@@ -1,0 +1,1 @@
+function e(e,t,n,r){return e+`\xA0`+function(e,t,n,r){return e%100>=11&&e%100<=14?r:e%10==1?t:e%10>=2&&e%10<=4?n:r}(e,t,n,r)}var t=t=>e(t,`урок`,`урока`,`уроков`);export{t as n,e as t};
