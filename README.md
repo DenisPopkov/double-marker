@@ -4,16 +4,16 @@
 
 <h1 align="center">Двойная метка</h1>
 
-<p align="center">Бесплатная школа гитары на русском языке<br>От первого щипка до собственной аранжировки</p>
+<p align="center">Бесплатная школа гитары на&nbsp;русском&nbsp;языке<br>От первого щипка до&nbsp;собственной&nbsp;аранжировки</p>
 
 <p align="center">
-  <a href="https://denispopkov.github.io/double-marker/"><strong>Открыть школу</strong></a> ·
-  <a href="https://denispopkov.github.io/double-marker/read/odna-nota/?chapter=1&amp;intro=1">Первое занятие</a> ·
-  <a href="docs/academy/README.md">40 способов заниматься</a> ·
-  <a href="https://denispopkov.github.io/double-marker/lessons/">500 уроков</a> ·
-  <a href="https://denispopkov.github.io/double-marker/books/">Библиотека</a> ·
-  <a href="https://denispopkov.github.io/double-marker/school/audiobooks/">Аудиокниги</a> ·
-  <a href="https://denispopkov.github.io/double-marker/downloads/">Скачать материалы</a> ·
+  <a href="https://denispopkov.github.io/double-marker/"><strong>Открыть школу</strong></a>&nbsp;·
+  <a href="https://denispopkov.github.io/double-marker/read/odna-nota/?chapter=1&amp;intro=1">Первое&nbsp;занятие</a>&nbsp;·
+  <a href="docs/academy/README.md">40&nbsp;способов&nbsp;заниматься</a><br>
+  <a href="https://denispopkov.github.io/double-marker/books/">100&nbsp;книг</a>&nbsp;·
+  <a href="https://denispopkov.github.io/double-marker/lessons/">500&nbsp;уроков</a>&nbsp;·
+  <a href="https://denispopkov.github.io/double-marker/school/audiobooks/">Аудиокниги</a>&nbsp;·
+  <a href="https://denispopkov.github.io/double-marker/downloads/">Скачать&nbsp;материалы</a>&nbsp;·
   <a href="https://denispopkov.github.io/double-marker/en/programs/" lang="en"><strong>English</strong></a>
 </p>
 

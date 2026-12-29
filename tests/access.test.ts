@@ -4,7 +4,14 @@ import { movie } from '../server/school/study-movie';
 import { standard, type Figure } from '../src/academy/model';
 import { emptyScore, part } from '../src/score/model';
 import { chartText } from '../src/school/access/chart';
-import { describeBar, describeFigure, spokenNote, staffPlace } from '../src/school/access/notation';
+import {
+  describeBar,
+  describeFigure,
+  describeReading,
+  pitches,
+  spokenNote,
+  staffPlace,
+} from '../src/school/access/notation';
 import { safeView, standardView } from '../src/school/access/view';
 const fig: Extract<Figure, { kind: 'bar' }> = {
   kind: 'bar',
@@ -22,6 +29,30 @@ const fig: Extract<Figure, { kind: 'bar' }> = {
   ],
 };
 describe('Доступное чтение', () => {
+  it('читает пять бемолей на линиях соответствующих натуральных нот и сохраняет звучащую высоту', () => {
+    const flats = [
+      [49, 'ре-бемоль', 'D♭'],
+      [51, 'ми-бемоль', 'E♭'],
+      [54, 'соль-бемоль', 'G♭'],
+      [56, 'ля-бемоль', 'A♭'],
+      [58, 'си-бемоль', 'B♭'],
+    ] as const;
+    const { lines } = describeReading({
+      meter: '4/4',
+      events: [
+        ...flats.map(([midi]) => ({ midi, eighths: 1, flat: true, sign: '♭' as const })),
+        { midi: 59, eighths: 1, flat: true },
+        { midi: 49, eighths: 2 },
+      ],
+    });
+    flats.forEach(([midi, name, letter], i) => {
+      expect(lines[i]).toContain(name + ' первой октавы (' + letter + '4), ' + staffPlace(midi + 13));
+      expect(lines[i]).toContain('Звучит ' + name + ' малой октавы (' + letter + '3).');
+      expect(lines[i]).not.toContain('диез');
+    });
+    expect(lines[5]).toContain(pitches(59));
+    expect(lines[6]).toContain('до-диез первой октавы (C♯4), 1-я добавочная снизу');
+  });
   it('не применяет произвольные данные как тему и размер шрифта', () => {
     for (const v of [null, true, [], 42, { palette: 'inherit', size: 'huge', still: 1, words: 'false' }])
       expect(safeView(v)).toEqual(standardView);

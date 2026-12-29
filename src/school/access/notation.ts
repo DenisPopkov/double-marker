@@ -43,18 +43,13 @@ const durations: Record<number, string> = {
   16: 'целая',
 };
 export const durationName = (ticks: number) => durations[ticks] || ticks + '/16';
-function namedPitch(midi: number, flat: boolean) {
-  const number = Math.floor(midi / 12) - 1;
-  const latin = note(midi, flat);
-  const name = flat && latin.includes('♭') ? names[(midi + 1) % 12] + '-бемоль' : names[midi % 12];
-  return name + ' ' + (octaves[number] ?? 'октавы ' + number) + ' (' + latin + ')';
-}
 export function spokenNote(midi: number) {
-  return namedPitch(midi, false);
+  const number = Math.floor(midi / 12) - 1;
+  return names[midi % 12] + ' ' + (octaves[number] ?? 'октавы ' + number) + ' (' + note(midi) + ')';
 }
 // Input is the written pitch on the treble staff. E4 is the lowest line.
-export function staffPlace(written: number, flat = false) {
-  const offset = spelling(written) + (flat && note(written, true).includes('♭') ? 1 : 0) - spelling(64);
+export function staffPlace(written: number) {
+  const offset = spelling(written) - spelling(64);
   if (offset >= 0 && offset <= 8)
     return offset % 2 === 0
       ? 1 + offset / 2 + '-я линия снизу'
@@ -68,15 +63,9 @@ export function staffPlace(written: number, flat = false) {
     ? count + '-я добавочная ' + (high ? 'сверху' : 'снизу')
     : (high ? 'над ' : 'под ') + count + '-й добавочной ' + (high ? 'сверху' : 'снизу');
 }
-export function pitches(midi: number, flat = false) {
+export function pitches(midi: number) {
   return (
-    'На стане ' +
-    namedPitch(midi + 12, flat) +
-    ', ' +
-    staffPlace(midi + 12, flat) +
-    '. Звучит ' +
-    namedPitch(midi, flat) +
-    '.'
+    'На стане ' + spokenNote(midi + 12) + ', ' + staffPlace(midi + 12) + '. Звучит ' + spokenNote(midi) + '.'
   );
 }
 export function where(string: number, fret: number) {
@@ -93,6 +82,26 @@ function timeLabel(time: number, meter: string) {
   const syllable = countAt(time, meter);
   return syllable ? 'Счёт «' + syllable + '»' : 'Начало на шестнадцатой ' + (1 + Math.round(time * 2));
 }
+// Only the printed listening exercises spell accidentals as flats. A flat
+// shares its staff position with the natural a semitone higher.
+function readingPitches(midi: number, flat = false) {
+  if (!flat || !note(midi, true).includes('♭')) return pitches(midi);
+  const describeFlat = (n: number) => {
+    const octave = Math.floor(n / 12) - 1;
+    return (
+      names[(n + 1) % 12] + '-бемоль ' + (octaves[octave] ?? 'октавы ' + octave) + ' (' + note(n, true) + ')'
+    );
+  };
+  return (
+    'На стане ' +
+    describeFlat(midi + 12) +
+    ', ' +
+    staffPlace(midi + 13) +
+    '. Звучит ' +
+    describeFlat(midi) +
+    '.'
+  );
+}
 export function describeReading(staff: NonNullable<LineDrawing['reading']>): Description {
   let time = 0;
   const lines = staff.events.map(({ midi, eighths, sign, flat, tied }) => {
@@ -105,7 +114,7 @@ export function describeReading(staff: NonNullable<LineDrawing['reading']>): Des
     const length = tied
       ? 'Две восьмые под лигой. Держите звук четверть без повторного щипка. '
       : 'Длительность — ' + span + '. ';
-    return start + length + symbol + pitches(midi, flat);
+    return start + length + symbol + readingPitches(midi, flat);
   });
   const intro =
     'Такт В. Размер ' +
