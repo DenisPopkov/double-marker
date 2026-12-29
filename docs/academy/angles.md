@@ -6,6 +6,22 @@
 
 [![Обе руки и вид вдоль грифа](../screenshots/hands-pair.webp)](https://denispopkov.github.io/double-marker/school/hands/?lesson=shift&view=travel&frame=13&pin=backstage&still=56)
 
+## Три урока с преподавателем
+
+[Глазами гитариста](https://denispopkov.github.io/double-marker/school/hands/#workshop) · [Лист для печати, А4](examples/technique.pdf)
+
+Брэдфорд Вернер показывает постановку на классической гитаре. В описании каждого из этих уроков он указывает, что использовал несколько ракурсов. В третьем уроке есть и вид со стороны играющего. Видео на английском открываются на сайте автора. Задания и парные кадры рядом с ними подготовлены для «Двойной метки».
+
+| Видеоурок Вернера | На что посмотреть | Сравнение в школьном плеере |
+|---|---|---|
+| [Как расположить инструмент](https://www.thisisclassicalguitar.com/basic-posture-and-sitting-position-guitar/) | Сохраняет ли гитара положение, когда пальцы отпускают струны | [Плечо и верхний порожек](https://denispopkov.github.io/double-marker/school/hands/?lesson=posture&view=angle&frame=23&pin=seat&still=80#frames) |
+| [Рука на грифе](https://www.thisisclassicalguitar.com/left-hand-technique-tips-guitar/) | Где находится кончик указательного пальца относительно соседней струны | [Сгиб пальцев](https://denispopkov.github.io/double-marker/school/hands/?lesson=shift&view=barre&frame=75&pin=travel&still=13#frames) |
+| [Щипок](https://www.thisisclassicalguitar.com/basic-right-hand-technique-for-classical-guitar/) | В каком направлении движется палец, когда струна уже звучит | [Расстояние до струн](https://denispopkov.github.io/double-marker/school/hands/?lesson=fingerstyle&view=bridge&frame=39&pin=pluck&still=61#frames) |
+
+[![Уроки преподавателя, задания и самопроверки](../screenshots/technique-films.webp)](https://denispopkov.github.io/double-marker/school/hands/#workshop)
+
+В версии для печати у каждого упражнения два кода. Верхний откроет урок у автора, нижний — два кадра в школьном плеере. Эти кадры сняты другими людьми. Сами уроки остаются на сайте автора. На страницах школы нет автоматического подключения к внешнему проигрывателю.
+
 ## Попробуйте за две минуты
 
 1. Откройте [смену позиции](https://denispopkov.github.io/double-marker/school/hands/?lesson=shift&view=backstage&frame=56). Кисть стоит возле корпуса. Запомните, куда направлен локоть. Нажмите **Закрепить кадр**.

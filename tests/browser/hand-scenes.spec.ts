@@ -138,3 +138,51 @@ test('Два кадра, разбор и свои файлы · узкие эк�
     .analyze();
   expect(findings.violations.map((v) => [v.id, v.nodes.map((n) => [n.target, n.failureSummary])])).toEqual([]);
 });
+
+test('Занятие с преподавателем · ссылки, пары кадров и сравнение своей записи', async ({ page, baseURL }) => {
+  const external: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().startsWith('http') && new URL(r.url()).origin !== new URL(baseURL!).origin)
+      external.push(r.url());
+  });
+  await page.setViewportSize({ width: 390, height: 859 });
+  await page.goto(path);
+  await loaded(page);
+  await page.locator('.hv-jump a').click();
+  await expect(page).toHaveURL(/#workshop$/);
+  await expect(page.locator('[data-tf-print]')).toBeVisible();
+  const cards = page.locator('#workshop li');
+  await expect(cards).toHaveCount(3);
+  for (const [i, lesson] of ['posture', 'shift', 'fingerstyle'].entries()) {
+    const card = cards.nth(i);
+    const author = card.locator('.tf-film');
+    await expect(author).toHaveAttribute('target', '_blank');
+    await expect(author).toHaveAttribute('rel', 'noreferrer');
+    const source = await author.getAttribute('href');
+    expect(new URL(source!).hostname).toBe('www.thisisclassicalguitar.com');
+    await expect(card.locator('.tc-qr').first()).toHaveAttribute('href', source!);
+    const pair = card.locator('.tf-example a');
+    const address = (await pair.getAttribute('href'))!;
+    const params = new URL(address, baseURL).searchParams;
+    expect(params.get('lesson')).toBe(lesson);
+    await expect(card.locator('.tc-qr').last()).toHaveAttribute(
+      'href',
+      'https://denispopkov.github.io/double-marker' + address,
+    );
+    await pair.click();
+    await loaded(page);
+    await expect(page).toHaveURL(new URL(address, baseURL).href);
+    await expect(page.locator('.hv-pair video')).toHaveCount(2);
+    await expect(seek(page)).toHaveValue(String(Number(params.get('frame')) - 1));
+    await expect
+      .poll(() =>
+        page.locator('.hv-still video').evaluate((v) => Math.floor((v as HTMLVideoElement).currentTime * 25)),
+      )
+      .toBe(Number(params.get('still')) - 1);
+    await page.locator('.hv-jump a').click();
+  }
+  await page.locator('[data-tf-compare]').click();
+  await expect(page.locator('#my-takes[open] summary')).toBeFocused();
+  await expect(page.locator('#my-takes input[type=file]')).toHaveCount(2);
+  expect(external).toEqual([]);
+});

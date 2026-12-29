@@ -1,3 +1,4 @@
+import { techniqueLessons } from '../../src/school/hands/lessons';
 import { handbook, collection } from '../../src/lib/english';
 import { studySources } from '../../server/school/english';
 import { sources as reports } from '../../server/school/history';
@@ -17,7 +18,7 @@ import { references } from '../../server/press/series/sources';
 import { schoolIndex } from '../../src/school/directory';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { routes, viewports, ready, reveal, paceReading, schoolScreens, checkPdfLink } from './pages';
+import { routes, viewports, ready, reveal, paceReading, schoolScreens, checkFileLink } from './pages';
 
 for (const [width, height] of viewports) {
   test.describe(width + '×' + height, () => {
@@ -110,7 +111,7 @@ for (const [width, height] of viewports) {
 }
 
 test('локальные ссылки и якоря', async ({ page, baseURL }) => {
-  test.setTimeout(330_000);
+  test.setTimeout(450_000);
   const request = page.request;
   const anchorTargets = new Map<string, string[]>();
   const links = new Set<string>();
@@ -146,7 +147,15 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
         'https://github.com/DenisPopkov/double-marker/releases/download/left-100/DoubleMarker-Left.zip',
       ]),
     ],
-    ['/school/hands/', new Set([license, ...shots.map((s) => s.source), ...sessions.map((s) => s.reference)])],
+    [
+      '/school/hands/',
+      new Set([
+        license,
+        ...shots.map((s) => s.source),
+        ...sessions.map((s) => s.reference),
+        ...techniqueLessons.flatMap((l) => [l.url, 'https://denispopkov.github.io/double-marker' + l.frames]),
+      ]),
+    ],
     ['/school/courses/', new Set([...academySets.map((s) => courseUrl(s.id)), courseRoot + 'SHA256SUMS.txt'])],
     ...academySets.map((s) => [setLink(s.id), new Set([courseUrl(s.id)])] as [string, Set<string>]),
     ['/school/chain/', new Set([photoInfo('jack').href, photoInfo('jack').terms])],
@@ -254,13 +263,13 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
     }
     if (!found.has(route)) {
       if (/^\/en\/practice\/[A-Za-z0-9_-]+\.(wav|musicxml)$/.test(route) || route === '/films/signal.mp4') {
-        const material = await request.head(route);
+        const material = await checkFileLink(request, route);
         expect(material.status(), route).toBe(200);
         expect(Number(material.headers()['content-length']), route).toBeGreaterThan(500);
         continue;
       }
       if (/^\/api\/studies\/[1-5]\d{2}\.mp4$/.test(route)) {
-        const movie = await request.head(route);
+        const movie = await checkFileLink(request, route);
         expect(movie.status(), route).toBe(200);
         expect(movie.headers()['content-type']).toContain('video/mp4');
         continue;
@@ -268,7 +277,7 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
       if (
         /^\/api\/downloads\/(?:(?:books|notebooks|workbooks|complete|studies)\.zip|practice\.pdf)$/.test(route)
       ) {
-        const archive = await request.head(route);
+        const archive = await checkFileLink(request, route);
         expect(archive.status(), route).toBe(200);
         const pdf = route.endsWith('.pdf');
         expect(archive.headers()['content-type'], route).toContain(pdf ? 'application/pdf' : 'application/zip');
@@ -276,7 +285,7 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
         continue;
       }
       if (/^\/api\/school\/programs\/[a-z]+-set\/files\.zip$/.test(route)) {
-        const archive = await request.head(route);
+        const archive = await checkFileLink(request, route);
         expect(archive.status(), route).toBe(200);
         expect(archive.headers()['content-type']).toContain('application/zip');
         expect(Number(archive.headers()['content-length'])).toBeGreaterThan(1000000);
@@ -299,7 +308,7 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
         const bytes = (await stat('private/' + folder + '/' + book + '.' + ext)).size;
         expect(bytes, route).toBeGreaterThan(1000);
         if (name === 'tracks.zip' || ['p01', 'p24', 'p48'].includes(book)) {
-          const r = await request.head(route);
+          const r = await checkFileLink(request, route);
           expect(r.status(), route).toBe(200);
           expect(r.headers()['content-type'], route).toContain(type);
           expect(Number(r.headers()['content-length']), route).toBe(bytes);
@@ -312,7 +321,7 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
         const expected = leftFiles(id)?.[Number(name === 'left-print.pdf')];
         expect((await stat('private/left/' + id + '-' + name)).size, route).toBe(expected);
         if (['p01', 'p50', 'hands', 'level-2'].includes(id)) {
-          const response = await request.head(route);
+          const response = await checkFileLink(request, route);
           expect(response.status(), route).toBe(200);
           expect(response.headers()['content-type']).toContain('application/pdf');
           expect(Number(response.headers()['content-length'])).toBe(expected);
@@ -332,7 +341,7 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
         const file = audio ? 'private/audio/' + id + '.zip' : 'private/paper/' + id + '-print.pdf';
         expect((await stat(file)).size, route).toBe(expected);
         if (['p01', 'p04', 'p20'].includes(id)) {
-          const response = await request.head(route);
+          const response = await checkFileLink(request, route);
           expect(response.status(), route).toBe(200);
           expect(Number(response.headers()['content-length'])).toBe(expected);
           expect(response.headers()['content-type']).toBe(audio ? 'application/zip' : 'application/pdf');
@@ -340,7 +349,7 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
         continue;
       }
       if (/^\/api\/editions\/[a-z0-9-]+\/file$/.test(route)) {
-        const file = await checkPdfLink(request, route);
+        const file = await checkFileLink(request, route);
         expect(file.status(), route).toBe(200);
         expect(file.headers()['content-type']).toMatch(/^application\/pdf/);
         continue;

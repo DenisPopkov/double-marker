@@ -44,7 +44,10 @@ export function Hands() {
               Руки <em>крупным планом</em>
             </h1>
           </div>
-          <p>Замедлите движение, выберите ракурс и повторите на гитаре. Начните с одного пальца.</p>
+          <div className="hv-jump">
+            <p>Замедлите движение, выберите ракурс и повторите на гитаре.</p>
+            <a href="#workshop">Три урока с преподавателем ↓</a>
+          </div>
         </div>
       </div>
       <div className="wrap">
@@ -61,7 +64,7 @@ export function Hands() {
             </a>
           ))}
         </nav>
-        <div className="hv-desk">
+        <div className="hv-desk" id="frames">
           <article className="hv-aside">
             <h2>{session.question}</h2>
             <p>{session.watch}</p>

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { unzipSync } from 'fflate';
 import { editions, sku } from '../../src/data/catalog';
 import { readPath } from '../../src/data/presentation';
-import { checkPdfLink, paceReading } from './pages';
+import { checkFileLink, paceReading } from './pages';
 import { bookshelf } from '../../src/data/shelf';
 import { workById } from '../../server/press';
 import { note } from '../../src/academy/model';
@@ -81,7 +81,7 @@ test('54 книги второй редакции · файлы и послед�
     await expect(page.locator('.ac-heading h2')).toHaveText(b.contents.at(-1)!);
     await expect(page.locator('.ac-files a[download][href$="audio.zip"]')).toBeVisible();
     await expect(page.locator('.ac-files a[download][href$="print.pdf"]')).toBeVisible();
-    const doc = await checkPdfLink(page.request, '/api/editions/' + id + '/file');
+    const doc = await checkFileLink(page.request, '/api/editions/' + id + '/file');
     expect(doc.status()).toBe(200);
     expect(Number(doc.headers()['content-length'])).toBe(b.facts!.bytes);
   }

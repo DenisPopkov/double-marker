@@ -286,7 +286,7 @@ function Compare({ shot }: { shot: Shot }) {
 export function LocalTakes({ shot }: { shot: Shot }) {
   const [open, expand] = useState(false);
   return (
-    <details className="hv-compare" open={open} onToggle={(e) => expand(e.currentTarget.open)}>
+    <details id="my-takes" className="hv-compare" open={open} onToggle={(e) => expand(e.currentTarget.open)}>
       <summary>Сравнить со своей записью или открыть две камеры</summary>
       {open && <Compare shot={shot} />}
     </details>

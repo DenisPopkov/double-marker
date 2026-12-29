@@ -1,0 +1,327 @@
+---
+import { techniqueLessons } from '../../school/hands/lessons';
+import { QR } from '../../school/teacher/QR';
+import Icon from '../ui/Icon.astro';
+---
+
+<section id="workshop" class="tf" aria-labelledby="tf-heading">
+  <div class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">Классическая гитара · 3 урока</p>
+        <h2 class="subhead" id="tf-heading">
+          Глазами гитариста
+        </h2>
+        <p class="tf-lead">
+          Гитарист и преподаватель Брэдфорд Вернер показывает посадку и работу обеих рук с нескольких камер.
+          Видео на английском открываются на сайте автора. Здесь можно выполнить задания и сравнить свои
+          движения с кадрами из видеотеки школы.
+        </p>
+      </div>
+      <button class="btn ink" type="button" data-tf-print hidden>
+        Лист для занятия <Icon name="arrow" size={19} />
+      </button>
+    </header>
+    <ol role="list">
+      {techniqueLessons.map((l, i) => (
+        <li id={'film-' + l.id} style={{ '--tf-color': ['#fdd619', '#a3dcc8', '#fe965e'][i] }}>
+          <div class="tf-intro">
+            <p>
+              0{i + 1} / {l.topic}
+            </p>
+            <h3>{l.title}</h3>
+          </div>
+          <div class="tf-body">
+            <p>{l.observe}</p>
+            <a
+              class="tf-film"
+              href={l.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={'Смотреть у автора ↗ «' + l.topic + '», Брэдфорд Вернер, на английском языке'}
+            >
+              Смотреть у автора ↗
+            </a>
+            <h4>Ваш ход</h4>
+            <p>{l.try}</p>
+            <p class="tf-check">{l.check}</p>
+            <div class="tf-example">
+              <p>{l.detail}</p>
+              <a href={l.frames} aria-label={'Сравнить два кадра школы ↑ «' + l.topic + '»'}>
+                Сравнить два кадра школы ↑
+              </a>
+            </div>
+          </div>
+          <div class="tf-print">
+            <QR url={l.url} label="Видео автора" />
+            <QR url={'https://denispopkov.github.io/double-marker' + l.frames} label="Кадры школы" />
+          </div>
+        </li>
+      ))}
+    </ol>
+    <footer>
+      <p>
+        <strong>Для леворукой гитары.</strong> Повторяйте движение той рукой, которая выполняет эту задачу на
+        вашем инструменте. В школьном плеере нажмите «Для левшей». Уроки Вернера открываются в исходной
+        ориентации.
+      </p>
+      <a href="#my-takes" class="text-cta" data-tf-compare hidden>
+        Сравнить свои записи ↑
+      </a>
+      <p class="tf-date">
+        Дата __________________ &nbsp; Что повторю _________________________________________________
+      </p>
+    </footer>
+  </div>
+</section>
+<script>
+  const print = document.querySelector<HTMLButtonElement>('[data-tf-print]')!;
+  print.hidden = false;
+  print.addEventListener('click', () => window.print());
+  const compare = document.querySelector<HTMLAnchorElement>('[data-tf-compare]')!;
+  compare.hidden = false;
+  compare.addEventListener('click', (e) => {
+    const task = document.querySelector<HTMLDetailsElement>('#my-takes');
+    if (!task || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault();
+    task.open = true;
+    task.querySelector('summary')!.focus({ preventScroll: true });
+    task.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
+</script>
+<style>
+  .tf {
+    padding-bottom: clamp(42px, 6vw, 98px);
+    scroll-margin-top: calc(var(--header) + 23px);
+    overflow-wrap: anywhere;
+  }
+  .tf header,
+  .tf footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 21px 38px;
+    flex-wrap: wrap;
+  }
+  .tf header > div,
+  .tf footer > p {
+    flex: 1 1 520px;
+    max-width: 74ch;
+  }
+  .tf h2 {
+    font-size: clamp(40px, 4.7vw, 81px);
+    margin: 14px 0 18px;
+  }
+  .tf-lead {
+    font-size: clamp(16px, 1.14vw, 19px);
+  }
+  .tf ol {
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.9vw, 32px);
+    margin: 32px 0 26px;
+    list-style: none;
+  }
+  .tf li {
+    display: flex;
+    flex-direction: column;
+    background: #fffcf4;
+    border: 1.5px solid;
+    border-radius: 4px;
+    scroll-margin-top: calc(var(--header) + 20px);
+  }
+  .tf-intro {
+    background: var(--tf-color);
+    padding: clamp(19px, 2vw, 34px);
+    border-bottom: 1.5px solid;
+    flex: none;
+  }
+  .tf-intro p {
+    font: 500 13px/1.4 var(--mono);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .tf h3 {
+    font: 700 clamp(24px, 2.1vw, 38px)/1.12 var(--display);
+    text-transform: uppercase;
+    letter-spacing: -0.024em;
+    margin: 12px 0 0;
+  }
+  .tf-body {
+    padding: clamp(17px, 1.9vw, 32px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    gap: 14px;
+  }
+  .tf h4 {
+    font-size: 1.25em;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    margin: 7px 0 -7px;
+  }
+  .tf li a {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 620;
+    min-height: 44px;
+    line-height: 1.32;
+    text-underline-offset: 4px;
+    text-decoration: underline;
+  }
+  .tf-check {
+    border-left: 3px solid;
+    padding-left: 14px;
+    font-weight: 560;
+    margin-bottom: 14px;
+  }
+  .tf-example {
+    margin-top: auto;
+    border-top: 1px solid;
+    width: 100%;
+    padding-top: 16px;
+    font-size: 0.94em;
+  }
+  .tf footer > a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+  }
+  .tf-print,
+  .tf-date {
+    display: none;
+  }
+  @media (max-width: 940px) {
+    .tf ol {
+      grid-template-columns: 1fr;
+    }
+    .tf-body {
+      gap: 10px;
+    }
+    .tf-check {
+      margin: 5px 0;
+    }
+  }
+  @media print {
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+    :global(html:has(#workshop)),
+    :global(body:has(#workshop)),
+    :global(body:has(#workshop) main) {
+      background: white !important;
+      color: #121212 !important;
+    }
+    :global(body:has(#workshop) > :not(main)),
+    :global(body:has(#workshop) main > :not(#workshop)) {
+      display: none !important;
+    }
+    .tf,
+    .tf * {
+      background: none !important;
+      box-shadow: none !important;
+      color: #151515 !important;
+      overflow: visible !important;
+    }
+    .tf {
+      padding: 0;
+      font: 10.5pt/1.35 var(--body);
+    }
+    .tf .wrap {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    .tf :is(.tf-film, .tf-example, button, footer > a) {
+      display: none !important;
+    }
+    .tf header,
+    .tf footer,
+    .tf ol {
+      display: block;
+    }
+    .tf :is(header > div, footer > p) {
+      max-width: none;
+    }
+    .tf :is(.tf-lead, .tf-check, footer p) {
+      font: 10pt/1.35 var(--body);
+    }
+    .tf h2 {
+      font-size: 25pt;
+      margin: 7pt 0;
+    }
+    .tf ol {
+      margin: 14pt 0;
+    }
+    .tf li {
+      display: grid;
+      grid-template-columns: 1fr 23mm;
+      column-gap: 6mm;
+      row-gap: 2mm;
+      padding: 4mm 0;
+      border: 0;
+      border-top: 1pt solid;
+      border-radius: 0;
+      break-inside: avoid;
+    }
+    .tf li:last-child {
+      border-bottom: 1pt solid;
+    }
+    .tf .tf-body,
+    .tf .tf-intro {
+      padding: 0;
+      display: block;
+      border: 0;
+    }
+    .tf .tf-intro p {
+      font-size: 8pt;
+      margin-bottom: 4pt;
+    }
+    .tf h3 {
+      font-size: 15pt;
+      margin: 0;
+    }
+    .tf h4 {
+      font-size: 10.5pt;
+      display: inline;
+    }
+    .tf h4 + p {
+      display: inline;
+      margin-left: 2mm;
+    }
+    .tf-check {
+      margin: 8pt 0 0;
+      padding-left: 10pt;
+    }
+    .tf .tf-body > p:first-child {
+      margin-bottom: 5pt;
+    }
+    .tf .tf-print {
+      display: grid;
+      align-content: center;
+      gap: 2mm;
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      font-size: 7pt;
+      text-align: center;
+    }
+    .tf-print :global(.tc-qr) {
+      display: block;
+      width: 23mm;
+      line-height: 1.2;
+    }
+    .tf-print :global(.tc-qr svg) {
+      width: 22mm;
+      height: 22mm;
+      margin: auto;
+    }
+    .tf-date {
+      display: block;
+      margin-top: 14pt;
+    }
+  }
+</style>

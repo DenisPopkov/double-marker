@@ -120,10 +120,10 @@ export async function reveal(page: Page) {
   await ready(page);
 }
 
-// The two book inventories can overlap within a single file-delivery window.
+// Book, media and ZIP checks share file-delivery limits across browsers.
 // Follow the server's Retry-After once, without changing the server throttle.
 // A second 429 or any permissions error is still a failed delivery.
-export async function checkPdfLink(request: APIRequestContext, path: string) {
+export async function checkFileLink(request: APIRequestContext, path: string) {
   const response = await request.head(path);
   if (response.status() !== 429) return response;
   const seconds = Number(response.headers()['retry-after']);

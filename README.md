@@ -65,6 +65,8 @@
 
 ## Посмотрите на руки
 
+Сравните [три многокамерных урока Брэдфорда Вернера](https://denispopkov.github.io/double-marker/school/hands/#workshop) с собственной игрой. Видео открываются на сайте преподавателя. В [листе А4](docs/academy/examples/technique.pdf) — задания на русском и коды для перехода к каждому уроку и паре кадров школы.
+
 В [пяти видеоразборах](https://denispopkov.github.io/double-marker/school/hands/) можно остановиться у нужного лада, посмотреть на кисть с трёх сторон и повторить движение вчетверо медленнее. Закрепите один кадр рядом с другим или откройте две собственные записи с общей шкалой времени.
 
 [![Смена позиции на классической гитаре](docs/screenshots/hands-close.webp)](https://denispopkov.github.io/double-marker/school/hands/?lesson=shift&view=travel&frame=13)
