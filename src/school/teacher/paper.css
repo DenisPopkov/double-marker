@@ -19,6 +19,25 @@
 .tc-paper :is(p, h3, h4, ul, ol, figure, small) {
   margin: 0;
 }
+.tc-paper .dm-note-steps {
+  margin: 0.8em 0;
+  padding: 0.65em 0.9em;
+  grid-column: 1 / -1;
+  font: 1rem/1.55 var(--body);
+  border: 1px solid currentColor;
+  text-align: left;
+}
+.tc-paper .dm-note-steps summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.tc-paper .dm-note-steps ol {
+  list-style: decimal;
+  padding-left: 1.75em;
+}
+.tc-paper .dm-note-steps :is(p, li) {
+  margin-top: 0.45em;
+}
 .tc-page {
   width: 100%;
   background: white;
@@ -263,6 +282,9 @@
   }
 }
 @media print {
+  .tc-paper .dm-note-steps {
+    display: none !important;
+  }
   @page {
     size: A4;
     margin: 12mm 14mm;

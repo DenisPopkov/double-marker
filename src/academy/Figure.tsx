@@ -20,6 +20,7 @@ export function Plate({
   blank = false,
   hide = '',
   selected = -1,
+  staticNotes = false,
   indexLink,
 }: {
   fig: Figure;
@@ -27,6 +28,7 @@ export function Plate({
   blank?: boolean;
   hide?: string;
   selected?: number;
+  staticNotes?: boolean;
   indexLink?: (page: number, form: number) => string | undefined;
 }) {
   const left = useLeft();
@@ -270,6 +272,7 @@ export function Plate({
         </svg>
       )}
       <Steps
+        staticNotes={staticNotes}
         description={describeFigure(fig, left, hide, blank)}
         active={fig.kind === 'grips' ? selected : active}
       />

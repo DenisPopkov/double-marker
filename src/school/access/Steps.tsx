@@ -1,23 +1,24 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Description } from './notation';
 
-type Props = { description?: Description; active?: number; children?: ReactNode };
-export function Steps({ description, active, children }: Props) {
+type Props = { description?: Description; active?: number; children?: ReactNode; staticNotes?: boolean };
+export function Steps({ description, active, children, staticNotes }: Props) {
   const [mounted, show] = useState(false);
   useEffect(() => show(true), []);
-  // Do not change the fixed-size diagrams used in PDF and teacher print layouts.
-  if (!mounted || !description) return null;
+  // Exportable worksheets need the complete list even before the first effect.
+  if ((!mounted && !staticNotes) || !description) return null;
   return (
     <Guide
       key={description.title + '|' + description.lines.join('|')}
       description={description}
       active={active}
+      staticNotes={staticNotes}
     >
       {children}
     </Guide>
   );
 }
-function Guide({ description, active, children }: Props & { description: Description }) {
+function Guide({ description, active, children, staticNotes }: Props & { description: Description }) {
   const ref = useRef<HTMLDetailsElement>(null);
   const [at, move] = useState(0),
     [one, solo] = useState(false);
@@ -30,7 +31,7 @@ function Guide({ description, active, children }: Props & { description: Descrip
       <summary>{title}</summary>
       <div className="dm-step-inside">
         <p>{intro}</p>
-        {lines.length > 1 && (
+        {!staticNotes && lines.length > 1 && (
           <div className="dm-step-controls">
             <button type="button" aria-pressed={one} onClick={() => solo(!one)}>
               По одному шагу
@@ -51,7 +52,7 @@ function Guide({ description, active, children }: Props & { description: Descrip
             )}
           </div>
         )}
-        {one ? (
+        {one && !staticNotes ? (
           <p role="status" aria-live="polite" aria-atomic="true" className="dm-current">
             <b>
               Шаг {at + 1} из {lines.length}.{' '}

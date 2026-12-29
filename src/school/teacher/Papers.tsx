@@ -152,7 +152,7 @@ function Page({
           <p>{word(unit.example)}</p>
         </div>
       ) : (
-        <Plate fig={unit.figure} />
+        <Plate fig={unit.figure} staticNotes />
       )}
       {!!check && (
         <div className="tc-job">

@@ -64,6 +64,11 @@ test('Преподаватель собирает программу из раз
   await expect(bundle).toContainText('Удержите первый звук');
   await expect(bundle).not.toContainText('Синяя группа');
   await expect(bundle.locator('.tc-key,button')).toHaveCount(0);
+  const notes = bundle.locator('[data-worksheet="p100.33"] .dm-note-steps');
+  await notes.locator('summary').click();
+  await expect(notes.locator('li').last()).toBeVisible();
+  const steps = await notes.locator('li').allTextContents();
+  expect(steps.length).toBeGreaterThan(1);
   await expect(bundle.locator('.tc-qr').first()).toHaveAttribute(
     'href',
     /\/read\/entsiklopediya-gitarista\/\?chapter=33&task=2/,
@@ -72,10 +77,20 @@ test('Преподаватель собирает программу из раз
   expect(doc.buffer.toString()).not.toContain('<script');
   expect(doc.buffer.toString()).not.toContain('Личная заметка № 24');
   expect(doc.buffer.toString()).toContain('Удержите первый звук');
+  const offline = await page.context().newPage();
+  await offline.setContent(doc.buffer.toString());
+  await expect(offline.locator('button, script, .tc-key')).toHaveCount(0);
+  const copied = offline.locator('[data-worksheet="p100.33"] .dm-note-steps');
+  await expect(copied.locator('li')).toHaveText(steps);
+  await offline.emulateMedia({ media: 'print' });
+  await expect(copied).toBeHidden();
   if (browserName === 'chromium') {
+    const saved = await PDFDocument.load(await offline.pdf({ preferCSSPageSize: true }));
+    expect(saved.getPageCount()).toBe(3);
     const pdf = await PDFDocument.load(await page.pdf({ preferCSSPageSize: true, printBackground: true }));
     expect(pdf.getPageCount()).toBe(3);
   }
+  await offline.close();
   await page.getByRole('combobox', { name: 'Что включить', exact: true }).selectOption('key');
   await expect(bundle.locator('.tc-key')).toHaveCount(2);
   await expect(bundle).not.toContainText('Личная заметка № 24');
