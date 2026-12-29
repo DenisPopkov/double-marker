@@ -4,7 +4,7 @@ import '../../styles/global.css';
 import '../../school/orientation/mirror.css';
 import '../../school/access/access.css';
 import { brand } from '../../config/brand';
-import { meta } from '../../config/seo';
+import { meta, origin } from '../../config/seo';
 import Stand from '../learn/Stand.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -22,7 +22,11 @@ const hasStand =
   /^\/(?:lessons|read|tools|academy|school|chords|scales|programs|theory|challenges|diagnostic|learn|guides|downloads|library|books|packs)\//.test(
     localPath(Astro.url.pathname),
   );
-const heading = title ? title + ' — ' + brand.name : brand.name + ' — Школа гитары';
+const local = localPath(Astro.url.pathname);
+const hasProgram = /^\/(en\/)?programs\//.test(local);
+const russian = hasProgram ? local.replace(/^\/en\//, '/') : '/';
+const siteName = lang === 'en' ? 'Double Marker' : brand.name;
+const heading = title ? title + ' — ' + siteName : brand.name + ' — Школа гитары';
 const seo = meta(
   Astro.props.canonical || localPath(Astro.url.pathname),
   title || brand.name,
@@ -54,7 +58,13 @@ const seo = meta(
       content={seo.indexable ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'}
     />
     <link rel="canonical" href={seo.url} />
-    <meta property="og:site_name" content={brand.name} />
+    {hasProgram && (
+      <>
+        <link rel="alternate" hreflang="ru" href={origin + russian} />
+        <link rel="alternate" hreflang="en" href={origin + '/en' + russian} />
+      </>
+    )}
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
     <meta property="og:type" content={seo.reading ? 'article' : 'website'} />
     <meta property="og:url" content={seo.url} />
@@ -102,7 +112,7 @@ const seo = meta(
           <button type="button" class="dm-view-english" data-dm-view hidden>
             View
           </button>
-          <a href="/" lang="ru" class="text-cta">
+          <a href={russian} lang="ru" hreflang="ru" class="text-cta">
             На русском ↗
           </a>
         </div>

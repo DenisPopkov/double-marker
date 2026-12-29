@@ -23,9 +23,14 @@ const tuning = [...STRINGS].reverse().map((s) => noteAt(s, 0));
             Start with the open strings. Find the same pitch in two places and hear what changes when you
             shorten a string.
           </p>
-          <a href="#play" class="btn ink">
-            Play the notes ↓
-          </a>
+          <div class="en-steps">
+            <a href="#play" class="btn ink">
+              Play the notes ↓
+            </a>
+            <a href="/en/programs/" class="text-cta">
+              30 free guitar programs ↗
+            </a>
+          </div>
         </div>
         <div class="badge grain">
           <img width="460" height="460" src="/assets/etch-hands.webp" alt="" />
@@ -69,11 +74,14 @@ const tuning = [...STRINGS].reverse().map((s) => noteAt(s, 0));
       <section class="more">
         <h2 class="subhead">Keep playing</h2>
         <p class="lead">
-          Compare the two notes in a Russian-language exercise or try moving a chord with the English capo
-          calculator.
+          Follow the first seven weeks of guitar practice in English, move a chord with a capo or try the full
+          chapter in Russian.
         </p>
         <div>
-          <a class="btn ink" href="/en/capo/">
+          <a class="btn ink" href="/en/programs/first-set/">
+            Your first guitar ↗
+          </a>
+          <a class="btn line" href="/en/capo/">
             Capo calculator ↗
           </a>
           <a class="btn line" href="/read/odna-nota/?chapter=3&amp;practice=1" hreflang="ru">
@@ -197,6 +205,10 @@ const tuning = [...STRINGS].reverse().map((s) => noteAt(s, 0));
     font-weight: 600;
     color: var(--blue);
   }
+  .en-steps {
+    align-items: center;
+  }
+  .en-steps,
   .more > div {
     display: flex;
     gap: 14px;

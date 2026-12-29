@@ -1,3 +1,5 @@
+import { handbook, collection } from '../../src/lib/english';
+import { studySources } from '../../server/school/english';
 import { sources as reports } from '../../server/school/history';
 import { leftFiles } from '../../src/school/orientation/editions';
 import { shots, sessions, license } from '../../src/school/hands/scenes';
@@ -136,6 +138,8 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
   );
   const schoolSources = new Map<string, Set<string>>([
     ['/books/changes/', reports],
+    ['/en/programs/roots-set/', studySources],
+    ['/en/programs/', new Set([handbook, collection])],
     [
       '/downloads/',
       new Set([
@@ -191,6 +195,13 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
     for (const url of data.links) {
       const dest = new URL(url);
       if (
+        route.startsWith('/en/programs/') &&
+        url.startsWith('https://denispopkov.github.io/double-marker' + route + '#')
+      ) {
+        expect(data.ids).toContain(dest.hash.slice(1));
+        continue;
+      }
+      if (
         schoolSources.get(route)?.has(url) ||
         ((route.startsWith('/lessons/') || route.startsWith('/read/') || route === '/school/month/') &&
           fieldCredits.has(url)) ||
@@ -242,6 +253,12 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
       continue;
     }
     if (!found.has(route)) {
+      if (/^\/en\/practice\/[A-Za-z0-9_-]+\.(wav|musicxml)$/.test(route) || route === '/films/signal.mp4') {
+        const material = await request.head(route);
+        expect(material.status(), route).toBe(200);
+        expect(Number(material.headers()['content-length']), route).toBeGreaterThan(500);
+        continue;
+      }
       if (/^\/api\/studies\/[1-5]\d{2}\.mp4$/.test(route)) {
         const movie = await request.head(route);
         expect(movie.status(), route).toBe(200);

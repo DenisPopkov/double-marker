@@ -57,14 +57,16 @@ export function meta(raw: string, title: string, description: string, language =
   };
   const reading = ['lessons', 'read', 'guides', 'chords', 'scales', 'notes', 'theory'].includes(group) && slug;
   const book = ['books', 'packs'].includes(group) && slug;
+  const englishPrograms = group === 'en' && slug === 'programs';
+  const program = (group === 'programs' && slug) || (englishPrograms && path.split('/')[3]);
   const practice = (group === 'tools' && slug) || group === 'diagnostic' || group === 'challenges';
   const type = book
     ? 'Book'
     : reading || practice
       ? 'LearningResource'
-      : group === 'programs' && slug
+      : program
         ? 'Course'
-        : groups[group] && !slug
+        : englishPrograms || (groups[group] && !slug)
           ? 'CollectionPage'
           : 'WebPage';
   const image =
@@ -90,6 +92,7 @@ export function meta(raw: string, title: string, description: string, language =
     ...(book ? { bookFormat: 'https://schema.org/EBook' } : {}),
   };
   const trails = [{ name: language === 'ru' ? 'Главная' : 'Home', item: origin + '/' }];
+  if (englishPrograms && program) trails.push({ name: 'Guitar programs', item: origin + '/en/programs/' });
   if (slug && groups[group] && group !== 'read' && group !== 'topics')
     trails.push({ name: groups[group], item: origin + '/' + group + '/' });
   if (slug && ['chords', 'notes', 'scales'].includes(group))

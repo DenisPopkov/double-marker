@@ -1,0 +1,17 @@
+---
+import QRCode from 'qrcode';
+import type { ProgramId } from '../../data/english-programs';
+interface Props {
+  plan: ProgramId;
+  target: string;
+  label: string;
+}
+const { plan, target, label } = Astro.props;
+const url = 'https://denispopkov.github.io/double-marker/en/programs/' + plan + '/#' + target;
+const code = await QRCode.toString(url, { type: 'svg', margin: 4, errorCorrectionLevel: 'M' });
+---
+
+<a class="ep-print-code" href={url}>
+  <Fragment set:html={code} />
+  <span>{label}</span>
+</a>

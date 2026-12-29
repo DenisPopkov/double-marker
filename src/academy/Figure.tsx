@@ -369,6 +369,7 @@ function Board({
 }
 export function Staff({
   bar,
+  englishLabel,
   active,
   hide,
   only = false,
@@ -377,6 +378,7 @@ export function Staff({
   active: number;
   hide: string;
   only?: boolean;
+  englishLabel?: string;
 }) {
   const size = bar.beats.reduce((a, b) => a + b[2], 0);
   const dx = Math.max(bar.beats.some((b) => b[2] === 0.5) ? 74 : 54, 418 / size);
@@ -427,49 +429,50 @@ export function Staff({
                   : '0 0 ' + width + ' 289'
         }
         aria-label={
+          englishLabel ??
           bar.meter +
-          ' · ' +
-          bar.beats
-            .map(([s, f, d, mark], i) => {
-              const length = d === 0.5 ? 'одну шестнадцатую' : d === 1 ? 'одну восьмую' : d + ' восьмых';
-              if (!s) return 'пауза на ' + length;
-              const sound = only
-                ? 'звучит ' +
-                  note(pitch(s, f, bar.tuning)) +
-                  ', на письме ' +
-                  note(pitch(s, f, bar.tuning) + 12)
-                : hide === 'tab'
-                  ? 'звук'
-                  : bodyHit(mark)
-                    ? bodyNames[mark]
-                    : mark === 'x'
-                      ? 'приглушённый удар по струне ' + s
-                      : harmonic(mark)
-                        ? 'струна ' + s + ', ' + explainTouch(f, mark)
-                        : 'струна ' + s + ' лад ' + f;
-              const stroke = bar.strokes?.[i];
-              return (
-                sound +
-                (mark === 'D'
-                  ? ', рычаг на полтона вниз и обратно'
-                  : mark === 'W'
-                    ? ', вибрато'
-                    : mark === 'S'
-                      ? ', скольжение к следующей ноте'
-                      : mark === 'H'
-                        ? ', хаммер'
-                        : mark === 'P'
-                          ? ', пулл-офф'
-                          : '') +
-                ' на ' +
-                length +
-                (accentAt(i) ? ' с акцентом' : '') +
-                (stroke ? ', ' + strokes[stroke] : '') +
-                (bar.left?.[i] && hide !== 'tab' ? ', палец на грифе ' + bar.left[i] : '') +
-                (bar.palm?.[i] ? ', приглушение ладонью' : '')
-              );
-            })
-            .join(', ')
+            ' · ' +
+            bar.beats
+              .map(([s, f, d, mark], i) => {
+                const length = d === 0.5 ? 'одну шестнадцатую' : d === 1 ? 'одну восьмую' : d + ' восьмых';
+                if (!s) return 'пауза на ' + length;
+                const sound = only
+                  ? 'звучит ' +
+                    note(pitch(s, f, bar.tuning)) +
+                    ', на письме ' +
+                    note(pitch(s, f, bar.tuning) + 12)
+                  : hide === 'tab'
+                    ? 'звук'
+                    : bodyHit(mark)
+                      ? bodyNames[mark]
+                      : mark === 'x'
+                        ? 'приглушённый удар по струне ' + s
+                        : harmonic(mark)
+                          ? 'струна ' + s + ', ' + explainTouch(f, mark)
+                          : 'струна ' + s + ' лад ' + f;
+                const stroke = bar.strokes?.[i];
+                return (
+                  sound +
+                  (mark === 'D'
+                    ? ', рычаг на полтона вниз и обратно'
+                    : mark === 'W'
+                      ? ', вибрато'
+                      : mark === 'S'
+                        ? ', скольжение к следующей ноте'
+                        : mark === 'H'
+                          ? ', хаммер'
+                          : mark === 'P'
+                            ? ', пулл-офф'
+                            : '') +
+                  ' на ' +
+                  length +
+                  (accentAt(i) ? ' с акцентом' : '') +
+                  (stroke ? ', ' + strokes[stroke] : '') +
+                  (bar.left?.[i] && hide !== 'tab' ? ', палец на грифе ' + bar.left[i] : '') +
+                  (bar.palm?.[i] ? ', приглушение ладонью' : '')
+                );
+              })
+              .join(', ')
         }
       >
         {active >= 0 && active < times.length && (
@@ -525,7 +528,7 @@ export function Staff({
               </text>
             ))}
             <text x="32" y="273" fontSize="15">
-              СЧЁТ
+              {englishLabel ? 'BEAT' : 'СЧЁТ'}
             </text>
             {hide !== 'count' &&
               ticks.map((i) => (
@@ -536,7 +539,9 @@ export function Staff({
                   fontSize="18"
                   fill={bar.accents.includes(i) ? '#b33a0e' : 'currentColor'}
                 >
-                  {countAt(i, bar.meter)}
+                  {englishLabel
+                    ? countAt(i, bar.meter).replace('и', '&').replace('е', 'e').replace('а', 'a')
+                    : countAt(i, bar.meter)}
                 </text>
               ))}
           </>

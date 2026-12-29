@@ -12,7 +12,8 @@
   <a href="https://denispopkov.github.io/double-marker/lessons/">500 уроков</a> ·
   <a href="https://denispopkov.github.io/double-marker/books/">Библиотека</a> ·
   <a href="https://denispopkov.github.io/double-marker/school/audiobooks/">Аудиокниги</a> ·
-  <a href="https://denispopkov.github.io/double-marker/downloads/">Скачать материалы</a>
+  <a href="https://denispopkov.github.io/double-marker/downloads/">Скачать материалы</a> ·
+  <a href="https://denispopkov.github.io/double-marker/en/programs/" lang="en"><strong>English</strong></a>
 </p>
 
 <a href="https://denispopkov.github.io/double-marker/">
@@ -203,6 +204,16 @@
 
 [Ученик · 5 страниц](docs/academy/examples/first-week.pdf) · [Преподаватель · 4 страницы](docs/academy/examples/first-week-key.pdf) · [Скачать план для редактирования](https://github.com/DenisPopkov/double-marker/raw/main/docs/academy/examples/first-week.json) · [Как изменить пример](docs/academy/teacher.md)
 
+### Guitar programs in English
+
+[Choose a program](https://denispopkov.github.io/double-marker/en/programs/) · [126-page handbook](https://github.com/DenisPopkov/double-marker/releases/download/english-30/DoubleMarker-EN.pdf) · [All programs with audio](https://github.com/DenisPopkov/double-marker/releases/download/english-30/DoubleMarker-EN.zip)
+
+Start with [your first guitar](https://denispopkov.github.io/double-marker/en/programs/first-set/), read [four bars at sight](https://denispopkov.github.io/double-marker/en/programs/sight-set/#files) or [score a 24-second film](https://denispopkov.github.io/double-marker/en/programs/cinema-set/#files). Each of the 201 steps has a task, a listening cue and a self-check. Progress carries over between English and Russian in the same browser. [How to practise offline](docs/academy/english.md).
+
+| [Find a plan](https://denispopkov.github.io/double-marker/en/programs/) | [Try a lesson](https://denispopkov.github.io/double-marker/en/programs/first-set/#step-1) |
+| :---: | :---: |
+| [![English program directory](docs/screenshots/english.webp)](https://denispopkov.github.io/double-marker/en/programs/) | [![Audio and self-checks](docs/screenshots/english-lesson.webp)](https://denispopkov.github.io/double-marker/en/programs/first-set/#step-1) |
+
 ### Что изменилось в книге
 
 В [истории 100 книг](https://denispopkov.github.io/double-marker/books/changes/) собрано 288 редакторских заметок. Найдите [затакт](https://denispopkov.github.io/double-marker/books/changes/?q=затакт) или проверьте, [когда заглушить ре перед половинной паузой](https://denispopkov.github.io/double-marker/books/changes/?chapter=3#p02). Из записи можно сразу перейти в главу. [Как читать даты и версии](docs/academy/changes.md).
@@ -254,6 +265,7 @@ npm start
 | `npm run verify:hands` | [13 живых видео](docs/academy/angles.md), 39 остановок и три ракурса каждого движения |
 | `npm run verify:terms` | [Словарь](docs/academy/glossary.md) и все 365 записей определений |
 | `npm run verify:pages` | Сверка данных GitHub Pages с локальной школой и проверка загрузки в Chromium и WebKit |
+| `npm run verify:english` | [Английские программы](docs/academy/english.md), их архивы с аудио и нотами на работающем локальном сайте |
 | `npm run verify:courses` | [Распакованные курсы](docs/academy/courses.md) в двух браузерах без сети |
 | `npm run verify:voice` | [Аудиокниги](docs/academy/voice.md), метки глав и совпадение с рукописями |
 | `npm run verify:studies` | Видео, синхронизацию нот со звуком и автономные уроки |

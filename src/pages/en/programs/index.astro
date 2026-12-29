@@ -1,0 +1,144 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import { directory } from '../../../../server/school/english';
+import { handbook, collection } from '../../../lib/english';
+import { categories } from '../../../data/english-programs';
+import '../../../styles/english-plans.css';
+const levels = [...new Set(directory.map((p) => p.level))].filter((v) => v !== 'All levels');
+const start = directory[0];
+---
+
+<Site
+  lang="en"
+  title="30 free guitar programs"
+  description="Choose a guitar practice plan in English. Work through guided exercises with audio, self-checks and downloadable files, from your first note to a full band rehearsal."
+>
+  <article class="ep paper-print" data-plans>
+    <header class="ep-head ep-index dark grain">
+      <div class="wrap ep-cover">
+        <div>
+          <p class="eyebrow">Free school · in English</p>
+          <h1 class="display">
+            Guitar
+            <br />
+            <em>programs</em>
+          </h1>
+          <p class="lead">
+            Pick a goal and follow a weekly plan. Listen, play and check each step at your own pace.
+          </p>
+          <div class="actions">
+            <a href="#plans" class="btn">
+              Browse {directory.length} programs <Icon name="down" size={19} />
+            </a>
+            <a class="text-cta" href={start.href}>
+              New to guitar? Start here ↗
+            </a>
+            <a class="text-cta" href="#collection">
+              Download all ↓
+            </a>
+          </div>
+        </div>
+        <div class="ep-cover-art" aria-hidden="true">
+          <img alt="" src="/assets/etch-guitars.webp" height="406" width="406" fetchpriority="high" />
+        </div>
+      </div>
+    </header>
+    <section class="wrap ep-board" id="plans" aria-label="Choose a program">
+      <form class="ep-filter" role="search" aria-label="Filter guitar programs" hidden>
+        <label>
+          Search
+          <input name="q" maxlength="96" placeholder="Try chords, solo or recording" type="search" />
+        </label>
+        <label>
+          Playing level
+          <select name="level">
+            <option value="">All levels</option>
+            {levels.map((level) => (
+              <option value={level}>{level}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Focus
+          <select name="topic">
+            <option value="">All topics</option>
+            {categories.map((cat) => (
+              <option value={cat}>{cat}</option>
+            ))}
+          </select>
+        </label>
+        <button type="reset">Clear</button>
+      </form>
+      <div class="ep-count">
+        <p role="status">{directory.length} programs</p>
+        <p>6 to 52 weeks · No account needed</p>
+      </div>
+      <p hidden class="ep-none">
+        No matching programs. Try a shorter phrase or clear the filters.
+      </p>
+      <ul role="list" class="ep-grid">
+        {directory.map((p, i) => (
+          <li
+            data-entry={p.id}
+            data-level={p.level}
+            data-topic={p.category}
+            data-units={p.steps.map((s) => s.name).join(' ')}
+            style={{ '--tone': p.tone }}
+          >
+            <a class="ep-tile" href={p.href}>
+              <div class="ep-tile-top">
+                <span>
+                  {String(i + 1).padStart(2, '0')} / {directory.length}
+                </span>
+                <img src={p.art} alt="" loading={i < 3 ? 'eager' : 'lazy'} width="182" height="182" />
+                <span>{p.weeks} weeks</span>
+              </div>
+              <div class="ep-tile-text">
+                <span class="ep-meta">
+                  {p.level} · {p.category}
+                </span>
+                <h2>{p.title}</h2>
+                <p>{p.about}</p>
+                <div>
+                  <span data-count={p.count}>{p.count} steps</span>
+                  <Icon name="arrow" />
+                </div>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <section id="collection" class="ep-collection">
+        <div>
+          <p class="eyebrow">Take the whole school year offline</p>
+          <h2 class="subhead">All 30 programs</h2>
+          <p>
+            Open the handbook to print a lesson. Scan the code beside each exercise for audio. For practice
+            without internet, extract the ZIP and open <strong>index.html</strong>.
+          </p>
+        </div>
+        <div>
+          <a class="btn ink" href={collection}>
+            All programs with audio · ZIP <Icon name="download" size={18} />
+          </a>
+          <a class="text-cta" href={handbook}>
+            Print handbook · PDF <Icon name="download" size={18} />
+          </a>
+        </div>
+      </section>
+      <nav class="ep-end" aria-label="Practice tools">
+        <a class="text-cta" href="/en/#play">
+          Hear the open strings ↗
+        </a>
+        <a href="/en/capo/" class="text-cta">
+          Capo calculator ↗
+        </a>
+      </nav>
+    </section>
+  </article>
+</Site>
+<script>
+  import { planFilter } from '../../../school/english/directory';
+  planFilter();
+</script>

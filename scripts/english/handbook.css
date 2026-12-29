@@ -1,0 +1,136 @@
+@page cover {
+  margin: 0;
+  size: A4;
+  @bottom-left {
+    content: none;
+  }
+  @bottom-right {
+    content: none;
+  }
+}
+@media print {
+  .gp-cover {
+    page: cover;
+    box-sizing: border-box;
+    width: 210mm;
+    height: 296.8mm;
+    background: #ffd600;
+    color: #121212;
+    padding: 16mm;
+    position: relative;
+    overflow: hidden;
+    print-color-adjust: exact;
+  }
+  .gp-brand,
+  .gp-toc > p:first-child,
+  .gp-info {
+    font: 500 11pt/1.2 var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+  }
+  .gp-brand {
+    padding-bottom: 5mm;
+    border-bottom: 2pt solid;
+  }
+  .gp-cover h1 {
+    font: 700 68pt/1.04 var(--display);
+    text-transform: uppercase;
+    margin: 12mm 0 7mm;
+    letter-spacing: -0.03em;
+  }
+  .gp-cover p {
+    font-weight: 500;
+    font-size: 16pt;
+    line-height: 1.27;
+    max-width: 165mm;
+  }
+  .gp-cover img {
+    display: block;
+    position: absolute;
+    width: 132mm;
+    height: 132mm;
+    right: 10mm;
+    bottom: 24mm;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .gp-cover a {
+    position: absolute;
+    bottom: 17mm;
+    left: 16mm;
+    padding: 3.8mm 5mm;
+    background: #141414;
+    color: white;
+    font-size: 13pt;
+    font-weight: 600;
+  }
+  .gp-toc,
+  .ep[data-plan] {
+    break-before: page;
+  }
+  .gp-toc h2 {
+    font: 700 32pt/1.15 var(--display);
+    text-transform: uppercase;
+    margin: 7mm 0 2mm;
+  }
+  .gp-toc > p {
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+  .gp-toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 7mm 0 0;
+    border-top: 1.5pt solid;
+  }
+  .gp-toc a {
+    display: grid;
+    align-items: center;
+    gap: 3mm;
+    grid-template-columns: 10mm auto 32mm 22mm;
+    height: 13.3mm;
+    border-bottom: 0.7pt solid #979797;
+  }
+  .gp-toc strong {
+    font-size: 12.5pt;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .gp-toc span,
+  .gp-toc small {
+    font: 500 9pt/1.25 var(--mono);
+  }
+  .gp-toc small:last-child {
+    text-align: right;
+  }
+  .gp-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 5mm;
+    padding-top: 1.5mm;
+    font: 500 9pt/1.2 var(--mono);
+    letter-spacing: 0.02em;
+    margin-bottom: 2.5mm;
+    border-bottom: 1pt solid;
+    padding-bottom: 3mm;
+  }
+  .gp-navigation a {
+    text-decoration: underline;
+  }
+  .ep:not(.ep-one-first) .ep-instructions,
+  .ep:not(.ep-one-first) .ep-steps-head {
+    margin-top: 8pt;
+  }
+  .ep:not(.ep-one-first) .ep-step > summary {
+    padding-top: 7pt;
+    padding-bottom: 6pt;
+  }
+  .ep:not(.ep-one-first) .ep-steps > li:nth-child(-n + 2) .ep-work {
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+}

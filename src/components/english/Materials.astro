@@ -1,0 +1,183 @@
+---
+import { materials, sightReading, filmEvents } from '../../../server/school/english/files';
+import PrintCode from './PrintCode.astro';
+import { Staff } from '../../academy/Figure';
+import { pitch, note } from '../../academy/model';
+import type { ProgramId } from '../../data/english-programs';
+import type { Bar } from '../../school/reading/phrase';
+import { timecode } from '../../school/film/signal';
+interface Props {
+  plan: ProgramId;
+}
+const { plan } = Astro.props;
+const assets = materials().byCourse.get(plan) ?? [];
+const tracks = assets.filter((f) => f.kind === 'listen');
+const scores = assets.filter((f) => f.kind === 'score');
+const impulse = assets.filter((f) => f.kind === 'ir');
+const method = (bar: Bar, tab = false) =>
+  bar.beats
+    .map(([s, f, d]) => {
+      const name = s
+        ? note(pitch(s, f) + 12) +
+          ' written, ' +
+          note(pitch(s, f)) +
+          ' sounding' +
+          (tab ? ', string ' + s + ', fret ' + f : '')
+        : 'rest';
+      return name + ' for ' + d / 2 + (d === 2 ? ' beat' : ' beats');
+    })
+    .join('. ');
+const notes: Partial<Record<ProgramId, string>> = {
+  'take-set':
+    'Rain Band · 4/4 at 96 BPM. Import all four mono WAVs at zero. Each lasts 25 seconds at 48 kHz, 24-bit. Check the reference mix on its own.',
+  'cinema-set':
+    'Signal at the Pier · 576 frames at 24 fps. Import the picture and your chosen tracks at zero. The mix already includes the bed and theme.',
+  'voices-set':
+    'Tram on the Bridge · eight bars at 96 BPM. Follow the tune through the six parts and compare written and sounding pitches. The audio uses modelled instruments.',
+  'trio-set':
+    'Third Exit · eight bars at 96 BPM. Rehearse with the backing or import the five separate tracks at the same start time. The two bass timing examples are a separate two-bar exercise at 100 BPM.',
+  'concert-set': 'Return Address · eight bars at 100 BPM. Start on the first sound. The last beat is silent.',
+  'microphone-set':
+    'Download these short filter impulse responses for a convolution plug-in. Use one at a time on the same track. Listen to the musical comparison in step 5.',
+  'jazz-set':
+    'Steps outside the club · 4/4 at 84 BPM. Follow the inner voices on the score, then try your own reply over the accompaniment.',
+  'sight-set':
+    'Each line has four bars in 4/4. Read the upper staff first. Each recording starts with four count-in clicks. Unfold the tab to check your answer. On paper, cover the tab line as you read.',
+};
+---
+
+{assets.length > 0 && (
+  <section class="ep-files" id="files" data-paper>
+    <PrintCode {plan} target="files" label="Open files" />
+    <p class="eyebrow">Practice files</p>
+    <h2>
+      {plan === 'sight-set'
+        ? 'Sight-reading stand'
+        : plan === 'cinema-set'
+          ? 'Film and stems'
+          : plan === 'voices-set'
+            ? 'Score and parts'
+            : plan === 'take-set'
+              ? 'Studio session'
+              : plan === 'trio-set'
+                ? 'Rhythm section'
+                : plan === 'microphone-set'
+                  ? 'Impulse responses'
+                  : 'Study score'}
+    </h2>
+    {notes[plan] && <p>{notes[plan]}</p>}
+    {plan === 'cinema-set' && (
+      <div class="ep-picture">
+        <video
+          width="960"
+          height="540"
+          playsinline
+          controls
+          preload="none"
+          aria-label="Signal at the Pier, silent film"
+          src="/films/signal.mp4"
+        ></video>
+        <a href="/films/signal.mp4" download="signal.mp4" data-extra>
+          Download the silent film · MP4 ↓
+        </a>
+        <details>
+          <summary>Frame cues and visual description</summary>
+          <ol role="list">
+            {filmEvents.map((e) => (
+              <li>
+                <span>
+                  {timecode(e.frame)} · {e.frame}
+                </span>{' '}
+                {e.title}
+              </li>
+            ))}
+          </ol>
+        </details>
+      </div>
+    )}
+    {plan === 'sight-set' &&
+      sightReading.map((row, i) => (
+        <section class="ep-stand">
+          <h3>
+            {i + 1} · {row.name}
+          </h3>
+          <div class="ep-notation">
+            {row.bars.map((b, k) => (
+              <div>
+                <strong>Bar {k + 1}</strong>
+                <Staff
+                  bar={{ ...b, name: 'Bar ' + (k + 1) }}
+                  only={true}
+                  active={-1}
+                  hide="tab"
+                  englishLabel={'Bar ' + (k + 1) + ', 4/4. ' + method(b)}
+                />
+              </div>
+            ))}
+          </div>
+          <details>
+            <summary>Show tab and note names</summary>
+            <div class="ep-notation">
+              {row.bars.map((b, k) => (
+                <div>
+                  <strong>Bar {k + 1}</strong>
+                  <Staff
+                    bar={{ ...b, name: 'Tab, bar ' + (k + 1) }}
+                    active={-1}
+                    hide=""
+                    englishLabel={'Bar ' + (k + 1) + ', 4/4. ' + method(b, true)}
+                  />
+                  <p>{method(b, true)}.</p>
+                </div>
+              ))}
+            </div>
+          </details>
+        </section>
+      ))}
+    {tracks.length > 0 && (
+      <section class="ep-audiofiles">
+        <h3>Listen or download WAV</h3>
+        {tracks.map((f) => (
+          <div class="ep-file">
+            <button
+              type="button"
+              class="ep-play"
+              data-track={f.url}
+              data-file={f.file}
+              data-name={f.title}
+              aria-pressed="false"
+              hidden
+            >
+              {f.title}
+            </button>
+            <a href={f.url} data-extra download={f.file} aria-label={'Download ' + f.title + ' WAV'}>
+              <span data-fallback>{f.title} · </span>WAV ↓
+            </a>
+          </div>
+        ))}
+      </section>
+    )}
+    {impulse.length > 0 && (
+      <div class="ep-doc-links">
+        {impulse.map((f) => (
+          <a href={f.url} download={f.file} data-extra>
+            {f.title} ↓
+          </a>
+        ))}
+      </div>
+    )}
+    {scores.length > 0 && (
+      <section>
+        <h3>MusicXML</h3>
+        <p>Open in a notation editor to read, print or play the parts.</p>
+        <div class="ep-doc-links">
+          {scores.map((f) => (
+            <a href={f.url} download={f.file} data-extra>
+              {f.title} ↓
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </section>
+)}

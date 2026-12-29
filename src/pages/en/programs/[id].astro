@@ -1,0 +1,275 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import PrintCode from '../../../components/english/PrintCode.astro';
+import Materials from '../../../components/english/Materials.astro';
+import { directory, englishCourse } from '../../../../server/school/english';
+import { materials } from '../../../../server/school/english/files';
+import type { ProgramId } from '../../../data/english-programs';
+import '../../../styles/english-plans.css';
+
+export const getStaticPaths = () => directory.map(({ id }) => ({ params: { id }, props: { id } }));
+interface Props {
+  id: ProgramId;
+}
+const { id } = Astro.props,
+  plan = englishCourse(id);
+const links = directory
+  .filter((p) => p.id !== id)
+  .sort((a, b) => Number(b.category === plan.category) - Number(a.category === plan.category))
+  .slice(0, 2);
+const count = plan.steps.length;
+const files = materials().byCourse.get(id) || [];
+const longWord = Math.max(...plan.title.split(' ').map((s) => s.length));
+---
+
+<Site lang="en" title={plan.title + ' · Guitar program'} description={plan.about + ' ' + plan.aim}>
+  <article
+    data-plan={id}
+    style={{ '--tone': plan.tone }}
+    class="ep paper-print"
+    class:list={{ 'ep-one-first': count % 2 === 1 || files.length > 0 }}
+  >
+    <header class="ep-head dark grain" class:list={{ 'ep-long': longWord > 10 }}>
+      <div class="wrap ep-cover">
+        <div>
+          <a href="/en/programs/" class="ep-back">
+            <Icon name="left" size={18} />
+            All guitar programs
+          </a>
+          <p class="eyebrow">
+            {plan.level} · {plan.weeks} weeks · {count} steps
+          </p>
+          <h1 class="display">{plan.title}</h1>
+          <p class="lead">{plan.about}</p>
+          <div class="actions">
+            <a href="#step-1" class="btn" data-start>
+              <span>Start practising</span>
+              <Icon name="down" size={19} />
+            </a>
+            {files.length > 0 && (
+              <a class="text-cta" href="#files">
+                Practice files ↓
+              </a>
+            )}
+            <a href="#save" class="text-cta" data-live hidden>
+              Take it offline ↓
+            </a>
+          </div>
+        </div>
+        <div class="ep-cover-art" aria-hidden="true">
+          <img alt="" src={plan.art} height="412" width="412" fetchpriority="high" />
+        </div>
+      </div>
+    </header>
+    <div class="wrap ep-plan">
+      <aside>
+        <section class="ep-instructions" data-paper>
+          <p class="ep-meta">Double Marker · {plan.category}</p>
+          <h2>Before you start</h2>
+          <p>{plan.who}</p>
+          <h3>What you’ll make</h3>
+          <p>{plan.aim}</p>
+        </section>
+        <div class="ep-progress" data-live hidden>
+          <div>
+            <strong data-tally></strong>
+            <progress value="0" max={count} aria-label="Steps completed"></progress>
+          </div>
+          <p>Your progress stays in this browser and carries over between English and Russian.</p>
+          <p role="status" data-update></p>
+        </div>
+        <div class="ep-take" id="save" data-live hidden>
+          <h3>Keep this program</h3>
+          <p>
+            Save all the steps, sound examples{files.length > 0 ? ' and practice files' : ''} in one folder.
+            Unzip it and open <strong>index.html</strong> offline.
+          </p>
+          <div>
+            <button type="button" class="btn ink" data-save>
+              <Icon name="download" size={18} />
+              <span>Download ZIP</span>
+            </button>
+            <button class="text-cta" type="button" data-print>
+              Print or save PDF ↗
+            </button>
+          </div>
+          <p role="status" data-message></p>
+        </div>
+        <div class="ep-tools">
+          <a href="/en/#play">Tuning reference ↗</a>
+          <a href="/en/capo/">Capo calculator ↗</a>
+          <a href={plan.ru} hreflang="ru">
+            Russian program and books ↗
+          </a>
+        </div>
+      </aside>
+      <div class="ep-lane">
+        <section aria-labelledby="plan">
+          <div class="ep-steps-head">
+            <h2 class="subhead" id="plan">
+              Practice plan
+            </h2>
+            <button type="button" class="text-cta" data-live data-open hidden aria-expanded="false">
+              Expand all ↓
+            </button>
+          </div>
+          <p class="ep-help">
+            Complete each step when you can meet the self-check. The schedule is a guide. Full chapters in
+            Russian are optional.
+          </p>
+          <ol class="ep-steps" role="list">
+            {plan.steps.map((s, i) => (
+              <li>
+                <details id={'step-' + s.number} data-paper class="ep-step" open={!i}>
+                  <summary>
+                    <span class="ep-number" aria-hidden="true">
+                      {String(s.number).padStart(2, '0')}
+                    </span>
+                    <span>
+                      <span class="ep-meta">
+                        {s.period}
+                        <span data-badge hidden>
+                          {' '}
+                          · Complete
+                        </span>
+                      </span>
+                      <strong>{s.name}</strong>
+                    </span>
+                    <Icon name="chevron" size={22} />
+                  </summary>
+                  <div class="ep-work">
+                    <PrintCode plan={id} target={'step-' + s.number} label={'Listen · ' + s.bpm + ' BPM'} />
+                    <p class="ep-action">{s.task}</p>
+                    <div class="ep-study">
+                      <h3>Listen for this</h3>
+                      <p>{s.listen}</p>
+                      <div class="ep-tracks">
+                        {s.groups.map((g) => (
+                          <div class="ep-sounds">
+                            <b>{g.label === 'Reference' ? 'Quarter note = ' + s.bpm : g.label}</b>
+                            <div>
+                              {g.tracks.map((t) => (
+                                <button
+                                  class="ep-play"
+                                  type="button"
+                                  data-track={t.url}
+                                  data-file={t.file}
+                                  data-name={
+                                    s.number +
+                                    ' · ' +
+                                    s.name +
+                                    ' / ' +
+                                    (g.label === 'Reference' ? 'Reference' : g.label + ' · ' + t.title)
+                                  }
+                                  aria-pressed="false"
+                                  hidden
+                                >
+                                  {t.title}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      <details class="ep-events">
+                        <summary>Notes and timing</summary>
+                        <p>
+                          Numbers in brackets count quarter-note beats. A plus joins pitches that sound
+                          together. A raised dot marks an accent.
+                        </p>
+                        {s.lines.map((line, j) => (
+                          <div>
+                            {s.lines.length > 1 && <b>Part {j + 1}</b>}
+                            <ol role="list">
+                              {line.map((v) => (
+                                <li>
+                                  {v.accented && <span aria-label="accent">• </span>}
+                                  {v.event} <small>({v.length})</small>
+                                </li>
+                              ))}
+                            </ol>
+                          </div>
+                        ))}
+                      </details>
+                    </div>
+                    <div class="ep-check">
+                      <h3>Self-check</h3>
+                      <p>{s.check}</p>
+                    </div>
+                    {s.source && (
+                      <p class="ep-reading">
+                        Further reading ·{' '}
+                        <a href={s.source[1]} target="_blank" rel="noreferrer">
+                          {s.source[0]} ↗
+                        </a>
+                      </p>
+                    )}
+                    <div class="ep-done">
+                      <button class="btn ink" type="button" data-live data-done hidden aria-pressed="false">
+                        Mark complete
+                      </button>
+                      <a href={s.ru} hreflang="ru">
+                        {s.book} · Chapter {s.chapter} in Russian ↗
+                      </a>
+                    </div>
+                    <div class="ep-paper-foot">
+                      <span>
+                        Date ____________________ &nbsp; My next attempt ____________________________________
+                      </span>
+                      <span class="ep-note-line"></span>
+                    </div>
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <Materials plan={id} />
+      </div>
+    </div>
+    <div class="ep-next wrap">
+      <h2>Keep playing</h2>
+      <nav class="ep-end" aria-label="Related programs">
+        {links.map((p) => (
+          <a class="text-cta" href={p.href}>
+            {p.title} ↗
+          </a>
+        ))}
+        <a class="text-cta" href="/en/programs/">
+          Browse all 30 ↗
+        </a>
+      </nav>
+    </div>
+    <section class="ep-player" hidden aria-label="Practice player">
+      <div class="wrap">
+        <div class="ep-now">
+          <strong data-playing></strong>
+          <p role="status" data-audio-status></p>
+        </div>
+        <audio preload="none" controls aria-label="Play the selected example"></audio>
+        <label>
+          <span>Speed</span>
+          <select aria-label="Speed">
+            <option value="0.5">½×</option>
+            <option value="0.75">¾×</option>
+            <option value="1" selected>
+              1×
+            </option>
+            <option value="1.25">1¼×</option>
+          </select>
+        </label>
+        <button class="ep-loop" type="button" aria-pressed="false">
+          Loop
+        </button>
+        <button class="ep-close" type="button" aria-label="Close player">
+          ×
+        </button>
+      </div>
+    </section>
+  </article>
+</Site>
+<script>
+  import { setupProgram } from '../../../school/english/course';
+  setupProgram();
+</script>

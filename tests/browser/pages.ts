@@ -17,6 +17,8 @@ export const routes = [
   ...referencePages.map((t) => t.href),
   '/en/',
   '/en/capo/',
+  '/en/programs/',
+  ...academySets.map((plan) => '/en' + setLink(plan.id)),
   '/start/',
   '/lessons/',
   ...topics.map(topicPath),

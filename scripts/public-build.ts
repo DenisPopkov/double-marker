@@ -1,3 +1,4 @@
+import { materials } from '../server/school/english/files';
 import { offlineApp } from './offline-app';
 import { announcement, checkFreeText } from './content-check';
 import { existsSync } from 'node:fs';
@@ -43,8 +44,18 @@ const previews = new Set(
 );
 const full = new Map(editions.filter((b) => inStart(b.id)).map((b) => ['samples/' + b.id + '.pdf', b.pages]));
 if (full.size !== 2) throw Error('Неверный состав Старта');
+// Permit only the generated classroom scores and recordings in this public directory.
+const practiceFiles = new Map(materials().files);
 for await (const source of glob(staged + '**/*', { exclude: [staged + 'share/*'] })) {
   const file = 'dist/' + source.slice(staged.length);
+  if (file.startsWith('dist/en/practice/')) {
+    const name = file.slice('dist/en/practice/'.length);
+    const expected = practiceFiles.get(name);
+    if (!expected || !(await readFile(source)).equals(Buffer.from(await expected.arrayBuffer())))
+      throw Error('Неизвестный или изменённый материал ' + file);
+    practiceFiles.delete(name);
+    continue;
+  }
   if (/\.(?:map|zip|wav|sql|env|pem|log|key)$|^dist\/(?:private|server|workbooks|admin|api)\//.test(file))
     throw Error('Лишний файл в dist');
   if (/^dist\/previews\/[^/]+\//.test(file) && !/^dist\/previews\/[a-z0-9-]+\/(?:cover|1|2)\.webp$/.test(file))
@@ -124,6 +135,7 @@ await writeFile(
       : 'Disallow: /') +
     '\n',
 );
+if (practiceFiles.size) throw Error('Неполный комплект материалов на английском');
 if (previews.size || full.size) throw Error('Не все образцы на месте');
 await offlineApp(staged);
 {

@@ -50,6 +50,8 @@
     "courses:index": "tsx scripts/courses/index.ts",
     "audit:text": "tsx scripts/pdfs/editorial.ts",
     "verify:pages": "tsx scripts/pages/verify.ts && node scripts/pages/browser.mjs",
+    "build:english": "node scripts/english/verify.mjs --collection",
+    "verify:english": "node scripts/english/verify.mjs",
     "verify:courses": "tsx scripts/courses/verify.ts",
     "voice:catalog": "tsx scripts/voice/catalog.ts",
     "voice:index": "tsx scripts/voice/check.ts --index --decode",
