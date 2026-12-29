@@ -177,3 +177,26 @@
     min-height: 45px;
   }
 }
+
+.of-kit {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  justify-content: space-between;
+  padding: clamp(18px, 3vw, 40px);
+  background: var(--yellow);
+  margin-bottom: 26px;
+}
+.of-kit > div {
+  flex: 1 1 530px;
+}
+.of-page .of-main .of-kit h2 {
+  margin: 0 0 10px;
+}
+.of-page .of-main .of-kit p:not(.dm-tag) {
+  margin: 0;
+}
+.of-kit .btn.ink:hover {
+  background: var(--paper);
+}

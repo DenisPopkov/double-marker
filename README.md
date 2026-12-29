@@ -145,6 +145,16 @@
 
 </details>
 
+### Курс в одной папке
+
+Выберите [программу для занятий без интернета](https://denispopkov.github.io/double-marker/school/courses/). Распакуйте ZIP на компьютере и откройте `index.html`. Внутри есть книги, видео, озвучка, задания и тренажёры. Всё работает без сервера.
+
+| Выбор курса | Локальная копия |
+| --- | --- |
+| [![Подбор программы по теме и размеру](docs/screenshots/courses.webp)](https://denispopkov.github.io/double-marker/school/courses/) | [![План «Моя первая гитара» в распакованной папке](docs/screenshots/course-folder.webp)](docs/academy/courses.md) |
+
+[Моя первая гитара · 104,7 МБ](https://github.com/DenisPopkov/double-marker/releases/download/courses-30/DoubleMarker-Course-first-set.zip) · [Полная академия · 1,21 ГБ](https://github.com/DenisPopkov/double-marker/releases/download/courses-30/DoubleMarker-Course-all-set.zip) · [Инструкция и проверка](docs/academy/courses.md)
+
 ### Где хранится прогресс
 
 Отметки, заметки и собственные записи сохраняются в браузере на устройстве. Микрофон нужен только для упражнений, где вы сами включаете прослушивание. Перед сменой браузера или адреса сайта перенесите отметки через [файл прогресса](https://denispopkov.github.io/double-marker/school/#sync). Записи своих исполнений скачивайте отдельно.
@@ -184,6 +194,7 @@ npm start
 | `npm run check` | Типы и шаблоны Astro |
 | `npm test` | Задания, нотные события, звуковые примеры и учебные данные |
 | `npm run test:api` | Упражнения, ответы, загрузку и возобновление скачиваний |
+| `npm run verify:courses` | [Распакованные курсы](docs/academy/courses.md) в двух браузерах без сети |
 | `npm run verify:voice` | [Аудиокниги](docs/academy/voice.md), метки глав и совпадение с рукописями |
 | `npm run verify:studies` | Видео, синхронизацию нот со звуком и автономные уроки |
 | `npm run verify:downloads` | Содержимое готовых архивов |

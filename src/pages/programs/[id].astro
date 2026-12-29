@@ -1,4 +1,5 @@
 ---
+import { courseData, courseUrl, courseSize } from '../../lib/courses';
 import Thumbnail from '../../components/books/Thumbnail.astro';
 import Site from '../../components/layout/Site.astro';
 import Icon from '../../components/ui/Icon.astro';
@@ -13,6 +14,7 @@ interface Props {
   plan: AcademySet;
 }
 const { plan } = Astro.props;
+const kit = courseData(plan.id);
 const art = programArt[plan.id];
 const card = programFor(plan.id);
 const materials = plan.parts.map(publication);
@@ -58,6 +60,18 @@ const count = card.stages.length;
         <p>{card.forWhom}</p>
         <h3>К концу программы</h3>
         <p>{card.result}</p>
+        <aside class="pr-offline">
+          <h3>Взять курс с собой</h3>
+          <p>В архиве книги с озвучкой, {kit.videos} видео, задания и тренажёры.</p>
+          <a class="btn ink" download data-take-course href={courseUrl(plan.id)}>
+            <Icon name="download" size={19} />
+            <span>Курс без сети · {courseSize(kit.size)}</span>
+          </a>
+          <small>
+            Распакуйте ZIP и откройте <b>index.html</b> в браузере. Папка займёт {courseSize(kit.unpacked)}.{' '}
+            <a href={'/school/courses/#' + plan.id}>Состав и проверка файла</a>
+          </small>
+        </aside>
         <a class="get-zip text-cta" download href={'/api/school/programs/' + plan.id + '/files.zip'}>
           <Icon name="download" size={19} />
           <span>План и все PDF в ZIP</span>
@@ -380,6 +394,34 @@ const count = card.stages.length;
   .pr-description h3 {
     margin-top: 22px;
   }
+  .pr-offline {
+    margin-top: 25px;
+    border-top: 2px solid;
+    padding-top: 15px;
+  }
+  .pr-description .pr-offline h3 {
+    margin-top: 0;
+  }
+  .pr-offline .btn {
+    padding: 13px 15px;
+    font-size: clamp(15px, 1.1vw, 18px);
+    margin-block: 12px;
+    min-height: 48px;
+  }
+  .pr-offline small {
+    display: block;
+    font-size: 14px;
+  }
+  .pr-offline small a {
+    text-decoration: underline;
+    color: var(--blue);
+    text-underline-offset: 2px;
+  }
+  @media print {
+    .pr-offline {
+      display: none;
+    }
+  }
   .get-zip {
     margin-top: 16px;
     color: var(--blue);
@@ -567,7 +609,7 @@ const count = card.stages.length;
       background: var(--paper);
     }
   }
-  @media (min-width: 1000px) and (min-height: 820px) {
+  @media (min-width: 1000px) and (min-height: 1110px) {
     .pr-description {
       position: sticky;
       top: calc(var(--header) + 32px);

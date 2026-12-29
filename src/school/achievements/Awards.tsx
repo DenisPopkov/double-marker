@@ -1,3 +1,4 @@
+import { stageCounts } from '../stages';
 import { useState, useEffect, useRef } from 'react';
 import { branches, skills, levels } from '../../pathway/course';
 import { toMap } from '../../pathway/state';
@@ -350,7 +351,7 @@ export function Programs({
         </span>
       </div>
       {plan.complete ? (
-        <Certificate key={plan.id} number={programs.indexOf(plan)} plan={plan} />
+        <Certificate key={plan.id} number={Object.keys(stageCounts).indexOf(plan.id)} plan={plan} />
       ) : (
         <div className="aw-wait">
           <SymbolArt id={5} earned={false} />

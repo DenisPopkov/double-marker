@@ -1,3 +1,5 @@
+import { courseRoot, courseUrl } from '../../src/lib/courses';
+import { academySets, setLink } from '../../src/data/academy-sets';
 import { stat } from 'node:fs/promises';
 import { bookForProduct, editions, sku } from '../../src/data/catalog';
 import { readPath } from '../../src/data/presentation';
@@ -129,7 +131,9 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
       .flat()
       .map(([, href]) => new URL(href).href),
   );
-  const schoolSources = new Map([
+  const schoolSources = new Map<string, Set<string>>([
+    ['/school/courses/', new Set([...academySets.map((s) => courseUrl(s.id)), courseRoot + 'SHA256SUMS.txt'])],
+    ...academySets.map((s) => [setLink(s.id), new Set([courseUrl(s.id)])] as [string, Set<string>]),
     ['/school/chain/', new Set([photoInfo('jack').href, photoInfo('jack').terms])],
     ['/school/score/', new Set(['https://github.com/CoderLine/alphaTab/tree/v1.9.0'])],
     [

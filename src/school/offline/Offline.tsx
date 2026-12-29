@@ -280,6 +280,18 @@ export function Offline() {
         </div>
       </header>
       <div className="wrap of-main">
+        <section className="of-kit">
+          <div>
+            <h2>Весь курс одним архивом</h2>
+            <p>
+              Для компьютера можно скачать любую из 30 программ вместе с озвучкой, видео и тренажёрами. После
+              распаковки откройте index.html в браузере.
+            </p>
+          </div>
+          <a className="btn ink" href="/school/courses/">
+            Выбрать курс ↗
+          </a>
+        </section>
         <div className="dm-row of-banner">
           <div>
             <b>{connected ? 'Сеть подключена' : 'Без сети'}</b>
@@ -325,7 +337,8 @@ export function Offline() {
                     <h2>Забрать файлы</h2>
                     <p>
                       Для приложения нужен HTTPS или localhost и разрешение сохранять данные сайта. Здесь можно
-                      скачать PDF и WAV. Они будут в папке загрузок устройства. <a href="/school/device/">Помощь с подключением ↗</a>
+                      скачать PDF и WAV. Они будут в папке загрузок устройства.{' '}
+                      <a href="/school/device/">Помощь с подключением ↗</a>
                     </p>
                   </>
                 ) : !ready ? (

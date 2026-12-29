@@ -1,0 +1,271 @@
+---
+import '../../../school/offline/courses.css';
+import Site from '../../../components/layout/Site.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import { academySets, setLink } from '../../../data/academy-sets';
+import { programArt } from '../../../data/program-art';
+import { bookForProduct } from '../../../data/catalog';
+import { countText } from '../../../data/topics';
+import { courseData, courseUrl, courseSize, courseRoot } from '../../../lib/courses';
+const main = courseData('all-set');
+const levels = [...new Set(academySets.map((p) => p.level))].filter((v) => v !== 'Все уровни');
+const cards = academySets.map((p) => {
+  const info = courseData(p.id);
+  const books = p.parts.map(bookForProduct).filter((b) => b !== undefined);
+  const tags = [p.title, p.description, ...p.focus, ...books.flatMap((b) => [b.title, b.id])].join(' ');
+  return { p, info, books, tags, art: programArt[p.id] };
+});
+---
+
+<Site
+  title="Курсы без интернета"
+  description="Скачайте любую из 30 программ по гитаре. Один ZIP с книгами, озвучкой, видео, интерактивными упражнениями и тренажёрами открывается без интернета."
+>
+  <article class="kits" data-offline-courses>
+    <header class="dark grain">
+      <div class="wrap ck-intro">
+        <div>
+          <p class="eyebrow">Двойная метка · {cards.length} программ</p>
+          <h1 class="display">
+            Курсы <br />
+            <em>без сети</em>
+          </h1>
+          <p class="lead">
+            Заберите курс целиком. Внутри книги с озвучкой, видео с разбором, интерактивные задания и тренажёры.
+            Для занятий хватит браузера.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#choose">
+              Выбрать курс <Icon name="down" size={20} />
+            </a>
+            <a class="text-cta" href="#open">
+              <span>Как открыть</span>
+              <Icon name="down" size={18} />
+            </a>
+          </div>
+        </div>
+        <div class="ck-cover">
+          <div class="ck-head">
+            <span>№ 30 / 30</span>
+            <span>● ● &nbsp; ZIP</span>
+          </div>
+          <img src="/assets/etch-tape.webp" width="330" height="330" alt="" fetchpriority="high" />
+          <h2>{main.title}</h2>
+          <p>
+            {main.books} книг · {main.lessons} уроков · {main.tools} раздела для практики и учёбы
+          </p>
+          <a class="btn ink" href={courseUrl(main.id)} data-full-course download>
+            <Icon name="download" size={20} /> Скачать всё · {courseSize(main.size)}
+          </a>
+          <small>После распаковки {courseSize(main.unpacked)}</small>
+        </div>
+      </div>
+    </header>
+    <section id="choose" class="wrap ck-choice" aria-labelledby="pick-kit">
+      <div class="ck-row">
+        <h2 id="pick-kit" class="subhead">
+          Выберите программу
+        </h2>
+        <a class="text-cta" href="/programs/">
+          <span>Заниматься онлайн</span> <Icon name="arrow" size={18} />
+        </a>
+      </div>
+      <form role="search" aria-label="Искать курсы" hidden>
+        <label>
+          Тема или книга
+          <input type="search" placeholder="Например, блюз или P24" name="topic" autocomplete="off" />
+        </label>
+        <label>
+          Уровень
+          <select name="level">
+            <option value="">Любой</option>
+            {levels.map((v) => (
+              <option>{v}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Размер ZIP
+          <select name="volume">
+            <option value="">Без ограничений</option>
+            <option value="100">До 100 МБ</option>
+            <option value="150">До 150 МБ</option>
+            <option value="200">До 200 МБ</option>
+          </select>
+        </label>
+        <button type="reset" class="btn line">
+          Сбросить
+        </button>
+      </form>
+      <p role="status" class="ck-total">
+        Найдено курсов · {cards.length}
+      </p>
+      <ol class="ck-grid">
+        {cards.map(({ p, info, books, art, tags }, i) => (
+          <li
+            class="ck-cell"
+            id={p.id}
+            data-key={tags}
+            data-level={p.level}
+            data-bytes={info.size}
+            style={{ '--tone': art.tone }}
+          >
+            <div class="ck-title">
+              <div>
+                <p class="eyebrow">
+                  {String(i + 1).padStart(2, '0')} · {p.level}
+                </p>
+                <h3>
+                  <a href={setLink(p.id)}>{p.title}</a>
+                </h3>
+              </div>
+              <div class="ck-disc">
+                <img src={art.art} alt="" width="82" height="82" loading="lazy" />
+              </div>
+            </div>
+            <p>{p.description}</p>
+            <p class="ck-notes">
+              {countText(info.books, 'книга', 'книги', 'книг')} ·{' '}
+              {countText(info.chapters, 'глава', 'главы', 'глав')} ·{' '}
+              {countText(info.clips, 'аудиопример', 'аудиопримера', 'аудиопримеров')} · {info.videos} видео
+            </p>
+            <div class="ck-take">
+              <a
+                class="btn ink"
+                href={courseUrl(p.id)}
+                aria-label={'Скачать ZIP · ' + courseSize(info.size) + ' · «' + p.title + '»'}
+                download
+                data-course={p.id}
+              >
+                <Icon name="download" size={20} />
+                Скачать ZIP · {courseSize(info.size)}
+              </a>
+              <small>После распаковки {courseSize(info.unpacked)}</small>
+              <details>
+                <summary>Состав и контрольная сумма</summary>
+                <p>
+                  {info.tools} раздела для практики и учёбы. К каждой книге есть PDF, рабочая тетрадь, MP3 с
+                  озвучкой и видео.
+                </p>
+                <ul>
+                  {books.map((b) => (
+                    <li>
+                      {b.id.toUpperCase()} · {b.title}
+                    </li>
+                  ))}
+                </ul>
+                <p>SHA-256 файла ZIP</p>
+                <code>{info.sha256}</code>
+                <a href={setLink(p.id)} class="text-cta">
+                  <span>План занятий</span> <Icon name="arrow" size={17} />
+                </a>
+              </details>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p hidden data-empty>
+        Курсов с такими параметрами нет. Попробуйте убрать ограничение размера или изменить запрос.
+      </p>
+    </section>
+    <section class="ck-instructions" id="open" aria-labelledby="ck-how">
+      <div class="wrap">
+        <p class="eyebrow">Архивы на GitHub · бесплатно</p>
+        <h2 id="ck-how" class="subhead">
+          Как открыть курс
+        </h2>
+        <ol>
+          <li>
+            <h3>Скачайте ZIP</h3>
+            <p>
+              Оставьте место для архива и распакованной папки. Для поездки достаточно одной программы. В «Полную
+              академию» входят все книги и уроки.
+            </p>
+          </li>
+          <li>
+            <h3>Распакуйте целиком</h3>
+            <p>
+              На компьютере откройте <strong>index.html</strong> в браузере. Оставьте папку{' '}
+              <strong>media</strong> и остальные файлы рядом. Ничего устанавливать и запускать в терминале не
+              нужно.
+            </p>
+          </li>
+          <li>
+            <h3>Начните с плана</h3>
+            <p>
+              Откройте главу, включите звук и попробуйте задание. Ссылки с пометкой «онлайн» ведут за пределы
+              курса. Сохраните прогресс в JSON перед перемещением папки.
+            </p>
+          </li>
+        </ol>
+        <details>
+          <summary>Если курс не открывается на телефоне</summary>
+          <p>
+            Встроенный просмотрщик файлов может блокировать скрипты, микрофон и сохранение отметок. На телефоне
+            заранее сохраните материалы на <a href="/school/offline/">офлайн-полку</a>. PDF, MP3 и MP4 можно
+            открыть по отдельности из папки media. Для интерактивной версии подойдёт браузер на компьютере.
+          </p>
+        </details>
+        <details>
+          <summary>Как перенести результаты и проверить загрузку</summary>
+          <p>
+            Внизу плана найдите «Перенести прогресс» и скачайте JSON. Загрузите его в{' '}
+            <a href="/school/#sync">кабинете ученика</a> и сверьте отметки. В некоторых браузерах записи
+            локальных файлов хранятся отдельно. Проверяйте их перед очисткой истории. Сохраните свои аудиодубли
+            в WAV отдельно.
+          </p>
+          <p>
+            Если архив не распаковывается, проверьте SHA-256 скачанного файла по строке в карточке курса или
+            скачайте{' '}
+            <a download href={courseRoot + 'SHA256SUMS.txt'}>
+              список всех контрольных сумм
+            </a>
+            .
+          </p>
+        </details>
+      </div>
+    </section>
+  </article>
+</Site>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-offline-courses]')!;
+  const form = root.querySelector('form')!;
+  const input = form.querySelector('input')!;
+  const list = [...root.querySelectorAll<HTMLElement>('[data-key]')];
+  const result = root.querySelector<HTMLElement>('.ck-total')!;
+  const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+  const plain = (v: string) => v.toLowerCase().replaceAll('ё', 'е').trim();
+  function match() {
+    const values = new FormData(form);
+    const terms = plain(input.value).split(/\s+/).filter(Boolean);
+    const level = String(values.get('level') ?? '');
+    const max = Number(values.get('volume')) * 1e6;
+    let n = 0;
+    for (const card of list) {
+      const words = plain(card.dataset.key!);
+      const show =
+        (!max || Number(card.dataset.bytes) <= max) &&
+        (!level || level === card.dataset.level || card.dataset.level === 'Все уровни') &&
+        terms.every((t) => words.includes(t));
+      card.hidden = !show;
+      if (show) n++;
+    }
+    result.textContent = 'Найдено курсов · ' + n + ' из ' + list.length;
+    empty.hidden = n > 0;
+  }
+  form.hidden = false;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    match();
+  });
+  form.addEventListener('input', match);
+  form.addEventListener('change', match);
+  form.addEventListener('reset', () =>
+    requestAnimationFrame(() => {
+      match();
+      input.focus();
+    }),
+  );
+  window.addEventListener('pageshow', match);
+  match();
+</script>

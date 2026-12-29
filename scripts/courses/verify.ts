@@ -1,0 +1,169 @@
+import { strict as assert } from 'node:assert';
+import { existsSync } from 'node:fs';
+import { access, readFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { chromium, webkit, type Locator } from '@playwright/test';
+import { tools } from './manifest';
+
+const base = pathToFileURL((process.env.COURSE_FOLDER || '.work/courses/preview') + '/');
+const alternate =
+  process.env.CHROMIUM_PATH ||
+  [
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  ].find(existsSync);
+const selection = process.argv.slice(2);
+const slugs = selection.length ? selection : ['first-set', 'all-set'];
+assert(slugs.every((s) => ['first-set', 'all-set'].includes(s)));
+for (const engine of [chromium, webkit]) {
+  const browser = await engine.launch(engine === chromium ? { executablePath: alternate } : {});
+  try {
+    for (const slug of slugs) {
+      const root = new URL(slug + '/', base);
+      const context = await browser.newContext({
+        offline: true,
+        reducedMotion: 'reduce',
+        locale: 'ru-RU',
+        acceptDownloads: true,
+      });
+      const page = await context.newPage();
+      const failures: string[] = [];
+      page.on('pageerror', (e) => failures.push(e.message));
+      page.on('console', (m) => {
+        if (m.type() === 'error') failures.push(m.text());
+      });
+      context.on('request', (r) => {
+        if (/^https?:/.test(r.url())) failures.push('Запрос в сеть ' + r.url());
+      });
+      page.setDefaultTimeout(18000);
+      const go = async (file: string) => {
+        const url = new URL(file, root);
+        assert(url.href.startsWith(root.href));
+        await page.goto(url.href);
+        await page.locator('main').first().waitFor();
+        assert.equal(await page.evaluate(() => document.characterSet), 'UTF-8');
+      };
+      async function download(locator: Locator) {
+        const [file] = await Promise.all([page.waitForEvent('download'), locator.click()]);
+        return { name: file.suggestedFilename(), buffer: await readFile(await file.path()) };
+      }
+      await go('index.html');
+      assert.equal(await page.locator('.dk-chips a').count(), Object.keys(tools).length);
+      const files = await page.evaluate(() =>
+        Array.from(document.links, (a) => a.href).filter((url) => url.startsWith('file:')),
+      );
+      for (const href of new Set(files.map((f) => f.split(/[?#]/)[0]))) {
+        assert(href.startsWith(root.href));
+        await access(new URL(href));
+      }
+      if (slug === 'first-set') {
+        for (const button of await page.locator('.dk-steps button').all()) await button.click();
+        await page.reload();
+        const completed = page.getByRole('link', { name: 'Получить сертификат' });
+        await completed.waitFor();
+        const progress = await download(page.getByRole('button', { name: 'Скачать JSON' }));
+        assert(JSON.stringify(JSON.parse(progress.buffer.toString())).includes('dm.school.programs.v1'));
+        await completed.click();
+        const cert = await download(page.getByRole('button', { name: 'Скачать PDF ↓' }));
+        assert.equal(cert.buffer.subarray(0, 4).toString(), '%PDF');
+        await go('score.html');
+        const midi = await download(page.getByRole('button', { name: 'MIDI', exact: true }));
+        assert.equal(midi.buffer.subarray(0, 4).toString(), 'MThd');
+        await page.getByLabel('Импорт партитуры').setInputFiles({ ...midi, mimeType: 'audio/midi' });
+        await page.locator('.sc-prompt').waitFor();
+        await go('p24.html?chapter=1');
+        await page.locator('[data-read-aloud]').click();
+        await page.waitForFunction(
+          () => document.querySelector<HTMLAudioElement>('.rd-voice audio')!.currentTime > 0.08,
+        );
+        await page.locator('[data-read-aloud]').click();
+        const audio = page.locator('.ac-sound:visible').first();
+        await audio.click();
+        await page
+          .locator('.ac-sound[aria-pressed=true] .sound-mark')
+          .filter({ hasText: '■' })
+          .first()
+          .waitFor();
+        await go('p24.html?chapter=7&film=1#video-practice');
+        await page.locator('#video-practice video').evaluate((v: HTMLVideoElement) => v.play());
+        await page.waitForFunction(
+          () => document.querySelector<HTMLVideoElement>('#video-practice video')!.currentTime > 0.1,
+        );
+        await go('practice.html?book=p24&chapter=7');
+        await page.locator('.rp-cell').first().waitFor();
+        assert.equal(
+          await page.getByRole('combobox', { name: 'Книга', exact: true }).locator('option').count(),
+          4,
+        );
+        await page.getByRole('combobox', { name: 'Отсчёт', exact: true }).selectOption('0');
+        await page.getByRole('button', { name: '▶ Играть', exact: true }).click();
+        await page.locator('.rp-sign').filter({ hasText: 'Слушайте' }).waitFor();
+        if (process.env.COURSE_TOOLS === '1') {
+          for (const tool of Object.keys(tools)) {
+            await go(tool + '.html' + (tool === 'practice' ? '?book=p24' : ''));
+            await page.locator('main h1').first().waitFor();
+            await page.evaluate(() => document.fonts.ready);
+            for (const width of [1300, 390, 320]) {
+              await page.setViewportSize({ width, height: 824 });
+              assert(
+                await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2),
+                tool + ' / ' + width,
+              );
+            }
+          }
+        }
+      } else {
+        const total = await page.evaluate(() => [
+          window.coursePack.books.length,
+          window.coursePack.chapters,
+          window.coursePack.examples,
+          window.coursePack.films.length,
+        ]);
+        assert.deepEqual(total, [100, 1858, 17163, 400]);
+        await go('study-101.html');
+        await page.locator('[data-speed]').selectOption('0.75');
+        await page.locator('[data-begin="1"]').click();
+        await page.waitForFunction(() => {
+          const v = document.querySelector('video')!;
+          return !v.paused && v.currentTime > 3.3;
+        });
+        await page
+          .locator('video')
+          .first()
+          .evaluate((v: HTMLVideoElement) => v.pause());
+        const answer = Number(await page.locator('[data-answer]').getAttribute('data-answer'));
+        await page.locator('[data-option]').nth(answer).click();
+        await page.locator('.et-answer p').waitFor();
+        await page.locator('[data-mark]').click();
+        await page.reload();
+        await page.locator('[data-mark][aria-pressed=true]').waitFor();
+        await go('p01.html?chapter=3');
+        await page.locator('.ac-lesson[data-chapter="3"]').waitFor();
+        if (await page.locator('.ac-watch button').isVisible()) await page.locator('.ac-watch button').click();
+        if (!(await page.locator('[data-point="6-5"]').count())) await page.locator('.ac-lab-open').click();
+        for (const pair of [
+          [6, 5],
+          [5, 0],
+          [4, 7],
+          [5, 12],
+        ])
+          await page.locator('[data-point="' + pair.join('-') + '"]').click();
+        await page.locator('.ac-lab-bottom .btn').click();
+        await page.getByRole('radio', { name: 'Лад 7' }).check();
+        await page.getByRole('button', { name: 'Проверить ответ', exact: true }).click();
+        await page.locator('.ac-eval.good').waitFor();
+        await go('p100.html?chapter=33');
+        await page.locator('.ac-lesson[data-chapter="33"]').waitFor();
+        await page.locator('[data-read-aloud]').click();
+        await page.waitForFunction(
+          () => document.querySelector<HTMLAudioElement>('.rd-voice audio')!.currentTime > 1,
+        );
+      }
+      assert.deepEqual(failures, []);
+      await context.close();
+      console.log(engine.name(), slug, '· работает без сети');
+    }
+  } finally {
+    await browser.close();
+  }
+}
