@@ -99,6 +99,8 @@ test('Изменение в двух вкладках и новая копия �
   await other.goto(page.url());
   await expect(other.locator('.tv-list li')).toHaveCount(7);
   await button(page, 'Убрать').click();
+  await expect(page.locator('.tv-list li')).toHaveCount(6);
+  await other.bringToFront();
   await expect(other.locator('#tv-preserve')).toHaveText(/другой вкладке/);
   await button(other, 'Повторить').click();
   await expect(other.locator('#tv-preserve')).toHaveText(/только в этой вкладке/);
@@ -109,6 +111,35 @@ test('Изменение в двух вкладках и новая копия �
   await expect(page.locator('.tv-list li')).toHaveCount(6);
   await button(page, '← Моя полка').click();
   await expect(page.locator('.tv-owned-one')).toHaveCount(2);
+});
+test('Возврат к учебнику после пропущенного уведомления сохраняет исходные страницы', async ({ page }) => {
+  await page.goto(address + '?program=first-set');
+  await page.locator('.tv-modal').getByRole('button', { name: 'Создать учебник' }).click();
+  await expect(page.locator('.tv-list li')).toHaveCount(7);
+  // Updating storage in the same document sends no storage event. This
+  // reproduces a suspended tab's first view of a newer saved revision.
+  await page.evaluate((prefix) => {
+    const key = prefix + new URLSearchParams(location.search).get('id');
+    const saved = JSON.parse(localStorage.getItem(key)!);
+    saved.pages.pop();
+    localStorage.setItem(key, JSON.stringify(saved));
+    window.dispatchEvent(new Event('pageshow'));
+  }, prefix);
+  await expect(page.locator('#tv-preserve')).toHaveText(/другой вкладке/);
+  await expect(page.locator('.tv-list li')).toHaveCount(7);
+  await button(page, 'Сохранить отдельно').click();
+  await expect(page.locator('#tv-preserve')).toHaveCount(0);
+  await button(page, '← Моя полка').click();
+  await expect(page.locator('.tv-owned-one')).toHaveCount(2);
+  const sizes = await page.evaluate(
+    (prefix) =>
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith(prefix))
+        .map((k) => JSON.parse(localStorage.getItem(k)!).pages.length)
+        .sort(),
+    prefix,
+  );
+  expect(sizes).toEqual([6, 7]);
 });
 test('Добавление из урока, задания, читалки и словаря с защитой от повторов', async ({ page }) => {
   for (const [i, [path, scope]] of [

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { directory, type Index } from './catalog';
 import { batch, liked } from './data';
 import { Editor } from './Editor';
@@ -36,22 +36,36 @@ function Workshop({ index }: { index: Index }) {
   );
   const [dirty, protect] = useState(false),
     [discard, ask] = useState(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // A second tab can write between the first read and mount, or while
+    // the browser has suspended this page. Keep the open draft intact.
+    function refresh() {
+      const data = shelf();
+      populate(data);
+      const stored = base.current;
+      if (stored && JSON.stringify(data.books.find((v) => v.id === stored.id)) !== JSON.stringify(stored))
+        tell(stale);
+    }
     function onStorage(e: Event) {
       const key = (e as StorageEvent).key;
-      if (!key || key.startsWith(prefix)) {
-        const data = shelf();
-        populate(data);
-        const stored = base.current;
-        if (stored && JSON.stringify(data.books.find((v) => v.id === stored.id)) !== JSON.stringify(stored))
-          tell(stale);
-      } else if (key.startsWith('dm.')) fill(new Set([...liked(index)].filter((r) => known.has(r))));
+      if (!key || key.startsWith(prefix)) refresh();
+      else if (key.startsWith('dm.')) fill(new Set([...liked(index)].filter((r) => known.has(r))));
+    }
+    function onVisible() {
+      if (!document.hidden) refresh();
     }
     window.addEventListener('storage', onStorage);
     window.addEventListener('dm:sync', onStorage);
+    window.addEventListener('pageshow', refresh);
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', onVisible);
+    refresh();
     return () => {
       window.removeEventListener('storage', onStorage);
       window.removeEventListener('dm:sync', onStorage);
+      window.removeEventListener('pageshow', refresh);
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', onVisible);
     };
   }, [index, known]);
   useEffect(() => {
