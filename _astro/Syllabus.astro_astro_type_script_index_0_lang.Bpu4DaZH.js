@@ -1,0 +1,1 @@
+import{r}from"./progress.Cg7mbUea.js";var t=[...document.querySelectorAll(`[data-syllabus]`)];function n(){let n=r();for(let r of t){let t=r.dataset.syllabus.split(` `),e=t.filter(r=>n.has(r)).length;r.querySelector(`progress`).value=e,r.querySelector(`output`).value=`Пройдено `+e+` из `+t.length}}n(),window.addEventListener(`storage`,n),window.addEventListener(`pageshow`,n);

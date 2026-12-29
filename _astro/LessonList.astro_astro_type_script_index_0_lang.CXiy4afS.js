@@ -1,0 +1,1 @@
+import{r as e}from"./progress.Cg7mbUea.js";var t=document.querySelectorAll(`[data-entry]`);function n(){let n=e();t.forEach(e=>e.classList.toggle(`is-done`,n.has(e.dataset.entry)))}n(),window.addEventListener(`storage`,n),window.addEventListener(`pageshow`,n);

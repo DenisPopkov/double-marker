@@ -1,0 +1,1 @@
+import{t}from"./stages.D9o2kL4A.js";import{i}from"./local.BXUrFOYA.js";var n=`dm.school.programs.v1`,r=(t,i)=>t+`.`+(i+1);function e(){let r=i(n,[]);return new Set(Array.isArray(r)?r.filter(i=>typeof i==`string`&&t.has(i)):[])}export{n,r,e as t};
