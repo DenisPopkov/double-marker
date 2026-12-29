@@ -12,7 +12,7 @@ const downloads: Record<string, string> = {
   'workbooks.zip': 'Workbooks',
   'studies.zip': 'Studies',
 };
-export function mapSiteUrl(url: string, base: string, release: string) {
+export function mapSiteUrl(url: string, base: string, release: string, volumes = release) {
   if (!base || !url?.startsWith('/') || url.startsWith('//') || url.startsWith(base + '/')) return url;
   const voice = /^\/api\/editions\/(p(?:0[1-9]|[1-9]\d|100))\/speech\.mp3$/.exec(url);
   if (voice) return releaseAudio + '/' + voice[1] + '.mp3';
@@ -22,15 +22,17 @@ export function mapSiteUrl(url: string, base: string, release: string) {
       ? base + '/api/editions/' + match[1] + '/book.pdf'
       : release + '/' + match[1] + '-audio.zip';
   const archive = /^\/api\/downloads\/([a-z-]+\.zip)$/.exec(url);
-  if (archive && Object.hasOwn(downloads, archive[1]))
-    return release + '/DoubleMarker-' + downloads[archive[1]] + '.zip';
+  if (archive && Object.hasOwn(downloads, archive[1])) {
+    const root = archive[1].startsWith('complete-') ? volumes : release;
+    return root + '/DoubleMarker-' + downloads[archive[1]] + '.zip';
+  }
   const plan = /^\/api\/school\/programs\/([a-z-]+)\/files\.zip$/.exec(url);
   if (plan) return release + '/DoubleMarker-' + plan[1] + '.zip';
   if (url === '/samples/P04.pdf') return base + '/api/editions/p04/book.pdf';
   return base + url;
 }
 export function siteUrl<T extends string | undefined | null>(url: T): T {
-  return (url ? mapSiteUrl(url, publicBase, publicRelease) : url) as T;
+  return (url ? mapSiteUrl(url, publicBase, publicRelease, import.meta.env?.PUBLIC_VOLUMES) : url) as T;
 }
 export function localPath(path: string) {
   return publicBase && path.startsWith(publicBase + '/') ? path.slice(publicBase.length) : path;

@@ -23,7 +23,7 @@ const base = process.env.PUBLIC_PAGES_BASE!;
 const release = process.env.PUBLIC_RELEASE!;
 const site = process.env.PUBLIC_SITE_URL! + base;
 assert(base && release && site.startsWith('https://'));
-const link = (path: string) => mapSiteUrl(path, base, release);
+const link = (path: string) => mapSiteUrl(path, base, release, process.env.PUBLIC_VOLUMES);
 const css = (s: string) =>
   s.replace(/url\((["']?)(\/[^)"']+)\1\)/g, (_, q, path) => 'url(' + q + link(path) + q + ')');
 const astro = (s: string) => s.replace(/(["'\x60(])\/_astro\//g, '$1' + base + '/_astro/');

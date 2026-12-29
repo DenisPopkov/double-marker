@@ -20,3 +20,11 @@ it('сохраняет единый локальный архив и два ав
   expect(mapSiteUrl(local + 'other.zip', '/base', download)).toBe('/base' + local + 'other.zip');
   expect(() => libraryParts(58)).toThrow();
 });
+it('обновляет два полных тома независимо от уже опубликованных записей и тетрадей', () => {
+  const map = (url: string) => mapSiteUrl(url, '/school', '/downloads', '/volumes');
+  for (const part of libraryParts(100)) expect(map('/api/downloads/' + part.key)).toBe('/volumes/' + part.file);
+  expect(map('/api/downloads/books.zip')).toBe('/downloads/DoubleMarker-Books.zip');
+  expect(map('/api/downloads/studies.zip')).toBe('/downloads/DoubleMarker-Studies.zip');
+  expect(map('/api/editions/p100/audio.zip')).toBe('/downloads/p100-audio.zip');
+  expect(map('/api/downloads/complete-other.zip')).toBe('/school/api/downloads/complete-other.zip');
+});

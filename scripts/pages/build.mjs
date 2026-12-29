@@ -4,12 +4,16 @@ import { resolve } from 'node:path';
 
 const base = process.env.PUBLIC_PAGES_BASE ?? '/double-marker';
 const site = process.env.PUBLIC_SITE_URL ?? 'https://denispopkov.github.io';
-const release =
-  process.env.PUBLIC_RELEASE ?? 'https://github.com/DenisPopkov/double-marker/releases/download/school-500';
+const repository = 'https://github.com/DenisPopkov/double-marker/releases/download/';
+const release = process.env.PUBLIC_RELEASE ?? repository + 'school-500';
+const volumes =
+  process.env.PUBLIC_VOLUMES ?? (release === repository + 'school-500' ? repository + 'library-100' : release);
+const assetRoot = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\/[\w.-]+$/;
 if (
   !/^\/[\w.-]+$/.test(base) ||
   !/^https:\/\/[\w.-]+$/.test(site) ||
-  !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\/[\w.-]+$/.test(release)
+  !assetRoot.test(release) ||
+  !assetRoot.test(volumes)
 )
   throw Error('Проверьте адреса публикации');
 const env = {
@@ -17,6 +21,7 @@ const env = {
   PUBLIC_SITE_URL: site,
   PUBLIC_PAGES_BASE: base,
   PUBLIC_RELEASE: release,
+  PUBLIC_VOLUMES: volumes,
   SEARCH_INDEXABLE: 'false',
   ASTRO_TELEMETRY_DISABLED: '1',
 };

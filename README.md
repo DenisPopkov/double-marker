@@ -174,7 +174,14 @@
 - **[31 занятие для печати](https://denispopkov.github.io/double-marker/api/downloads/practice.pdf)** с заданиями по нескольким книгам.
 - **[30 программ](https://denispopkov.github.io/double-marker/programs/)** и 201 этап с заданием и проверкой результата.
 
-Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Books.zip) или выберите комплект по номеру аудиопримеров. В [томе A](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Complete-A.zip) записи к книгам P01–P58, в [томе B](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Complete-B.zip) к P59–P100. В каждом томе есть все книги, 100 демонстраций к ним и тетради. Распакуйте нужный ZIP в отдельную папку и откройте `index.html`. Для телефона можно выбрать лишь нужные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/).
+Скачайте [книги в PDF](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Books.zip) или выберите [том с записями](https://github.com/DenisPopkov/double-marker/releases/tag/library-100). В каждом томе есть все книги, тетради, 100 демонстраций и пять практикумов. Для начала достаточно одного тома.
+
+| Скачать | Записи к книгам | Размер |
+| --- | --- | ---: |
+| [Том A](https://github.com/DenisPopkov/double-marker/releases/download/library-100/DoubleMarker-Complete-A.zip) | P01–P58 | 1,58 ГБ |
+| [Том B](https://github.com/DenisPopkov/double-marker/releases/download/library-100/DoubleMarker-Complete-B.zip) | P59–P100 | 1,62 ГБ |
+
+Распакуйте каждый ZIP в отдельную папку и откройте `index.html`. Попробуйте найти `P100 бенд` или пройти практикум P96 «Чтение с листа» по одному шагу. На телефоне можно выбрать отдельные материалы на [офлайн-полке](https://denispopkov.github.io/double-marker/school/offline/). [Контрольные суммы томов](https://github.com/DenisPopkov/double-marker/releases/download/library-100/SHA256SUMS.txt).
 
 <br clear="right">
 
