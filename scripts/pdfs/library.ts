@@ -21,12 +21,16 @@ import { packs } from '../../src/data/packs';
 import { localWorkbook, zipWorkbook, workbookShelf, zipName } from './workbook-shelf';
 
 const verifyOnly = process.argv.includes('--verify');
+const volumes = process.env.DM_LIBRARY_VOLUMES;
+// On small disks, verify the existing collection and stage just one
+// volume. Keep the previous file available until the new one passes.
+const single = volumes === 'A' || volumes === 'B';
 
 // Build and verify against the same list of files. In verification mode we never open a file for writing.
 // Stream one book at a time so the combined WAV library needn't fit in memory.
 const digest = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
-function archive(file: string) {
-  const fd = verifyOnly ? undefined : openSync(file, 'wx', 0o600);
+function archive(file: string, readOnly = verifyOnly) {
+  const fd = readOnly ? undefined : openSync(file, 'wx', 0o600);
   const entries = new Map<string, string>();
   let done = false,
     closed = false;
@@ -92,17 +96,20 @@ function archive(file: string) {
 
 const path = 'private';
 const staging = verifyOnly ? undefined : await mkdtemp(path + '/.library-');
+const main = single ? undefined : staging;
 const lightFile = 'DoubleMarker-Books.zip',
   fullFile = 'DoubleMarker-Complete.zip';
-const brief = archive((staging ?? path) + '/' + lightFile),
-  combined = archive((staging ?? path) + '/' + fullFile);
+const brief = archive((main ?? path) + '/' + lightFile, !main),
+  combined = archive((main ?? path) + '/' + fullFile, !main);
 const parts =
-  process.env.DM_LIBRARY_VOLUMES === '1'
-    ? libraryParts(editions.length).map((part) => ({
-        part,
-        pack: archive((staging ?? path) + '/' + part.file),
-        index: '',
-      }))
+  volumes === '1' || single
+    ? libraryParts(editions.length)
+        .filter((part) => !single || volumes === part.name)
+        .map((part) => ({
+          part,
+          pack: archive((staging ?? path) + '/' + part.file),
+          index: '',
+        }))
     : [];
 const full = {
   ...combined,
@@ -142,7 +149,7 @@ try {
     assert(b, link);
     if (target) assert(b.facts!.starts!.includes(Number(target)), link);
   }
-  if (staging) await writeFile(staging + '/books.html', direct, { mode: 0o600 });
+  if (main) await writeFile(main + '/books.html', direct, { mode: 0o600 });
   else assert((await readFile(file, 'utf8')) === direct, 'Устарел указатель books.html');
   brief.add('index.html', Buffer.from(await shelf('books')));
   const catalog = await shelf('complete');
@@ -281,7 +288,8 @@ try {
     );
   }
   if (staging) {
-    for (const name of ['books.html', lightFile, fullFile, ...parts.map((v) => v.part.file)])
+    const primary = main ? ['books.html', lightFile, fullFile] : [];
+    for (const name of [...primary, ...parts.map((v) => v.part.file)])
       await rename(staging + '/' + name, path + '/' + name);
   } else {
     console.log('Проверены архивы, PDF занятий и соответствие файлов библиотеки.');
