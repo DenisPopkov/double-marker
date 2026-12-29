@@ -3,6 +3,7 @@ import { compactPDF } from '../pdfs/compact';
 import { copyFile, cp, glob, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { strict as assert } from 'node:assert';
+import { publishBooks } from './publish-books';
 import { bundle } from './bundle';
 import { offlineApp } from '../offline-app';
 import { makePoster } from '../share';
@@ -87,6 +88,7 @@ for await (const file of glob('**/*.{html,css,js,mjs}', { cwd: stage })) {
 }
 assert(pages > 200);
 await bundle(stage);
+await publishBooks(stage);
 await offlineApp(stage, base);
 for await (const file of glob('*/*.pcm', { cwd: 'server/press/instruments' }))
   await copy('server/press/instruments/' + file, 'instruments/' + file);

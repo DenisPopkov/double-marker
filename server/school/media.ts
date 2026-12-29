@@ -1,7 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { open } from 'node:fs/promises';
 import { throttle } from '../http';
-import { rigAudio } from './rig-source';
 import { missing } from '../common';
 import { listeningSample } from './audition';
 import { playExample } from '../press/audio';
@@ -18,15 +17,6 @@ export function byteRange(header: string | undefined, length: number) {
   return end < start || start >= length ? null : { start, end };
 }
 export function registerMedia(app: FastifyInstance) {
-  app.get('/api/school/rig/:bank/:track.wav', throttle(180), async (req, reply) => {
-    const { bank, track } = z
-      .object({
-        bank: z.enum(['direct', 'nylon', 'electric', 'steel', 'twelve']),
-        track: z.coerce.number().int().min(1).max(3),
-      })
-      .parse(req.params);
-    return reply.type('audio/wav').send(rigAudio(bank, track));
-  });
   app.get('/api/school/sample/:id.wav', throttle(150), async (req, reply) => {
     const { id } = input.parse(req.params);
     const preview = listeningSample(id);

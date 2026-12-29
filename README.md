@@ -235,6 +235,7 @@ npm start
 | `npm run verify:left` | [Издания для левшей](docs/academy/left.md), пагинация и размеры файлов |
 | `npm run verify:hands` | [13 живых видео](docs/academy/angles.md), 39 остановок и три ракурса каждого движения |
 | `npm run verify:terms` | [Словарь](docs/academy/glossary.md) и все 365 записей определений |
+| `npm run verify:pages` | Сверка данных GitHub Pages с локальной школой и проверка загрузки в Chromium и WebKit |
 | `npm run verify:courses` | [Распакованные курсы](docs/academy/courses.md) в двух браузерах без сети |
 | `npm run verify:voice` | [Аудиокниги](docs/academy/voice.md), метки глав и совпадение с рукописями |
 | `npm run verify:studies` | Видео, синхронизацию нот со звуком и автономные уроки |

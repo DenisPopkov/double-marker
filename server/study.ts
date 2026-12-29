@@ -1,4 +1,3 @@
-import {clickPattern} from './press/metre';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
@@ -6,13 +5,13 @@ import { practiceIndex, practiceScore } from './school/rehearsal';
 import { earFirst } from './school/ear-pages';
 import { project } from './school/teaching';
 import { films } from './press/videos';
-import { evaluateListening } from './press/listening';
-import { searchCards } from './press/search';
+import { registerAtlas } from './press/atlas-query';
+import { atlasDirectory } from './press/books/atlas';
 import { workById } from './press';
 import { sessionExample, audioCard, comparison, recording } from './press/lab';
-import { playExample } from './press/audio';
 import { studies } from './workshops';
-import { missing, invalid } from './common';
+import { registerInteractive } from './interactive';
+import { missing } from './common';
 import { throttle } from './http';
 import type { Chapter } from '../src/academy/model';
 import { bookForProduct } from '../src/data/catalog';
@@ -31,21 +30,14 @@ export async function registerStudy(app: FastifyInstance) {
     if (!entry) throw missing();
     return { entry, id, n, count: book.units.length };
   }
-  app.post('/api/lessons/:id/fieldwork', throttle(160), async (req) => {
-    const { id } = product.parse(req.params);
-    const task = studies.find((s) => s.id === id);
-    if (!task) throw missing();
-    const body = z
-      .union([
-        z.strictObject({ choice: z.number().int().min(0).max(2) }),
-        z.strictObject({ reveal: z.literal(true) }),
-      ])
-      .parse(req.body);
-    // A first miss leaves the other alternatives open. The key is available
-    // only on a correct attempt or an explicit request for the explanation.
-    if ('choice' in body && body.choice !== task.key) return { correct: false };
-    return { correct: 'choice' in body ? true : null, key: task.key, why: task.why, follow: task.follow };
-  });
+  registerInteractive(
+    app,
+    (req) => {
+      const { entry, id, n } = read(req);
+      return { entry, lab: () => sessionExample(id, n, entry) };
+    },
+    (id) => studies.find((s) => s.id === id),
+  );
   app.get('/samples/P04.pdf', async (_req, reply) => reply.redirect('/api/editions/p04/file'));
   app.get(route, throttle(150), async (req) => {
     const { id } = product.parse(req.params);
@@ -63,7 +55,7 @@ export async function registerStudy(app: FastifyInstance) {
       // Stable across refresh without passing the manuscript's ordering or keys.
       choices: [...q.choices].sort((a, b) => a.localeCompare(b, 'ru')),
     }));
-    const audio = comparison(entry.audio,figure);
+    const audio = comparison(entry.audio, figure);
     const sheets = entry.sheets.map(({ answer: _, hints, audio, ...s }, i) => ({
       ...s,
       blind: s.blind || (!s.blank && audio.length > 0 && earFirst(id, n, i + 1)) || undefined,
@@ -91,52 +83,6 @@ export async function registerStudy(app: FastifyInstance) {
       },
     };
   });
-  app.post(chapterRoute + '/sheets/:k/check', throttle(220), async (req) => {
-    const { entry } = read(req);
-    const { k } = z.object({ k: z.coerce.number().int().positive().max(200) }).parse(req.params);
-    const item = entry.sheets[k - 1];
-    if (!item) throw missing();
-    const input = z
-      .union([
-        z.strictObject({ hint: z.number().int().positive().max(6).optional() }),
-        z.strictObject({ cells: z.array(z.string().max(4)).min(8).max(16) }),
-      ])
-      .parse(req.body ?? {});
-    if ('cells' in input) {
-      if (!item.dictation || item.dictation !== input.cells.length) throw invalid();
-      return evaluateListening(item.audio[0], input.cells);
-    }
-    if (input.hint) {
-      const hint = item.hints?.[input.hint - 1];
-      if (!hint) throw invalid();
-      return { hint: hint.text };
-    }
-    return { answer: item.answer };
-  });
-  app.post(chapterRoute + '/answers/:k', throttle(220), async (req) => {
-    const { entry } = read(req);
-    const { k } = z.object({ k: z.coerce.number().int().positive().max(20) }).parse(req.params);
-    const question = entry.tasks[k - 1];
-    if (!question) throw missing();
-    const input = z
-      .union([
-        z.strictObject({ choice: z.string().min(1).max(300) }),
-        z.strictObject({ reveal: z.literal(true) }),
-        z.strictObject({ hint: z.number().int().positive().max(10) }),
-      ])
-      .parse(req.body);
-    if ('hint' in input) {
-      const text = question.hints?.[input.hint - 1];
-      if (!text) throw missing();
-      return { text };
-    }
-    if ('choice' in input && !question.choices.includes(input.choice)) throw invalid();
-    return {
-      right: 'choice' in input && input.choice === question.correct,
-      correct: question.correct,
-      why: question.why,
-    };
-  });
   app.get(route + '/practice', throttle(120), async (req) => {
     const { id } = product.parse(req.params);
     if (!bookForProduct(id)) throw missing();
@@ -147,28 +93,6 @@ export async function registerStudy(app: FastifyInstance) {
     const { track } = z.object({ track: z.string().regex(/^(?:b|lab)?[1-9]\d{0,2}$/) }).parse(req.params);
     return practiceScore(id, n, track);
   });
-  app.get(chapterRoute + '/audio/:track.wav', throttle(360), async (req, reply) => {
-    const { entry, id, n } = read(req);
-    const { track } = z.object({ track: z.string().regex(/^(?:q|b|lab)?[1-9]\d{0,2}$/) }).parse(req.params);
-    const { part, tempo, click, timbre } = z
-      .strictObject({
-        timbre: z.enum(['model', 'electric', 'nylon']).default('model'),
-        part: z.enum(['first', 'second', 'both']).default('both'),
-        tempo: z.coerce.number().int().min(40).max(156).optional(),
-        click: z.enum(['0', '1']).default('0'),
-      })
-      .parse(req.query);
-    const clip = track.startsWith('lab')
-      ? sessionExample(id, n, entry)?.audio[Number(track.slice(3)) - 1]
-      : track.startsWith('b')
-        ? entry.sheets.flatMap((s) => s.audio)[Number(track.slice(1)) - 1]
-        : track.startsWith('q')
-          ? entry.tasks[Number(track.slice(1)) - 1]?.ear
-          : entry.audio[Number(track) - 1];
-    if (!clip || (!clip.second && part !== 'both')) throw missing();
-    const spacing=click==='1'?clickPattern(entry,clip,track.startsWith('lab')?sessionExample(id,n,entry)?.figure:undefined):0;
-    return reply.type('audio/wav').send(playExample(clip, part, tempo, spacing, timbre));
-  });
   app.get(route + '/pages/:n.webp', throttle(360), async (req, reply) => {
     const { id, n } = section.parse(req.params);
     const book = bookForProduct(id);
@@ -178,18 +102,5 @@ export async function registerStudy(app: FastifyInstance) {
     });
     return reply.header('Cache-Control', 'private, no-store').type('image/webp').send(page);
   });
-  app.get('/api/editions/p20/lookup', throttle(160), async (req) => {
-    if (!bookForProduct('p20')) throw missing();
-    const pc = z.coerce.number().int().min(0).max(11).optional();
-    const input = z
-      .strictObject({
-        query: z.string().max(24).optional(),
-        position: pc,
-        bass: pc,
-        top: pc,
-        from: z.coerce.number().int().min(0).max(999).optional(),
-      })
-      .parse(req.query);
-    return searchCards(input);
-  });
+  registerAtlas(app, bookForProduct('p20') ? atlasDirectory : undefined);
 }

@@ -48,14 +48,15 @@ test('В каталоге виден объём каждого издания', 
     expect(problems, width + 'px').toEqual([]);
   }
 });
-test('Девять первых редакций и 25 книг второй серии · файлы и последние главы без входа', async ({ page }) => {
-  // The first-edition number is also used by the second series. Check the
+test('54 книги второй редакции · файлы и последние главы без входа', async ({ page }) => {
+  // The revision number is shared across three series. Check the
   // entire set and preserve the nine original IDs as a separate assertion.
-  test.setTimeout(140_000);
+  test.setTimeout(210_000);
   const ids = editions.filter((e) => e.facts!.revision === 2).map(sku);
   const firstNine = ['p08', 'p09', 'p10', 'p13', 'p14', 'p16', 'p17', 'p20', 'p21'];
   const second = Array.from({ length: 25 }, (_, i) => 'p' + (24 + i));
-  expect([...ids].sort()).toEqual([...firstNine, ...second]);
+  const third = Array.from({ length: 20 }, (_, i) => 'p' + (49 + i));
+  expect([...ids].sort()).toEqual([...firstNine, ...second, ...third]);
   for (const path of [
     'p20/lookup?query=Am',
     'p20/audio.zip',
@@ -72,7 +73,7 @@ test('Девять первых редакций и 25 книг второй с�
   }
   for (const b of editions.filter((e) => e.facts!.revision === 2)) {
     const id = sku(b);
-    // Open the last 34 chapters. The link and viewport checks may
+    // Open the last chapter of each of the 54 books. The link and viewport checks may
     // still be visiting other chapters from the same loopback address.
     await paceReading(readPath(b), test.info().config.workers);
     await page.goto(readPath(b) + '?chapter=' + b.contents.length);
