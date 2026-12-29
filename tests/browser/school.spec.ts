@@ -92,6 +92,8 @@ test('Поиск внутри глав можно повторить, смени
   await expect(field).toHaveValue('');
   await expect(page.locator('.dm-deep')).toHaveCount(0);
   await expect(page.locator('[data-found]')).toContainText('Все материалы');
+  await expect(page.locator('[data-found]')).toBeVisible();
+  await expect(page.locator('[data-browse-books]')).toBeHidden();
   await noOverflow(page);
 });
 
@@ -105,6 +107,9 @@ test('Общий поиск различает номер главы и печа
   await expect(hit).toHaveCount(1);
   await expect(hit).toContainText('Из комнаты на сцену');
   await expect(hit).toHaveAttribute('href', '/read/entsiklopediya-gitarista/?chapter=33');
+  await expect(page.locator('[data-found]')).toBeHidden();
+  await expect(page.locator('[data-browse-books]')).toBeVisible();
+  await expect(page.locator('[data-browse-books]')).toHaveAttribute('href', '/books/');
   await noOverflow(page);
   await topic.fill('p100 глава 34');
   await expect(page.locator('.dm-query')).toContainText('Такого номера нет');
