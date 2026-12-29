@@ -1,3 +1,4 @@
+import { leftFiles } from '../../src/school/orientation/editions';
 import type { BookDetails } from '../../src/academy/model';
 import type { ProgramCard } from '../../src/school/program-model';
 import type { Lesson } from '../../src/data/lessons';
@@ -59,6 +60,17 @@ export type Kit = {
 };
 export const remote = 'https://denispopkov.github.io/double-marker';
 export const videoFile = (n: number) => 'study-' + n + '.html';
+// Preserve printed page fragments and leave neutral documents (e.g. practice logs) alone.
+export function courseDocument(href: string, left: boolean) {
+  const match = /^media\/([a-z0-9-]+)\/(book|print|left|left-print)\.pdf([?#].*)?$/.exec(href);
+  if (!match) return href;
+  const [, id, kind, suffix = ''] = match;
+  const paper = kind.endsWith('print');
+  const adapted = left && leftFiles(id)?.[Number(paper)];
+  const name = adapted ? (paper ? 'left-print' : 'left') : paper ? 'print' : 'book';
+  return 'media/' + id + '/' + name + '.pdf' + suffix;
+}
+
 export function route(kit: Kit, current: string, url: string): string {
   if (!url) return url;
   const printed = (id: string, s: string) => {
@@ -118,7 +130,7 @@ export function route(kit: Kit, current: string, url: string): string {
   const b = kit.books.find((b) => path === '/read/' + b.slug + '/' || path === '/books/' + b.slug + '/');
   if (b) return tail.startsWith('?view=print') ? printed(b.id, tail) : b.id + '.html' + tail;
   const file = path.match(
-    /^\/api\/editions\/([a-z0-9-]+)\/(file|print\.pdf|notebook\.pdf|speech\.mp3|demo\.mp4|tracks\.zip)$/,
+    /^\/api\/editions\/([a-z0-9-]+)\/(file|print\.pdf|left(?:-print)?\.pdf|notebook\.pdf|speech\.mp3|demo\.mp4|tracks\.zip)$/,
   );
   if (file && file[2] === 'tracks.zip' && ['p45', 'p46'].includes(file[1]))
     return 'media/' + file[1] + '/tracks.zip';

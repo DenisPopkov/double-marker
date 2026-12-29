@@ -90,7 +90,7 @@
 2. Запишите свой вариант, нажмите «Сверить с разбором» и послушайте спорный звук отдельно. В списке можно нажать на любую ноту.
 3. Поменяйте задачу. [Прочитайте мелодию с листа](https://denispopkov.github.io/double-marker/lessons/practice-477/) или [сыграйте вместе с басом и ударными](https://denispopkov.github.io/double-marker/lessons/practice-485/).
 
-[Видеопрактикум без интернета](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Studies.zip) содержит 400 уроков с заданиями и самопроверкой. Распакуйте весь архив и откройте `index.html`.
+[Видеопрактикум без интернета](https://github.com/DenisPopkov/double-marker/releases/download/practice-400/DoubleMarker-Studies.zip) содержит 400 уроков с заданиями и самопроверкой. Распакуйте весь архив и откройте `index.html`. Под видео раскройте «Разбор по звукам и длительностям» и отметьте «Подробно о каждой ноте». Появятся подсказки о счёте, высоте, струне и ладе.
 
 ## Разберите гитару и соберите звук
 
@@ -150,7 +150,7 @@
 
 Для планирования занятий скачайте отдельные таблицы в CSV с прямыми ссылками на материалы.
 
-[100 книг и 14 тетрадей](https://github.com/DenisPopkov/double-marker/releases/download/guide-351/catalog.csv) · [500 уроков с темой и длительностью](https://github.com/DenisPopkov/double-marker/releases/download/guide-351/lessons.csv) · [30 программ на двух языках](https://github.com/DenisPopkov/double-marker/releases/download/guide-351/programs.csv)
+[100 книг и 14 тетрадей](https://github.com/DenisPopkov/double-marker/releases/download/guide-351/catalog.csv) · [500 уроков с темой и длительностью](https://github.com/DenisPopkov/double-marker/releases/download/guide-351/lessons.csv) · [30 программ на двух языках](https://github.com/DenisPopkov/double-marker/releases/download/courses-30-v2/programs.csv)
 
 | [Первое занятие](https://denispopkov.github.io/double-marker/read/odna-nota/?chapter=1&intro=1) | [Мой маршрут](https://denispopkov.github.io/double-marker/academy/) |
 | :---: | :---: |
@@ -196,13 +196,13 @@
 
 ### Курс в одной папке
 
-Выберите [программу для занятий без интернета](https://denispopkov.github.io/double-marker/school/courses/). Распакуйте ZIP на компьютере и откройте `index.html`. Внутри есть книги, видео, озвучка, задания и тренажёры. Всё работает без сервера.
+Выберите [программу для занятий без интернета](https://denispopkov.github.io/double-marker/school/courses/). Распакуйте ZIP на компьютере и откройте `index.html`. Внутри есть книги, видео, озвучка, задания и тренажёры. Кнопка «Вид» включает крупный шрифт, контраст и разбор нот. Если вы играете на леворукой гитаре, выберите её в этом же окне. Схемы и ссылки на адаптированные PDF переключатся без подключения к сети.
 
 | Выбор курса | Локальная копия |
 | --- | --- |
 | [![Подбор программы по теме и размеру](docs/screenshots/courses.webp)](https://denispopkov.github.io/double-marker/school/courses/) | [![План «Моя первая гитара» в распакованной папке](docs/screenshots/course-folder.webp)](docs/academy/courses.md) |
 
-[Моя первая гитара · 104,7 МБ](https://github.com/DenisPopkov/double-marker/releases/download/courses-30/DoubleMarker-Course-first-set.zip) · [Полная академия · 1,21 ГБ](https://github.com/DenisPopkov/double-marker/releases/download/courses-30/DoubleMarker-Course-all-set.zip) · [Инструкция и проверка](docs/academy/courses.md)
+[Моя первая гитара · 118,2 МБ](https://github.com/DenisPopkov/double-marker/releases/download/courses-30-v2/DoubleMarker-Course-first-set.zip) · [Полная академия · 1,36 ГБ](https://github.com/DenisPopkov/double-marker/releases/download/courses-30-v2/DoubleMarker-Course-all-set.zip) · [Инструкция и проверка](docs/academy/courses.md)
 
 ### Мой учебник
 

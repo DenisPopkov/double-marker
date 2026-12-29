@@ -9,10 +9,10 @@
     "lessons": 30,
     "tools": 34,
     "file": "DoubleMarker-Course-first-set.zip",
-    "size": 104610558,
-    "unpacked": 144064064,
-    "files": 222,
-    "sha256": "46ab7693de1e4bafd5b7efe929ff24edacec9d91419238f5643011651160c2e3"
+    "size": 118105104,
+    "unpacked": 161722144,
+    "files": 233,
+    "sha256": "2ee67d38f6f00fbb58e4106e8155d8033e9f11619761d02d58e09d503ffb0532"
   },
   {
     "id": "days-set",
@@ -24,10 +24,10 @@
     "lessons": 0,
     "tools": 34,
     "file": "DoubleMarker-Course-days-set.zip",
-    "size": 130151279,
-    "unpacked": 184984206,
-    "files": 219,
-    "sha256": "fe874bbb81fce79a29686965832d08216aeced1b2ca2f9f2e2b60cb74a716188"
+    "size": 149412775,
+    "unpacked": 208205366,
+    "files": 237,
+    "sha256": "0d41784536fa4416a4c55f0b848721b24c8cca811cdf0bbe616208bd44bada8e"
   },
   {
     "id": "solo-set",
@@ -39,10 +39,10 @@
     "lessons": 0,
     "tools": 34,
     "file": "DoubleMarker-Course-solo-set.zip",
-    "size": 122568602,
-    "unpacked": 167674636,
-    "files": 213,
-    "sha256": "3783fdb17fd07da5755527bb2b1ec95ba8a39a51e8748b537f8799d99865ec65"
+    "size": 130629530,
+    "unpacked": 177831557,
+    "files": 223,
+    "sha256": "d519983ca76f57f7b7b76a198ed842938ea6fe26c2babd69657b399343e66ad4"
   },
   {
     "id": "acoustic-set",
@@ -54,10 +54,10 @@
     "lessons": 0,
     "tools": 34,
     "file": "DoubleMarker-Course-acoustic-set.zip",
-    "size": 130933588,
-    "unpacked": 185322882,
-    "files": 207,
-    "sha256": "85f0bd33cabe0a7c83b8bb4da2fb4bd40cdbc00b3a2504aa6e19d6a602d33255"
+    "size": 148301946,
+    "unpacked": 206113165,
+    "files": 219,
+    "sha256": "276e109e33e9ef500ac0bf0ef75e45ae3e7e84724eb6a887fa5e4bfa2b44e239"
   },
   {
     "id": "rock-set",
@@ -69,10 +69,10 @@
     "lessons": 0,
     "tools": 34,
     "file": "DoubleMarker-Course-rock-set.zip",
-    "size": 127662517,
-    "unpacked": 174210422,
-    "files": 213,
-    "sha256": "a9400766d62363588a33cf817d2e0726abcb0d5c59afe2facdc29d41681a1a47"
+    "size": 139725989,
+    "unpacked": 189348745,
+    "files": 225,
+    "sha256": "5a0f54472370f51a58d5499e74089bc729fa9495fbd99fcbb3cda7527afaa525"
   },
   {
     "id": "metal-set",
@@ -84,10 +84,10 @@
     "lessons": 0,
     "tools": 34,
     "file": "DoubleMarker-Course-metal-set.zip",
-    "size": 136966532,
-    "unpacked": 185953015,
-    "files": 213,
-    "sha256": "cf60a9ce3f3efe33cf52b22ad59e5215331ee436b5b456be8941ac0703ecc2dc"
+    "size": 146154538,
+    "unpacked": 197419011,
+    "files": 221,
+    "sha256": "69c3fc4bafa6fdbf18474a69ec999ce41abe299dac9fcd15b5626e746a9f7f80"
   },
   {
     "id": "tone-set",
@@ -99,10 +99,10 @@
     "lessons": 40,
     "tools": 34,
     "file": "DoubleMarker-Course-tone-set.zip",
-    "size": 99240034,
-    "unpacked": 138019104,
-    "files": 227,
-    "sha256": "946d55153feb3410ab48e431f5333d70c60da16397b2135a8d68f0922f481b35"
+    "size": 107691247,
+    "unpacked": 148437482,
+    "files": 233,
+    "sha256": "3ba15179ec6abef35f88f7a2195e60c7992881f31457141e0582004490115532"
   },
   {
     "id": "studio-set",
@@ -114,10 +114,10 @@
     "lessons": 10,
     "tools": 34,
     "file": "DoubleMarker-Course-studio-set.zip",
-    "size": 106466415,
-    "unpacked": 145788969,
-    "files": 200,
-    "sha256": "2233133249c63e8f81bbbd5f589b919703cd76eb42900c4d4cba879a58b5b7b3"
+    "size": 111261372,
+    "unpacked": 152041916,
+    "files": 204,
+    "sha256": "599ea24e2f90c223a80d40d002e68ea82185feeeb10dc9fafcabd763a83c7156"
   },
   {
     "id": "composer-set",
@@ -129,10 +129,10 @@
     "lessons": 0,
     "tools": 34,
     "file": "DoubleMarker-Course-composer-set.zip",
-    "size": 135081569,
-    "unpacked": 182588092,
-    "files": 213,
-    "sha256": "06bbd87233ebaf335ca255f997078e33f61eff56cf125852a20a6fd5c7d988c1"
+    "size": 147124288,
+    "unpacked": 198099479,
+    "files": 225,
+    "sha256": "f226860f6c398515911b9d1086bc03ccb2927c406e61bfed571eae8279668cc8"
   },
   {
     "id": "resonance-set",
@@ -144,10 +144,10 @@
     "lessons": 24,
     "tools": 34,
     "file": "DoubleMarker-Course-resonance-set.zip",
-    "size": 95451043,
-    "unpacked": 130252632,
-    "files": 255,
-    "sha256": "b079a7fe7eddca65c928e145af393fecc10fc5373613b1df504d373b00ef16c5"
+    "size": 103550946,
+    "unpacked": 140132904,
+    "files": 261,
+    "sha256": "69472d7cba29497a15b3fe22ec6ba78e8c978492182e6220b0e06876cbbb25fc"
   },
   {
     "id": "rehearse-set",
@@ -159,10 +159,10 @@
     "lessons": 40,
     "tools": 34,
     "file": "DoubleMarker-Course-rehearse-set.zip",
-    "size": 118359142,
-    "unpacked": 159224670,
-    "files": 315,
-    "sha256": "f20aebd2e86175f839ea8e0e66950c12b29eaf88e3f99509939ca9f2919f10f0"
+    "size": 123531210,
+    "unpacked": 165658331,
+    "files": 319,
+    "sha256": "999b53a100a2b39aab4e758785030419e6a623923819d6b9aa8d4498d3d35b87"
   },
   {
     "id": "roots-set",
@@ -174,10 +174,10 @@
     "lessons": 16,
     "tools": 34,
     "file": "DoubleMarker-Course-roots-set.zip",
-    "size": 84415726,
-    "unpacked": 116411150,
-    "files": 225,
-    "sha256": "4d4398645678bd5d5b8d55408e2faf17a301e6138077da81345a0292c39e2a76"
+    "size": 87315411,
+    "unpacked": 120043056,
+    "files": 227,
+    "sha256": "a3eb0de2aa16c23a650a93feb165085366bd94a1121c008e2a30a54d5d6bef3e"
   },
   {
     "id": "pick-set",
@@ -189,10 +189,10 @@
     "lessons": 32,
     "tools": 34,
     "file": "DoubleMarker-Course-pick-set.zip",
-    "size": 108248287,
-    "unpacked": 147253816,
-    "files": 285,
-    "sha256": "51172542210bcd4f2f70e42b6505964ec8c8ec852f7555d6e107e884b3868f0a"
+    "size": 111330323,
+    "unpacked": 151156989,
+    "files": 287,
+    "sha256": "1da32a7a6e05423eeb4dca8d098999f3c1e2c8cbd44be7f2472966419680e06a"
   },
   {
     "id": "independent-set",
@@ -204,10 +204,10 @@
     "lessons": 24,
     "tools": 34,
     "file": "DoubleMarker-Course-independent-set.zip",
-    "size": 95113823,
-    "unpacked": 130381880,
+    "size": 95190962,
+    "unpacked": 130693478,
     "files": 255,
-    "sha256": "286fabe79125fcfc3ddc69060853c764fa4ab39b8480ef7b11dee2284f7a3626"
+    "sha256": "5f079bc4a640a66c70d10d80ae3d1209a0c5d2f5adb42bd9fbd489f0225e9978"
   },
   {
     "id": "color-set",
@@ -219,10 +219,10 @@
     "lessons": 32,
     "tools": 34,
     "file": "DoubleMarker-Course-color-set.zip",
-    "size": 106991345,
-    "unpacked": 145447072,
+    "size": 107070807,
+    "unpacked": 145779534,
     "files": 285,
-    "sha256": "cf078eb4135ca1a92d93de8b3d1f2aa2202bc08b7b4ddb8c4bb48e20c24e631c"
+    "sha256": "4b159fad99a666f1dcc812d209f6b1f3c94e0693eec626b12854eef101e79d48"
   },
   {
     "id": "dance-set",
@@ -234,10 +234,10 @@
     "lessons": 24,
     "tools": 34,
     "file": "DoubleMarker-Course-dance-set.zip",
-    "size": 96941843,
-    "unpacked": 132680773,
-    "files": 255,
-    "sha256": "eaafc51bb673121603261a4525deeb98ff98e29e9e8fa71fbfafa508d66ed7b9"
+    "size": 103158673,
+    "unpacked": 140207719,
+    "files": 259,
+    "sha256": "1e92c8b27f75441a11b2fc595703bf2fda3855ebbc3dbfb2bd59803e39bca0af"
   },
   {
     "id": "space-set",
@@ -249,10 +249,10 @@
     "lessons": 24,
     "tools": 34,
     "file": "DoubleMarker-Course-space-set.zip",
-    "size": 96658830,
-    "unpacked": 131671739,
+    "size": 96734598,
+    "unpacked": 131961225,
     "files": 255,
-    "sha256": "3b032328624f07dddcbd76f9aee9b240f033697a2b3e3775551a4de18edeb4ec"
+    "sha256": "6aa1ebe0334f8303013045634fd624edf627e55eb15f5f4a9db0ccb924726a3a"
   },
   {
     "id": "odd-set",
@@ -264,10 +264,10 @@
     "lessons": 24,
     "tools": 34,
     "file": "DoubleMarker-Course-odd-set.zip",
-    "size": 99570525,
-    "unpacked": 135551333,
-    "files": 255,
-    "sha256": "d998abca603f4b44892c4bd7bdf395d4f5b0d8def1942b1489fa15eb9cc3fc3b"
+    "size": 103051489,
+    "unpacked": 139838502,
+    "files": 257,
+    "sha256": "3919fdff5f540322f781e75689d683eac8e0fb19387ef2e2f1533d128b7edabe"
   },
   {
     "id": "cinema-set",
@@ -279,10 +279,10 @@
     "lessons": 8,
     "tools": 34,
     "file": "DoubleMarker-Course-cinema-set.zip",
-    "size": 70134402,
-    "unpacked": 98409973,
+    "size": 70204611,
+    "unpacked": 98656976,
     "files": 195,
-    "sha256": "f7212e78d439b6b74a0544b3c38c3021d547d75a0a6f68eda1464e8ecec40759"
+    "sha256": "78b8e41926173849027d217251a09d5522f79793dab373561e77be188582605b"
   },
   {
     "id": "chain-set",
@@ -294,10 +294,10 @@
     "lessons": 32,
     "tools": 34,
     "file": "DoubleMarker-Course-chain-set.zip",
-    "size": 109257052,
-    "unpacked": 147721980,
-    "files": 285,
-    "sha256": "c5091290503f91b569373b450a47fd3c861d696a34f79f34388123c010312a57"
+    "size": 112013361,
+    "unpacked": 151240762,
+    "files": 287,
+    "sha256": "55cc6c8df78b24f18d0f4fbea0ce6dd5cbf2bca802870b2f31ebf5f7077006ac"
   },
   {
     "id": "microphone-set",
@@ -309,10 +309,10 @@
     "lessons": 24,
     "tools": 34,
     "file": "DoubleMarker-Course-microphone-set.zip",
-    "size": 97927718,
-    "unpacked": 133143603,
-    "files": 255,
-    "sha256": "0eea51d6adbbf9086b2bf217dfbea5bd9f1dd2ee46eab881fd9fe7d963283e56"
+    "size": 100682023,
+    "unpacked": 136635029,
+    "files": 257,
+    "sha256": "37ce9db237dfec612181dee4742eb6b5c9335073a62a0f44c6968f489650ac1d"
   },
   {
     "id": "switch-set",
@@ -324,10 +324,10 @@
     "lessons": 24,
     "tools": 34,
     "file": "DoubleMarker-Course-switch-set.zip",
-    "size": 95963839,
-    "unpacked": 131043370,
+    "size": 96040488,
+    "unpacked": 131334058,
     "files": 255,
-    "sha256": "9b889b3e0a9d12582365f9111af16effb926dae91be337d1c726a39b0d480156"
+    "sha256": "b1547a1076a1852da9c3c26183d1258a95d1a2ba5ed6656f84dedd8a75be6db9"
   },
   {
     "id": "take-set",
@@ -339,10 +339,10 @@
     "lessons": 24,
     "tools": 34,
     "file": "DoubleMarker-Course-take-set.zip",
-    "size": 97839666,
-    "unpacked": 133219273,
-    "files": 255,
-    "sha256": "392804a4ecaa1608a32ec59acfa8597fa33c7cde2b6daa1a416b2337c4344788"
+    "size": 100676994,
+    "unpacked": 136811982,
+    "files": 257,
+    "sha256": "35ef9bb599307ee6d69c2d62107cfb3db94682aa6f1abcf9c39bf572b35a0349"
   },
   {
     "id": "voices-set",
@@ -354,10 +354,10 @@
     "lessons": 24,
     "tools": 34,
     "file": "DoubleMarker-Course-voices-set.zip",
-    "size": 94448979,
-    "unpacked": 129674463,
+    "size": 94525463,
+    "unpacked": 129967856,
     "files": 255,
-    "sha256": "d1471f8db54f35227afae9ebae561800c384c0c0011da091f3a916f3800319a9"
+    "sha256": "571d4e4f1095faa6c8802800b42bf9da9e70dbc269a6931c08b37b5866c402f4"
   },
   {
     "id": "jazz-set",
@@ -369,10 +369,10 @@
     "lessons": 24,
     "tools": 34,
     "file": "DoubleMarker-Course-jazz-set.zip",
-    "size": 96141646,
-    "unpacked": 131338824,
-    "files": 255,
-    "sha256": "d23b6e06312214e2b144c374dd0a74c3e3f585930d213d083c71deaaf32cd848"
+    "size": 102064436,
+    "unpacked": 138540158,
+    "files": 259,
+    "sha256": "181504ef07383d3bc289963992a1e00700f39428cdb8f674d1ebc6ec7f91fcc3"
   },
   {
     "id": "sight-set",
@@ -384,10 +384,10 @@
     "lessons": 16,
     "tools": 34,
     "file": "DoubleMarker-Course-sight-set.zip",
-    "size": 82490512,
-    "unpacked": 114306474,
-    "files": 225,
-    "sha256": "158091010af836b6f5f30f15af17345759655c79f37dffeebbf103e27e8cafa3"
+    "size": 85395996,
+    "unpacked": 117929431,
+    "files": 227,
+    "sha256": "b2adcbf7a91c1ceec0f4fcaf6af84483ba47677adf7b741eb9a7bb2190e38893"
   },
   {
     "id": "trio-set",
@@ -399,10 +399,10 @@
     "lessons": 8,
     "tools": 34,
     "file": "DoubleMarker-Course-trio-set.zip",
-    "size": 81408890,
-    "unpacked": 113078658,
-    "files": 201,
-    "sha256": "df99e713423d136841bf9e364fd84b8d1dc55d5aa59809f0cd3f4361d74d25be"
+    "size": 84622112,
+    "unpacked": 117007198,
+    "files": 203,
+    "sha256": "a99cd41fdedfddb93b905c1ebd1cf7840b3a3a45e5741bea88060dc5b413e8c0"
   },
   {
     "id": "melody-set",
@@ -414,10 +414,10 @@
     "lessons": 24,
     "tools": 34,
     "file": "DoubleMarker-Course-melody-set.zip",
-    "size": 95222677,
-    "unpacked": 130083429,
-    "files": 255,
-    "sha256": "f4f2cd1e4fbff2af15c09130e3c2c1b6e761e4895827fdd59a0c55d8e3f54bb1"
+    "size": 98133251,
+    "unpacked": 133752614,
+    "files": 257,
+    "sha256": "347c060f90f92abe77813cc0554ce2e8ea4311770e11cadcd02d5d3aad807092"
   },
   {
     "id": "concert-set",
@@ -429,10 +429,10 @@
     "lessons": 8,
     "tools": 34,
     "file": "DoubleMarker-Course-concert-set.zip",
-    "size": 99351993,
-    "unpacked": 136834285,
-    "files": 207,
-    "sha256": "d312bc8fa084101fde7d5aefe91aa03a874da0979ce4ff66b4b6eb431bd9a3c1"
+    "size": 103730868,
+    "unpacked": 142229170,
+    "files": 209,
+    "sha256": "a8fe14e25fe6fc9171388fda470bafa3d9b6bbdb1d7be0ea624f8cd9330569b5"
   },
   {
     "id": "all-set",
@@ -444,9 +444,9 @@
     "lessons": 500,
     "tools": 34,
     "file": "DoubleMarker-Course-all-set.zip",
-    "size": 1204205366,
-    "unpacked": 1559247992,
-    "files": 2075,
-    "sha256": "428d92d75c09044fd9741e22f02ce3d7574fdea6cf0b04ae3bb464f967e77329"
+    "size": 1356676227,
+    "unpacked": 1752351033,
+    "files": 2199,
+    "sha256": "14aafbe3e2e2049f149d2fe17f735904c14aa2daedb7ee01513d3f680f451486"
   }
 ]

@@ -120,10 +120,11 @@ export const topicById = (id: TopicId) => topics.find((t) => t.id === id)!;
 export const topicPath = (topic: Topic) => '/topics/' + topic.id + '/';
 export const levelName = (n: Level) => levels[n];
 export const two = (n: number) => String(n).padStart(2, '0');
+export function countForm(n: number, one: string, few: string, many: string) {
+  return n % 100 >= 11 && n % 100 <= 14 ? many : n % 10 === 1 ? one : n % 10 >= 2 && n % 10 <= 4 ? few : many;
+}
 export function countText(n: number, one: string, few: string, many: string) {
-  const suffix =
-    n % 100 >= 11 && n % 100 <= 14 ? many : n % 10 === 1 ? one : n % 10 >= 2 && n % 10 <= 4 ? few : many;
-  return n + ' ' + suffix;
+  return n + ' ' + countForm(n, one, few, many);
 }
 export const lessonCount = (n: number) => countText(n, 'урок', 'урока', 'уроков');
 export const packCount = (n: number) => countText(n, 'набор', 'набора', 'наборов');

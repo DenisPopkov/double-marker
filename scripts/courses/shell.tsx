@@ -1,17 +1,18 @@
+import { searchCourse } from './search';
 import { useState, useEffect } from 'react';
 import type { BookDetails } from '../../src/academy/model';
 import type { Lesson } from '../../src/data/lessons';
-import { countText } from '../../src/data/topics';
+import { countForm, countText } from '../../src/data/topics';
 import { readProgress, saveProgress } from '../../src/lib/progress';
 import { programKey, stageRef, completedStages } from '../../src/school/program-model';
 import { storeLocal } from '../../src/school/local';
 import { Sync } from '../../src/school/Sync';
-import { tools, videoFile, remote } from './manifest';
+import { viewSettings } from '../../src/school/orientation/settings';
+import { tools, videoFile, remote, courseDocument } from './manifest';
 import { kit, siteUrl, current } from './host';
 const n = (value: number) => String(value).padStart(2, '0');
 const desktop = kit.plan;
 const stages = desktop.stages;
-const trim = (s: string) => s.toLowerCase().replaceAll('ё', 'е').trim();
 const label = (s: string) => (s === 'index' ? 'План занятий' : (tools[s as keyof typeof tools] ?? 'Материал'));
 export function Frame({ children }: { children: React.ReactNode }) {
   const [offline, set] = useState(!navigator.onLine);
@@ -19,13 +20,19 @@ export function Frame({ children }: { children: React.ReactNode }) {
     const change = () => set(!navigator.onLine);
     window.addEventListener('online', change);
     window.addEventListener('offline', change);
+    viewSettings();
     const mark = (anchor: HTMLAnchorElement) => {
+      const href = anchor.getAttribute('href') ?? '';
+      const local = courseDocument(href, document.documentElement.dataset.dmHand === 'left');
+      if (local !== href) anchor.setAttribute('href', local);
       if (!/^https?:/.test(anchor.getAttribute('href') ?? '')) return;
       anchor.title = 'Ссылка в интернете';
       anchor.setAttribute('rel', 'noreferrer noopener');
       anchor.target = '_blank';
     };
-    document.querySelectorAll('a').forEach(mark);
+    const documents = () => document.querySelectorAll('a').forEach(mark);
+    documents();
+    window.addEventListener('dm:hand', documents);
     const links = new MutationObserver((entries) => {
       for (const entry of entries) {
         if (entry.type === 'attributes' && entry.target instanceof HTMLAnchorElement) mark(entry.target);
@@ -46,6 +53,7 @@ export function Frame({ children }: { children: React.ReactNode }) {
     return () => {
       window.removeEventListener('online', change);
       window.removeEventListener('offline', change);
+      window.removeEventListener('dm:hand', documents);
       links.disconnect();
     };
   }, []);
@@ -68,6 +76,9 @@ export function Frame({ children }: { children: React.ReactNode }) {
             <a href="index.html#lessons">Уроки</a>
             <a href="index.html#practice">Тренажёры</a>
             <a href="progress.html">Прогресс</a>
+            <button type="button" className="dm-view-english" data-dm-view="" aria-label="Вид и доступность">
+              Вид
+            </button>
           </nav>
         </div>
       </header>
@@ -159,9 +170,8 @@ function Chapters({ book: b }: { book: BookDetails }) {
 }
 function Catalogue() {
   const [query, change] = useState('');
-  const books = kit.books.filter((b) =>
-    trim([b.id, b.title, b.goal, ...b.contents].join(' ')).includes(trim(query)),
-  );
+  const { books, hit, ref, status } = searchCourse(kit.books, query);
+  const example = kit.books[0].id.toUpperCase();
   return (
     <section id="books" className="dk-block">
       <div className="dk-row">
@@ -172,13 +182,33 @@ function Catalogue() {
             type="search"
             value={query}
             onChange={(e) => change(e.target.value)}
-            placeholder="Например, аккорд"
+            placeholder={'Аккорд или ' + example + ' гл. 1'}
+            aria-describedby="dk-example"
+            maxLength={140}
           />
         </label>
       </div>
-      <p role="status">
-        Найдено · {books.length} из {kit.books.length}
+      <p id="dk-example">
+        Введите название, номер главы ({example} гл. 1) или страницу ({example} с. 12).
       </p>
+      <p role="status">{status}</p>
+      {query && (
+        <p className="dk-open dk-match">
+          {hit &&
+            (ref?.part === 'chapter' ? (
+              <a href={siteUrl(hit.href)}>
+                Открыть главу {ref.number} · {hit.title}
+              </a>
+            ) : (
+              <a href={siteUrl(hit.href)} target="_blank" rel="noreferrer">
+                Страница {ref?.number} в PDF ↗
+              </a>
+            ))}
+          <button type="button" className="btn ink" onClick={() => change('')}>
+            Все книги
+          </button>
+        </p>
+      )}
       <div className="dk-grid">
         {books.map((b) => (
           <Chapters book={b} key={b.id} />
@@ -186,7 +216,7 @@ function Catalogue() {
       </div>
       {!!kit.notes.length && (
         <div className="dk-work">
-          <h3>Тематические тетради · PDF</h3>
+          <h3>{desktop.id === 'all-set' ? 'Тетради по темам и уровням' : 'Тематические тетради'} · PDF</h3>
           <p className="dk-open">
             {kit.notes.map((item) => (
               <a href={'media/' + item.id + '/book.pdf'} key={item.id}>
@@ -281,10 +311,10 @@ function Path() {
           </div>
           <dl>
             {[
-              [kit.books.length, 'Книг'],
-              [kit.chapters, 'Глав'],
-              [kit.examples, 'Аудиопримеров'],
-              [kit.books.length + kit.films.length, 'Видео'],
+              [kit.books.length, countForm(kit.books.length, 'книга', 'книги', 'книг')],
+              [kit.chapters, countForm(kit.chapters, 'глава', 'главы', 'глав')],
+              [kit.examples, countForm(kit.examples, 'аудиопример', 'аудиопримера', 'аудиопримеров')],
+              [kit.books.length + kit.films.length, 'видео'],
             ].map(([x, s]) => (
               <div key={s}>
                 <dt>{s}</dt>

@@ -14,6 +14,7 @@ import { readerPages } from '../../server/press/pagination';
 import { programFor } from '../../server/school/programs';
 import { demos } from '../../server/school/demos';
 import { movie, rate } from '../../server/school/study-movie';
+import { leftFiles } from '../../src/school/orientation/editions';
 import { sourcePDF } from '../pdfs/shelf';
 import { academySets, type AcademySet } from '../../src/data/academy-sets';
 import { lessons } from '../../src/data/lessons';
@@ -63,6 +64,8 @@ function html(name: string, body?: string) {
 function materials(set: AcademySet): Kit {
   const plan = programFor(set.id);
   const ids = new Set(set.parts);
+  // The complete offline shelf also includes the four level-based workbooks.
+  if (set.id === 'all-set') for (const { id } of files) ids.add(id);
   const books = set.parts
     .filter((x) => /^p\d+$/.test(x))
     .map((id) => {
@@ -128,6 +131,12 @@ function intro(kit: Kit) {
       '. Базовых уроков — ' +
       kit.lessons.length +
       '.',
+    'В «Книгах курса» найдите название или укажите точный адрес. Для первой главы введите ' +
+      kit.books[0].id.toUpperCase() +
+      ' гл. 1, для страницы 12 в PDF — ' +
+      kit.books[0].id.toUpperCase() +
+      ' с. 12.',
+    'Откройте «Вид», чтобы изменить контраст, увеличить текст или выбрать леворукую гитару. В этом режиме ссылки на адаптированные книги и тетради открывают файлы left.pdf и left-print.pdf. Цифры в табулатурах читаются слева направо.',
     'Отдельные PDF, MP3 и видео к книгам лежат в папке media. Номер папки соответствует коду книги. Аудиопримеры собираются при воспроизведении из нот и локальных образцов.',
     'Для переноса отметок используйте «Перенести прогресс». Экспортируйте JSON до перемещения каталога или очистки браузера. Личные аудиодубли выгружаются отдельно в WAV. В некоторых браузерах локальное хранение данных файла ограничено.',
     '',
@@ -169,6 +178,15 @@ async function prepare(set: AcademySet, shared: Map<string, string>) {
     assert.equal((await stat(paths.get(at + 'speech.mp3')!)).size, b.voice!.size);
   }
   for (const n of kit.notes) add('media/' + n.id + '/book.pdf', 'private/workbooks/' + n.id + '.pdf');
+  for (const { id } of [...kit.books, ...kit.notes]) {
+    const sizes = leftFiles(id) ?? [];
+    for (const [index, size] of sizes.entries()) {
+      const name = index === 0 ? 'left.pdf' : 'left-print.pdf';
+      const path = 'private/left/' + id + '-' + name;
+      assert.equal((await stat(path)).size, size, id + ' ' + name);
+      add('media/' + id + '/' + name, path);
+    }
+  }
   for (const f of kit.films) {
     const l = videoLessons.find((x) => x.number === f.number)!;
     add(f.number + '.webp', 'public' + l.poster);
@@ -179,6 +197,9 @@ async function prepare(set: AcademySet, shared: Map<string, string>) {
           <nav>
             <a href="index.html#lessons">← Программа</a>
             <span>Урок {l.number}</span>
+            <button type="button" className="dm-view-english" data-dm-view="" aria-label="Вид и доступность">
+              Вид
+            </button>
             <button type="button" data-print-study="">
               Печать
             </button>

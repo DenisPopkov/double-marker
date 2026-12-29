@@ -1,4 +1,6 @@
 import '../../src/styles/global.css';
+import '../../src/school/orientation/mirror.css';
+import '../../src/school/access/access.css';
 import '../../src/school/school.css';
 import { createRoot } from 'react-dom/client';
 import { Reader } from '../../src/academy/Reader';

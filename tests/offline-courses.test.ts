@@ -1,3 +1,4 @@
+import { searchCourse } from '../scripts/courses/search';
 import { expect, test } from 'vitest';
 import { academySets } from '../src/data/academy-sets';
 import { lessons } from '../src/data/lessons';
@@ -5,7 +6,7 @@ import { videoLessons } from '../src/data/studies';
 import { bookForProduct } from '../src/data/catalog';
 import { courseData, courseUrl, courseSize } from '../src/lib/courses';
 import records from '../src/data/courses.json';
-import { route, tools, remote, referenceNames, type Kit } from '../scripts/courses/manifest';
+import { courseDocument, route, tools, remote, referenceNames, type Kit } from '../scripts/courses/manifest';
 
 test('Каждый архив соответствует текущим книгам, озвучке и урокам программы', () => {
   expect(records.map((x) => x.id)).toEqual(academySets.map((s) => s.id));
@@ -31,7 +32,7 @@ test('Каждый архив соответствует текущим книг
     expect(meta.unpacked).toBeGreaterThan(meta.size);
     expect(meta.size).toBeLessThan(2e9);
     expect(courseUrl(plan.id)).toBe(
-      'https://github.com/DenisPopkov/double-marker/releases/download/courses-30/DoubleMarker-Course-' +
+      'https://github.com/DenisPopkov/double-marker/releases/download/courses-30-v2/DoubleMarker-Course-' +
         plan.id +
         '.zip',
     );
@@ -78,4 +79,36 @@ test('При открытии с диска пути указывают толь
     '/programs/solo-set/',
   ])
     expect(local(url)).toBe(remote + url);
+});
+
+test('В курсе обе ориентации открывают нужные PDF и сохраняют номер страницы', () => {
+  for (const [regular, adapted] of [
+    ['media/p01/book.pdf#page=22', 'media/p01/left.pdf#page=22'],
+    ['media/p01/print.pdf', 'media/p01/left-print.pdf'],
+    ['media/hands/book.pdf', 'media/hands/left.pdf'],
+  ]) {
+    expect(courseDocument(regular, true)).toBe(adapted);
+    expect(courseDocument(adapted, true)).toBe(adapted);
+    expect(courseDocument(adapted, false)).toBe(regular);
+  }
+  for (const file of [
+    'media/p03/book.pdf',
+    'media/p01/notebook.pdf',
+    'media/p01/demo.mp4',
+    'https://example.org/media/p01/book.pdf',
+  ]) {
+    expect(courseDocument(file, true)).toBe(file);
+  }
+});
+
+test('Поиск в ZIP различает страницу, главу и книгу, которой нет в папке', () => {
+  const books = ['p01', 'p10', 'p100'].map((id) => bookForProduct(id)!.facts!);
+  expect(searchCourse(books, 'Р 1').books.map((b) => b.id)).toEqual(['p01']);
+  expect(searchCourse(books, 'П100 гл. 33').hit?.href).toContain('?chapter=33');
+  expect(searchCourse(books, 'P100 33').hit?.href).toContain('paper=33');
+  expect(searchCourse(books, 'Р100 гл. 34').status).toContain('от 1 до 33');
+  expect(searchCourse(books, 'Р100 с. 0').hit).toBeUndefined();
+  expect(searchCourse(books, 'Р100 энциклопедия').books).toHaveLength(1);
+  expect(searchCourse(books, 'Р24 с. 5').status).toContain('не входит');
+  expect(searchCourse(books, 'P24').books).toHaveLength(0);
 });

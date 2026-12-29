@@ -7,7 +7,7 @@ import { packs, packPath, workbookPages } from '../../src/data/packs';
 import { levelText } from '../../src/data/shelf';
 import { allLessons } from '../../src/data/studies';
 import { levels } from '../../src/data/topics';
-import { courseUrl } from '../../src/lib/courses';
+import { courseUrl, courseData } from '../../src/lib/courses';
 import { mapSiteUrl, publicRelease } from '../../src/lib/host';
 import { leftFiles } from '../../src/school/orientation/editions';
 import { csv } from './csv';
@@ -106,6 +106,9 @@ export function onlineIndex() {
         'Курс без сети в ZIP',
         'English title',
         'English program',
+        'Размер ZIP в байтах',
+        'После распаковки в байтах',
+        'SHA-256 ZIP',
       ],
       ...academySets.map((s) => {
         const p = academyPaths[s.id];
@@ -119,6 +122,9 @@ export function onlineIndex() {
           courseUrl(s.id),
           englishPrograms[s.id].title,
           schoolUrl('/en' + setLink(s.id)),
+          courseData(s.id).size,
+          courseData(s.id).unpacked,
+          courseData(s.id).sha256,
         ];
       }),
     ]),

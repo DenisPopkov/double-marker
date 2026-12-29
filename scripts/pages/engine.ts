@@ -1,8 +1,8 @@
 import { gunzipSync } from 'fflate';
 import { decodePackage, groupFor, version, type Package } from './packages';
+import { serveRequests } from './channel';
 import type { Result, Query } from './router';
 
-type RequestData = { id: number; path: string; method: string; body?: string };
 const files = new Map<string, Promise<Package>>();
 const moduleUrl = (file: string) => new URL(file, import.meta.url).href;
 async function download(name: string): Promise<Package> {
@@ -28,10 +28,8 @@ function load(name: string) {
   return task;
 }
 
-async function serve({ path, method, body }: RequestData): Promise<Result> {
-  const url = new URL(path, location.origin);
-  if (url.origin !== location.origin) throw Error('Неверный адрес');
-  const query: Query = { url, method, body };
+async function serve(query: Query): Promise<Result> {
+  const { url } = query;
   const group = groupFor(query);
   if (group) {
     try {
@@ -60,21 +58,5 @@ async function serve({ path, method, body }: RequestData): Promise<Result> {
   const full: typeof import('./full') = await import(moduleUrl('./school-full.js'));
   return full.handle(query);
 }
-self.onmessage = ({ data }: MessageEvent<RequestData>) => {
-  void serve(data)
-    .then(({ status, type, value }) => {
-      const payload = value instanceof Uint8Array ? new Uint8Array(value).buffer : JSON.stringify(value);
-      self.postMessage(
-        { id: data.id, status, type, payload },
-        { transfer: typeof payload === 'string' ? [] : [payload] },
-      );
-    })
-    .catch(() => {
-      self.postMessage({
-        id: data.id,
-        status: 500,
-        type: 'application/json',
-        payload: JSON.stringify({ code: 'worker', error: 'Не удалось подготовить упражнение.' }),
-      });
-    });
-};
+
+serveRequests(serve);

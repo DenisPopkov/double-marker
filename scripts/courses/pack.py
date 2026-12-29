@@ -32,13 +32,20 @@ def folder(base, files):
     for name, f in files.items():
         target = base / name
         target.parent.mkdir(parents=True, exist_ok=True)
+        # WebKit restricts SVGs reached through file:// symlinks. Match the real ZIP for these small files.
+        inline = f.suffix.lower() == ".svg"
         if target.is_symlink():
-            if target.resolve() == f.resolve():
+            if not inline and target.resolve() == f.resolve():
                 continue
             target.unlink()
         if target.exists():
+            if inline and target.is_file() and target.read_bytes() == f.read_bytes():
+                continue
             raise FileExistsError(target)
-        target.symlink_to(f.resolve())
+        if inline:
+            shutil.copyfile(f, target)
+        else:
+            target.symlink_to(f.resolve())
 
 
 def pack(target, files):

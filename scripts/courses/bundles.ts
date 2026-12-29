@@ -93,8 +93,14 @@ async function player() {
     await writeFile(join(destination, css ? 'course.css' : 'course.js'), '\uFEFF' + data);
     console.log('Клиент', file.path.split('/').pop(), Buffer.byteLength(data));
   }
-  const studies = await output('src/data/studies/player.ts', {});
-  await writeFile(join(destination, 'studies.js'), '\uFEFF' + studies[0].text);
+  const studies = await output('scripts/courses/studies.ts', {
+    outfile: 'studies.js',
+    define: { 'import.meta.env': '{}' },
+    supported: { 'import-meta': false },
+  });
+  const js = studies.find((item) => item.path.endsWith('.js'))!.text;
+  const styles = studies.find((item) => item.path.endsWith('.css'))!.text;
+  await writeFile(join(destination, 'studies.js'), '\uFEFF' + js);
   const css = await Promise.all(
     ['src/styles/tokens.css', 'src/data/studies/disk.css', 'src/data/studies/player.css'].map((f) =>
       readFile(f, 'utf8'),
@@ -102,7 +108,7 @@ async function player() {
   );
   await writeFile(
     join(destination, 'studies.css'),
-    '\uFEFF' + css.join('\n').replace(/url\((['"]?)([\w-]+\.woff2)/g, 'url($1fonts/$2'),
+    '\uFEFF' + [...css, styles].join('\n').replace(/url\((['"]?)([\w-]+\.woff2)/g, 'url($1fonts/$2'),
   );
 }
 async function library() {
@@ -111,11 +117,12 @@ async function library() {
     waves[f] = (await readFile(join('server/press', f))).toString('base64');
   assert(Object.keys(waves).length > 40);
   const samples = resolve('scripts/courses/samples.ts');
-  const [api] = await output('scripts/pages/engine.ts', {
+  const [api] = await output('scripts/courses/engine.ts', {
     format: 'esm',
     inject: [resolve('scripts/pages/bytes.ts')],
     alias: { 'node:fs': samples, 'node:fs/promises': samples },
     define: {
+      'import.meta.env': '{}',
       'location.origin': '"https://school.invalid"',
       'import.meta.url': '"https://school.invalid/engine.js"',
     },
@@ -124,7 +131,7 @@ async function library() {
         name: 'offline-samples',
         setup(ctx) {
           ctx.onResolve({ filter: /^\.\/media$/ }, (args) =>
-            args.importer === resolve('scripts/pages/engine.ts') ? { path: samples } : undefined,
+            args.importer === resolve('scripts/pages/router.ts') ? { path: samples } : undefined,
           );
         },
       },
@@ -133,6 +140,10 @@ async function library() {
   const source =
     '(async()=>{"use strict"; const DM_WAVES=' + JSON.stringify(waves) + ';\n' + api.text + '\n})();';
   new Script(source);
+  assert(
+    !source.includes('school-full.js') && !source.includes('school-practice.js'),
+    'Внешний модуль в курсе',
+  );
   const script = '\uFEFFwindow.courseEngine=' + JSON.stringify(source) + ';';
   await writeFile(join(destination, 'library.js'), script);
   const tracks = Object.fromEntries(

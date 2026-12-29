@@ -48,14 +48,67 @@ for (const engine of [chromium, webkit]) {
         return { name: file.suggestedFilename(), buffer: await readFile(await file.path()) };
       }
       await go('index.html');
+      await page.locator('.dk-brand img').evaluate((el: HTMLImageElement) => el.decode());
       assert.equal(await page.locator('.dk-chips a').count(), Object.keys(tools).length);
+      const settings = page.locator('[data-dm-view][aria-haspopup="dialog"]').first();
+      await settings.click();
+      const dialog = page.locator('.dm-read-settings');
+      await dialog.locator('#dm-view-palette').selectOption('night');
+      await dialog.locator('#dm-view-text').selectOption('extra');
+      await dialog.locator('#dm-view-left').check();
+      await dialog.getByText('Готово', { exact: true }).click();
+      const ref = slug === 'first-set' ? 'p24' : 'p01';
+      assert.equal(await page.locator('html').getAttribute('data-dm-hand'), 'left');
+      assert.equal(await page.locator('html').getAttribute('data-dm-palette'), 'night');
+      assert.equal(await page.locator('html').getAttribute('data-dm-text'), 'extra');
+      for (const name of ['left.pdf', 'left-print.pdf']) {
+        assert(await page.locator('a[href="media/' + ref + '/' + name + '"]').count());
+      }
+      if (slug === 'all-set') {
+        assert.equal(await page.locator('.dk-work a').count(), 14);
+        assert.equal(await page.locator('.dk-work a[href$="/left.pdf"]').count(), 8);
+      }
+      const leftLinks = await page.evaluate(() =>
+        Array.from(document.links, (a) => a.href).filter(
+          (url) => url.startsWith('file:') && /\/left(?:-print)?\.pdf$/.test(url),
+        ),
+      );
+      await settings.click();
+      await dialog.locator('#dm-view-reset').click();
+      await dialog.locator('#dm-view-left').uncheck();
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('a[href$="/left.pdf"]').count(), 0);
       const files = await page.evaluate(() =>
         Array.from(document.links, (a) => a.href).filter((url) => url.startsWith('file:')),
       );
-      for (const href of new Set(files.map((f) => f.split(/[?#]/)[0]))) {
+      for (const href of new Set([...files, ...leftLinks].map((f) => f.split(/[?#]/)[0]))) {
         assert(href.startsWith(root.href));
         await access(new URL(href));
       }
+      const input = page.getByRole('searchbox', { name: 'Поиск по названию и главам' });
+      await input.fill('Р100 гл. 33');
+      const result = page.locator('.dk-match a');
+      if (slug === 'all-set') {
+        await result.waitFor();
+        assert.equal(await result.getAttribute('href'), 'p100.html?chapter=33');
+        assert.match(await result.innerText(), /Из комнаты на сцену/);
+        await input.fill('Р100 с. 33');
+        assert.equal(await result.getAttribute('href'), 'media/p100/book.pdf#page=33');
+        await input.fill('Р100 глава 34');
+        await page.getByText(/Введите главу от 1 до 33/).waitFor();
+      } else {
+        await page.getByText('Книга P100 не входит в этот курс.').waitFor();
+      }
+      assert.equal(await result.count(), 0);
+      await input.fill(ref + ' с. 12');
+      await settings.click();
+      await dialog.locator('#dm-view-left').check();
+      await page.keyboard.press('Escape');
+      assert.equal(await result.getAttribute('href'), 'media/' + ref + '/left.pdf#page=12');
+      await settings.click();
+      await dialog.locator('#dm-view-left').uncheck();
+      await page.keyboard.press('Escape');
+      await page.locator('.dk-match button').click();
       if (slug === 'first-set') {
         for (const button of await page.locator('.dk-steps button').all()) await button.click();
         await page.reload();
@@ -131,6 +184,19 @@ for (const engine of [chromium, webkit]) {
           .locator('video')
           .first()
           .evaluate((v: HTMLVideoElement) => v.pause());
+        await settings.click();
+        await dialog.locator('#dm-view-describe').check();
+        await dialog.locator('#dm-view-text').selectOption('extra');
+        await page.keyboard.press('Escape');
+        assert(await page.locator('.et-notes').evaluate((n: HTMLDetailsElement) => n.open));
+        const note = page.locator('.et-notes .et-event-text').first();
+        const details = page.locator('[data-dm-score-words]');
+        await details.uncheck();
+        assert(!(await note.isVisible()));
+        await details.check();
+        assert(await note.isVisible());
+        assert.match((await note.textContent())!, /Длительность/);
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
         const answer = Number(await page.locator('[data-answer]').getAttribute('data-answer'));
         await page.locator('[data-option]').nth(answer).click();
         await page.locator('.et-answer p').waitFor();

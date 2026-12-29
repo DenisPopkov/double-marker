@@ -1,7 +1,7 @@
 import records from '../data/courses.json' with { type: 'json' };
 export type PortableCourse = (typeof records)[number];
 const kits = new Map(records.map((item) => [item.id, item]));
-export const courseRoot = 'https://github.com/DenisPopkov/double-marker/releases/download/courses-30/';
+export const courseRoot = 'https://github.com/DenisPopkov/double-marker/releases/download/courses-30-v2/';
 export function courseData(id: string) {
   const item = kits.get(id);
   if (!item) throw new Error('Неизвестная программа');

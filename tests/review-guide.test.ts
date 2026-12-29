@@ -61,7 +61,8 @@ it('Каждому уроку, курсу и изданию соответств
   expect(lessons.match(/\/api\/studies\/\d+\.mp4"/g)).toHaveLength(videoLessons.length);
   for (const l of allLessons) expect(lessons).toContain(schoolUrl(l.href));
   expect(plans.match(/\/en\/programs\//g)).toHaveLength(academySets.length);
-  expect(plans.match(/\/courses-30\//g)).toHaveLength(academySets.length);
+  expect(plans.match(/"[a-f0-9]{64}"/g)).toHaveLength(academySets.length);
+  expect(plans.match(/\/courses-30-v2\//g)).toHaveLength(academySets.length);
 });
 
 it('Таблица экранирует кавычки, отклоняет формулы и строки разной ширины', () => {

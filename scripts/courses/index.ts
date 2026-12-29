@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { strict as assert } from 'node:assert';
 import { academySets } from '../../src/data/academy-sets';
@@ -22,7 +23,17 @@ const list = await Promise.all(
 );
 assert.equal(new Set(list.map((t) => t.sha256)).size, academySets.length);
 await writeFile('src/data/courses.json', JSON.stringify(list, null, 2) + '\n');
-await writeFile('private/courses/SHA256SUMS.txt', list.map((t) => t.sha256 + '  ' + t.file + '\n').join(''));
+// Load the new sizes only after writing the catalogue, even when a previous ZIP still exists.
+const { onlineIndex } = await import('../review/online');
+const programs = onlineIndex()['programs.csv'];
+for (const item of list) assert(programs.includes(item.sha256));
+await writeFile('private/courses/programs.csv', programs);
+await writeFile(
+  'private/courses/SHA256SUMS.txt',
+  list.map((t) => t.sha256 + '  ' + t.file + '\n').join('') +
+    createHash('sha256').update(programs).digest('hex') +
+    '  programs.csv\n',
+);
 console.log(
   list.length,
   'курсов ·',

@@ -156,7 +156,14 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
         ...techniqueLessons.flatMap((l) => [l.url, 'https://denispopkov.github.io/double-marker' + l.frames]),
       ]),
     ],
-    ['/school/courses/', new Set([...academySets.map((s) => courseUrl(s.id)), courseRoot + 'SHA256SUMS.txt'])],
+    [
+      '/school/courses/',
+      new Set([
+        ...academySets.map((s) => courseUrl(s.id)),
+        courseRoot + 'programs.csv',
+        courseRoot + 'SHA256SUMS.txt',
+      ]),
+    ],
     ...academySets.map((s) => [setLink(s.id), new Set([courseUrl(s.id)])] as [string, Set<string>]),
     ['/school/chain/', new Set([photoInfo('jack').href, photoInfo('jack').terms])],
     ['/school/score/', new Set(['https://github.com/CoderLine/alphaTab/tree/v1.9.0'])],
