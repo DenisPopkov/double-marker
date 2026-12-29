@@ -1,3 +1,4 @@
+import { shots, sessions, license } from '../../src/school/hands/scenes';
 import { courseRoot, courseUrl } from '../../src/lib/courses';
 import { academySets, setLink } from '../../src/data/academy-sets';
 import { stat } from 'node:fs/promises';
@@ -132,6 +133,7 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
       .map(([, href]) => new URL(href).href),
   );
   const schoolSources = new Map<string, Set<string>>([
+    ['/school/hands/', new Set([license, ...shots.map((s) => s.source), ...sessions.map((s) => s.reference)])],
     ['/school/courses/', new Set([...academySets.map((s) => courseUrl(s.id)), courseRoot + 'SHA256SUMS.txt'])],
     ...academySets.map((s) => [setLink(s.id), new Set([courseUrl(s.id)])] as [string, Set<string>]),
     ['/school/chain/', new Set([photoInfo('jack').href, photoInfo('jack').terms])],

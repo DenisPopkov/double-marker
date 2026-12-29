@@ -101,9 +101,20 @@ export function HandView({ set }: { set: PictureSet }) {
               </a>{' '}
               <span className="dm-mirror">· Изображение отражено по горизонтали</span>
             </small>
+            <p className="dm-shot-link">
+              <a href={'/school/hands/?lesson=' + lessonFor(item.src)}>Посмотреть с трёх ракурсов ↗</a>
+            </p>
           </figcaption>
         </figure>
       </div>
     </details>
   );
+}
+
+function lessonFor(src: string) {
+  if (/pick|electric/.test(src)) return 'pick';
+  if (/finger/.test(src)) return 'fingerstyle';
+  if (/barre|chord-change/.test(src)) return 'barre';
+  if (/leg-rest/.test(src)) return 'posture';
+  return 'shift';
 }

@@ -95,3 +95,8 @@
     display: none;
   }
 }
+
+.dm-hands .dm-shot-link {
+  margin-top: 14px;
+  font-size: 16px;
+}

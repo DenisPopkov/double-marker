@@ -46,6 +46,7 @@
     "voice:index": "tsx scripts/voice/check.ts --index --decode",
     "terms:catalog": "tsx scripts/voice/terms.ts",
     "terms:index": "tsx scripts/voice/check-terms.ts --index",
+    "verify:hands": "tsx scripts/review/hands.ts",
     "verify:terms": "tsx scripts/voice/check-terms.ts",
     "voice:fetch": "tsx scripts/voice/check.ts --fetch",
     "verify:voice": "tsx scripts/voice/check.ts --decode",

@@ -149,6 +149,11 @@ export function Article({ word, active, toggle, near, open }: Props) {
         <h3>Попробуйте</h3>
         <p>{word.example}</p>
         {sounds.demo && sounds.listen('tone', sounds.demo.listen)}
+        {['shift', 'fingerstyle', 'pick', 'posture', 'barre'].includes(word.id) && (
+          <p>
+            <a href={'/school/hands/?lesson=' + word.id}>Посмотреть с трёх ракурсов ↗</a>
+          </p>
+        )}
       </section>
       <section className="gl-book">
         <div>

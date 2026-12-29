@@ -46,6 +46,14 @@
 
 [Откройте главу про интервалы](https://denispopkov.github.io/double-marker/read/intervaly/?chapter=1). На панели «Вид текста» выберите тему, шрифт и интервал. Выделите фразу и нажмите на цвет. [Все заметки](https://denispopkov.github.io/double-marker/school/notes/) можно отфильтровать, распечатать и забрать в TXT. [Как работают пометки и перенос](docs/academy/reader.md).
 
+## Посмотрите на руки
+
+В [пяти видеоразборах](https://denispopkov.github.io/double-marker/school/hands/) можно остановиться у нужного лада, посмотреть на кисть с трёх сторон и повторить движение вчетверо медленнее. Закрепите один кадр рядом с другим или откройте две собственные записи с общей шкалой времени.
+
+[![Смена позиции на классической гитаре](docs/screenshots/hands-close.webp)](https://denispopkov.github.io/double-marker/school/hands/?lesson=shift&view=travel&frame=13)
+
+[Как сравнить два кадра](docs/academy/angles.md) · [Щипок](https://denispopkov.github.io/double-marker/school/hands/?lesson=fingerstyle) · [Баррэ](https://denispopkov.github.io/double-marker/school/hands/?lesson=barre) · [Посадка](https://denispopkov.github.io/double-marker/school/hands/?lesson=posture) · [Штрих](https://denispopkov.github.io/double-marker/school/hands/?lesson=pick)
+
 ## Как это звучит?
 
 В [музыкальном словаре](https://denispopkov.github.io/double-marker/school/glossary/) есть 365 озвученных определений, упражнения и ссылки на главы. Сравните [унисон](https://denispopkov.github.io/double-marker/school/glossary/?word=unison) с [октавой](https://denispopkov.github.io/double-marker/school/glossary/?word=octave) или послушайте, что делает [хорус](https://denispopkov.github.io/double-marker/school/glossary/?word=chorus-effect).
@@ -212,6 +220,7 @@ npm start
 | `npm run check` | Типы и шаблоны Astro |
 | `npm test` | Задания, нотные события, звуковые примеры и учебные данные |
 | `npm run test:api` | Упражнения, ответы, загрузку и возобновление скачиваний |
+| `npm run verify:hands` | [13 живых видео](docs/academy/angles.md), 39 остановок и три ракурса каждого движения |
 | `npm run verify:terms` | [Словарь](docs/academy/glossary.md) и все 365 записей определений |
 | `npm run verify:courses` | [Распакованные курсы](docs/academy/courses.md) в двух браузерах без сети |
 | `npm run verify:voice` | [Аудиокниги](docs/academy/voice.md), метки глав и совпадение с рукописями |
