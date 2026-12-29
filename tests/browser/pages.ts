@@ -42,6 +42,7 @@ export const routes = [
   '/404.html',
 ];
 export const schoolScreens = new Map([
+  ['/school/teacher/', '.tc-find'],
   ['/school/courses/', '.ck-choice form'],
   ['/school/progress/', '.gp-wrap'],
   ['/school/achievements/', '.aw-wrap'],

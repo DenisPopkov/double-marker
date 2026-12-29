@@ -155,6 +155,16 @@
 
 [Моя первая гитара · 104,7 МБ](https://github.com/DenisPopkov/double-marker/releases/download/courses-30/DoubleMarker-Course-first-set.zip) · [Полная академия · 1,21 ГБ](https://github.com/DenisPopkov/double-marker/releases/download/courses-30/DoubleMarker-Course-all-set.zip) · [Инструкция и проверка](docs/academy/courses.md)
 
+### Для преподавателей
+
+Составьте [свою программу из глав разных книг](https://denispopkov.github.io/double-marker/school/teacher/). Добавьте задания и сроки, проверьте, что увидит ученик, и распечатайте листы со схемами и QR-кодами. Ответы можно сохранить отдельно.
+
+| Конструктор программы | Комплект на первую неделю |
+| --- | --- |
+| [![План занятий в редакторе](docs/screenshots/teacher.webp)](https://denispopkov.github.io/double-marker/school/teacher/) | [![Листы с упражнениями для ученика](docs/screenshots/first-week.webp)](docs/academy/examples/first-week.pdf) |
+
+[Ученик · 5 страниц](docs/academy/examples/first-week.pdf) · [Преподаватель · 4 страницы](docs/academy/examples/first-week-key.pdf) · [Скачать план для редактирования](https://github.com/DenisPopkov/double-marker/raw/main/docs/academy/examples/first-week.json) · [Как изменить пример](docs/academy/teacher.md)
+
 ### Где хранится прогресс
 
 Отметки, заметки и собственные записи сохраняются в браузере на устройстве. Микрофон нужен только для упражнений, где вы сами включаете прослушивание. Перед сменой браузера или адреса сайта перенесите отметки через [файл прогресса](https://denispopkov.github.io/double-marker/school/#sync). Записи своих исполнений скачивайте отдельно.

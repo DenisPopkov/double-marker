@@ -302,7 +302,7 @@ export function Progress() {
         <div className="dm-row">
           <div role="group" className="dm-options" aria-label="Период отчёта">
             {[7, 30, 90, 0].map((n) => (
-              <button key={n} aria-pressed={days === n} onClick={() => limit(n)}>
+              <button key={n} aria-pressed={days === n} disabled={!actual} onClick={() => limit(n)}>
                 {n ? n + ' дней' : 'Всё время'}
               </button>
             ))}
@@ -310,6 +310,7 @@ export function Progress() {
           <button
             className="dm-under"
             aria-pressed={!!example}
+            disabled={!actual}
             onClick={() => preview(example ? undefined : sample())}
           >
             {example ? 'Вернуться к моим данным' : 'Посмотреть пример отчёта'}

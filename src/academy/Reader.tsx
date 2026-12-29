@@ -1000,6 +1000,9 @@ function Study({ book, next }: Props) {
         <a href={'/api/editions/' + id + '/notebook.pdf'} download>
           Рабочая тетрадь · PDF с QR
         </a>
+        {!!number && (
+          <a href={'/school/teacher/?book=' + id + '&chapter=' + number}>В программу преподавателя ↗</a>
+        )}
         <a href={'?chapter=' + book.contents.length + '&exam=1'}>Итоговая работа ↗</a>
         {book.audioBytes && (
           <a href={'/api/editions/' + id + '/audio.zip'} download>

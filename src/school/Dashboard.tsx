@@ -475,6 +475,7 @@ export function Dashboard() {
                 <a href="/school/month/">Календарь на 30 дней ↗</a>
                 <a href="/learn/">Маршруты обучения ↗</a>
                 <a href="/programs/">Программы по целям ↗</a>
+                <a href="/school/teacher/">Режим преподавателя ↗</a>
                 {activities.map((a) => (
                   <a key={a.href} href={a.href}>
                     {a.title} ↗

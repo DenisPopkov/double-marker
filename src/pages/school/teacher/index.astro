@@ -1,0 +1,37 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Teacher } from '../../../school/teacher/Teacher';
+import { editions, sku } from '../../../data/catalog';
+import { academySets } from '../../../data/academy-sets';
+import { readPath } from '../../../data/presentation';
+import { academyPaths } from '../../../data/academy-paths';
+import type { Basis, Volume } from '../../../school/teacher/model';
+const books: Volume[] = editions.map((b) => ({
+  id: sku(b),
+  title: b.title,
+  chapters: b.contents,
+  level: b.level,
+  series: b.facts!.series,
+  starts: b.facts!.starts!,
+  url: readPath(b),
+}));
+const samples: Basis[] = academySets.map(({ id, title }) => ({
+  id,
+  title,
+  goal: academyPaths[id].result,
+  stages: academyPaths[id].stages.map(({ id: book, chapter, task, pass, period }) => ({
+    book,
+    chapter,
+    task,
+    pass,
+    period,
+  })),
+}));
+---
+
+<Site
+  title="Режим преподавателя"
+  description="Составьте свою программу по гитаре из глав 100 книг. Подготовьте домашние задания, листы ученика, QR-коды и ответы для проверки."
+>
+  <Teacher client:load books={books} samples={samples} />
+</Site>
