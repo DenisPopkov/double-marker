@@ -22,7 +22,8 @@ const files = await Promise.all(
     };
   }),
 );
-const monthSize = fileSize((await stat('public' + monthFile)).size);
+const monthLabel = `PDF · ${monthSheets} стр. · ${fileSize((await stat('public' + monthFile)).size)} ↓`;
+const listeningLabel = `ZIP · ${earPacket.recordings + earPacket.clicks} WAV ↓`;
 const bundle = files.find((f) => f.key === 'complete.zip')!;
 const smaller = files.filter((f) => f !== bundle);
 import { libraryParts } from '../../lib/volumes';
@@ -116,9 +117,13 @@ const illustrations = ['cut-p42', 'etch-hands', 'cut-p21', 'etch-rhythm', 'etch-
           <h3>Первые 30 дней с гитарой</h3>
           <p>На каждый день есть схема, четыре шага, поля для записей и QR-код для перехода к уроку.</p>
           <div>
-            <a class="btn ink mini" href={monthFile} download>
-              PDF · {monthSheets} стр. · {monthSize} ↓
-              <span class="sr-only"> · Скачать тетрадь первого месяца</span>
+            <a
+              class="btn ink mini"
+              href={monthFile}
+              download
+              aria-label={`${monthLabel} · Скачать тетрадь первого месяца`}
+            >
+              {monthLabel}
             </a>
             <a href="/school/month/" class="text-cta">
               Календарь занятий ↗
@@ -135,9 +140,13 @@ const illustrations = ['cut-p42', 'etch-hands', 'cut-p21', 'etch-rhythm', 'etch-
             сети.
           </p>
           <div>
-            <a class="btn ink mini" href={earPacket.file} download>
-              ZIP · {earPacket.recordings + earPacket.clicks} WAV ↓
-              <span class="sr-only"> · Скачать проверку на слух с записями</span>
+            <a
+              class="btn ink mini"
+              href={earPacket.file}
+              download
+              aria-label={`${listeningLabel} · Скачать проверку на слух с записями`}
+            >
+              {listeningLabel}
             </a>
             <a href={earPacket.route} class="text-cta">
               Открыть задания ↗

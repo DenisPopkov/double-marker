@@ -120,6 +120,14 @@ test('Без JavaScript · оглавления всех программ и ф�
   }
   await page.goto('/downloads/');
   const files = page.locator('main a[download]:visible');
+  for (const [href, action] of [
+    [monthFile, 'Скачать тетрадь первого месяца'],
+    [earPacket.file, 'Скачать проверку на слух с записями'],
+  ]) {
+    const link = page.locator('main a[download][href="' + href + '"]');
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAccessibleName((await link.innerText()).trim() + ' · ' + action);
+  }
   const choices = page.locator('#files li');
   await expect(choices).toHaveCount(5);
   for (const row of await choices.all()) {
