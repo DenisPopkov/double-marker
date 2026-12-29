@@ -37,7 +37,7 @@ const sources = sourcesFor(v.book.id, l.chapter) || [];
       </nav>
       <StudyPanel l={l} scene={scene} rate={rate} />
       <div class="extra">
-        <SavePractice item={l.id} client:visible />
+        <SavePractice item={l.id} client:load />
         <a href={l.page}>
           <span class="label">
             {v.book.id} · Глава {l.chapter}

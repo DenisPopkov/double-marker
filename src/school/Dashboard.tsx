@@ -499,6 +499,7 @@ export function Dashboard() {
                 <a href="/learn/">Маршруты обучения ↗</a>
                 <a href="/programs/">Программы по целям ↗</a>
                 <a href="/school/glossary/">Музыкальный словарь ↗</a>
+                <a href="/school/textbook/">Мой учебник ↗</a>
                 <a href="/school/teacher/">Режим преподавателя ↗</a>
                 {activities.map((a) => (
                   <a key={a.href} href={a.href}>
@@ -614,6 +615,7 @@ export function Dashboard() {
         {screen === 2 && (
           <section className="dm-folder">
             <h2>На репетицию</h2>
+            <a href="/school/textbook/?from=saved" className="dm-under">Собрать учебник из избранного ↗</a>{' '}
             <a href="/school/audiobooks/" className="dm-under">
               Все аудиокниги ↗
             </a>{' '}

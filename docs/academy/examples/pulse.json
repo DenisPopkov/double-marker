@@ -1,0 +1,75 @@
+{
+  "format": "double-marker/textbook-1",
+  "book": {
+    "id": "da00000000000001",
+    "title": "Пульс и пауза",
+    "goal": "Держать ровный счёт, вовремя остановить струну и услышать, сколько раз она зазвучала заново. Приготовьте гитару и метроном.",
+    "color": "sea",
+    "updated": 1798516800000,
+    "pages": [
+      {
+        "id": "db00000000000001",
+        "ref": "section",
+        "title": "Занятие 1. Четыре ровных шага",
+        "note": "",
+        "done": false
+      },
+      {
+        "id": "db00000000000002",
+        "ref": "word.pulse",
+        "title": "",
+        "note": "",
+        "done": false
+      },
+      {
+        "id": "db00000000000003",
+        "ref": "rhythm-01",
+        "title": "",
+        "note": "",
+        "done": false
+      },
+      {
+        "id": "db00000000000004",
+        "ref": "p02.1.1",
+        "title": "",
+        "note": "",
+        "done": false
+      },
+      {
+        "id": "db00000000000005",
+        "ref": "section",
+        "title": "Занятие 2. Где перестать играть",
+        "note": "",
+        "done": false
+      },
+      {
+        "id": "db00000000000006",
+        "ref": "practice-101",
+        "title": "",
+        "note": "",
+        "done": false
+      },
+      {
+        "id": "db00000000000007",
+        "ref": "p02.3",
+        "title": "",
+        "note": "",
+        "done": false
+      },
+      {
+        "id": "db00000000000008",
+        "ref": "p02.3.1",
+        "title": "",
+        "note": "",
+        "done": false
+      },
+      {
+        "id": "db00000000000009",
+        "ref": "p02.3.q2",
+        "title": "",
+        "note": "",
+        "done": false
+      }
+    ]
+  }
+}

@@ -44,6 +44,7 @@ export const routes = [
 export const schoolScreens = new Map([
   ['/school/hands/', '.hv-play:enabled'],
   ['/school/glossary/', '.gl-query input:enabled'],
+  ['/school/textbook/', '.tv-home'],
   ['/school/teacher/', '.tc-find'],
   ['/school/courses/', '.ck-choice form'],
   ['/school/review/', '.rc-list'],

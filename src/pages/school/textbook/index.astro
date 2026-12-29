@@ -1,0 +1,11 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Textbooks } from '../../../school/textbook/Textbooks';
+---
+
+<Site
+  title="Мой учебник"
+  description="Составьте персональный учебник по гитаре из уроков, глав, упражнений и словарных статей. Сохраните HTML со звуком или распечатайте занятия."
+>
+  <Textbooks client:load />
+</Site>

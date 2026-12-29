@@ -1,3 +1,4 @@
+import {isVolumeKey,validTextbook} from './textbook/model';
 import {recallKey,validPlans} from './recall/clock';
 import { awardKey, goals } from './achievements/marks';
 import { validExecution } from './progress/execution';
@@ -289,6 +290,7 @@ const records = new Map<string, z.ZodType>([
   ],
 ]);
 export function kind(key: string) {
+  if (isVolumeKey(key)) return 'volume';
   if (listeningKey.test(key)) return 'listening';
   if (bookmarkKey.test(key)) return 'bookmark';
   if (noteKey.test(key)) return 'note';
@@ -299,6 +301,7 @@ export function kind(key: string) {
 }
 function schema(key: string): z.ZodType | undefined {
   switch (kind(key)) {
+    case 'volume': return z.custom(v=>validTextbook(v,key));
     case 'listening':
       return listening;
     case 'bookmark':
@@ -327,7 +330,7 @@ export function isRecord(x: unknown): x is Record<string, unknown> {
 export function containsText(key: string, value: unknown) {
   const field = textField(key);
   return (
-    key === 'dm.school.run.v1' ||
+    isVolumeKey(key) || key === 'dm.school.run.v1' ||
     goalKey.test(key) ||
     !!(field && isRecord(value) && Object.hasOwn(value, field))
   );
@@ -364,7 +367,7 @@ export function validItems(data: unknown, includeText: boolean): data is SyncIte
   );
 }
 export function withoutText(key: string, value: unknown) {
-  if (key === 'dm.school.run.v1' || goalKey.test(key)) return undefined;
+  if (isVolumeKey(key) || key === 'dm.school.run.v1' || goalKey.test(key)) return undefined;
   const field = textField(key);
   if (field && isRecord(value)) {
     const clean = { ...value };

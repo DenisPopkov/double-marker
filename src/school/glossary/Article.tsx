@@ -1,3 +1,4 @@
+import { AddToBook } from '../textbook/AddToBook';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { studyFetch, siteUrl } from '../../lib/host';
 import { urlFor, type Word } from './model';
@@ -143,6 +144,7 @@ export function Article({ word, active, toggle, near, open }: Props) {
           .join(', ')}
       </p>
       <p className="gl-brief">{word.brief}</p>
+      <AddToBook item={'word.'+word.id}/>
       <Voice id={word.id} name={word.name} voice={word.voice} before={sounds.stop} />
       <p className="gl-tts">Синтезированная речь · загружается по запросу</p>
       <section className="gl-try">

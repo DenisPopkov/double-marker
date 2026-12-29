@@ -187,6 +187,12 @@
 
 [Моя первая гитара · 104,7 МБ](https://github.com/DenisPopkov/double-marker/releases/download/courses-30/DoubleMarker-Course-first-set.zip) · [Полная академия · 1,21 ГБ](https://github.com/DenisPopkov/double-marker/releases/download/courses-30/DoubleMarker-Course-all-set.zip) · [Инструкция и проверка](docs/academy/courses.md)
 
+### Мой учебник
+
+[Соберите свою книгу](https://denispopkov.github.io/double-marker/school/textbook/) из уроков, глав, рабочих листов, вопросов, терминов и этапов программы. Сохраните её в HTML со встроенными записями или распечатайте с QR-кодами.
+
+Попробуйте два занятия «Пульс и пауза» · [HTML со звуком и видео](https://github.com/DenisPopkov/double-marker/raw/main/docs/academy/examples/pulse.html) · [PDF на 10 страниц](docs/academy/examples/pulse.pdf) · [Скачать состав](https://github.com/DenisPopkov/double-marker/raw/main/docs/academy/examples/pulse.json) · [Как изменить подборку](docs/academy/textbook.md)
+
 ### Для преподавателей
 
 Составьте [свою программу из глав разных книг](https://denispopkov.github.io/double-marker/school/teacher/). Добавьте задания и сроки, проверьте, что увидит ученик, и распечатайте листы со схемами и QR-кодами. Ответы можно сохранить отдельно.

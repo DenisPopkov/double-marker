@@ -1,3 +1,4 @@
+import {validTextbook} from './textbook/model';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   applyLocal,
@@ -49,6 +50,7 @@ const labels: Record<string, string> = {
 function label(key: string) {
   const id = key.split('.').at(-1)!;
   switch (kind(key)) {
+    case 'volume': return 'Мой учебник · '+id.slice(-5);
     case 'note':
       return key.split('.')[3].toUpperCase() + ' · раздел ' + id + ' · мои отметки';
     case 'bookmark':
@@ -92,6 +94,7 @@ const counts = (v: unknown) => (isRecord(v) ? Object.keys(v).length : 0);
 const when = (date: string) =>
   new Date(date).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' });
 function description(key: string, value: unknown): string {
+  if (validTextbook(value,key)) return [value.title,value.goal,...value.pages.map((p,i)=>[i+1,p.title||p.ref,p.note,p.done?'Готово':''].filter(Boolean).join(' · '))].join('\n');
   if (Array.isArray(value)) {
     if (key === 'dm.school.run.v1')
       return (
@@ -405,13 +408,13 @@ export function Sync() {
             include(e.currentTarget.checked);
           }}
         />
-        Включить мои заметки, цели, комментарии дневника и результаты мастерских
+        Включить мои заметки, цели, комментарии дневника, результаты мастерских и личные учебники
       </label>
       <p className="dm-caption">
         {text
           ? 'Заметки попадут в файл открытым текстом. Храните его у себя.'
           : 'Тексты заметок останутся на устройстве.'}{' '}
-        В копию не входят сами книги, выбранные ответы и аудиозаписи.
+        В копию входят только данные занятий. Для личных учебников сохраняются состав и пометки. Тексты изданий, выбранные ответы и звук в неё не входят.
       </p>
       <div className="dm-sync-controls">
         <button className="btn ink" type="button" onClick={exportFile} disabled={busy}>

@@ -1,3 +1,4 @@
+import { AddToBook } from '../school/textbook/AddToBook';
 import { Further } from '../school/reader/SecondPass';
 import {Corrections, ReportButton} from '../school/corrections/Correction';
 import {afterChapter} from '../school/recall/clock';
@@ -1031,6 +1032,7 @@ function Study({ book, next }: Props) {
           Рабочая тетрадь · PDF с QR
         </a>
         <a href="/school/glossary/">Музыкальный словарь ↗</a>
+        {!!number && <AddToBook item={id+'.'+number}/>}
         {!!number && <ReportButton place={{type:'lesson',chapter:number}} />}
         {!!number && (
           <a href={'/school/teacher/?book=' + id + '&chapter=' + number}>В программу преподавателя ↗</a>
