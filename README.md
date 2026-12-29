@@ -40,6 +40,18 @@
 | Услышать разницу между эффектами | [Сравнение 864 тембров](https://denispopkov.github.io/double-marker/school/compare/) и [лаборатория звука](https://denispopkov.github.io/double-marker/school/rig/) |
 | Сыграть с аккомпанементом | [300 пьес с минусовками](https://denispopkov.github.io/double-marker/school/band/) и [студия](https://denispopkov.github.io/double-marker/school/studio/) |
 
+## Первые 30 дней с гитарой
+
+[Открыть календарь](https://denispopkov.github.io/double-marker/school/month/) · [Скачать рабочую тетрадь в PDF, 64 страницы](https://denispopkov.github.io/double-marker/handouts/first-month.pdf)
+
+В первый день найдите пятую струну и извлеките один чистый звук. Через неделю сыграйте два такта с паузами. К концу месяца запишите собственную пьесу из восьми тактов.
+
+На каждый день отведены две страницы. На первой — схема и четыре шага. QR-код открывает урок с таймером. На второй странице можно проверить себя и записать, что повторить завтра. Откройте [день 8](https://denispopkov.github.io/double-marker/school/month/?day=8) и попробуйте начать движение медиатором в другую сторону. В тетради это [страницы 19 и 20](https://denispopkov.github.io/double-marker/handouts/first-month.pdf#page=19). На [странице 56](https://denispopkov.github.io/double-marker/handouts/first-month.pdf#page=56) впишите свою пьесу по тактам.
+
+Для печати выберите обе страницы и двустороннюю печать с переворотом по длинному краю. Для заметок на экране скачайте PDF, откройте его в программе с поддержкой форм и сохраните заполненную копию. Отметки в файле и календаре сайта хранятся отдельно.
+
+[![Календарь занятий и первый урок для начинающих](docs/screenshots/month.webp)](https://denispopkov.github.io/double-marker/school/month/)
+
 ## Разобрать одну главу
 
 [Как держать медиатор](https://denispopkov.github.io/double-marker/school/coach/?book=p51&chapter=11) — один из 1 858 коротких разборов. Выберите свой уровень. Перейдите к нужной странице, включите озвучку или попробуйте восстановить по памяти выделенное слово. В разделе «Что не получается» можно разобрать конкретную трудность. [Снимок экрана и примеры вопросов](docs/academy/coach.md).
@@ -297,7 +309,9 @@ npm start
 | `npm run verify:courses` | [Распакованные курсы](docs/academy/courses.md) в двух браузерах без сети |
 | `npm run verify:voice` | [Аудиокниги](docs/academy/voice.md), метки глав и совпадение с рукописями |
 | `npm run verify:studies` | Видео, синхронизацию нот со звуком и автономные уроки |
-| `npm run verify:downloads` | Содержимое готовых архивов |
+| `npm run pdf:month` | Собрать тетрадь первого месяца из уроков, упражнений и схем |
+| `npm run verify:month` | Проверить 64 страницы, QR-коды, переходы и сохранение ответов в PDF |
+| `npm run verify:downloads` | Распаковать файлы по очереди и сверить их с оригиналами |
 | `npm run build:pages` | Статическую версию в `.work/pages` после [подготовки двух томов](docs/pages.md) |
 
 Ветка `main` содержит исходники. В `gh-pages` находится готовая школа. На GitHub Pages упражнения и синтез звука выполняет Web Worker. При локальном запуске за них отвечает Fastify. Обе версии используют одни и те же рукописи, партитуры и правила проверки.

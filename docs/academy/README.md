@@ -15,7 +15,7 @@
 | 1 | [Главная](https://denispopkov.github.io/double-marker/#play-here) | Выберите свой старт, послушайте короткую фразу и повторите её медленнее. |
 | 2 | [Семь уровней](https://denispopkov.github.io/double-marker/academy/) | Начните с первого звука или выберите свой уровень. Проверьте навык в задании и пройдите испытание. |
 | 3 | [Карта навыков](https://denispopkov.github.io/double-marker/academy/) | Найдите ветку слуха или техники, проследите связи с другими навыками и откройте предложенный урок. Все ветки доступны сразу. |
-| 4 | [Первый месяц](https://denispopkov.github.io/double-marker/school/month/) | От выбора инструмента до первой пьесы. У каждого дня есть задание и критерий самопроверки. |
+| 4 | [Первый месяц](https://denispopkov.github.io/double-marker/school/month/) | От выбора инструмента до первой пьесы. В [тетради на 30 дней](https://denispopkov.github.io/double-marker/handouts/first-month.pdf) есть схемы, место для ответов и ссылки на каждый урок. |
 | 5 | [Разбор посадки и рук](https://denispopkov.github.io/double-marker/school/hands/) | Увеличьте изображение, сравните положение пальцев. В книгах и уроках рассмотрите [фотографии инструментов и разъёмов](field-photos.md). |
 | 6 | [Занятия на телефоне](https://denispopkov.github.io/double-marker/school/device/) | Проверьте, поддерживает ли телефон установку приложения и удержание экрана. В [репетиции](https://denispopkov.github.io/double-marker/school/practice/) поверните телефон горизонтально. |
 

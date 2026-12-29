@@ -15,6 +15,8 @@ import {
 } from './local';
 import type { MonthDay, MonthCard } from './month-model';
 import './school.css';
+import { dayPage, monthSheets } from '../data/month-book';
+import { siteUrl } from '../lib/host';
 import './month.css';
 
 type FullDay = MonthDay & { reference: { href: string; title: string } | null };
@@ -66,7 +68,7 @@ function Countdown({ minutes }: { minutes: number }) {
     </div>
   );
 }
-export function Month({ diary, intro }: { diary: string; intro: string }) {
+export function Month({ diary, intro, workbook }: { diary: string; intro: string; workbook?: string }) {
   const [state, update] = useState<MonthState>(empty);
   const [cards, list] = useState<MonthCard[]>([]);
   const [detail, show] = useState<FullDay>();
@@ -189,6 +191,20 @@ export function Month({ diary, intro }: { diary: string; intro: string }) {
             ))}
           </div>
           <p className="dm-caption">✓ Пройдено · Выберите день, чтобы открыть занятие.</p>
+          {workbook && (
+            <div className="dm-month-book">
+              <h3>Тетрадь на месяц</h3>
+              <p>Две страницы на занятие. Распечатайте их или впишите ответы в PDF и сохраните копию.</p>
+              {selected && (
+                <a href={siteUrl(workbook) + '#page=' + dayPage(day)} target="_blank" rel="noreferrer">
+                  День {pad(day)} · стр. {dayPage(day)}–{dayPage(day) + 1} ↗
+                </a>
+              )}
+              <a className="btn ink mini" href={siteUrl(workbook)} download>
+                Скачать PDF · {monthSheets} стр.
+              </a>
+            </div>
+          )}
           <details>
             <summary>Программа по дням</summary>
             {cards.map((c) => (

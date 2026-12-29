@@ -1,6 +1,7 @@
 ---
 import Site from '../../../components/layout/Site.astro';
 import { Month } from '../../../school/Month';
+import { monthFile } from '../../../data/month-book';
 import { bookById } from '../../../data/catalog';
 import { readPath } from '../../../data/presentation';
 ---
@@ -11,6 +12,7 @@ import { readPath } from '../../../data/presentation';
 >
   <Month
     client:load
+    workbook={monthFile}
     diary={readPath(bookById('P21'))}
     intro={readPath(bookById('P01')) + '?chapter=1&intro=1'}
   />

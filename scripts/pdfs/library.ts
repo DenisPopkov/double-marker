@@ -3,13 +3,14 @@ import { libraryParts } from '../../src/lib/volumes';
 import { impulseFiles } from './ir-files';
 import { stem, wave } from '../../src/school/film/signal';
 import { cycleFor, lessonChart } from '../../server/school/score-books';
-import { createReadStream, openSync, writeSync, closeSync } from 'node:fs';
+import { verifyZipContents } from './zip-contents';
+import { openSync, writeSync, closeSync } from 'node:fs';
 import { readFile, mkdtemp, rename, stat, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { PDFDocument } from 'pdf-lib';
 import { strict as assert } from 'node:assert';
 import { dirname, resolve } from 'node:path';
-import { Zip, ZipDeflate, Unzip, UnzipInflate, unzipSync } from 'fflate';
+import { Zip, ZipDeflate, unzipSync } from 'fflate';
 import { editions, sku } from '../../src/data/catalog';
 import { workById } from '../../server/press';
 import { fileSize } from '../../src/lib/file-size';
@@ -71,24 +72,7 @@ function archive(file: string, readOnly = verifyOnly) {
       close();
       assert(done);
     }
-    const pending = new Map(entries);
-    const input = new Unzip((part) => {
-      if (!pending.has(part.name)) throw Error('Лишний файл ' + part.name);
-      const hash = createHash('sha256');
-      part.ondata = (err, b, eof) => {
-        if (err) throw err;
-        hash.update(b);
-        if (eof) {
-          assert.equal(hash.digest('hex'), pending.get(part.name), part.name);
-          pending.delete(part.name);
-        }
-      };
-      part.start();
-    });
-    input.register(UnzipInflate);
-    for await (const chunk of createReadStream(file)) input.push(chunk);
-    input.push(new Uint8Array(), true);
-    assert.equal(pending.size, 0, 'Архив не читается');
+    await verifyZipContents(file, entries);
     console.log(file.split('/').pop(), entries.size, 'файлов', fileSize((await stat(file)).size));
   }
   return { add, close, finish, contains: (name: string) => entries.has(name) };

@@ -11,6 +11,7 @@ import { allowRobots, canIndex, origin, meta, privateSections } from '../src/con
 import { makePoster } from './share';
 import { packs } from '../src/data/packs';
 import { PDFDocument } from 'pdf-lib';
+import { monthFile, monthSheets } from '../src/data/month-book';
 const decode = (s: string) => s.replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"');
 const titles = new Set(),
   desc = new Set(),
@@ -44,6 +45,7 @@ const previews = new Set(
 );
 const full = new Map(editions.filter((b) => inStart(b.id)).map((b) => ['samples/' + b.id + '.pdf', b.pages]));
 if (full.size !== 2) throw Error('Неверный состав Старта');
+full.set(monthFile.slice(1), monthSheets);
 // Permit only the generated classroom scores and recordings in this public directory.
 const practiceFiles = new Map(materials().files);
 for await (const source of glob(staged + '**/*', { exclude: [staged + 'share/*'] })) {

@@ -1,6 +1,7 @@
 ---
 import LeftFiles from '../../components/books/LeftFiles.astro';
 import { editions } from '../../data/catalog';
+import { monthFile, monthSheets } from '../../data/month-book';
 import { stat } from 'node:fs/promises';
 import Site from '../../components/layout/Site.astro';
 import Icon from '../../components/ui/Icon.astro';
@@ -20,6 +21,7 @@ const files = await Promise.all(
     };
   }),
 );
+const monthSize = fileSize((await stat('public' + monthFile)).size);
 const bundle = files.find((f) => f.key === 'complete.zip')!;
 const smaller = files.filter((f) => f !== bundle);
 import { libraryParts } from '../../lib/volumes';
@@ -105,6 +107,7 @@ const illustrations = ['cut-p42', 'etch-hands', 'cut-p21', 'etch-rhythm', 'etch-
         <p>
           Нужна одна книга? В <a href="/books/">каталоге</a> у каждого издания есть свой PDF. Аудио, видео и
           материалы для печати вы найдёте на странице книги.
+          Для старта скачайте <a href={monthFile} download>«Первые 30 дней с гитарой» · PDF, {monthSheets} стр., {monthSize}</a>.
         </p>
       </div>
       <LeftFiles/>

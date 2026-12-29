@@ -1,0 +1,881 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #191914;
+  --muted: #464541;
+  --warm: #fff2b9;
+  --yellow: #ffdb21;
+  --accent: #a43411;
+  --line: #aba89c;
+  --sand: #f5f2e9;
+  --blue: #183c8c;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    400 11pt/1.37 golos,
+    sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+section {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 210mm;
+  height: 296.7mm;
+  padding: 10mm 15mm 11mm;
+  background: white;
+  break-after: page;
+  isolation: isolate;
+}
+section:last-child {
+  break-after: auto;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+.lab-title h3,
+.num,
+.stats b {
+  font-family: oswald, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.09;
+}
+h1,
+h2,
+.lab-title h3,
+h4,
+.goal,
+.lead {
+  text-wrap: pretty;
+}
+h2 {
+  font-size: 29pt;
+  margin: 5mm 0 3mm;
+}
+b,
+strong {
+  font-weight: 700;
+}
+em {
+  font-style: normal;
+  color: var(--accent);
+}
+a,
+.goto {
+  color: var(--blue);
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.24mm;
+  text-underline-offset: 0.6mm;
+  font-weight: 600;
+}
+header,
+footer,
+.titleline,
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header,
+footer {
+  font-size: 9pt;
+  font-variant-numeric: tabular-nums;
+}
+header,
+.titleline {
+  height: 10.5mm;
+  flex-shrink: 0;
+  border-bottom: 0.48mm solid var(--ink);
+  padding-bottom: 2.2mm;
+  font-weight: 650;
+}
+.brand {
+  gap: 1.9mm;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 9pt;
+  letter-spacing: 0.07em;
+}
+.brand img {
+  width: 5.1mm;
+  height: 5.5mm;
+}
+header > span:nth-child(2) {
+  margin-left: auto;
+  margin-right: 7mm;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  white-space: pre;
+}
+header > span:last-child {
+  border-left: 0.25mm solid var(--line);
+  padding-left: 5mm;
+  color: var(--muted);
+}
+footer {
+  position: absolute;
+  bottom: 10.5mm;
+  left: 15mm;
+  right: 15mm;
+  height: 8mm;
+  border-top: 0.3mm solid var(--ink);
+  padding-top: 2mm;
+  color: var(--muted);
+}
+.lead {
+  font-size: 12pt;
+  line-height: 1.37;
+}
+.code {
+  display: block;
+  width: 23mm;
+  height: 23mm;
+  flex-shrink: 0;
+}
+.code svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cover {
+  padding: 13mm 14mm;
+}
+.titleline {
+  height: 13mm;
+  letter-spacing: 0.04em;
+  font-size: 10pt;
+}
+.titleline .brand {
+  font-size: 12pt;
+}
+.titleline img {
+  width: 7.6mm;
+  height: 8mm;
+}
+.art {
+  padding-top: 17mm;
+  position: relative;
+  height: 175mm;
+}
+.art:before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  top: 9mm;
+  right: 0;
+  width: 70mm;
+  bottom: 17mm;
+  background: #ffda22;
+}
+.hero {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: 9mm;
+  height: 157mm;
+  width: 102mm;
+  object-fit: contain;
+  object-position: right top;
+}
+h1 {
+  font-size: 56pt;
+  line-height: 1.11;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+}
+h1 em {
+  display: inline-block;
+  background: var(--yellow);
+  padding: 0 3mm 2mm;
+  margin: 1.7mm 0 0 -2.5mm;
+  color: var(--ink);
+}
+.caption {
+  position: absolute;
+  left: 0;
+  bottom: 13mm;
+  font-size: 17pt;
+  line-height: 1.26;
+  letter-spacing: -0.025em;
+  font-weight: 570;
+}
+.stats {
+  display: flex;
+  margin-top: 9mm;
+  border-block: 0.45mm solid var(--ink);
+  padding: 4mm 0;
+}
+.stats > div {
+  font-size: 10.5pt;
+  font-weight: 500;
+  flex: 1;
+  padding-left: 7mm;
+  border-left: 0.25mm solid var(--line);
+}
+.stats > div:first-child {
+  padding-left: 0;
+  border: none;
+  flex: 0.72;
+}
+.stats > div:nth-child(2) {
+  flex: 1.05;
+}
+.stats b {
+  display: block;
+  font-size: 23pt;
+  margin-bottom: 1.5mm;
+}
+.bottom {
+  margin-top: auto;
+  display: flex;
+  gap: 5.5mm;
+  align-items: center;
+  padding-top: 5mm;
+  font-size: 10pt;
+  line-height: 1.36;
+}
+.bottom .code {
+  width: 29mm;
+  height: 29mm;
+}
+.bottom b {
+  font-size: 12pt;
+}
+.bottom p {
+  margin: 1.2mm 0 1.5mm;
+}
+.calendar .lead {
+  font-size: 11.1pt;
+}
+.listline,
+.slot {
+  display: grid;
+  grid-template-columns: 14mm 1fr 14mm 18mm 17mm;
+  gap: 2.5mm;
+  align-items: center;
+}
+.listline {
+  background: var(--ink);
+  color: white;
+  height: 7mm;
+  margin-top: 3mm;
+  font-size: 8.1pt;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+}
+.listline :not(:nth-child(2)),
+.slot :not(:nth-child(2)) {
+  text-align: center;
+}
+.schedule {
+  font-size: 9.9pt;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.12;
+}
+.slot {
+  height: 6.19mm;
+  border-bottom: 0.2mm solid #c6c1b6;
+}
+.slot:nth-child(even) {
+  background: #f8f7f3;
+}
+.slot.week {
+  border-top: 0.5mm solid var(--ink);
+}
+.slot > b {
+  background: var(--warm);
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-weight: 720;
+}
+.slot.week > b {
+  background: var(--yellow);
+}
+.slot .goto {
+  font-weight: 560;
+  text-decoration: none;
+}
+.box {
+  display: block;
+  justify-self: center;
+  flex-shrink: 0;
+  width: 4.35mm;
+  height: 4.35mm;
+  background: white;
+}
+.endline {
+  margin-top: 3.3mm;
+  font-size: 9.4pt;
+  color: var(--muted);
+}
+.prep {
+  margin-top: 3mm;
+  display: flex;
+  flex-direction: column;
+}
+.prep > div {
+  height: 35.75mm;
+  border-top: 0.25mm solid var(--line);
+  align-items: center;
+  display: grid;
+  grid-template-columns: 37mm 1fr;
+  gap: 5.2mm;
+}
+.prep > div img {
+  width: 37mm;
+  height: 26.5mm;
+  object-fit: cover;
+}
+.prep > div .choice {
+  object-fit: contain;
+}
+.tuner {
+  display: grid;
+  place-items: center;
+  width: 37mm;
+  height: 26.5mm;
+  background: var(--ink);
+  color: white;
+}
+.tuner div {
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  line-height: 1;
+  font-size: 10pt;
+}
+.tuner span {
+  color: var(--yellow);
+  font-size: 14pt;
+}
+.tuner strong {
+  font: 600 19pt/1 oswald;
+  color: var(--yellow);
+}
+.tuner small {
+  font-size: 9pt;
+}
+.prep h3,
+.keyline h3 {
+  font-size: 12pt;
+  margin: 0 0 0.8mm;
+  line-height: 1.13;
+}
+.prep p,
+.prep a {
+  font-size: 9.8pt;
+  line-height: 1.27;
+}
+.prep a {
+  display: inline-block;
+  margin-top: 1mm;
+  font-size: 9.2pt;
+}
+.prepare .lead {
+  font-size: 11pt;
+}
+.language figure {
+  margin: 6mm 0 4mm;
+}
+.keyline {
+  display: grid;
+  grid-template-columns: 39mm 1fr;
+  gap: 6mm;
+  align-items: start;
+  border-top: 0.25mm solid var(--line);
+  padding: 5mm 0;
+}
+.keyline > b {
+  padding: 3mm 1mm;
+  text-align: center;
+  color: var(--ink);
+  background: var(--yellow);
+  font-size: 15pt;
+  letter-spacing: 0.05em;
+}
+.keyline p,
+.tip p {
+  font-size: 11pt;
+  line-height: 1.35;
+}
+.tip {
+  background: var(--sand);
+  border-left: 1.4mm solid var(--ink);
+  padding: 4mm 5mm;
+  margin-top: 2mm;
+}
+.tip b {
+  font-size: 12pt;
+  display: block;
+  margin-bottom: 1mm;
+}
+.lesson-top {
+  display: flex;
+  align-items: center;
+  gap: 5mm;
+  margin-top: 5mm;
+}
+.num {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--yellow);
+  width: 20mm;
+  height: 19mm;
+  font-size: 26pt;
+  line-height: 1;
+  padding-bottom: 1mm;
+}
+.lesson h2 {
+  font-size: 25pt;
+  margin: 0;
+}
+.goal {
+  font-weight: 600;
+  font-size: 13pt;
+  line-height: 1.28;
+  margin-top: 4mm;
+}
+.intro {
+  font-size: 10.8pt;
+  margin-top: 3mm;
+}
+figure {
+  padding: 3.5mm 4mm 3.3mm;
+  background: var(--sand);
+  margin: 4.1mm 0;
+  break-inside: avoid;
+}
+figure h4 {
+  font-size: 11.2pt;
+  line-height: 1.19;
+  margin-bottom: 2.6mm;
+}
+figure h4 span {
+  float: right;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+figcaption {
+  font-size: 9.75pt;
+  line-height: 1.31;
+  margin-top: 2.6mm;
+  color: #35332d;
+}
+.tuning,
+.chord,
+.path {
+  display: flex;
+  gap: 1.1mm;
+  text-align: center;
+}
+.tuning > div,
+.chord > div,
+.path > div {
+  flex: 1;
+  border: solid 0.22mm #b9b6aa;
+  border-radius: 1mm;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.7mm 0;
+}
+.tuning b {
+  font: 600 14pt/1 oswald;
+}
+.tuning span {
+  display: block;
+  width: 100%;
+  background: #161612;
+  margin-block: 1.5mm;
+}
+.tuning strong {
+  font-size: 9.2pt;
+}
+.tuning .lit {
+  background: var(--yellow);
+  border-color: var(--ink);
+}
+.chord b {
+  font: 700 13pt/1 oswald;
+  display: grid;
+  place-content: center;
+  width: 7.6mm;
+  height: 7.6mm;
+  border-radius: 100%;
+  margin-block: 0.45mm;
+}
+.chord .fretted b {
+  background: #1c1a16;
+  color: white;
+}
+.chord .open b {
+  border: 0.32mm solid #1c1a16;
+}
+.chord small,
+.chord span {
+  font-size: 9pt;
+}
+.chord .skip {
+  color: #5c5a53;
+  background: transparent;
+}
+.path {
+  gap: 1.7mm;
+}
+.path > div {
+  font-weight: 650;
+  font-size: 10.5pt;
+  min-height: 15.6mm;
+  padding-inline: 1.3mm;
+}
+.path small {
+  font-weight: 740;
+  color: var(--accent);
+  font-size: 8.5pt;
+}
+.path.cells-8 > div {
+  font: 600 14pt oswald;
+}
+.path.cells-8 small {
+  display: none;
+}
+.path.cells-8 > div:nth-child(4n + 1) {
+  background: var(--yellow);
+}
+.bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5mm;
+}
+.bars.count-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.bars.count-8 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.bars > div {
+  display: flex;
+  min-height: 9.6mm;
+  align-items: stretch;
+  font-size: 11pt;
+  background: #fff;
+  border: 0.26mm solid #aca79c;
+}
+.bars > div > * {
+  display: grid;
+  place-items: center;
+}
+.bars small {
+  padding-inline: 1.7mm;
+  background: #24221c;
+  color: white;
+  font-size: 8pt;
+  font-weight: 680;
+}
+.bars b {
+  flex: 1;
+  font-weight: 650;
+  border-right: 0.22mm solid #c4c0b6;
+}
+.bars b:last-child {
+  border-right: none;
+}
+.bars b:nth-child(2) {
+  background: #ffdf44;
+}
+.bars .rest {
+  font-size: 20pt;
+  line-height: 1;
+}
+.bars .blank {
+  color: var(--blue);
+}
+.count-8 b:nth-child(2) {
+  background: #fff7cd;
+}
+.count-8 > div:nth-child(4n + 1) b {
+  background: #ffdf44;
+}
+.intro + .steps {
+  margin-top: 4.1mm;
+}
+.steps + .score {
+  margin-top: 1mm;
+  margin-bottom: 0;
+}
+.steps > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 3.5mm;
+  border-top: 0.23mm solid var(--line);
+  padding: 3.1mm 0;
+}
+.steps > div > b {
+  font: 680 15pt/1.18 oswald;
+  min-width: 5.4mm;
+  color: var(--accent);
+}
+.steps p {
+  flex: 1;
+  font-size: 11.2pt;
+  line-height: 1.34;
+}
+.steps aside {
+  display: flex;
+  gap: 1.25mm;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 12mm;
+  color: #4d4a42;
+  padding-top: 0.9mm;
+}
+.steps strong {
+  font-size: 9pt;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.companion {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+  position: absolute;
+  left: 15mm;
+  right: 15mm;
+  bottom: 23mm;
+  border-block: 0.25mm solid var(--line);
+  padding: 2mm 0;
+  font-size: 10pt;
+}
+.companion > div {
+  flex: 1;
+}
+.companion p {
+  font-size: 9.4pt;
+  line-height: 1.32;
+  margin-top: 1mm;
+}
+.companion .goto {
+  text-align: right;
+  width: 41mm;
+  line-height: 1.45;
+}
+.kicker {
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  background: var(--ink);
+  color: #fff;
+  padding: 1.6mm 3mm;
+  font-weight: 660;
+}
+.lab-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3mm;
+  margin: 5.4mm 0 3.6mm;
+}
+.lab-title h3 {
+  font-size: 23pt;
+  line-height: 1.13;
+}
+.lab-title .goto {
+  font-size: 9.5pt;
+  white-space: nowrap;
+}
+.lab .lead {
+  font-size: 11.2pt;
+}
+.form {
+  margin: 3.2mm 0 5mm;
+  padding: 2.5mm 4mm 0;
+  border-left: 1mm solid var(--yellow);
+  background: #fffdf4;
+}
+.form b {
+  font-size: 10.1pt;
+  white-space: pre-wrap;
+}
+.form div {
+  height: 14.8mm;
+  border-bottom: 0.25mm solid #b6b1a4;
+}
+.variants > div {
+  display: grid;
+  grid-template-columns: 37mm 1fr;
+  gap: 3mm;
+  align-items: start;
+  padding: 2.5mm 1.5mm;
+  border-bottom: 0.2mm solid var(--line);
+}
+.variants b,
+.variants p {
+  font-size: 10.4pt;
+  line-height: 1.32;
+}
+.variants a {
+  font-size: 9pt;
+  display: inline-block;
+  padding-top: 1mm;
+}
+.repair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+  margin-top: 4.2mm;
+}
+.repair div {
+  background: var(--sand);
+  border-top: 0.7mm solid var(--accent);
+  padding: 2.7mm 3mm;
+}
+.repair div + div {
+  border-color: #26231b;
+  background: #fff4c5;
+}
+.repair b,
+.test b {
+  display: block;
+  margin-bottom: 1.4mm;
+  line-height: 1.15;
+  font-size: 11pt;
+}
+.repair p,
+.test p,
+.fallback {
+  font-size: 10.5pt;
+  line-height: 1.31;
+}
+.test {
+  margin: 4.3mm 0 2.6mm;
+}
+.test b {
+  font-size: 12.1pt;
+}
+.composition {
+  margin-top: 4mm;
+  font-size: 10pt;
+}
+.composition > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 1.8mm;
+  gap: 1.25mm;
+}
+.composition span {
+  display: flex;
+  align-items: stretch;
+  border: 0.25mm solid var(--line);
+}
+.composition span b {
+  display: grid;
+  place-items: center;
+  width: 5.7mm;
+  background: var(--sand);
+  font-size: 9pt;
+}
+.composition span:nth-child(4n + 1) b {
+  background: var(--yellow);
+}
+.composition i {
+  flex: 1;
+  height: 9.5mm;
+}
+.note {
+  position: absolute;
+  left: 15mm;
+  right: 15mm;
+  bottom: 24mm;
+  display: grid;
+  grid-template-columns: 37mm 1fr;
+  gap: 5mm;
+  font-size: 8.9pt;
+  color: var(--muted);
+}
+.note i {
+  display: block;
+  height: 7.4mm;
+}
+.note span {
+  border-bottom: 0.22mm solid var(--ink);
+}
+.lesson.compact .steps > div {
+  padding-block: 2mm;
+}
+.lesson.compact .steps p {
+  font-size: 10.5pt;
+  line-height: 1.3;
+}
+.lesson.compact figure {
+  margin: 2.8mm 0;
+}
+.lesson.compact .goal {
+  font-size: 12pt;
+  margin-top: 3mm;
+}
+.lab.compact .variants > div {
+  padding: 1.9mm 1mm;
+}
+.lab.compact .variants p,
+.lab.compact .repair p,
+.lab.compact .test p,
+.lab.compact .fallback {
+  font-size: 10pt;
+  line-height: 1.29;
+}
+.lab.compact .repair {
+  margin-top: 3.4mm;
+}
+.lab.compact .form {
+  margin-block: 3mm 3.8mm;
+}
+.lab.compact .test {
+  margin: 3.3mm 0 2.3mm;
+}
+.lesson.roomy .steps > div {
+  padding-block: 4mm;
+}
+.lesson.roomy .steps p {
+  font-size: 11.6pt;
+}
+.lesson.roomy .intro {
+  font-size: 11.4pt;
+}
+.lab.roomy .form div {
+  height: 18.6mm;
+}
+.lab.roomy .variants > div {
+  padding-block: 3.1mm;
+}
+.lab.roomy .variants p {
+  font-size: 11pt;
+}
+.lab.roomy .repair p,
+.lab.roomy .test p,
+.lab.roomy .fallback {
+  font-size: 11pt;
+}

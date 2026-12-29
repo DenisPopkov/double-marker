@@ -55,7 +55,9 @@
 | Caveat | Пометки от руки | [SIL OFL 1.1](../public/fonts/caveat-LICENSE.txt) |
 | IBM Plex Mono | Номера выпусков, струны и выходные данные | [SIL OFL 1.1](../public/fonts/plex-mono-LICENSE.txt) |
 
-Шрифты получены из [Google Fonts](https://github.com/google/fonts). В архиве сохранены тексты лицензий и сведения об авторах. При запуске сайта внешние серверы шрифтов не используются.
+Для ввода ответов в [тетради на 30 дней](https://denispopkov.github.io/double-marker/handouts/first-month.pdf) встроен Liberation Sans Regular с кириллицей, © 2007–2011 Red Hat, Inc. Файл шрифта и условия его использования входят в `pdfjs-dist/standard_fonts` под именами `LiberationSans-Regular.ttf` и `LICENSE_LIBERATION`. Шрифт встроен без изменений.
+
+Шрифты таблицы получены из [Google Fonts](https://github.com/google/fonts). В архиве сохранены тексты лицензий и сведения об авторах. При запуске сайта внешние серверы шрифтов не используются.
 
 ## Исходники и сборка изображений
 

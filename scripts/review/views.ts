@@ -43,6 +43,36 @@ async function capture(page: Page, width: number, base: string, write: Write) {
       )
     )
       throw Error('Проверьте данные на снимке ' + id);
+    // A complete catalog needs a full-page capture. A lesson needs only its
+    // bounding rectangle, even when the document is tens of screens tall.
+    if (id === '-' && Object.values(parts).every((selector) => selector !== 'viewport')) {
+      for (const [key, selector] of Object.entries(parts)) {
+        const item = page.locator(selector).first();
+        await item.waitFor({ state: 'visible' });
+        await ready(page);
+        const clip = await item.evaluate((node) => {
+          const { top, bottom, width, height } = node.getBoundingClientRect();
+          const y = Math.max(0, Math.floor(top + scrollY) - 12);
+          return width < 70 || height < 60
+            ? null
+            : {
+                x: 0,
+                y,
+                height: Math.min(document.documentElement.scrollHeight, Math.ceil(bottom + scrollY) + 12) - y,
+              };
+        });
+        if (!clip || clip.height < 60 || clip.height > 16383) throw Error('Границы кадра ' + key);
+        const frame = await page.screenshot({
+          fullPage: true,
+          clip: { ...clip, width },
+          animations: 'disabled',
+          caret: 'hide',
+          scale: 'css',
+        });
+        await add(key, sharp(frame));
+      }
+      return;
+    }
     const buffer = await page.screenshot({
       fullPage: true,
       animations: 'disabled',

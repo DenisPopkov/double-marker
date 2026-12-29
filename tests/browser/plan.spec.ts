@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { month } from '../../server/school/month';
+import { monthFile } from '../../src/data/month-book';
 import { bookForProduct } from '../../src/data/catalog';
 import { readPath } from '../../src/data/presentation';
 import { lessons } from '../../src/data/lessons';
@@ -24,6 +25,10 @@ test('Месяц · все 30 дней открыты, в каждом есть 
     await expect(days.nth(i)).toHaveAttribute('aria-current', 'step');
     await expect(page).toHaveURL(cal + '?day=' + item.day);
     await expect(panel.locator('header h2')).toHaveText(item.title);
+    const startPage = 5 + 2 * i;
+    const sheet = page.locator('.dm-month-book a[target="_blank"]');
+    await expect(sheet).toHaveAttribute('href', monthFile + '#page=' + startPage);
+    await expect(sheet).toContainText('стр. ' + startPage + '–' + (startPage + 1));
     await expect(panel.locator('.dm-goal')).toHaveText(item.goal);
     await expect(panel.locator('.dm-steps li')).toHaveCount(item.steps.length);
     await expect(panel.locator('.dm-check')).toContainText(item.check);
@@ -45,6 +50,36 @@ test('Месяц · все 30 дней открыты, в каждом есть 
   await expect(progress).toHaveJSProperty('value', 29);
   await expect(days.last()).not.toHaveClass(/done/);
   await expect(panel.locator('.dm-check [role=status]')).toHaveCount(0);
+});
+
+test('Месяц · полную тетрадь можно скачать из календаря и раздела загрузок без JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 700 },
+  });
+  try {
+    const page = await context.newPage();
+    for (const route of [cal, '/downloads/']) {
+      await page.goto(route);
+      const pdf = page.locator('a[download][href="' + monthFile + '"]');
+      await expect(pdf).toBeVisible();
+      await expect(pdf).toContainText('64 стр.');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(
+        1,
+      );
+    }
+    const bytes = await readFile('public' + monthFile);
+    const res = await context.request.get(monthFile);
+    expect(res.ok()).toBe(true);
+    expect(res.headers()['content-type']).toContain('application/pdf');
+    expect((await res.body()).equals(bytes)).toBe(true);
+  } finally {
+    await context.close();
+  }
 });
 
 test('Месяц · ссылка на конкретный день, вариант для гитары, таймер и сохранение шага', async ({ page }) => {

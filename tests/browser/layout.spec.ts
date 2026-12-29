@@ -7,6 +7,7 @@ import { shots, sessions, license } from '../../src/school/hands/scenes';
 import { courseRoot, courseUrl, courseChecksums } from '../../src/lib/courses';
 import { academySets, setLink } from '../../src/data/academy-sets';
 import { stat } from 'node:fs/promises';
+import { dayPage, monthFile } from '../../src/data/month-book';
 import { bookForProduct, editions, sku } from '../../src/data/catalog';
 import { readPath } from '../../src/data/presentation';
 import { bookPhoto, calendarPhoto, fieldLesson, photoInfo } from '../../src/data/field';
@@ -239,7 +240,10 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
       expect(dest.origin, route + ' → ' + url).toEqual(origin);
       expect(url.endsWith('#'), route + ' → ' + url).toBeFalsy();
       links.add(dest.pathname);
-      if (dest.hash === '#video-practice') {
+      if (dest.pathname === monthFile && dest.hash) {
+        expect(route).toBe('/school/month/');
+        expect(dest.hash).toBe('#page=' + dayPage(1));
+      } else if (dest.hash === '#video-practice') {
         expect(dest.pathname, route).toBe(route);
         expect(dest.search, route).toMatch(/^\?chapter=[1-9]\d*&film=1$/);
         movies.set(route, url);
@@ -262,6 +266,13 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
       expect(license.status(), route).toBe(200);
       expect(await license.text(), route).toMatch(/license|copyright/i);
       expect(Number(license.headers()['content-length']), route).toBe((await stat('public' + route)).size);
+      continue;
+    }
+    if (route === monthFile) {
+      const response = await checkFileLink(request, route);
+      expect(response.status(), route).toBe(200);
+      expect(response.headers()['content-type']).toContain('application/pdf');
+      expect(Number(response.headers()['content-length'])).toBe((await stat('public' + monthFile)).size);
       continue;
     }
     if (!found.has(route)) {
