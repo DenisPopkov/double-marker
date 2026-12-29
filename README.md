@@ -290,7 +290,7 @@ npm start
 
 Ветка `main` содержит исходники. В `gh-pages` находится готовая школа. На GitHub Pages упражнения и синтез звука выполняет Web Worker. При локальном запуске за них отвечает Fastify. Обе версии используют одни и те же рукописи, партитуры и правила проверки.
 
-[Сборка и перенос материалов](docs/owner.md) · [Подготовка GitHub Pages](docs/pages.md) · [Рабочие тетради](docs/stage6/workshops.md)
+[Устройство школы](docs/architecture.md) · [Сборка и перенос материалов](docs/owner.md) · [Проверка выпуска](docs/qa.md) · [Подготовка GitHub Pages](docs/pages.md) · [Рабочие тетради](docs/stage6/workshops.md)
 
 </details>
 
