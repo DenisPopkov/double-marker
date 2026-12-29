@@ -1,3 +1,4 @@
+import { sources as reports } from '../../server/school/history';
 import { leftFiles } from '../../src/school/orientation/editions';
 import { shots, sessions, license } from '../../src/school/hands/scenes';
 import { courseRoot, courseUrl } from '../../src/lib/courses';
@@ -134,6 +135,7 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
       .map(([, href]) => new URL(href).href),
   );
   const schoolSources = new Map<string, Set<string>>([
+    ['/books/changes/', reports],
     [
       '/downloads/',
       new Set([

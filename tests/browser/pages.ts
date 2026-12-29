@@ -33,6 +33,7 @@ export const routes = [
   '/legal/',
   ...legal.map((p) => '/legal/' + p.slug + '/'),
   '/books/',
+  '/books/changes/',
   ...editions.map(bookPath),
   '/learn/',
   ...paths.map((p) => '/learn/' + p.slug + '/'),

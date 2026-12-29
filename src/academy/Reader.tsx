@@ -1032,6 +1032,7 @@ function Study({ book, next }: Props) {
           Рабочая тетрадь · PDF с QR
         </a>
         <a href="/school/glossary/">Музыкальный словарь ↗</a>
+        <a className="book-revision" href={'/books/changes/' + (number ? '?chapter=' + number : '') + '#' + id}>История изменений ↗</a>
         {!!number && <AddToBook item={id+'.'+number}/>}
         {!!number && <ReportButton place={{type:'lesson',chapter:number}} />}
         {!!number && (

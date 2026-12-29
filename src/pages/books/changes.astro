@@ -1,0 +1,216 @@
+---
+import Site from '../../components/layout/Site.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { calendar, history, webDate, webReport } from '../../../server/school/history';
+import '../../styles/book-history.css';
+const total = history.reduce((n, r) => n + r.updates.length, 0);
+const web = calendar(webDate);
+const dates = [...new Set(history.map((r) => r.date))].sort().reverse();
+---
+
+<Site
+  title="История изменений книг"
+  description="Даты выхода 100 изданий. Найдите правку по книге или ключевому слову, откройте нужную главу и сравните печатную и электронную версии."
+>
+  <section class="hj wrap" data-journal>
+    <a class="hj-back" href="/books/">
+      <Icon name="left" size={18} /> Все издания
+    </a>
+    <div class="hj-title">
+      <div>
+        <p class="eyebrow">Редакторский журнал</p>
+        <h1>
+          История
+          <br />
+          изменений
+        </h1>
+      </div>
+      <div class="hj-intro">
+        <div class="hj-ledger">
+          <span>
+            <b>{history.length}</b> книг
+          </span>
+          <span>
+            <b>{total}</b> заметок
+          </span>
+        </div>
+        <p>
+          Что уточнили в нотах, заданиях и записях. Дата издания показывает, когда версия с правками вышла в
+          открытом репозитории. Дополнения к читалке отмечены отдельно.
+        </p>
+        <a href={webReport} target="_blank" rel="noreferrer">
+          Как проверяли материалы ↗
+        </a>
+      </div>
+    </div>
+    <form class="hj-filter" role="search" aria-label="Поиск по журналу" data-find hidden>
+      <label>
+        Книга или исправление
+        <input
+          type="search"
+          maxlength="90"
+          placeholder="Например, P07 или затакт"
+          name="q"
+          autocomplete="off"
+        />
+      </label>
+      <label>
+        Выход издания
+        <select name="date">
+          <option value="">Все даты</option>
+          {dates.map((d) => (
+            <option value={d}>{calendar(d)}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Что изменилось
+        <select name="type">
+          <option value="">Все материалы</option>
+          <option value="ear">Разбор на слух</option>
+          <option value="extra">Задания после ответа</option>
+          <option value="left">PDF для левшей</option>
+          <option value="1">Издание 1</option>
+          <option value="2">Издание 2</option>
+          <option value="3">Издание 3</option>
+        </select>
+      </label>
+      <button type="reset">Сбросить</button>
+    </form>
+    <div class="hj-sum">
+      <p role="status" data-counter>
+        Книг в журнале · {history.length}
+      </p>
+      <button data-unfold type="button" aria-expanded="false" hidden>
+        Раскрыть все ↓
+      </button>
+    </div>
+    <p class="hj-empty" hidden>
+      Такой записи пока нет. Уберите фильтр или введите часть названия книги.
+    </p>
+    <div class="hj-list">
+      {history.map((r, i) => (
+        <details
+          class="hj-entry"
+          id={r.id}
+          data-date={r.date}
+          data-options={[
+            r.version,
+            r.sounds.length ? 'ear' : '',
+            r.extra.length ? 'extra' : '',
+            r.left ? 'left' : '',
+          ].join(' ')}
+          data-limit={r.chapters}
+          open={i === 0}
+        >
+          <summary>
+            <span class="hj-id" style={{ '--hj-color': r.tint }}>
+              {r.code}
+            </span>
+            <span class="hj-name">{r.title}</span>
+            <span class="hj-edition">
+              Издание {r.version} · {r.pages} стр.<time datetime={r.date}>{calendar(r.date)}</time>
+            </span>
+            <span class="hj-plus" aria-hidden="true"></span>
+          </summary>
+          <div class="hj-body">
+            <div class="hj-links">
+              <a href={r.book}>О книге</a>
+              <a href={r.read}>Читать ↗</a>
+              <a
+                href={'/books/changes/#' + r.id}
+                class="hj-permanent"
+                aria-label={'Прямая ссылка на запись ' + r.code}
+              >
+                Ссылка на запись
+              </a>
+            </div>
+            <div data-context hidden></div>
+            <div class="hj-event">
+              <div>
+                <time datetime={r.date}>{calendar(r.date)}</time>
+                <h2>Издание {r.version}</h2>
+              </div>
+              <div>
+                <ul class="hj-details">
+                  {r.updates.map((item) => (
+                    <li data-first={item.from} data-last={item.last}>
+                      <a
+                        href={item.link}
+                        aria-label={item.label + (item.from !== item.last ? ' · Открыть начало' : '')}
+                      >
+                        {item.label} ↗
+                      </a>
+                      <p>{item.text}</p>
+                    </li>
+                  ))}
+                </ul>
+                <div class="hj-links">
+                  <a href={r.report} target="_blank" rel="noreferrer">
+                    Весь отчёт ↗
+                  </a>
+                  {r.appendix && (
+                    <a href={r.appendix} target="_blank" rel="noreferrer">
+                      Проверка указателя ↗
+                    </a>
+                  )}
+                  <a href={r.commit} target="_blank" rel="noreferrer">
+                    Исходники версии ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="hj-event hj-web">
+              <div>
+                <time datetime={webDate}>{web}</time>
+                <h2>На сайте</h2>
+              </div>
+              <div>
+                <p>
+                  Добавили озвучку глав, упрощённые объяснения и проверку по памяти через 7 и 30 дней. Номер
+                  печатного издания сохранился.
+                </p>
+                <ul class="hj-links">
+                  <li>
+                    <a href={r.read + '?chapter=1'}>Открыть первую главу ↗</a>
+                  </li>
+                  {r.left && (
+                    <li>
+                      <a href={'/api/editions/' + r.id + '/left.pdf'} download>
+                        PDF для левшей ↓
+                      </a>
+                    </li>
+                  )}
+                </ul>
+                {r.sounds.length > 0 && (
+                  <p class="hj-example">
+                    <b>Заданий с разбором записи · {r.sounds.length}.</b> После ответа можно увидеть ноты, паузы
+                    и акценты. <a href={r.sounds[0]}>Попробовать ↗</a>
+                  </p>
+                )}
+                {r.extra.length > 0 && (
+                  <details class="hj-more">
+                    <summary>Дополнительные задания после ответа · {r.extra.length}</summary>
+                    {r.extra.map((v) => (
+                      <a href={v.link}>
+                        <span>{v.loc}</span>
+                        {v.title} ↗
+                      </a>
+                    ))}
+                  </details>
+                )}
+              </div>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+    <a class="hj-back" href="#top">
+      К началу ↑
+    </a>
+  </section>
+  <script>
+    import { setupHistory } from '../../school/bookHistory';
+    setupHistory();
+  </script>
+</Site>

@@ -203,6 +203,10 @@
 
 [Ученик · 5 страниц](docs/academy/examples/first-week.pdf) · [Преподаватель · 4 страницы](docs/academy/examples/first-week-key.pdf) · [Скачать план для редактирования](https://github.com/DenisPopkov/double-marker/raw/main/docs/academy/examples/first-week.json) · [Как изменить пример](docs/academy/teacher.md)
 
+### Что изменилось в книге
+
+В [истории 100 книг](https://denispopkov.github.io/double-marker/books/changes/) собрано 288 редакторских заметок. Найдите [затакт](https://denispopkov.github.io/double-marker/books/changes/?q=затакт) или проверьте, [когда заглушить ре перед половинной паузой](https://denispopkov.github.io/double-marker/books/changes/?chapter=3#p02). Из записи можно сразу перейти в главу. [Как читать даты и версии](docs/academy/changes.md).
+
 ### Что осталось в памяти
 
 [Календарь проверок](https://denispopkov.github.io/double-marker/school/review/) предложит новый вопрос и практику через 7 и 30 дней после завершения темы. [Как получить зачёт и перенести даты](docs/academy/review-calendar.md).
