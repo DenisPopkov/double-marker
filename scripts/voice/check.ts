@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { strict as assert } from 'node:assert';
 import { library } from './catalog';
-import { releaseAudio, type Voice } from '../../src/school/reader/listening';
+import { downloadVoice } from './download';
+import type { Voice } from '../../src/school/reader/listening';
 type Track = Voice & { source: string; sha256: string; id: string };
 const books = library();
 const args = process.argv.slice(2);
@@ -46,12 +47,7 @@ for (const book of books) {
   const file = dir + id + '.mp3';
   if (!args.includes('--text')) {
     if (args.includes('--fetch') && !existsSync(file)) {
-      const response = await fetch(releaseAudio + '/' + id + '.mp3', { signal: AbortSignal.timeout(120000) });
-      if (!response.ok) throw Error('Загрузка ' + id + ' · HTTP ' + response.status);
-      const bytes = new Uint8Array(await response.arrayBuffer());
-      assert.equal(hash(bytes), sha256, id);
-      writeFileSync(file + '.part', bytes, { flag: 'wx' });
-      renameSync(file + '.part', file);
+      await downloadVoice(dir, track);
       console.log('Загружена ' + id);
     }
     const bytes = readFileSync(file);
