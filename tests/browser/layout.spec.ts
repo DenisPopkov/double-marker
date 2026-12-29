@@ -368,15 +368,23 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
   // A movie lives in one particular chapter. Resolve the whole URL and check
   // that a real player is visible, even if the first chapter has no movie.
   expect([...movies.keys()].sort()).toEqual(editions.map(readPath).sort());
-  for (const b of editions) {
-    const url = movies.get(readPath(b))!;
-    await paceReading(readPath(b), test.info().config.workers);
-    const response = await page.goto(url);
-    expect(response?.status(), url).toBe(200);
-    const movie = page.locator('#video-practice[open] video');
-    await expect(movie, url).toHaveAttribute('src', '/api/editions/' + sku(b) + '/demo.mp4');
-    await expect(movie, url).toBeInViewport();
-    expect(await movie.evaluate((v: HTMLVideoElement) => v.paused), url).toBe(true);
+  // Keep the same saved state, but start a separate tab for the media
+  // sweep instead of retaining the navigation history of the entire site.
+  const viewer = await page.context().newPage();
+  try {
+    for (const b of editions) {
+      const url = movies.get(readPath(b))!;
+      await paceReading(readPath(b), test.info().config.workers);
+      const response = await viewer.goto(url);
+      expect(response?.status(), url).toBe(200);
+      const movie = viewer.locator('#video-practice[open] video');
+      await expect(movie, url).toHaveAttribute('src', '/api/editions/' + sku(b) + '/demo.mp4');
+      await expect(movie, url).toBeInViewport();
+      expect(await movie.evaluate((v: HTMLVideoElement) => v.paused), url).toBe(true);
+      expect(viewer.url()).toBe(url);
+    }
+  } finally {
+    await viewer.close();
   }
   expect(links.has('/fretboard/')).toBe(false);
   const removed = await request.get('/fretboard/');

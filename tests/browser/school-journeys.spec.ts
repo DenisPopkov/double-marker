@@ -9,6 +9,41 @@ async function lesson(page: Page, id: string) {
 const action = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const select = (page: Page, name: string) => page.getByRole('combobox', { name, exact: true });
 
+test('Продолжить занятие открывает видео, аудиокнигу и последнюю страницу PDF без автозапуска', async ({
+  page,
+}) => {
+  const resume = async (href: string) => {
+    await page.goto('/');
+    const link = page.locator('[data-home-action]');
+    await expect(link).toHaveAttribute('href', href);
+    await link.click();
+  };
+  const movie = '/read/polifoniya/?chapter=18&film=1#video-practice';
+  await page.goto(movie);
+  await expect(page.locator('#video-practice[open] video')).toBeInViewport();
+  await resume(movie);
+  const video = page.locator('#video-practice[open] video');
+  await expect(video).toBeInViewport();
+  await expect(video).toHaveJSProperty('paused', true);
+  await page.locator('#video-practice summary').click();
+  await expect(page.locator('#video-practice')).toHaveJSProperty('open', false);
+  await resume('/read/polifoniya/?chapter=18');
+  await expect(page.locator('#video-practice')).toHaveJSProperty('open', false);
+  const voice = '/read/intervaly/?chapter=1&listen=1#audiobook';
+  await page.goto(voice);
+  await expect(page.locator('#rd-listen-more')).toBeVisible();
+  await resume(voice);
+  await expect(page.locator('#rd-listen-more')).toBeVisible();
+  await expect(page.locator('#audiobook audio')).toHaveJSProperty('paused', true);
+  await page.goto('/read/intervaly/?view=print&paper=3');
+  const menu = page.getByLabel('Перейти к странице', { exact: true });
+  await expect(menu).toHaveValue('2');
+  await menu.selectOption('21');
+  await expect(menu).toHaveValue('21');
+  await resume('/read/intervaly/?view=print&paper=22');
+  await expect(menu).toHaveValue('21');
+});
+
 test('Из открытой главы к объяснению, примеру и первой практике без аккаунта', async ({ page }) => {
   await lesson(page, 'p02');
   await page.getByRole('link', { name: 'Спросить по главе ↗', exact: true }).click();

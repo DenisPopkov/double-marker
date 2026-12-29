@@ -31,6 +31,12 @@ describe('Путь через школу',()=>{
  expect(locationSkill(new URLSearchParams('branch=3&level=6'),0)).toBe(45);
  expect(locationSkill(new URLSearchParams('branch=40&level=-8'),12)).toBe(12);
  expect(returnLink('/academy/?level=3&branch=1&token=secret')).toBe('/academy/?level=3&branch=1');
+ expect(returnLink('/read/polifoniya/?chapter=18#video-practice')).toBe('/read/polifoniya/?chapter=18&film=1#video-practice');
+ expect(returnLink('/read/intervaly/?chapter=1&listen=1#audiobook')).toBe('/read/intervaly/?chapter=1&listen=1#audiobook');
+ expect(returnLink('/read/intervaly/?view=print&paper=42&token=secret')).toBe('/read/intervaly/?view=print&paper=42');
+ expect(returnLink('/read/intervaly/?paper=42&film=secret')).toBe('/read/intervaly/');
+ expect(returnLink('/read/intervaly/?view=print&paper=-1')).toBe('/read/intervaly/?view=print');
+ expect(returnLink('/lessons/sound-01/?view=print&listen=1&film=1')).toBe('/lessons/sound-01/');
  for(const x of ['//x.y/','/read//x/','https://x.y/lesson','/school/offline/','javascript:alert(1)','/lessons/../../example/'])expect(returnLink(x)).toBeNull();
  });
  it('30 занятий состоят из полных тактов, слышны в пределах буфера',()=>{
