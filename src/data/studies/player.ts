@@ -179,6 +179,8 @@ export function initStudy(root: HTMLElement) {
   const mark = pass.querySelector<HTMLButtonElement>('button')!;
   function sync() {
     const done = readProgress().has(id);
+    const schedule = pass.querySelector<HTMLElement>('[data-recall]');
+    if (schedule) schedule.hidden = !done;
     mark.textContent = done ? '✓ Урок пройден' : 'Отметить пройденным';
     mark.setAttribute('aria-pressed', String(done));
     status.textContent = done

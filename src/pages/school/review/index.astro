@@ -1,0 +1,11 @@
+---
+import Site from '../../../components/layout/Site.astro';
+import { Review } from '../../../school/recall/Review';
+---
+
+<Site
+  title="Проверка по памяти"
+  description="Проверьте себя через 7 и 30 дней после завершения урока, главы или этапа программы. Задания на слух и практика с самопроверкой."
+>
+  <Review client:load />
+</Site>

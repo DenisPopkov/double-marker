@@ -200,6 +200,7 @@ const count = card.stages.length;
 
 <script>
   import { completedStages, programKey, stageRef } from '../../school/program-model';
+  import { recordChanges } from '../../school/recall/clock';
   import { storeLocal } from '../../school/local';
   const root = document.querySelector<HTMLElement>('[data-program]')!;
   const plan = root.dataset.program!;
@@ -253,6 +254,7 @@ const count = card.stages.length;
         status.textContent = 'Браузер не сохранил отметку. Проверьте доступ к данным сайта.';
         return;
       }
+      recordChanges([[ref(i), !removing]]);
       render();
       const next = remaining(done);
       if (next >= 0 && !removing) select(next, true);

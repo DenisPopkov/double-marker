@@ -154,6 +154,7 @@ const initial = flows[0];
             <span class="save" role="status">
               Прогресс сохранится в этом браузере.
             </span>
+            <a data-recall hidden href={'/school/review/?topic=' + id}>Проверка через 7 и 30 дней ↗</a>
           </div>
         </div>
         <aside class="toc">
@@ -270,6 +271,7 @@ const initial = flows[0];
     done.setAttribute('aria-pressed', String(passed));
     done.querySelector('span')!.textContent = passed ? 'Урок пройден' : 'Отметить пройденным';
     tag.hidden = !passed;
+    article.querySelector<HTMLElement>('[data-recall]')!.hidden = !passed;
     table.forEach((el) => el.classList.toggle('seen', progress.has(el.dataset.toc!)));
     msg.textContent = passed
       ? 'Чтобы отменить отметку, нажмите ещё раз.'
@@ -584,6 +586,7 @@ const initial = flows[0];
     gap: 12px 22px;
     flex-wrap: wrap;
   }
+  [data-recall] { font-size:0.92rem; text-decoration:underline; }
   .save {
     font-size: 14px;
     line-height: 1.36;

@@ -1,3 +1,4 @@
+import {recordChanges} from './recall/clock';
 import {FieldPhoto} from '../pathway/FieldPhoto';
 import {calendarPhoto} from '../data/field';
 import {BeforePlaying,DaySounds} from '../pathway/MonthPractice';
@@ -80,7 +81,9 @@ export function Month({ diary, intro }: { diary: string; intro: string }) {
   function save(changes: Partial<MonthState>) {
     const next = { ...state, ...changes };
     update(next);
-    warn(!storeLocal(monthKey, next));
+    const stored = storeLocal(monthKey, next);
+    if (stored && changes.done && !changes.done[day]) recordChanges([['month-' + day, false]]);
+    warn(!stored);
   }
   function go(n: number) {
     if (n < 1 || n > 30) return;

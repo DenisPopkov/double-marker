@@ -1,3 +1,4 @@
+import {recordChanges} from '../school/recall/clock';
 import { readLocal,storeLocal,today } from '../school/local';
 import {skills} from './course';
 export const mapKey='dm.pathway.v1';
@@ -13,7 +14,17 @@ export function mapState(raw=readLocal<Partial<MapState>>(mapKey,{})):MapState{
  const active=Number.isInteger(raw?.active)&&skills[raw?.active??-1] ? raw.active!:0;
  return {active,done,exams};
 }
-export const saveMap=(data:MapState)=>storeLocal(mapKey,data);
+export function saveMap(data: MapState) {
+ const before = mapState();
+ const ok = storeLocal(mapKey, data);
+ if (ok) {
+  const changes: [string, boolean][] = [];
+  for (const [k, prefix] of [['done', 'skill-'], ['exams', 'exam-']] as const)
+   for (const n of Object.keys(before[k])) if (!data[k][+n]) changes.push([prefix + n, false]);
+  recordChanges(changes);
+ }
+ return ok;
+}
 export function mark(state:MapState,id:number,exam=false,day=today()){
  const key=exam?'exams':'done';const values={...state[key]};
  if(values[id])delete values[id];else values[id]=day;

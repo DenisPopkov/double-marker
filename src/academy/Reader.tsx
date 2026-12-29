@@ -1,3 +1,4 @@
+import {afterChapter} from '../school/recall/clock';
 import {leftFiles,editionFile} from '../school/orientation/editions';
 import {useLeft} from '../school/orientation/useLeft';
 import {useWording} from '../school/orientation/useLeft';
@@ -764,6 +765,9 @@ function Section({
                 go={() => (mark.task === 1 ? open('task', 2) : isLast ? finish() : to(index + 1))}
               />
             )}
+            {quiz && mark.done.includes(index * 2) && mark.done.includes(index * 2 - 1) && (
+              <a className="ac-text" href={'/school/review/?topic=' + chapter.id + '.' + index}>Проверка через 7 и 30 дней ↗</a>
+            )}
             {player.error && <p role="alert">{player.error}</p>}
           </div>
           <Notebook key={'task-' + index} chapter={chapter} />
@@ -922,7 +926,9 @@ function Study({ book, next }: Props) {
     setMark(item);
     setResume(null);
     expand(false);
-    status(saveMark(id, item));
+    const stored = saveMark(id, item);
+    if (stored && patch.done) afterChapter(id, item.chapter, mark.done, item.done);
+    status(stored);
     if (location.search) history.replaceState(history.state, '', location.pathname);
     if (top) {
       position.current = 0;

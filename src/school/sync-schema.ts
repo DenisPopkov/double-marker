@@ -1,3 +1,4 @@
+import {recallKey,validPlans} from './recall/clock';
 import { awardKey, goals } from './achievements/marks';
 import { validExecution } from './progress/execution';
 import { paragraphKey, preferencesKey } from './reader/ink';
@@ -231,6 +232,7 @@ const records = new Map<string, z.ZodType>([
       .max(160),
   ],
   ['dm.intro.v1', intro],
+  [recallKey, z.custom(validPlans)],
   ['dm.lessons.v1', progress],
   ['dm.recent.v1', recent],
   ['dm.practice.v1', practice],
@@ -346,7 +348,10 @@ function ordinary(value: unknown, depth = 0): boolean {
 }
 export function validItem(key: string, value: unknown) {
   const type = schema(key);
-  return !!type && ordinary(value) && type.safeParse(value).success;
+  const safe = key === recallKey
+    ? isRecord(value) && Object.keys(value).length <= 2800 && Object.values(value).every((row) => ordinary(row, 1))
+    : ordinary(value);
+  return !!type && safe && type.safeParse(value).success;
 }
 export function validItems(data: unknown, includeText: boolean): data is SyncItems {
   return (

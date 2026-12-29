@@ -1,3 +1,4 @@
+import {checkLink, upcoming} from './recall/queue';
 import { PracticeStats } from './PracticeStats';
 import { useEffect, useState, useMemo } from 'react';
 import { api, problem } from '../lib/api';
@@ -36,12 +37,14 @@ const qualities = ['Пока трудно', 'С подсказкой', 'Само
 const modes = ['Сегодня', 'Мой прогресс', 'Избранное', 'Библиотека', 'Перенос'];
 const hashes = ['today', 'results', 'saved', 'library', 'sync'];
 type Link = { title: string; url: string; sub: string; body?: string; ref?: string };
-function collect(shelf: StudentShelf) {
-  const done = readProgress(),
+function collect(shelf: StudentShelf, active: boolean) {
+  const done = active ? readProgress() : new Set<string>(),
     positions: Record<string, number> = {},
     marks: Link[] = [],
     recent: Link[] = [];
-  const month = monthState();
+  const month: ReturnType<typeof monthState> = active
+    ? monthState()
+    : { day: 1, instrument: 'acoustic', checks: {}, done: {} };
   for (const day of Object.keys(month.done)) done.add('day-' + day);
   for (const b of shelf.books) {
     if (!began(b.id)) continue;
@@ -82,7 +85,7 @@ function collect(shelf: StudentShelf) {
       });
     }
   }
-  const history = parseHistory(JSON.stringify(readLocal(practiceHistoryKey, [])));
+  const history = parseHistory(active ? JSON.stringify(readLocal(practiceHistoryKey, [])) : '[]');
   const stages = completedStages();
   const programs = (shelf.programs ?? [])
     .map((p) => {
@@ -101,7 +104,7 @@ function collect(shelf: StudentShelf) {
     positions,
     history,
     stats: historyStats(history),
-    log: practiceLog(),
+    log: active ? practiceLog() : [],
     programs,
     completed,
   };
@@ -145,8 +148,16 @@ export function Dashboard() {
     [active, step] = useState(0),
     [newPlan, resetPlan] = useState(0);
   const [staged, review] = useState<PracticeLog[]>([]);
-  const data = useMemo(() => collect(shelf), [shelf, update]);
+  // Start from the same empty journal on the server and during hydration.
+  const data = useMemo(() => collect(shelf, update > 0), [shelf, update]);
   const day = today();
+  const checks = useMemo(() => shelf.books.length ? upcoming(shelf, day).filter(row => row.next?.status === 'due') : [], [shelf, day, update]);
+  useEffect(() => {
+    const next = new Date();
+    next.setHours(24, 0, 1, 0);
+    const timer = setTimeout(() => refreshLocal((n) => n + 1), Math.max(10, next.getTime() - Date.now()));
+    return () => clearTimeout(timer);
+  }, [day]);
   const queue = useMemo(
     () => suggest(shelf, opts, data.done, staged, day, data.positions),
     [shelf, opts, staged, day, newPlan],
@@ -267,6 +278,9 @@ export function Dashboard() {
                 {countText(new Set(data.log.map((x) => x.date)).size, 'день', 'дня', 'дней')} в журнале
               </span>
               <span>{data.marks.length} в избранном</span>
+              <a className="jm-link" href={checkLink()}>
+                Проверка по памяти ↗
+              </a>
               <a className="jm-link" href="/academy/">
                 Карта обучения ↗
               </a>
@@ -304,6 +318,12 @@ export function Dashboard() {
           </p>
         )}
         {!opened && !fault && screen !== 4 && <p role="status">Загружаем материалы…</p>}
+        {screen === 0 && !!checks.length && (
+          <a className="dm-review-soon" href={checkLink(checks[0].ref)}>
+            <b>Пора проверить · {countText(checks.length,'тема','темы','тем')}</b>
+            <span>{checks[0].title} →</span>
+          </a>
+        )}
         {screen === 0 && (
           <div className="dm-desk-body">
             <div>

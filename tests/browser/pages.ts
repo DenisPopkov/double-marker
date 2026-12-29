@@ -46,6 +46,7 @@ export const schoolScreens = new Map([
   ['/school/glossary/', '.gl-query input:enabled'],
   ['/school/teacher/', '.tc-find'],
   ['/school/courses/', '.ck-choice form'],
+  ['/school/review/', '.rc-list'],
   ['/school/progress/', '.gp-wrap'],
   ['/school/achievements/', '.aw-wrap'],
   ['/school/audiobooks/', '.vb-library'],

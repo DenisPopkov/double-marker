@@ -35,6 +35,7 @@ const labels: Record<string, string> = {
   'dm.workbooks.v1': 'Место чтения в тетрадях',
   'dm.shelf.v1': 'Книги и тетради на полке',
   'dm.intro.v1': 'Вводное занятие',
+  'dm.recall.v1': 'Проверки через 7 и 30 дней',
   'dm.lessons.v1': 'Завершённые уроки',
   'dm.recent.v1': 'Последний урок',
   'dm.practice.v1': 'Результаты тренажёров',
@@ -125,6 +126,7 @@ function description(key: string, value: unknown): string {
       );
     return value.length ? value.join(', ') : 'Пусто';
   }
+  if (key === 'dm.recall.v1') return 'Тем с датой завершения — ' + counts(value);
   if (!isRecord(value)) return String(value ?? '');
   if (key === 'dm.workbooks.v1')
     return Object.entries(value)

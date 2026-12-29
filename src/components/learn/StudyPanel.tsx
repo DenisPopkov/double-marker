@@ -278,6 +278,7 @@ export default function StudyPanel({ l, scene, rate, offline }: StudyProps) {
           Отметить пройденным
         </button>
         <span role="status">Прогресс сохранится в этом браузере.</span>
+        {!offline && <a hidden data-recall="" href={'/school/review/?topic=' + l.id}>Проверка через 7 и 30 дней ↗</a>}
       </div>
     </article>
   );

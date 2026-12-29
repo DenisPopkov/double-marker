@@ -187,6 +187,10 @@
 
 [Ученик · 5 страниц](docs/academy/examples/first-week.pdf) · [Преподаватель · 4 страницы](docs/academy/examples/first-week-key.pdf) · [Скачать план для редактирования](https://github.com/DenisPopkov/double-marker/raw/main/docs/academy/examples/first-week.json) · [Как изменить пример](docs/academy/teacher.md)
 
+### Что осталось в памяти
+
+[Календарь проверок](https://denispopkov.github.io/double-marker/school/review/) предложит новый вопрос и практику через 7 и 30 дней после завершения темы. [Как получить зачёт и перенести даты](docs/academy/review-calendar.md).
+
 ### Где хранится прогресс
 
 Отметки, заметки и собственные записи сохраняются в браузере на устройстве. Микрофон нужен только для упражнений, где вы сами включаете прослушивание. Перед сменой браузера или адреса сайта перенесите отметки через [файл прогресса](https://denispopkov.github.io/double-marker/school/#sync). Записи своих исполнений скачивайте отдельно.

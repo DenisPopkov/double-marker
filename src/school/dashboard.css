@@ -392,3 +392,16 @@
   display: block;
   font-size: 14px;
 }
+
+.dm-review-soon {
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px 28px;
+ justify-content:space-between;
+ padding:18px 22px;
+ margin-top:22px;
+ background:var(--yellow);
+ color:var(--ink);
+ overflow-wrap:anywhere;
+}
+.dm-review-soon:hover { text-decoration:underline; }

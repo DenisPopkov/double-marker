@@ -1,3 +1,4 @@
+import {changedLessons} from '../school/recall/clock';
 export const progressKey = 'dm.lessons.v1';
 export const lastKey = 'dm.recent.v1';
 export function readProgress(): Set<string> {
@@ -11,7 +12,9 @@ export function readProgress(): Set<string> {
 }
 export function saveProgress(done: Set<string>) {
   try {
+    const before = readProgress();
     localStorage.setItem(progressKey, JSON.stringify([...done]));
+    changedLessons(before, done);
     return true;
   } catch {
     return false;
