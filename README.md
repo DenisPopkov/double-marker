@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://denispopkov.github.io/double-marker/"><strong>Открыть школу</strong></a> ·
   <a href="https://denispopkov.github.io/double-marker/read/odna-nota/?chapter=1&amp;intro=1">Первое занятие</a> ·
+  <a href="docs/academy/README.md">40 способов заниматься</a> ·
   <a href="https://denispopkov.github.io/double-marker/lessons/">500 уроков</a> ·
   <a href="https://denispopkov.github.io/double-marker/books/">Библиотека</a> ·
   <a href="https://denispopkov.github.io/double-marker/school/audiobooks/">Аудиокниги</a> ·

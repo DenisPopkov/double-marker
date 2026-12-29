@@ -4,10 +4,10 @@
 
 | Ссылка                                           | Упражнение      | Первое действие                                                   |
 | ------------------------------------------------ | --------------- | ----------------------------------------------------------------- |
-| [/school/tuner/](/school/tuner/)                 | Открытые струны | Оставить автоопределение или выбрать номер вручную                |
-| [?mode=accuracy](/school/tuner/?mode=accuracy)   | Точность        | Сыграть до на третьей струне, пятый лад                           |
-| [?mode=bend](/school/tuner/?mode=bend)           | Бенд            | Сравнить ре на третьей струне, седьмой лад, и ре-диез на восьмом  |
-| [?mode=stability](/school/tuner/?mode=stability) | Стабильность    | Удержать до две секунды, дать полсекунды запаса на атаку и снятие |
+| [/school/tuner/](https://denispopkov.github.io/double-marker/school/tuner/)                 | Открытые струны | Оставить автоопределение или выбрать номер вручную                |
+| [?mode=accuracy](https://denispopkov.github.io/double-marker/school/tuner/?mode=accuracy)   | Точность        | Сыграть до на третьей струне, пятый лад                           |
+| [?mode=bend](https://denispopkov.github.io/double-marker/school/tuner/?mode=bend)           | Бенд            | Сравнить ре на третьей струне, седьмой лад, и ре-диез на восьмом  |
+| [?mode=stability](https://denispopkov.github.io/double-marker/school/tuner/?mode=stability) | Стабильность    | Удержать до две секунды, дать полсекунды запаса на атаку и снятие |
 
 ## Быстрая проверка
 

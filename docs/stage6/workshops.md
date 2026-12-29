@@ -8,22 +8,22 @@
 
 ## Задания из разных тем
 
-На [полке владельца](../../private/workbooks.html) найдите название урока, тему, фразу из задания или номер тетради и раскройте оглавление. «Урок», «Разбор» и «Задача» ведут к разным страницам. В просмотрщике без поддержки `#page=` можно перейти по напечатанному номеру вручную. Для автономной копии распакуйте [архив тетрадей](../../private/DoubleMarker-Workbooks.zip) целиком и откройте `index.html`.
+В распакованном [комплекте тетрадей](https://github.com/DenisPopkov/double-marker/releases/download/school-500/DoubleMarker-Workbooks.zip) откройте `index.html`. Найдите название урока, тему, фразу из задания или номер тетради и раскройте оглавление. «Урок», «Разбор» и «Задача» ведут к разным страницам. В просмотрщике без поддержки `#page=` можно перейти по напечатанному номеру вручную. Сохраните все вложенные папки рядом с указателем.
 
-В каждой тематической тетради 32 страницы. Ссылки в первом столбце ведут к полным файлам владельца. В третьем столбце приведены прямые ссылки на практику в читалке сайта. Откройте раздел с практическими листами под основным заданием урока.
+В каждой тематической тетради 32 страницы. Ссылки в первом столбце ведут к соответствующим страницам PDF на сайте школы. В третьем столбце приведены прямые ссылки на практику в читалке сайта. Откройте раздел с практическими листами под основным заданием урока.
 
 | Тетрадь | Страницы в PDF | Задача на сайте |
 |---|---:|---|
-| [Т01 · Звук и струны](../../private/workbooks/sound.pdf#page=9) | 9–11 | [Три окна на одну волну](http://localhost:4321/lessons/sound-03/#workshop) |
-| [Т02 · Виды и устройство гитар](../../private/workbooks/guitars.pdf#page=21) | 21–23 | [Подберите инструмент по объявлению](http://localhost:4321/lessons/guitars-07/#workshop) |
-| [Т03 · Посадка и техника рук](../../private/workbooks/hands.pdf#page=15) | 15–17 | [Четыре прохода по пятой](http://localhost:4321/lessons/hands-05/#workshop) |
-| [Т04 · Ритм и табы](../../private/workbooks/rhythm.pdf#page=3) | 3–5 | [Найдите пропавшее «раз»](http://localhost:4321/lessons/rhythm-01/#workshop) |
-| [Т05 · Ноты и аккорды](../../private/workbooks/notes.pdf#page=24) | 24–26 | [Выделите внутренний голос](http://localhost:4321/lessons/notes-08/#workshop) |
-| [Т06 · Гаммы и гармония](../../private/workbooks/harmony.pdf#page=15) | 15–17 | [Два финала в ре мажоре](http://localhost:4321/lessons/harmony-05/#workshop) |
-| [Т07 · Гитарные кабели](../../private/workbooks/cables.pdf#page=6) | 6–8 | [Подпишите три штекера](http://localhost:4321/lessons/cables-02/#workshop) |
-| [Т08 · Комбики и усилители](../../private/workbooks/amps.pdf#page=15) | 15–17 | [Сбалансируйте два пресета](http://localhost:4321/lessons/amps-05/#workshop) |
-| [Т09 · Педали и эффекты](../../private/workbooks/pedals.pdf#page=18) | 18–20 | [Поставьте повтор между ударами](http://localhost:4321/lessons/pedals-06/#workshop) |
-| [Т10 · Процессоры и запись](../../private/workbooks/processors.pdf#page=27) | 27–29 | [Проведите слепую пробу](http://localhost:4321/lessons/processors-09/#workshop) |
+| [Т01 · Звук и струны](https://denispopkov.github.io/double-marker/api/editions/sound/book.pdf#page=9) | 9–11 | [Три окна на одну волну](https://denispopkov.github.io/double-marker/lessons/sound-03/#workshop) |
+| [Т02 · Виды и устройство гитар](https://denispopkov.github.io/double-marker/api/editions/guitars/book.pdf#page=21) | 21–23 | [Подберите инструмент по объявлению](https://denispopkov.github.io/double-marker/lessons/guitars-07/#workshop) |
+| [Т03 · Посадка и техника рук](https://denispopkov.github.io/double-marker/api/editions/hands/book.pdf#page=15) | 15–17 | [Четыре прохода по пятой](https://denispopkov.github.io/double-marker/lessons/hands-05/#workshop) |
+| [Т04 · Ритм и табы](https://denispopkov.github.io/double-marker/api/editions/rhythm/book.pdf#page=3) | 3–5 | [Найдите пропавшее «раз»](https://denispopkov.github.io/double-marker/lessons/rhythm-01/#workshop) |
+| [Т05 · Ноты и аккорды](https://denispopkov.github.io/double-marker/api/editions/notes/book.pdf#page=24) | 24–26 | [Выделите внутренний голос](https://denispopkov.github.io/double-marker/lessons/notes-08/#workshop) |
+| [Т06 · Гаммы и гармония](https://denispopkov.github.io/double-marker/api/editions/harmony/book.pdf#page=15) | 15–17 | [Два финала в ре мажоре](https://denispopkov.github.io/double-marker/lessons/harmony-05/#workshop) |
+| [Т07 · Гитарные кабели](https://denispopkov.github.io/double-marker/api/editions/cables/book.pdf#page=6) | 6–8 | [Подпишите три штекера](https://denispopkov.github.io/double-marker/lessons/cables-02/#workshop) |
+| [Т08 · Комбики и усилители](https://denispopkov.github.io/double-marker/api/editions/amps/book.pdf#page=15) | 15–17 | [Сбалансируйте два пресета](https://denispopkov.github.io/double-marker/lessons/amps-05/#workshop) |
+| [Т09 · Педали и эффекты](https://denispopkov.github.io/double-marker/api/editions/pedals/book.pdf#page=18) | 18–20 | [Поставьте повтор между ударами](https://denispopkov.github.io/double-marker/lessons/pedals-06/#workshop) |
+| [Т10 · Процессоры и запись](https://denispopkov.github.io/double-marker/api/editions/processors/book.pdf#page=27) | 27–29 | [Проведите слепую пробу](https://denispopkov.github.io/double-marker/lessons/processors-09/#workshop) |
 
 Например, в Т03 на стр. 15 посмотрите, как держать медиатор. На следующем листе сравните две попытки. На стр. 17 проверьте один параметр, оставив остальные прежними. На сайте дополнительные листы раскрываются в блоке «Два примера и задача». После выбора варианта нажмите «Проверить ответ». Если ответ не подошёл, можно исправить его или выбрать «Разобрать ответ». Время в оглавлении относится к основному уроку. На практику с гитарой отведите столько повторов, сколько нужно для сравнения.
 
@@ -31,10 +31,10 @@
 
 | Сборник | Уроков | Страниц с оглавлением |
 |---|---:|---:|
-| [У01 · С нуля](../../private/workbooks/level-0.pdf) | 42 | 129 |
-| [У02 · Первые навыки](../../private/workbooks/level-1.pdf) | 35 | 108 |
-| [У03 · Уверенный](../../private/workbooks/level-2.pdf) | 17 | 53 |
-| [У04 · Продвинутый](../../private/workbooks/level-3.pdf) | 6 | 20 |
+| [У01 · С нуля](https://denispopkov.github.io/double-marker/api/editions/level-0/book.pdf) | 42 | 129 |
+| [У02 · Первые навыки](https://denispopkov.github.io/double-marker/api/editions/level-1/book.pdf) | 35 | 108 |
+| [У03 · Уверенный](https://denispopkov.github.io/double-marker/api/editions/level-2/book.pdf) | 17 | 53 |
+| [У04 · Продвинутый](https://denispopkov.github.io/double-marker/api/editions/level-3/book.pdf) | 6 | 20 |
 
 Всего 100 уроков. При переходе от темы к уровню страницы меняются, содержание урока сохраняется. Вторая редакция содержит 630 страниц в обоих вариантах подборки. В общий объём библиотеки входят только 320 страниц десяти тематических тетрадей.
 

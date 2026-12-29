@@ -2,7 +2,7 @@
 import { strict as assert } from 'node:assert';
 import { existsSync } from 'node:fs';
 import { readFile, stat, writeFile, mkdtemp, rename, rm } from 'node:fs/promises';
-import { resolve, relative, join } from 'node:path';
+import { relative, join } from 'node:path';
 import { chromium } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
 import { editions } from '../../src/data/catalog';
@@ -21,13 +21,15 @@ const fmt = (s: string) => escape(s.trim()).replace(/`([\w-]+)`/g, '<code>$1</co
 const used = new Set<string>();
 const num = (n: number) => String(n).padStart(2, '0');
 
+const publicPdf = (key: string) =>
+  'https://denispopkov.github.io/double-marker/api/editions/' + key + '/book.pdf';
 async function reference(id: string, page: number, file: string) {
   const b = editions.find((x) => x.id === id);
   const pack = topicPacks.find((x) => x.number === id);
   assert(b || pack, id);
   const path = b ? sourcePDF(b) : 'private/' + localWorkbook(pack!);
   const pages = b ? b.pages : workbookPages(pack!);
-  assert(page > 0 && page <= pages && resolve('docs/stage6', file) === resolve(path), id + ' ' + file);
+  assert(page > 0 && page <= pages && file === publicPdf(b ? b.id.toLowerCase() : pack!.id), id + ' ' + file);
   assert((await stat(path)).isFile());
   if (pack)
     assert(
@@ -39,7 +41,7 @@ async function reference(id: string, page: number, file: string) {
   const href = relative('private', path).replaceAll('\\', '/') + '#page=' + page;
   return `<a class="ref" href="${href}" target="_blank" rel="noopener"><b>${id} · с. ${page}</b> <span>${escape(label)}</span></a>`;
 }
-const diary = await reference('P21', 6, '../../private/editions/p21.pdf');
+const diary = await reference('P21', 6, publicPdf('p21'));
 const entries = md
   .split(/^## /m)
   .slice(1)
