@@ -48,6 +48,8 @@
 
 [Попробуйте разобрать ритм по шагам](https://denispopkov.github.io/double-marker/read/ritm-i-taby/?chapter=2). В меню **Вид** включите контраст, крупный шрифт и «Раскрывать описание схем». [Как читать ноты в этом режиме](docs/academy/access.md).
 
+Нашли неточность? Выделите фразу и нажмите **Ошибка во фрагменте**. [Как передать редактору точную ссылку](docs/academy/corrections.md).
+
 ## Если гриф смотрит вправо
 
 Откройте [Am](https://denispopkov.github.io/double-marker/chords/am/), нажмите **Вид → Леворукая гитара** и сыграйте аккорд по схеме. В этой постановке шестая струна справа. [Памятка для левшей](docs/academy/left.md) · [Выбор PDF](https://denispopkov.github.io/double-marker/downloads/#left-handed) · [100 книг и 14 тетрадей одной папкой](https://github.com/DenisPopkov/double-marker/releases/download/left-100/DoubleMarker-Left.zip).

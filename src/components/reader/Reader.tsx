@@ -39,7 +39,7 @@ const zooms = [1, 1.25, 1.5, 2, 2.5, 3];
 const clamp = (n: number, max: number) => Math.min(Math.max(n, 0), max);
 type Gesture = { x: number; y: number; left: number; top: number; drag: boolean };
 
-export default function PrintReader({ book }: { book: BookDetails }) {
+export default function PrintReader({ book, pageChanged }: { book: BookDetails; pageChanged?:(number:number)=>void }) {
   const root = useRef<HTMLDivElement>(null);
   const surface = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -52,6 +52,7 @@ export default function PrintReader({ book }: { book: BookDetails }) {
   const [narrow, setNarrow] = useState<boolean | null>(null);
   const single = narrow ?? false;
   const [page, setPage] = useState(0);
+  useEffect(() => {pageChanged?.(page + 1)}, [page, pageChanged]);
   const [zoomIndex, setZoomIndex] = useState(0);
   const [turn, setTurn] = useState<Turn | null>(null);
   const info = Array.from({ length: book.pages }, (_, i) => {

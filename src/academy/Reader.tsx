@@ -1,3 +1,4 @@
+import {Corrections, ReportButton} from '../school/corrections/Correction';
 import {afterChapter} from '../school/recall/clock';
 import {leftFiles,editionFile} from '../school/orientation/editions';
 import {useLeft} from '../school/orientation/useLeft';
@@ -167,6 +168,7 @@ function SheetPane({
             ))}
           </select>
         </label>
+        <ReportButton place={{ type:'sheet', chapter:chapter.index, sheet:selected, form:mark.form }} label="Ошибка в листе" />
         <a className="ac-text" href={'?view=print&paper=' + page(selected)}>
           Стр. {page(selected)} в PDF ↗
         </a>
@@ -223,7 +225,8 @@ function PracticeLeaf({
   const [draft, write] = useState('');
   const earDraft = useDraft(chapter.id + '.' + chapter.index + '.sheet.' + selected, leaf.dictation ?? 8);
   const [peek, setPeek] = useState(
-    () => (!leaf.blind && !leaf.blank) || location.hash.startsWith('#ink-s' + selected + '-walkthrough-'),
+    () => (!leaf.blind && !leaf.blank) || location.hash.startsWith('#ink-s' + selected + '-walkthrough-') ||
+      location.hash.startsWith('#excerpt-s' + selected + '-walkthrough-'),
   );
   const [hints, addHint] = useState<string[]>([]);
   async function nextHint() {
@@ -435,7 +438,7 @@ function Section({
   const [shown, reveal] = useState(
     () =>
       (!blindMap && !blindMeter && !(id === 'p15' && index < 3)) ||
-      /^#ink-(?:intro|detail|example|action)-/.test(location.hash),
+      /^#(?:ink|excerpt)-(?:intro|detail|example|action)-/.test(location.hash),
   );
   useEffect(() => {
     if (narrated) reveal(true);
@@ -765,6 +768,8 @@ function Section({
                 go={() => (mark.task === 1 ? open('task', 2) : isLast ? finish() : to(index + 1))}
               />
             )}
+            {quiz && <ReportButton place={{type:'task', chapter:index, task:mark.task}} label="Ошибка в задании" />}
+            {practice && <ReportButton place={{type:'practice', chapter:index}} label="Ошибка в практикуме" />}
             {quiz && mark.done.includes(index * 2) && mark.done.includes(index * 2 - 1) && (
               <a className="ac-text" href={'/school/review/?topic=' + chapter.id + '.' + index}>Проверка через 7 и 30 дней ↗</a>
             )}
@@ -788,6 +793,7 @@ function Section({
 
 export function Reader(props: Props) {
   const sided=useLeft()&&!!leftFiles(props.book.id);
+  const [paper, setPaper] = useState(1);
   const [print, setPrint] = useState<boolean | null>(null);
   useEffect(() => setPrint(new URLSearchParams(location.search).get('view') === 'print'), []);
   if (print === null)
@@ -799,17 +805,22 @@ export function Reader(props: Props) {
   if (!print)
     return (
       <Appearance book={props.book.id}>
-        <Study {...props} />
+        <Corrections book={props.book}>
+          <Study {...props} />
+        </Corrections>
       </Appearance>
     );
   return (
-    <section className="ac-print" data-reader={props.book.id}>
-      <nav>
-        <a href={`/read/${props.book.slug}/`}>← К разбору и заданиям</a>
-        <span>Версия для печати{sided?' · для левшей':''}</span>
-      </nav>
-      <PrintReader book={props.book} />
-    </section>
+    <Corrections book={props.book}>
+      <section className="ac-print" data-reader={props.book.id}>
+        <nav>
+          <a href={`/read/${props.book.slug}/`}>← К разбору и заданиям</a>
+          <span>Версия для печати{sided ? ' · для левшей' : ''}</span>
+          <ReportButton place={{ type: 'print', page: paper }} label="Ошибка на странице PDF" />
+        </nav>
+        <PrintReader book={props.book} pageChanged={setPaper} />
+      </section>
+    </Corrections>
   );
 }
 function Study({ book, next }: Props) {
@@ -1016,6 +1027,7 @@ function Study({ book, next }: Props) {
           Рабочая тетрадь · PDF с QR
         </a>
         <a href="/school/glossary/">Музыкальный словарь ↗</a>
+        {!!number && <ReportButton place={{type:'lesson',chapter:number}} />}
         {!!number && (
           <a href={'/school/teacher/?book=' + id + '&chapter=' + number}>В программу преподавателя ↗</a>
         )}

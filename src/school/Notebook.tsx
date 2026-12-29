@@ -1,10 +1,12 @@
+import {ReportButton} from './corrections/Correction';
+import {useExcerpt} from './corrections/spot';
 import {useLeft} from './orientation/useLeft';
 import {written} from './orientation/text';
 import hints from '../data/term-hints.json';
 import { Voice } from './glossary/Voice';
 import { urlFor } from './glossary/model';
 import { Pen } from './reader/Appearance';
-import { paint, colors, refId, inks, inkOf, type RangeMark, type Ink } from './reader/ink';
+import { passage as passageAt, paint, colors, refId, inks, inkOf, type RangeMark, type Ink } from './reader/ink';
 import { useEffect, useRef, useState, useContext } from 'react';
 import { Handed } from './HandView';
 import type { Player } from '../academy/usePlayer';
@@ -198,6 +200,8 @@ export function StudyText({ chapter, section, text }: { chapter: Chapter; sectio
   const mirrored=useLeft();
   const passage=written(text,mirrored);
   const ranges = note.highlights[section] ?? [];
+  const found = passageAt(chapter, section);
+  useExcerpt(box, section, text, mirrored, chapter.index, JSON.stringify(ranges));
   const terms = chapter.unit.project?.terms ?? [];
   const elements: React.ReactNode[] = [];
   let p = 0;
@@ -288,6 +292,10 @@ export function StudyText({ chapter, section, text }: { chapter: Chapter; sectio
                 {inks[k]}
               </button>
             ))}
+          {found && <ReportButton
+            place={found.leaf ? {type:'sheet',chapter:chapter.index,sheet:found.leaf} : {type:'lesson',chapter:chapter.index}}
+            excerpt={{section,from:selection[0],end:selection[1],name:found.name,text:passage.slice(selection[0],Math.min(selection[1],selection[0]+360))+(selection[1]-selection[0]>360?'…':'')}}
+            label="Ошибка во фрагменте" />}
           {ranges.some(([a, b]) => b > selection[0] && a < selection[1]) && (
             <button className="dm-marker dm-undo" type="button" onClick={() => apply(null)}>
               Стереть на отрезке

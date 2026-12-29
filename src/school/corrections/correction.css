@@ -1,0 +1,226 @@
+.er-open {
+  font: 600 14px/1.35 var(--body);
+  min-height: 36px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 4px 0;
+}
+.er-open:hover {
+  text-decoration-thickness: 2px;
+}
+.ac-files .er-open,
+.ac-sheet-nav .er-open {
+  color: var(--accent);
+}
+.ac-practice .er-open {
+  display: block;
+  margin: 16px 0 0;
+  font-size: 16px;
+}
+.ac-print nav:has(.er-open) {
+  flex-wrap: wrap;
+  padding-block: 6px;
+}
+.ac-print nav .er-open {
+  color: inherit;
+  min-height: 44px;
+}
+.rd-paint .er-open {
+  padding-inline: 8px;
+}
+.er-target {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  scroll-margin-top: 120px;
+}
+::highlight(dm-excerpt) {
+  background: #ffd621;
+  color: #101010;
+  text-decoration: underline;
+}
+html:has(.er-dialog[open]) {
+  overflow: hidden;
+}
+dialog.er-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(670px, calc(100% - 22px));
+  max-height: min(91dvh, 980px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: clamp(18px, 3.6vw, 40px);
+  color: #171612;
+  background: #f7f3e8;
+  border: 0;
+  border-radius: 9px;
+  box-shadow: 0 22px 90px #0005;
+  text-align: left;
+  white-space: normal;
+  font: 450 17px/1.5 var(--body);
+  overflow-wrap: anywhere;
+}
+dialog.er-dialog::backdrop {
+  background: #0b0b0ce0;
+}
+.er-dialog .er-head,
+.er-dialog .er-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.er-dialog .er-head {
+  padding-block-end: 12px;
+  border-bottom: 2px solid;
+}
+.er-dialog .er-row {
+  justify-content: start;
+}
+.er-dialog .er-head h2 {
+  font: 700 clamp(28px, 4vw, 37px)/1.04 var(--display);
+  color: inherit;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.er-dialog .er-head h2:focus {
+  outline: 0;
+}
+.er-dialog p,
+.er-dialog blockquote {
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+  margin: 12px 0;
+}
+.er-dialog .er-name {
+  font-size: 18px;
+  font-weight: 680;
+  margin: 16px 0 0;
+}
+.er-dialog .er-where {
+  font-size: 0.96em;
+  margin-block: 5px 20px;
+}
+.er-dialog blockquote {
+  background: #ebe6d9;
+  padding: 10px 14px;
+  font-size: 0.96em;
+  max-height: 170px;
+  overflow: auto;
+  border-left: 4px solid #fa5b1e;
+  white-space: pre-wrap;
+}
+.er-dialog label {
+  display: block;
+  color: inherit;
+  font: 650 16px/1.4 var(--body);
+  margin-top: 14px;
+  min-width: 0;
+}
+.er-dialog .er-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 0 16px;
+}
+.er-dialog .er-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  font-weight: 510;
+  cursor: pointer;
+}
+.er-dialog .er-toggle input {
+  width: 20px;
+  height: 20px;
+  accent-color: #161616;
+  flex: none;
+}
+.er-dialog :is(select, textarea) {
+  color: #1b1916;
+  background: #fff;
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 6px;
+  padding: 10px 12px;
+  font: 450 16px/1.5 var(--body);
+  border-radius: 5px;
+  border: 1px solid #756d60;
+  resize: vertical;
+}
+.er-dialog textarea[readonly] {
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.er-dialog .er-info,
+.er-dialog [role='status'],
+.er-dialog .er-notice {
+  font-size: 0.93em;
+}
+.er-dialog .er-notice {
+  border-left: 4px solid #fa5b1e;
+  padding-left: 12px;
+  font-weight: 620;
+}
+.er-dialog .er-link {
+  font: 650 16px/1.45 var(--body);
+  cursor: pointer;
+  min-height: 44px;
+  padding: 3px 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.er-dialog .btn.ink {
+  display: inline-flex;
+  margin-top: 8px;
+  font-size: 16px;
+  white-space: normal;
+  line-height: 1.4;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 13px 21px;
+  color: #fff;
+  text-decoration: none;
+}
+.er-dialog button:disabled {
+  opacity: 0.54;
+  cursor: default;
+}
+.er-dialog :is(a, button, textarea, select, input):focus-visible {
+  outline: 3px solid #1744a9;
+  outline-offset: 3px;
+}
+@media (max-width: 550px) {
+  .er-dialog .er-head h2 {
+    flex: 1 1 160px;
+  }
+  dialog.er-dialog {
+    max-height: 93dvh;
+  }
+  .er-dialog .er-row {
+    gap: 0 15px;
+  }
+}
+@media print {
+  .er-open,
+  dialog.er-dialog {
+    display: none !important;
+  }
+  .er-target {
+    outline: 0;
+  }
+}
