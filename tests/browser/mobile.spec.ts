@@ -129,7 +129,7 @@ test('закрытое хранилище не мешает прочитать �
   );
   await page.goto('/learn/start/');
   await page.locator('.plan label').first().tap();
-  await expect(page.locator('output')).toContainText('1 из');
+  await expect(page.locator('.plan .progress output')).toHaveText('Пройдено шагов — 1 из 5');
   await expect(page.locator('[data-save]')).toContainText('ограничил хранение');
   await page.locator('.plan .open-step').first().tap();
   await page.locator('.quiz summary').tap();

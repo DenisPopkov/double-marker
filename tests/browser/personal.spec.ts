@@ -91,14 +91,20 @@ test('Повреждённые записи пропускаются. При з�
   await page.evaluate(() => {
     localStorage.setItem(
       'dm.shelf.v1',
-      JSON.stringify(['p24', 'p24', false, 1, 'p49', 'https://invalid.example', 'level-8']),
+      JSON.stringify(['p24', 'p24', false, 1, 'p49', 'p100', 'p101', 'https://invalid.example', 'level-8']),
     );
     localStorage.setItem('dm.edition.v1.p24', '{"chapter":9999}');
     localStorage.setItem('dm.recent.v1', 'unknown-10:https://invalid.example');
     localStorage.setItem('dm.workbooks.v1', '{"hands":"bad-link","level-3":4}');
   });
   await page.goto('/library/');
-  await expect(page.locator('[data-local-id]:visible')).toHaveCount(1);
+  const saved = page.locator('[data-local-id]:visible');
+  await expect(saved).toHaveCount(3);
+  expect(await saved.evaluateAll((rows) => rows.map((r) => r.getAttribute('data-local-id')).sort())).toEqual([
+    'p100',
+    'p24',
+    'p49',
+  ]);
   await expect(page.locator('[data-local-id=p24] [data-continue]')).toHaveAttribute('href', readPath(acoustic));
   await expect(page.locator('[data-shelf-view=reading] span')).toHaveText('0');
   await page.addInitScript(() =>
