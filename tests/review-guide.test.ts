@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { sizes, labels, highlights } from '../scripts/review/labels';
+import { sizes, labels } from '../scripts/review/labels';
+import { destinations, worksheetShots } from '../scripts/review/targets';
 import { gallery } from '../scripts/review/gallery';
 import { onlineIndex, schoolUrl } from '../scripts/review/online';
 import { safari } from '../scripts/review/safari';
@@ -35,10 +36,32 @@ it('Локальный обзор не зависит от симулятора 
 it('Обзор для скачивания показывает фотографии с диска и даёт прямые ссылки на занятия', () => {
   const html = gallery(frames(), true);
   expect(html).toContain('500 уроков');
+  expect(html).toContain(packs.length + ' тетрадей по темам и уровням');
   expect(html).not.toMatch(/src="https?:|localhost|#safari|127\.0\.0\.1/);
-  expect(html.match(/class="live"/g)).toHaveLength(highlights.length * sizes.length);
+  expect(html.match(/class="live"/g)).toHaveLength(Object.keys(labels).length * sizes.length);
   for (const path of ['catalog.csv', 'programs.csv', 'lessons.csv', 'review.html', 'videos.html'])
     expect(html).toContain('href="' + path + '"');
+});
+
+it('Каждый кадр ведёт к занятию и к тому же виду на двух других экранах', () => {
+  const html = gallery(frames(), true);
+  const ids = Object.keys(labels);
+  expect(Object.keys(destinations).sort()).toEqual(ids.sort());
+  const cards = Array.from(
+    html.matchAll(/<article class="frame" id="shot-(\d+)-(\w+)">([\s\S]+?)<\/article>/g),
+  );
+  expect(cards).toHaveLength(ids.length * sizes.length);
+  expect(new Set(cards.map(([, w, id]) => w + '-' + id)).size).toBe(cards.length);
+  for (const [, width, id, card] of cards) {
+    expect(card).toContain('href="after/' + width + '/' + id + '.webp"');
+    expect(card).toContain('href="' + schoolUrl(destinations[id]).replaceAll('&', '&amp;') + '"');
+    expect(card).toContain('<span aria-current="true">' + width + '</span>');
+    for (const [w] of sizes)
+      if (String(w) !== width) expect(card).toContain('href="#shot-' + w + '-' + id + '"');
+  }
+  expect(destinations.atlasCard).toContain('chapter=14&sheet=2');
+  expect(destinations.firstClass).toContain('#workshop');
+  expect(Object.keys(worksheetShots)).toHaveLength(13);
 });
 
 it('Каждому уроку, курсу и изданию соответствует строка с опубликованными адресами', () => {

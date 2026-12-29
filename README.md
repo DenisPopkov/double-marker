@@ -146,11 +146,11 @@
 
 ## Внутри школы
 
-[**Скачать обзор школы · 351 снимок, ZIP, 82,7 МБ**](https://github.com/DenisPopkov/double-marker/releases/download/guide-351/DoubleMarker-Guide.zip). Распакуйте архив и откройте `index.html`. Выберите вид на телефоне, планшете или компьютере. Файл `review.html` содержит 40 заданий с переходами в школу. Оба файла можно читать без интернета.
+[**Скачать обзор школы · 351 снимок, ZIP, 83 МБ**](https://github.com/DenisPopkov/double-marker/releases/download/guide-351-v2/DoubleMarker-Guide.zip). Распакуйте архив и откройте `index.html`. В галерее 117 экранов. Нашли интересное упражнение? Нажмите **390**, **768** или **1440** под снимком, чтобы сравнить его на телефоне, планшете и компьютере. Кнопка **Открыть на сайте** ведёт к занятию. Саму галерею и 40 заданий из `review.html` можно смотреть без интернета.
 
 Для планирования занятий скачайте отдельные таблицы в CSV с прямыми ссылками на материалы.
 
-[100 книг и 14 тетрадей](https://github.com/DenisPopkov/double-marker/releases/download/guide-351/catalog.csv) · [500 уроков с темой и длительностью](https://github.com/DenisPopkov/double-marker/releases/download/guide-351/lessons.csv) · [30 программ на двух языках](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/programs.csv)
+[100 книг и 14 тетрадей](https://github.com/DenisPopkov/double-marker/releases/download/guide-351-v2/catalog.csv) · [500 уроков с темой и длительностью](https://github.com/DenisPopkov/double-marker/releases/download/guide-351-v2/lessons.csv) · [30 программ на двух языках](https://github.com/DenisPopkov/double-marker/releases/download/workbooks-3/programs.csv)
 
 | [Первое занятие](https://denispopkov.github.io/double-marker/read/odna-nota/?chapter=1&intro=1) | [Мой маршрут](https://denispopkov.github.io/double-marker/academy/) |
 | :---: | :---: |

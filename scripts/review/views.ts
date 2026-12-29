@@ -5,8 +5,7 @@ import { reveal, ready } from '../../tests/browser/pages';
 import { studyFor } from '../../server/workshops';
 import { counted, shelfLine } from './titles';
 
-import { bookForProduct } from '../../src/data/catalog';
-import { bookPath, readPath } from '../../src/data/presentation';
+import { views, worksheetShots } from './targets';
 import { labels, highlights, sizes } from './labels';
 
 export type Write = (path: string, bytes: Uint8Array) => void;
@@ -105,7 +104,7 @@ async function capture(page: Page, width: number, base: string, write: Write) {
       await add(key, sharp(buffer).extract({ left: 0, top, width, height }));
     }
   }
-  await open('/', '[data-poster]');
+  await open(views.home, '[data-poster]');
   await shot('home', {
     first: 'viewport',
     choose: '#play-here',
@@ -114,16 +113,16 @@ async function capture(page: Page, width: number, base: string, write: Write) {
     selection: '#library',
     gear: '#gear',
   });
-  await open('/books/', '[data-filters]');
+  await open(views.catalog, '[data-filters]');
   await expect(page.locator('[data-entry-book]:visible')).toHaveCount(shelfLine().count);
   await shot('catalog', { filters: 'viewport' });
-  await open('/start/', '[data-start=P01]');
+  await open(views.start, '[data-start=P01]');
   await shot('start', { p01: '[data-start=P01]', p02: '[data-start=P02]' });
-  await open('/read/odna-nota/?chapter=2', '.ac-lesson');
+  await open(views.reader, '.ac-lesson');
   await shot('reader');
-  await open('/read/ritm-i-taby/?chapter=2', '.staff-bar');
+  await open(views.bar, '.staff-bar');
   await shot('-', { bar: '.ac-lesson' });
-  await open('/read/ritm-i-taby/?chapter=3&practice=1', '.ac-duration');
+  await open(views.duration, '.ac-duration');
   for (const [i, x] of ['1/4', '1/8', '1/8', 'пауза 1/2'].entries())
     await page
       .locator('.bar-lab')
@@ -132,11 +131,11 @@ async function capture(page: Page, width: number, base: string, write: Write) {
   await page.getByRole('button', { name: 'Проверить строку' }).click();
   await expect(page.locator('.bar-lab p[role=status]')).toContainText('Верно');
   await shot('-', { duration: '.ac-practice', video: '.ac-watch' });
-  await open('/read/ritm-i-taby/?chapter=4&practice=1', '.ac-division');
+  await open(views.subdivision, '.ac-division');
   await page.getByRole('button', { name: 'Четыре шестнадцатые' }).click();
   await expect(page.locator('.bar-lab [data-beam="2"]')).toHaveCount(3);
   await shot('-', { subdivision: '.ac-practice' });
-  await open('/read/odna-nota/?chapter=3&practice=1', '.ac-lab');
+  await open(views.practice, '.ac-lab');
   await shot('practice');
   await page.locator('[data-point="6-5"]').click();
   await expect(page.locator('.grid-reply')).toContainText('октаву ниже');
@@ -144,25 +143,25 @@ async function capture(page: Page, width: number, base: string, write: Write) {
   await page.locator('[data-point="4-7"]').click();
   await expect(page.locator('[data-point="4-7"]')).toHaveClass(/hit/);
   await shot('-', { correct: '.ac-practice' });
-  await open('/read/ritm-i-taby/?chapter=2&task=1', '.ac-quiz');
+  await open(views.quiz, '.ac-quiz');
   await shot('-', { quiz: '.ac-practice' });
   await open('/search/', '#topic');
   await page.locator('#topic').fill('интервалы');
   await expect(page.locator('main a[href="/books/intervaly/"]').first()).toBeVisible();
   await shot('search');
-  await open('/tools/', 'main h1');
+  await open(views.tools, 'main h1');
   await shot('tools');
-  await open('/books/intervaly/', '[data-edition=p04] [data-pdf]');
+  await open(views.book, '[data-edition=p04] [data-pdf]');
   await shot('book', { bookHead: '.detail .hero' });
   await page.locator('[data-browse]:visible').first().click();
   await expect(page.locator('[data-side-sample]')).toBeVisible();
   await shot('-', { sample: '.detail .hero' });
   await page.locator('[data-save-title=p04]').first().click();
-  await open('/read/intervaly/', '.ac-lesson');
+  await open(views.interval, '.ac-lesson');
   await shot('interval');
-  await open('/programs/', '[data-plan-id]');
+  await open(views.programs, '[data-plan-id]');
   await shot('programs');
-  await open('/programs/first-set/', '[data-toggle-stage]');
+  await open(views.course, '[data-toggle-stage]');
   await page.locator('[data-toggle-stage]').first().click();
   await expect(page.locator('[data-done]')).toHaveText('1');
   await shot('course');
@@ -171,39 +170,39 @@ async function capture(page: Page, width: number, base: string, write: Write) {
   await expect(page.locator('[data-title-ref]:visible')).toHaveCount(1);
   await expect(page.locator('[data-title-ref=p48]')).toBeVisible();
   await shot('-', { programMap: '#program', programMaterials: '#materials' });
-  await open('/downloads/', '#archive-title');
+  await open(views.downloads, '#archive-title');
   await shot('downloads');
-  await open('/books/', '[data-save-title=p24]');
+  await open(views.catalog, '[data-save-title=p24]');
   await page.locator('[data-save-title=p24]').first().click();
   await page.locator('[data-save-title=hands]').first().click();
-  await open('/library/#saved', '[data-personal-list]');
+  await open(views.saved, '[data-personal-list]');
   await expect(page.locator('[data-local-id]:visible')).toHaveCount(3);
   await shot('saved');
   await page.locator('[data-shelf-view=reading]').click();
   await expect(page.locator('[data-local-id=p04]')).toBeVisible();
   await shot('started');
-  await open('/read/septakkordy/?chapter=1&practice=1', '.compare');
+  await open(views.chord, '.compare');
   await page.locator('.compare .ac-pills button').nth(1).click();
   await shot('chord', { lab: '.ac-practice' });
-  await open('/read/septakkordy/?chapter=1&task=1', '.ac-quiz');
+  await open(views.feedback, '.ac-quiz');
   await page.locator('.ac-quiz .ac-text').filter({ hasText: 'Показать ответ' }).click();
   await expect(page.locator('.ac-eval')).toBeVisible();
   await shot('-', { feedback: '.ac-practice' });
-  await open('/read/smena-akkorda/?chapter=1', '.ear-sheet');
+  await open(views.dictation, '.ear-sheet');
   await shot('-', { dictation: '.ac-lesson' });
-  await open('/read/ritm-bez-podskazki/?chapter=3', '.ear-pulse');
+  await open(views.pulse, '.ear-pulse');
   await shot('-', { pulse: '.ac-lesson' });
-  await open('/read/ot-riffa-k-pripevu/?chapter=4&practice=1', '.ac-compose');
+  await open(views.arrange, '.ac-compose');
   for (const name of ['Восьмые', 'Квинта', 'Добавить', 'Показать ответ'])
     await page.locator('.ac-compose').getByRole('button', { name, exact: true }).click();
   await expect(page.locator('.ac-compose .ac-eval')).toContainText('32 атаки');
   await shot('-', { arrange: '.ac-practice' });
-  await open('/read/kantri-mezhdu-akkordami/?chapter=2&practice=1', '.ac-compose');
+  await open(views.duet, '.ac-compose');
   for (const name of ['C4', 'Проверить выбор'])
     await page.locator('.ac-compose').getByRole('button', { name, exact: true }).click();
   await expect(page.locator('.ac-compose .ac-eval.good')).toContainText('Верно!');
   await shot('-', { duet: '.ac-practice' });
-  await open('/read/atlas-akkordov/?chapter=1', '.ac-atlas');
+  await open(views.atlas, '.ac-atlas');
   await page.locator('.ac-atlas>button').click();
   await page.locator('.ac-atlas input').fill('Ля минор');
   await expect(page.locator('.atlas-hits button')).toHaveCount(3);
@@ -215,7 +214,7 @@ async function capture(page: Page, width: number, base: string, write: Write) {
   await page.getByRole('searchbox', { name: 'Найти в книге' }).fill('14-B06');
   await expect(page.locator('.ac-found button')).toContainText('Am');
   await shot('-', { locator: '.ac-contents' });
-  await open('/read/90-dney/?day=1', '.ac-journal');
+  await open(views.journal, '.ac-journal');
   const journal = page.locator('.ac-journal');
   await journal.getByLabel('Цель цикла').fill('Ровно сыграть четыре повтора');
   await journal.getByLabel('Темп').fill('66');
@@ -225,39 +224,25 @@ async function capture(page: Page, width: number, base: string, write: Write) {
   await journal.getByLabel('Что повторить').fill('На третьей доле не ускоряться');
   await page.locator('.journal-map summary').click();
   await shot('-', { journal: '[data-sheets]', calendar: '.journal-map' });
-  await open('/read/smena-akkorda/?chapter=1&sheet=2', '.ear-dictation');
+  await open(views.melody, '.ear-dictation');
   for (const [i, x] of ['C4', 'D4', 'E4', '—', '●', 'D4', 'C4', '—'].entries())
     await page.locator('.ear-dictation select').nth(i).selectOption(x);
   await page.locator('[data-check-listening]').click();
   await expect(page.locator('[data-listening-result]')).toBeVisible();
   await shot('-', { melody: '.ac-sheet-body' });
-  for (const [key, slug, number, leaf] of [
-    ['circle', 'kvintovyy-krug', 1, 1],
-    ['route', 'karta-oktav', 10, 2],
-    ['triad', 'trezvuchiya', 2, 2],
-    ['major', 'mazhor-minor-i-stupeni', 3, 2],
-    ['progression', 'ot-stupeni-k-progressii', 6, 1],
-    ['capo', 'pod-golos-i-kapodastr', 3, 1],
-    ['edit', 'iz-motiva-v-aranzhirovku', 10, 2],
-    ['slide', 'znaki-v-tabah', 8, 1],
-    ['piano', 'palitra-garmonii', 1, 1],
-    ['solo', 'dzhazovaya-gitara', 3, 2],
-    ['daily', 'pentatonika', 5, 2],
-    ['mode', 'lady-i-tsentr', 1, 1],
-    ['moves', 'pyat-form-caged', 2, 1],
-  ] as const) {
-    await open('/read/' + slug + '/?chapter=' + number + '&sheet=' + leaf, '[data-sheets]');
+  for (const [key, url] of Object.entries(worksheetShots)) {
+    await open(url, '[data-sheets]');
     await shot('-', { [key]: '[data-sheets]' });
   }
-  await open('/packs/sound/', 'article[data-edition=sound]');
+  await open(views.wbCard, 'article[data-edition=sound]');
   await expect(page.locator('.heading [data-workbook-pages]')).toHaveText('32');
   await shot('-', { wbCard: 'article .intro', wbPreview: '#preview' });
-  await open('/packs/level-0/', '.heading h1');
+  await open(views.wbLevel, '.heading h1');
   await expect(page.locator('.heading [data-workbook-pages]')).toHaveText('129');
   await shot('-', { wbLevel: 'article .intro' });
-  await open('/lessons/hands-05/', '.reading .practice');
+  await open(views.wbIntro, '.reading .practice');
   await shot('-', { wbIntro: '.reading .practice' });
-  await open('/lessons/sound-03/#workshop', '[data-fieldwork] .premise');
+  await open(views.wbCase, '[data-fieldwork] .premise');
   const section = page.locator('[data-fieldwork]');
   const question = studyFor('sound-03');
   const answers = section.locator('fieldset label');
@@ -269,57 +254,57 @@ async function capture(page: Page, width: number, base: string, write: Write) {
   await section.locator('[data-grade]').click();
   await expect(section.locator('.why')).toHaveText(question.why);
   await shot('-', { wbAnswer: '[data-trial]' });
-  await open('/lessons/processors-09/#workshop', '[data-fieldwork] .premise');
+  await open(views.wbGear, '[data-fieldwork] .premise');
   await shot('-', { wbGear: '[data-fieldwork] .project' });
-  await open('/read/odna-nota/?chapter=1&intro=1', '.i15');
+  await open(views.intro15, '.i15');
   await shot('-', { intro15: '.i15' });
-  await open('/read/ritm-i-taby/?chapter=1', '.dm-hands');
+  await open(views.hands, '.dm-hands');
   await page.locator('.dm-hands summary').first().click();
   await page
     .locator('.dm-hands img')
     .first()
     .evaluate((img: HTMLImageElement) => img.decode());
   await shot('-', { hands: '.dm-hands' });
-  await open('/school/month/?day=1', '.dm-day');
+  await open(views.month, '.dm-day');
   await shot('-', { month: '.dm-day' });
-  await open('/school/', '.dm-focus');
+  await open(views.plan, '.dm-focus');
   await shot('-', { plan: '.dm-desk-body' });
   await page.locator('#desk-jump a[href="#results"]').click();
   await expect(page.locator('.dm-map')).toBeVisible();
   await shot('-', { results: '.dm-map' });
-  await open('/school/doctor/?issue=buzz', '.dr-case');
+  await open(views.doctor, '.dr-case');
   await shot('-', { doctor: '.dr-case' });
-  await open(bookPath(bookForProduct('p24')!), '[data-edition=p24] [data-pdf]');
+  await open(views.book24, '[data-edition=p24] [data-pdf]');
   await shot('-', { book24: '.detail .hero' });
-  for (const n of ['47', '48']) {
-    await open(readPath(bookForProduct('p' + n)!) + '?chapter=1', '.ac-lesson');
+  for (const n of ['47', '48'] as const) {
+    await open(views[`book${n}`], '.ac-lesson');
     await shot('-', { ['book' + n]: '.ac-lesson' });
   }
-  await open('/school/practice/?book=p24', '.rp-cell');
+  await open(views.rehearse, '.rp-cell');
   await shot('-', { rehearse: '.rp-panel' });
-  await open('/school/harmony/', '.hy-timeline');
+  await open(views.harmony, '.hy-timeline');
   await shot('-', { harmony: '.hy-timeline' });
-  await open('/school/drills/', '.dr-work');
+  await open(views.drills, '.dr-work');
   await shot('-', { drills: '.dr-work' });
-  await open('/school/tuner/', '.tn-desk');
+  await open(views.tuner, '.tn-desk');
   await shot('-', { tuner: '.tn-desk' });
-  await open('/school/strings/', '.sl-body');
+  await open(views.strings, '.sl-body');
   await shot('-', { strings: '.sl-body' });
-  await open('/school/rig/', '.rig-board');
+  await open(views.pedals, '.rig-board');
   await shot('-', { pedals: '.rig-board' });
-  await open('/school/sound/', '.sonic-study');
+  await open(views.sound, '.sonic-study');
   await shot('-', { sound: '.sonic-study', equipment: '#kit' });
-  await open('/school/band/?piece=seven-windows', '.bn-bars');
+  await open(views.band, '.bn-bars');
   await shot('-', { band: '.rp-panel' });
-  await open('/school/studio/', '.st-line');
+  await open(views.composer, '.st-line');
   await shot('-', { composer: '.st-composer', mix: '#st-mixer' });
-  await open('/school/coach/', '.co-main');
+  await open(views.coach, '.co-main');
   await page.getByRole('button', { name: 'Как держать медиатор?', exact: true }).click();
   await expect(page.locator('.co-result h2')).toHaveText('Медиатор');
   await shot('-', { coach: '.co-result' });
-  await open('/school/offline/', '.of-choice select');
+  await open(views.offline, '.of-choice select');
   await shot('-', { offline: '.of-content' });
-  await open('/school/#sync', '.dm-sync');
+  await open(views.resume, '.dm-sync');
   await shot('-', { resume: '.dm-sync' });
   for (const [key, , url, wait, section] of highlights) {
     await open(url, wait);
