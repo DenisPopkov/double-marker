@@ -1,6 +1,8 @@
+import { Steps } from '../access/Steps';
+import { spokenNote, durationName } from '../access/notation';
 import { bodyNames, bodyRow } from '../../music/body';
 import { tabPoint, explainTouch } from '../../music/partials';
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, useMemo, type CSSProperties } from 'react';
 import { note } from '../../academy/model';
 import type { Hit, Score, Slot } from './model';
 
@@ -56,6 +58,31 @@ export function Roll({
   zoom: number;
 }) {
   const view = useRef<HTMLDivElement>(null);
+  const words = useMemo(
+    () => ({
+      title: 'Партия по шагам',
+      intro:
+        score.title +
+        '. ' +
+        (score.meter ? 'Размер ' + score.meter + '. ' : '') +
+        (score.capo ? 'Каподастр на ладу ' + score.capo + '. ' : '') +
+        'Номер шага соответствует столбцу в проигрывателе.',
+      lines: score.cells.map((s) => {
+        const hit = s.attack.map((h) => {
+          const duration = (h.end - s.at) * 2;
+          const length =
+            duration > 0 && Number.isInteger(duration) ? ' Длительность — ' + durationName(duration) + '.' : '';
+          return cue(h) + '.' + (h.drum || h.noise ? '' : ' Звучит ' + spokenNote(h.note) + '.') + length;
+        });
+        return (
+          (s.cue ? s.cue + '. ' : '') +
+          (hit.length > 1 ? 'Вместе. ' : '') +
+          (hit.join(' ') || 'Новой атаки нет.')
+        );
+      }),
+    }),
+    [score],
+  );
   const strings = score.strings.slice().reverse();
   const tab = score.kind !== 'notes';
   useEffect(() => {
@@ -161,6 +188,7 @@ export function Roll({
         </b>
         <span>{hint(score.cells[active])}</span>
       </div>
+      <Steps description={words} active={active} />
     </div>
   );
 }

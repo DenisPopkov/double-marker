@@ -40,13 +40,9 @@ const collection = editions.filter((b) => leftFiles(sku(b)));
     {workshops.map((p) => (
       <div class="dm-left-choice">
         <b>{p.title}</b>
-        <a
-          data-orientation-fixed=""
-          href={editionFile(p.id, true)}
-          download
-          aria-label={'Тетрадь для левшей · ' + p.title + ' · PDF'}
-        >
+        <a data-orientation-fixed="" href={editionFile(p.id, true)} download>
           Скачать PDF <small>{fileSize(leftFiles(p.id)![0])} ↓</small>
+          <span class="sr-only"> · Тетрадь для левшей · {p.title}</span>
         </a>
       </div>
     ))}
@@ -65,15 +61,12 @@ const collection = editions.filter((b) => leftFiles(sku(b)));
             {b.id} · {b.title}
           </b>
           {[false, true].map((paper, n) => (
-            <a
-              download
-              data-orientation-fixed=""
-              href={editionFile(id, true, paper)}
-              aria-label={
-                b.id + ' · ' + b.title + ' для левшей · ' + (paper ? 'для печати' : 'цветная книга') + ' · PDF'
-              }
-            >
+            <a download data-orientation-fixed="" href={editionFile(id, true, paper)}>
               {paper ? 'Для печати' : 'Цветной PDF'} <small>{fileSize(leftFiles(id)![n])} ↓</small>
+              <span class="sr-only">
+                {' '}
+                · {b.id} · {b.title} для левшей
+              </span>
             </a>
           ))}
         </div>

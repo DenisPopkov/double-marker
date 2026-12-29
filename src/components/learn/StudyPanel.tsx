@@ -1,3 +1,4 @@
+import { describeBar } from '../../school/access/notation';
 import { Staff } from '../../academy/Figure';
 import type { VideoLesson } from '../../data/studies';
 import type { PhraseScene } from '../../../server/school/study-movie';
@@ -34,6 +35,7 @@ export type StudyProps = {
 };
 export default function StudyPanel({ l, scene, rate, offline }: StudyProps) {
   const video = offline ? l.number + '.mp4' : l.video;
+  const spoken = scene.bars.map((b) => describeBar(b.score));
   const breaks = [0, scene.start / rate, scene.split / rate, scene.end / rate];
   return (
     <article
@@ -171,8 +173,11 @@ export default function StudyPanel({ l, scene, rate, offline }: StudyProps) {
             <h3>Ваша запись</h3>
             <p></p>
           </section>
-          <details className="et-notes">
+          <details className="et-notes" data-dm-description="">
             <summary>Разбор по звукам и длительностям</summary>
+            <label className="et-more">
+              <input type="checkbox" data-dm-score-words="" /> Подробно о каждой ноте
+            </label>
             {scene.bars.map((b, i) => (
               <section key={i}>
                 <h3>
@@ -191,6 +196,7 @@ export default function StudyPanel({ l, scene, rate, offline }: StudyProps) {
                         {c.accent ? ' · акцент' : ''}
                       </span>
                       <b>{timing(c.len)}</b>
+                      <span className="et-event-text">{spoken[i].lines[k]}</span>
                     </li>
                   ))}
                 </ol>

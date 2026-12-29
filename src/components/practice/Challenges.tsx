@@ -32,6 +32,7 @@ function streak(rows: Prompt[], answers: string[]) {
 }
 
 export default function Challenges({ site }: { site: string }) {
+  const [ready, setReady] = useState(false);
   const [config, setConfig] = useState<RoundConfig>(() => readChallenge(new URLSearchParams(), 1));
   const [screen, setScreen] = useState<Screen>('setup');
   const [history, setHistory] = useState<Attempt[]>([]);
@@ -62,6 +63,7 @@ export default function Challenges({ site }: { site: string }) {
   useLayoutEffect(() => {
     const params = new URLSearchParams(location.search);
     setConfig(readChallenge(params, freshSeed()));
+    setReady(true);
     setShared(readShared(params, location.hash));
     restore();
   }, []);
@@ -157,7 +159,7 @@ export default function Challenges({ site }: { site: string }) {
                     Пройти тест →
                   </a>
                 ) : (
-                  <button type="button" className="btn ink" onClick={() => start()}>
+                  <button type="button" className="btn ink" disabled={!ready} onClick={() => start()}>
                     Те же вопросы →
                   </button>
                 )}
@@ -225,7 +227,7 @@ export default function Challenges({ site }: { site: string }) {
                   </div>
                 </div>
                 <div className="mt-actions">
-                  <button type="button" className="btn ink" onClick={() => start()}>
+                  <button type="button" className="btn ink" disabled={!ready} onClick={() => start()}>
                     Начать тренировку →
                   </button>
                   <a className="mt-link" href="#history">

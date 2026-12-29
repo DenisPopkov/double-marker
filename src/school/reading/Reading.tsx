@@ -1,3 +1,5 @@
+import { Steps } from '../access/Steps';
+import { describeBar } from '../access/notation';
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { Staff } from '../../academy/Figure';
 import type { Player } from '../../academy/usePlayer';
@@ -203,6 +205,10 @@ export function Reading({ chapter = 1, player }: { chapter?: number; player?: Pl
               </button>
             </figcaption>
             <Staff bar={bar} only={!open} active={current === j ? where.event : -1} hide={open ? '' : 'tab'} />
+            <Steps
+              description={describeBar(bar, open ? '' : 'tab', !open)}
+              active={current === j ? where.event : -1}
+            />
           </figure>
         ))}
       </div>

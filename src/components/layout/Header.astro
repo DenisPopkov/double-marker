@@ -1,8 +1,12 @@
 ---
-import {localPath} from '../../lib/host';
+import { localPath } from '../../lib/host';
 import Logo from './Logo.astro';
 import Icon from '../ui/Icon.astro';
 import { navigation } from '../../config/navigation';
+interface Props {
+  viewButton?: boolean;
+}
+const { viewButton } = Astro.props;
 const here = localPath(Astro.url.pathname);
 ---
 
@@ -17,6 +21,22 @@ const here = localPath(Astro.url.pathname);
       ))}
     </nav>
     <div class="mast-tools">
+      {viewButton && (
+        <button type="button" class="mast-icon dm-vision" hidden data-dm-view aria-label="Вид и доступность">
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            aria-hidden="true"
+          >
+            <path d="M2 12s3.4-7 10-7 10 7 10 7-3.4 7-10 7S2 12 2 12Z" />
+            <circle cx="12" cy="12" r="3.4" />
+          </svg>
+        </button>
+      )}
       <a class="mast-icon" href="/search/" aria-label="Поиск">
         <Icon name="search" size={23} weight={2.1} />
       </a>
@@ -309,6 +329,11 @@ const here = localPath(Astro.url.pathname);
     }
     .mast {
       --logo-size: 23px;
+    }
+  }
+  @media (max-width: 420px) {
+    .mast-tools:has(.dm-vision) .mast-icon {
+      width: 36px;
     }
   }
   @media (max-width: 350px) {

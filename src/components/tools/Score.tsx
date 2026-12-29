@@ -1,3 +1,4 @@
+import { Steps } from '../../school/access/Steps';
 import { useRef, useEffect, useState, type RefObject } from 'react';
 import {
   bar,
@@ -298,6 +299,30 @@ export function Score({ sequence, meter, bpm, selected, choose, head, playing }:
         </span>
         <span className="mt-total">Весь такт · {durationText(seconds(total, meter, bpm))}</span>
       </div>
+      <Steps
+        active={selected}
+        description={{
+          title: 'Ритм такта словами',
+          intro:
+            'Размер ' +
+            meter.name +
+            '. Темп — ' +
+            bpm +
+            ' ударов в минуту. Каждая нота звучит на третьей струне, на втором ладу. Звучит ля малой октавы, на стане ля первой октавы между второй и третьей линиями.' +
+            (score.remaining
+              ? ' Свободно в конце такта — ' + durationText(seconds(score.remaining, meter, bpm)) + '.'
+              : ''),
+          lines: score.events.map(
+            (e) =>
+              e.name +
+              '. Начало — ' +
+              durationText(seconds(e.start, meter, bpm)) +
+              '. Длительность — ' +
+              durationText(seconds(e.duration, meter, bpm)) +
+              '.',
+          ),
+        }}
+      />
     </div>
   );
 }

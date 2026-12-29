@@ -27,6 +27,14 @@ const cables = cableExamples.includes(id);
     <p class="label">{diagram.title}</p>
     <div class:list={["illustration",{"dm-spatial":id==="sound-08"||id==="harmony-01"}]} role="img" aria-label={diagram.description} set:html={diagram.svg} />
     <figcaption>{diagram.legend}</figcaption>
+    <details class="dm-note-steps" data-dm-description>
+      <summary>Схема словами</summary>
+      <div class="dm-step-inside">
+        <p>{diagram.description}</p>
+        {id==='rhythm-02'&&<p>Ноль на первой линии означает открытую первую струну, ми первой октавы (E4). Ноль на пятой линии означает открытую пятую струну, ля большой октавы (A2).</p>}
+        {id==='rhythm-03'&&<p>Зажимать лады не нужно. В первом примере одновременно звучат ми первой октавы (E4) и си малой октавы (B3). Во втором сначала звучит ми, затем си.</p>}
+      </div>
+    </details>
   </figure>
 )}
 {id === 'guitars-01' && <GuitarParts />}

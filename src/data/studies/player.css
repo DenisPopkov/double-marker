@@ -596,3 +596,42 @@
     break-inside: avoid;
   }
 }
+
+@media screen {
+  .et-notes .et-event-text {
+    display: none;
+  }
+  .et-notes:has([data-dm-score-words]:checked) .et-event-text {
+    display: block;
+    flex-basis: 100%;
+    color: inherit;
+    font: 500 16px/1.55 var(--body, system-ui);
+    margin-top: 0.32em;
+    white-space: normal;
+    text-align: left;
+  }
+  .et-notes li button {
+    padding: 9px 8px;
+    margin: 4px auto;
+  }
+}
+.et-more {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 17px/1.5 var(--body, system-ui);
+  min-height: 46px;
+  cursor: pointer;
+  margin-block: 6px;
+}
+.et-more input {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+@media print {
+  .et-event-text,
+  .et-more {
+    display: none !important;
+  }
+}

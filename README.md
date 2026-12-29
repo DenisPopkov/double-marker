@@ -46,6 +46,8 @@
 
 [Откройте главу про интервалы](https://denispopkov.github.io/double-marker/read/intervaly/?chapter=1). На панели «Вид текста» выберите тему, шрифт и интервал. Выделите фразу и нажмите на цвет. [Все заметки](https://denispopkov.github.io/double-marker/school/notes/) можно отфильтровать, распечатать и забрать в TXT. [Как работают пометки и перенос](docs/academy/reader.md).
 
+[Попробуйте разобрать ритм по шагам](https://denispopkov.github.io/double-marker/read/ritm-i-taby/?chapter=2). В меню **Вид** включите контраст, крупный шрифт и «Раскрывать описание схем». [Как читать ноты в этом режиме](docs/academy/access.md).
+
 ## Если гриф смотрит вправо
 
 Откройте [Am](https://denispopkov.github.io/double-marker/chords/am/), нажмите **Вид → Леворукая гитара** и сыграйте аккорд по схеме. В этой постановке шестая струна справа. [Памятка для левшей](docs/academy/left.md) · [Выбор PDF](https://denispopkov.github.io/double-marker/downloads/#left-handed) · [100 книг и 14 тетрадей одной папкой](https://github.com/DenisPopkov/double-marker/releases/download/left-100/DoubleMarker-Left.zip).

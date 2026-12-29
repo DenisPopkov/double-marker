@@ -1,9 +1,12 @@
+import { Steps } from '../school/access/Steps';
+import { chartText } from '../school/access/chart';
 import { bodyHit, bodyNames } from '../music/body';
 import { tabPoint, harmonic, explainTouch } from '../music/partials';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { note } from '../academy/model';
-import { array, describe, covering, size, type Chart } from './model';
+import { array, covering, size, type Chart } from './model';
 export function Paper({ chart, track, measure }: { chart: Chart; track: number | null; measure?: number }) {
+  const words = useMemo(() => chartText(chart, track, measure), [chart, track, measure]);
   const main = useRef<HTMLDivElement>(null),
     [error, set] = useState('');
   useEffect(() => {
@@ -55,26 +58,7 @@ export function Paper({ chart, track, measure }: { chart: Chart; track: number |
         }
       />
       {error && <p role="alert">{error}</p>}
-      <details>
-        <summary>Ноты и длительности словами</summary>
-        {chart.tracks.map((t, i) =>
-          track !== null && track !== i ? null : (
-            <div key={i}>
-              <b>{t.name}</b>
-              {t.bars.map((b, j) =>
-                measure !== undefined && measure !== j ? null : (
-                  <p key={j}>
-                    {j + 1}.{' '}
-                    {b.length
-                      ? b.map((x) => x.at + 1 + '-я шестнадцатая · ' + describe(x, t)).join(' / ')
-                      : 'Такт паузы'}
-                  </p>
-                ),
-              )}
-            </div>
-          ),
-        )}
-      </details>
+      <Steps description={words} />
     </div>
   );
 }

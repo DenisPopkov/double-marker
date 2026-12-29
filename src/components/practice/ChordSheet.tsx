@@ -1,4 +1,6 @@
-import {useLeft} from '../../school/orientation/useLeft';
+import { Steps } from '../../school/access/Steps';
+import { spokenNote, where } from '../../school/access/notation';
+import { useLeft } from '../../school/orientation/useLeft';
 import { useLayoutEffect, useState } from 'react';
 import type { chordResource, ChordPage } from '../../data/chord-pages';
 import { analyzeShape, readShape, shapeText } from '../../music/chords';
@@ -19,7 +21,7 @@ type Props = {
 const fingerNames = ['', 'Указательный', 'Средний', 'Безымянный', 'Мизинец'];
 
 export default function ChordSheet({ sheet, focus, plain, compare }: Props) {
-  const left=useLeft();
+  const left = useLeft();
   const { name, meta, forms, tones } = sheet;
   const [which, setWhich] = useState(0);
   const [string, setString] = useState(focus);
@@ -94,9 +96,29 @@ export default function ChordSheet({ sheet, focus, plain, compare }: Props) {
             {form.instruction}
           </p>
           <p className="mt-hint">
-            {left?'Справа':'Слева'} шестая струна. ○ — открытая, × — пропустить. В точках указаны пальцы от указательного до
-            мизинца. Нажмите на струну, чтобы проверить её отдельно.
+            {left ? 'Справа' : 'Слева'} шестая струна. ○ — открытая, × — пропустить. В точках указаны пальцы от
+            указательного до мизинца. Нажмите на струну, чтобы проверить её отдельно.
           </p>
+          <Steps
+            active={6 - string}
+            description={{
+              title: 'Аппликатура по струнам',
+              intro: name + '. От шестой струны к первой, ' + (left ? 'справа налево.' : 'слева направо.'),
+              lines: form.shape.map((f, i) => {
+                const s = 6 - i,
+                  n = sounds.find((t) => t.string === s),
+                  finger = Number(form.fingers[i]);
+                return f === null || !n
+                  ? 'Струну ' + s + ' пропустите.'
+                  : where(s, f) +
+                      '. ' +
+                      (finger ? fingerNames[finger] + ' палец. ' : '') +
+                      'Звучит ' +
+                      spokenNote(n.midi) +
+                      '.';
+              }),
+            }}
+          />
           <h2>Состав и формула</h2>
           <div className="ch-formula">
             {tones.map((t) => {

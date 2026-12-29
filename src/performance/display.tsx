@@ -1,5 +1,7 @@
+import {Steps} from '../school/access/Steps';
+import {where, durationName,spokenNote} from '../school/access/notation';
 import {executionFor,saveForComparison} from '../school/progress/capture';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,useMemo} from 'react';
 import {note} from '../academy/model';
 import {reportTool} from '../school/tool-report';
 import {stringTone} from '../music/colour-key';
@@ -15,14 +17,18 @@ const host=chart.current,el=host?.querySelector<HTMLElement>('[aria-current="ste
  const a=host.getBoundingClientRect(),b=el.getBoundingClientRect();
  if(b.left<a.left+12||b.right>a.right-12)host.scrollLeft+=b.x-a.x-a.width*.32;
 },[selected]);
-return <div className="pf-tab" ref={chart} tabIndex={0} role="region" aria-label="Партия по струнам">
+const words=useMemo(()=>({title:'Партия по струнам словами',intro:p.title+'. Считайте по четыре доли. Отметки времени указаны в четвертях от начала фразы.',lines:p.aims.map(a=>{
+  const positions=a.frets.map(([s,f],i)=>where(s,f)+(a.notes[i]!=null?' — '+spokenNote(a.notes[i]):''));
+  return 'Начало — '+String(a.at).replace('.',',')+'. '+(positions.length>1?'Вместе. ':'')+(positions.join('. ')||a.name)+'. Длительность — '+durationName(a.beats*4)+'.';
+})}),[p]);
+return <><div className="pf-tab" ref={chart} tabIndex={0} role="region" aria-label="Партия по струнам">
 <div style={{width:Math.max(470,p.beats*54/interval+66)}}>
 {[1,2,3,4,5,6].map(n=><div key={n} className="pf-wire" style={{top:38+25*(n-1),height:1+n*.15,background:stringTone(n)}}><b>{n}</b></div>)}
 {Array.from({length:Math.ceil(p.beats)},(_,i)=><span key={i} className={'pf-time '+(i%4===0?'pf-first':'')} style={{left:'calc(39px + (100% - 57px) * '+i/p.beats+')'}}>{i%4+1}</span>)}
 {p.aims.map((a,i)=><button key={i} type="button" className="pf-hit" disabled={!onPick} onClick={()=>onPick?.(i)} style={{left:'calc(39px + (100% - 57px) * '+a.at/p.beats+')'}} aria-current={selected===i?'step':undefined}>
 {a.frets.map(([s,f])=><i key={s} style={{top:38+(s-1)*25,background:stringTone(s)}}>{f}{' '}</i>)}<em>{a.name}</em>
 <span className="sr-only">{'. Атака '+(i+1)+' · '+a.frets.map(([s,f])=>'струна '+s+', лад '+f).join(', ')}</span>
-</button>)}</div></div>
+</button>)}</div></div><Steps description={words} active={selected}/></>
 }
 export function TakeButtons({ctrl,game=false}:{ctrl:TakeControl;game?:boolean}){
  const input=useRef<HTMLInputElement>(null),{busy,mode}=ctrl;const live=mode==='live'||mode==='asking',listen=mode==='reference';

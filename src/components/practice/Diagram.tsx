@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { MAX_FRET } from '../../music/guitar';
 import { shapeText, type Shape } from '../../music/chords';
 import './diagram.css';
@@ -12,6 +13,10 @@ type Props = {
 const x = (i: number) => 46 + 46 * i;
 const y = (n: number) => 54 + 43 * n;
 export default function Diagram({ shape, fingers, selected, choose, tiny }: Props) {
+  const [ready, enable] = useState(false);
+  useEffect(() => {
+    if (choose) enable(true);
+  }, [!!choose]);
   const pressed = shape.filter((v): v is number => !!v);
   const first = pressed.length && Math.max(...pressed) > 4 ? Math.min(...pressed, MAX_FRET - 3) : 1;
   const bars = fingers
@@ -115,6 +120,7 @@ export default function Diagram({ shape, fingers, selected, choose, tiny }: Prop
           {shape.map((f, i) => (
             <button
               key={i}
+              disabled={!ready}
               type="button"
               onClick={() => choose(6 - i)}
               aria-pressed={selected === 6 - i}

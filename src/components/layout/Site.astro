@@ -1,7 +1,8 @@
 ---
-import {localPath} from '../../lib/host';
+import { localPath } from '../../lib/host';
 import '../../styles/global.css';
 import '../../school/orientation/mirror.css';
+import '../../school/access/access.css';
 import { brand } from '../../config/brand';
 import { meta } from '../../config/seo';
 import Stand from '../learn/Stand.astro';
@@ -16,8 +17,18 @@ interface Props {
   lang?: 'ru' | 'en';
 }
 const { title, description = brand.description, hero = false, lang = 'ru' } = Astro.props;
+const hasStand =
+  lang === 'ru' &&
+  /^\/(?:lessons|read|tools|academy|school|chords|scales|programs|theory|challenges|diagnostic|learn|guides|downloads|library|books|packs)\//.test(
+    localPath(Astro.url.pathname),
+  );
 const heading = title ? title + ' — ' + brand.name : brand.name + ' — Школа гитары';
-const seo = meta(Astro.props.canonical || localPath(Astro.url.pathname), title || brand.name, description, lang);
+const seo = meta(
+  Astro.props.canonical || localPath(Astro.url.pathname),
+  title || brand.name,
+  description,
+  lang,
+);
 ---
 
 <!doctype html>
@@ -26,6 +37,16 @@ const seo = meta(Astro.props.canonical || localPath(Astro.url.pathname), title |
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>{heading}</title>
+    <script is:inline>
+      // Set contrast before first paint, including on the offline shell.
+      try {
+        const view = JSON.parse(localStorage.getItem('dm.access.v1') || '{}');
+        const root = document.documentElement;
+        if (view.palette === 'paper' || view.palette === 'night') root.dataset.dmPalette = view.palette;
+        if (view.size === 'large' || view.size === 'extra') root.dataset.dmText = view.size;
+        if (view.still === true) root.dataset.dmStill = 'true';
+      } catch {}
+    </script>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#121212" />
     <meta
@@ -68,6 +89,9 @@ const seo = meta(Astro.props.canonical || localPath(Astro.url.pathname), title |
     <a class="skip" href="#content">
       {lang === 'en' ? 'Skip to content' : 'К содержанию'}
     </a>
+    <button type="button" class="skip dm-skip-view" hidden data-dm-view>
+      {lang === 'en' ? 'Contrast and reading settings' : 'Контраст, размер текста и схемы'}
+    </button>
     {lang === 'en' ? (
       <header class="english dark">
         <div class="mast-row wrap">
@@ -75,15 +99,18 @@ const seo = meta(Astro.props.canonical || localPath(Astro.url.pathname), title |
             <img src="/mark.svg" width="41" height="46" alt="" />
             Double Marker
           </a>
+          <button type="button" class="dm-view-english" data-dm-view hidden>
+            View
+          </button>
           <a href="/" lang="ru" class="text-cta">
             На русском ↗
           </a>
         </div>
       </header>
     ) : (
-      <Header />
+      <Header viewButton={!hasStand} />
     )}
-    {lang==='ru'&&/^\/(?:lessons|read|tools|academy|school|chords|scales|programs|theory|challenges|diagnostic|learn|guides|downloads|library|books|packs)\//.test(localPath(Astro.url.pathname))&&<Stand/>}
+    {hasStand && <Stand />}
     <main id="content">
       <slot />
     </main>
@@ -91,7 +118,9 @@ const seo = meta(Astro.props.canonical || localPath(Astro.url.pathname), title |
       <footer class="english dark">
         <div class="wrap">
           <span>Double Marker · Guitar practice</span>
-          <button type="button" hidden data-dm-view>Reading settings</button>
+          <button type="button" hidden data-dm-view>
+            Reading settings
+          </button>
           <a href="#top" class="text-cta">
             Back to top ↑
           </a>
@@ -102,13 +131,14 @@ const seo = meta(Astro.props.canonical || localPath(Astro.url.pathname), title |
     )}
     <script>
       import { observeHand } from '../../school/profile';
-      import {viewSettings} from '../../school/orientation/settings';
+      import { viewSettings } from '../../school/orientation/settings';
       observeHand();
       viewSettings();
-      import {trackReturn} from '../../pathway/resume';
+      import { trackReturn } from '../../pathway/resume';
       trackReturn();
-      import {initLens} from '../../pathway/lens';
-      if(!document.documentElement.lang.startsWith('en'))window.addEventListener('load',()=>setTimeout(initLens,100),{once:true});
+      import { initLens } from '../../pathway/lens';
+      if (!document.documentElement.lang.startsWith('en'))
+        window.addEventListener('load', () => setTimeout(initLens, 100), { once: true });
       import { setupMotion } from '../../motion/main';
       import { initShelf } from '../../academy/shelf';
       setupMotion();
