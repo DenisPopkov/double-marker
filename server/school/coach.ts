@@ -1,6 +1,4 @@
-import { z } from 'zod';
 import type { FastifyInstance } from 'fastify';
-import { throttle } from '../http';
 import { works } from '../press';
 import { paginate } from '../press/pagination';
 import { bookForProduct } from '../../src/data/catalog';
@@ -21,9 +19,22 @@ import {
   termReading,
   lessonChapter,
 } from './coach-reading';
-import type { Card, Answer, ChapterRef, Guide } from '../../src/school/coach/types';
+import type { Card, Answer, ChapterRef } from '../../src/school/coach/types';
 import type { Match } from '../../src/school/results';
-import type { Term } from '../../src/school/notebook-model';
+import {
+  chapterTerms,
+  chapterAnswer,
+  guideFor,
+  fromChapter,
+  normalize,
+  rank,
+  passage,
+  terms,
+  trim,
+  topicSkip,
+  coachEndpoint,
+  type ChapterDetails,
+} from './coach-section';
 
 // Use exactly the reader's glossary. The model returns
 // a short extract and a study action. Neither an answer key nor a manuscript
@@ -35,108 +46,29 @@ const documents = works.flatMap((work) => {
   if (!b) return [];
   const pages = paginate(work);
   return work.units.map((u, i) => {
-    const terms = termsFor([...u.prose, u.example, u.tryIt].join(' '));
+    const terms = chapterTerms(u);
     const page = 1 + pages.findIndex((p) => p.kind === 'lesson' && p.index === i);
     const link = readPath(b) + '?chapter=' + (i + 1);
-    return { book, chapter: i + 1, work, title: b.title, link, page, u, terms, pages };
+    const info: ChapterDetails = {
+      book,
+      chapter: i + 1,
+      code: work.id,
+      title: b.title,
+      link,
+      page,
+      final: i + 1 === work.units.length,
+      check: exams[book]?.checkpoints.find((v) => v.chapter === i + 1)?.pass,
+      marked: abridged[book]?.[u.title],
+    };
+    return { ...info, info, u, terms, pages };
   });
 });
-type Document = (typeof documents)[number];
 const findChapter = ({ book, chapter }: ChapterRef) =>
   documents.find((d) => d.book === book && d.chapter === chapter);
-function guideFor(doc: Document): Guide | undefined {
-  const { book, chapter, title, page, u, link } = doc;
-  const marked = abridged[book]?.[u.title];
-  if (!marked) return;
-  const examples = [...u.audio, ...u.sheets.flatMap((s) => s.audio)];
-  const pitches = [
-    ...new Set(
-      examples
-        .flatMap((c) => c.events.flatMap((e) => e[0]))
-        .filter((n) => Number.isInteger(n) && n >= 24 && n <= 94),
-    ),
-  ];
-  return {
-    book,
-    chapter,
-    page,
-    title,
-    name: u.title,
-    href: link,
-    paper: link.split('?')[0] + '?view=print&paper=' + page,
-    marked,
-    detail: u.prose[1],
-    example: u.example,
-    pitches,
-  };
-}
-function normalize(x: string) {
-  return x.toLowerCase().replaceAll('ё', 'е').trim();
-}
-const terms = (s: string) => normalize(s).match(/[а-яa-z0-9]+/g) ?? [];
-const trim = (s: string, n = 395) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s);
-const topicSkip = new Set([
-  'есть',
-  'такое',
-  'гитаре',
-  'гитару',
-  'гитара',
-  'надо',
-  'как',
-  'зачем',
-  'почему',
-  'что',
-  'для',
-  'моему',
-  'можно',
-  'меня',
-  'объясни',
-  'глава',
-  'пожалуйста',
-  'простыми',
-  'словами',
-  'покажи',
-  'понять',
-  'сыграть',
-  'играть',
-  'хочу',
-  'значит',
-  'такой',
-  'пока',
-  'тоже',
-]);
-function rank(s: string, q: string) {
-  const line = normalize(s);
-  return terms(q)
-    .filter((t) => t.length > 2 && !topicSkip.has(t))
-    .reduce(
-      (n, t) => n + (line.includes(t) ? 4 : line.includes(t.slice(0, Math.min(6, t.length - 1))) ? 2 : 0),
-      0,
-    );
-}
-function passage(lines: string[], q: string) {
-  const options = lines.filter(Boolean).map((s, i) => ({ s, score: rank(s, q) - i * 0.01 }));
-  return trim(options.sort((a, b) => b.score - a.score)[0]?.s ?? '');
-}
-function fromChapter(doc: Document, q: string, term?: Term): Card {
-  const { book, chapter, work, title, link, page, u } = doc;
-  const exercise = u.tryIt;
-  const check = exams[book]?.checkpoints.find((v) => v.chapter === chapter);
-  return {
-    title: term?.name ?? u.title,
-    source: work.id + ' · ' + title + ' · гл. ' + chapter + (page ? ' · с. ' + page : ''),
-    href: link,
-    context: { book, chapter },
-    term,
-    body: term?.brief ?? passage(u.prose, q),
-    example: term?.listen ?? trim(u.example, 330),
-    exercise: trim(exercise, 355),
-    check:
-      check?.pass ??
-      'Сыграйте тот же пример без подсказки и проверьте себя в конце главы. Назовите одно отличие от образца.',
-    practice: link + '&practice=1',
-    next: chapter < work.units.length ? { book, chapter: chapter + 1 } : undefined,
-  };
+export function chapterDetails(ref: ChapterRef) {
+  const chapter = findChapter(ref);
+  if (!chapter) throw Error('Не найдено описание главы ' + ref.book + ' ' + ref.chapter);
+  return chapter.info;
 }
 function fromTerm(q: string) {
   const t = termsFor(q);
@@ -277,19 +209,7 @@ function fromHit(hit: Match, q: string): Card | undefined {
 }
 function selectAnswer(question: string, context?: ChapterRef): Answer {
   const q = normalize(question);
-  if (context) {
-    const d = findChapter(context);
-    if (!d) return { also: [] };
-    const general =
-      /^(?:объясни(?: проще| простыми словами| эту главу| эту главу проще)?|можно проще|проще|не понял[а]?|дай (?:еще )?упражнение|другое упражнение|помоги с трудностью|о чем (?:эта|следующая) глава|покажи пример|как выполнить упражнение|разбери (?:пример|главу))[?!. ]*$/.test(
-        q,
-      );
-    const term = termsFor(q).find((t) => d.terms.includes(t));
-    if (!general && !term && !rank([d.u.title, ...d.u.prose, d.u.example, d.u.tryIt].join(' '), q))
-      return { also: [] };
-    const card = fromChapter(d, q, term);
-    return { card, also: [] };
-  }
+  if (context) return chapterAnswer(q, findChapter(context));
   if (
     /(?:какая|какую|завтра|сейчас|сегодня) погода|прогноз погод|курс валют|что приготовить|как сварить|напиши код|рецепт |сколько времени в |прогноз матч/.test(
       q,
@@ -415,18 +335,5 @@ export function answer(question: string, context?: ChapterRef): Answer {
   return result;
 }
 export function registerCoach(app: FastifyInstance) {
-  app.post('/api/school/coach', throttle(80), async (req) => {
-    const body = z
-      .strictObject({
-        query: z.string().trim().min(2).max(100),
-        context: z
-          .strictObject({
-            book: z.string().regex(/^p(?:0[1-9]|[1-9]\d|100)$/),
-            chapter: z.int().min(1).max(99),
-          })
-          .optional(),
-      })
-      .parse(req.body);
-    return answer(body.query, body.context);
-  });
+  coachEndpoint(app, answer);
 }

@@ -41,7 +41,10 @@ async function serve({ path, method, body }: RequestData): Promise<Result> {
           import(moduleUrl('./school-practice.js')) as Promise<typeof import('./practice')>,
           file,
         ]);
-        return await code.practice(query, source);
+        const reply = await code.practice(query, source);
+        if (url.pathname === '/api/school/coach' && reply.status === 404)
+          throw Error('Проверьте версию помощника');
+        return reply;
       }
       const content = await file;
       if (content && Object.hasOwn(content.pages, url.pathname)) {

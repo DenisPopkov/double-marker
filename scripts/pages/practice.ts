@@ -1,3 +1,4 @@
+import { coachEndpoint, readSection } from '../../server/school/coach-section';
 import { registerAtlas } from '../../server/press/atlas-query';
 import { registerInteractive } from '../../server/interactive';
 import { missing } from '../../server/common';
@@ -8,6 +9,28 @@ export function practice(query: Query, source?: Package) {
   // A route closes over just this request's book. Parallel visits to two
   // chapters, or a cache eviction during playback, cannot swap the keys.
   const { app, handle } = createRouter();
+  if (query.url.pathname === '/api/school/coach') {
+    if (source?.name === 'questions' && source.questions) {
+      const answers = source.questions;
+      coachEndpoint(app, (question, ref) => {
+        if (ref || !Object.hasOwn(answers, question)) throw missing();
+        return answers[question];
+      });
+      return handle(query);
+    }
+    // Missing data from a previous deployment is handled by the full worker.
+    if (!source?.chapters?.length || source.chapters.some((c) => !c.coach))
+      throw Error('Нет данных для разбора');
+    coachEndpoint(app, (question, ref) => {
+      if (!ref || ref.book !== source.name) throw missing();
+      const item = source.chapters?.[ref.chapter - 1];
+      if (!item) return { also: [] };
+      const info = item.coach;
+      if (!info || info.book !== ref.book || info.chapter !== ref.chapter) throw missing();
+      return readSection(question, info, item.entry);
+    });
+    return handle(query);
+  }
   registerAtlas(app, source?.atlas);
   registerInteractive(
     app,

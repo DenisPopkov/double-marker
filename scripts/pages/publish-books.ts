@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 import { works } from '../../server/press';
 import { sessionExample } from '../../server/press/lab';
 import { studies } from '../../server/workshops';
+import { answer, chapterDetails } from '../../server/school/coach';
+import { prompts } from '../../src/school/coach/types';
 import { studentShelf } from '../../server/school/shelf';
 import { doctorIndex } from '../../server/school/doctor';
 import { pieces } from '../../server/school/pieces';
@@ -28,7 +30,7 @@ export async function publishBooks(destination: string) {
   async function pack(
     name: string,
     paths: string[],
-    extra: Partial<Pick<Package, 'keys' | 'chapters' | 'atlas'>> = {},
+    extra: Partial<Pick<Package, 'keys' | 'chapters' | 'atlas' | 'questions'>> = {},
   ) {
     const result: Package = { v: version, name, pages: {}, ...extra };
     for (const path of paths) {
@@ -67,7 +69,7 @@ export async function publishBooks(destination: string) {
     const chapters = work.units.map((entry, index) => {
       const demo = sessionExample(id, index + 1, entry);
       const lab = demo && { audio: demo.audio, figure: demo.figure };
-      return { entry, lab };
+      return { entry, lab, coach: chapterDetails({ book: id, chapter: index + 1 }) };
     });
     await pack(id, [path, ...work.units.map((_, i) => path + '/chapters/' + (i + 1)), ...reviews.get(id)!], {
       chapters,
@@ -80,6 +82,7 @@ export async function publishBooks(destination: string) {
   }
   for (const [name, paths] of reviews) await pack(name, paths);
   await pack('shelf', ['/api/editions', '/api/school/me']);
+  await pack('questions', [], { questions: Object.fromEntries(prompts.map((q) => [q, answer(q)])) });
   await pack('doctor', ['/api/school/doctor', ...doctorIndex.map((s) => '/api/school/doctor/' + s.id)]);
   await pack(
     'programs',

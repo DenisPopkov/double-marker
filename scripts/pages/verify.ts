@@ -55,6 +55,9 @@ for (const file of await readdir(directory)) {
       await check(data, path, { reveal: true });
     }
   }
+  if (data.questions) {
+    for (const query of Object.keys(data.questions)) await check(data, '/api/school/coach', { query });
+  }
   if (!data.chapters) continue;
   const work = works.find((w) => w.id.toLowerCase() === data.name)!;
   const id = work.id.toLowerCase();
@@ -62,6 +65,14 @@ for (const file of await readdir(directory)) {
   assert.equal(data.chapters.length, work.units.length);
   for (const [i, unit] of work.units.entries()) {
     const path = prefix + (i + 1);
+    for (const query of [
+      'О чём эта глава?',
+      'Дай ещё упражнение',
+      unit.title.slice(0, 95),
+      'Что такое медиатор?',
+      'Как сварить компот?',
+    ])
+      await check(data, '/api/school/coach', { query, context: { book: id, chapter: i + 1 } });
     const { tasks, sheets } = (data.pages[path] as import('../../src/academy/model').Chapter).unit;
     for (const row of [...tasks, ...sheets])
       for (const key of ['answer', 'correct', 'why', 'hints'])

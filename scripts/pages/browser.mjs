@@ -92,6 +92,36 @@ try {
       }, chapter);
       assert(opening);
       assert.deepEqual(seen, ['school-engine.js', 'study/p04.bin']);
+      const reading = await p.evaluate(async () => {
+        const ask = (book, chapter, query) =>
+          window.task('/api/school/coach', { query, context: { book, chapter } });
+        const [last, first, unrelated] = await Promise.all([
+          ask('p100', 33, 'Объясни проще'),
+          ask('p04', 1, 'Покажи пример'),
+          ask('p04', 1, 'прогноз погоды в понедельник'),
+        ]);
+        return [
+          last.card.guide.marked,
+          last.card.guide.page,
+          first.card.guide.book,
+          first.card.guide.chapter,
+          unrelated.card ?? null,
+        ];
+      });
+      assert.deepEqual(reading.slice(1), [163, 'p04', 1, null]);
+      assert.match(reading[0], /саундчек/);
+      assert.deepEqual(seen.slice().sort(), [
+        'school-engine.js',
+        'school-practice.js',
+        'study/p04.bin',
+        'study/p100.bin',
+      ]);
+      const pick = await p.evaluate(async () => {
+        const reply = await window.task('/api/school/coach', { query: 'Как держать медиатор?' });
+        return reply.card.title;
+      });
+      assert.equal(pick, 'Медиатор');
+      assert(seen.includes('study/questions.bin'));
       const audio = await p.evaluate(async (path) => {
         const [ans, wav, a, t, s, program, r] = await Promise.all([
           task(path + '/answers/1', { reveal: true }),
