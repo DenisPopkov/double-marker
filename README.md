@@ -50,6 +50,14 @@
 
 Нашли неточность? Выделите фразу и нажмите **Ошибка во фрагменте**. [Как передать редактору точную ссылку](docs/academy/corrections.md).
 
+## Когда вступает гитара?
+
+[Послушайте пять нот](https://denispopkov.github.io/double-marker/read/ritm-sektsiya/?chapter=3&task=2). После ответа откройте **Разобрать запись по нотам** и включите метроном. Попробуйте хлопнуть только на тех ми, которые совпадают со щелчком.
+
+[![Звуковая проверка с подсветкой текущей ноты](docs/screenshots/ear-trace.webp)](https://denispopkov.github.io/double-marker/read/ritm-sektsiya/?chapter=3&task=2)
+
+[Как устроены слуховые задания и что исправили в книгах](docs/academy/editorial.md)
+
 ## Если гриф смотрит вправо
 
 Откройте [Am](https://denispopkov.github.io/double-marker/chords/am/), нажмите **Вид → Леворукая гитара** и сыграйте аккорд по схеме. В этой постановке шестая струна справа. [Памятка для левшей](docs/academy/left.md) · [Выбор PDF](https://denispopkov.github.io/double-marker/downloads/#left-handed) · [100 книг и 14 тетрадей одной папкой](https://github.com/DenisPopkov/double-marker/releases/download/left-100/DoubleMarker-Left.zip).

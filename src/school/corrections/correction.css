@@ -194,7 +194,13 @@ dialog.er-dialog::backdrop {
   max-width: 100%;
   padding: 13px 21px;
   color: #fff;
+  background: #151516;
+  transition: none;
   text-decoration: none;
+}
+.er-dialog .btn.ink:is(:hover, :focus-visible) {
+  color: #fff;
+  background: #15368d;
 }
 .er-dialog button:disabled {
   opacity: 0.54;

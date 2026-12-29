@@ -26,7 +26,8 @@ async function check(data: Package, path: string, body?: unknown) {
   const report = await practice(query, data);
   const ref = await handle(query);
   assert.equal(ref.status, 200, path);
-  assert.deepEqual(report, ref, path);
+  if (ref.type === 'application/json') assert.equal(JSON.stringify(report), JSON.stringify(ref), path);
+  else assert.deepEqual(report, ref, path);
   actions++;
 }
 for (const file of await readdir(directory)) {

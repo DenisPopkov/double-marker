@@ -1,4 +1,5 @@
-import {useWording} from '../school/orientation/useLeft';
+import { EarBreakdown, Further } from '../school/reader/SecondPass';
+import { useWording } from '../school/orientation/useLeft';
 import { useEffect, useState } from 'react';
 import { SavePractice } from '../school/SavePractice';
 import type { Chapter, Answer } from './model';
@@ -34,7 +35,7 @@ export function Questions({ chapter, k, player, saved, checked, save, go, back }
   const position = (chapter.index - 1) * 2 + k;
   const last = chapter.index === chapter.count && k === chapter.unit.tasks.length;
 
-  const word=useWording();
+  const word = useWording();
   async function request(action: 'check' | 'reveal' | 'hint', signal?: AbortSignal) {
     if (busy || (action === 'check' && choice < 0)) return;
     fail('');
@@ -124,6 +125,8 @@ export function Questions({ chapter, k, player, saved, checked, save, go, back }
           <p>{word(feedback.why)}</p>
         </div>
       )}
+      {feedback?.trace && <EarBreakdown trace={feedback.trace} sound={'q' + k} player={player} />}
+      {feedback?.extra && <Further extra={feedback.extra} />}
       {error && <p role="alert">{error}</p>}
       <div className="quiz-actions">
         {!feedback ? (

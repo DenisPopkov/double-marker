@@ -53,7 +53,7 @@ try {
       broken = false;
       await p.goto(base);
       await p.evaluate(() => {
-        window.worker = new Worker('./school-engine.js', { type: 'module' });
+        const worker = new Worker('./school-engine.js', { type: 'module' });
         let serial = 0;
         window.task = async (path, input) =>
           new Promise((ok, fail) => {

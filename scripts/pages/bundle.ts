@@ -25,7 +25,7 @@ export async function bundle(destination: string) {
         throw Error('Недопустимый модуль ' + file);
     }
     const size = Object.values(result.metafile.outputs)[0].bytes;
-    if ((module === 'engine' && size > 25000) || (module === 'practice' && size > 450000))
+    if ((module === 'engine' && size > 25000) || (module === 'practice' && size > 550000))
       throw Error('Неожиданный размер модуля ' + module + ' ' + size);
     console.log('Учебный модуль', module, size, 'байт');
   }

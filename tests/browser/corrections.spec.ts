@@ -46,6 +46,7 @@ test('Обращение не уходит до решения читателя.
   await d.getByLabel('Аудиопример').selectOption({ index: 1 });
   await d.getByLabel('Как исправить', { exact: false }).fill('Уточнить, какая струна должна звучать.');
   await next.click();
+  await d.locator('a.btn').hover();
   await fits(page);
   const url = new URL((await d.locator('a.btn').getAttribute('href'))!);
   expect(url.origin + url.pathname).toBe('https://github.com/DenisPopkov/double-marker/issues/new');

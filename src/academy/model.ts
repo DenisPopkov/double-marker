@@ -137,7 +137,9 @@ export type LessonUnit = {
   tasks: Task[];
 };
 export type Chapter = { id: string; index: number; count: number; unit: LessonUnit };
-export type Answer = { right: boolean; correct: string; why: string; hints?: string[] };
+export type Extension = { title:string;action:string;check:string };
+export type EarTrace = Pick<Clip,'bpm'|'events'|'second'|'beat'>;
+export type Answer = { right: boolean; correct: string; why: string; hints?: string[]; trace?:EarTrace;extra?:Extension };
 export type ReaderPage = {
   title: string;
   chapter: number;

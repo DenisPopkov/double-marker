@@ -1,3 +1,4 @@
+import { extension } from './press/second-pass';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { clickPattern } from './press/metre';
@@ -66,7 +67,7 @@ export function registerInteractive(
       if (!hint) throw invalid();
       return { hint: hint.text };
     }
-    return { answer: item.answer };
+    return { answer: item.answer, extra: extension(req.params, 's' + k) };
   });
   app.post(chapterRoute + '/answers/:k', throttle(220), async (req) => {
     const { entry } = read(req);
@@ -86,7 +87,10 @@ export function registerInteractive(
       return { text };
     }
     if ('choice' in input && !question.choices.includes(input.choice)) throw invalid();
+    const ear = question.ear;
     return {
+      trace: ear ? { bpm: ear.bpm, beat: ear.beat, events: ear.events, second: ear.second } : undefined,
+      extra: extension(req.params, 'q' + k),
       right: 'choice' in input && input.choice === question.correct,
       correct: question.correct,
       why: question.why,

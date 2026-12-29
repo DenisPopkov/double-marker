@@ -1,3 +1,4 @@
+import { Further } from '../school/reader/SecondPass';
 import {Corrections, ReportButton} from '../school/corrections/Correction';
 import {afterChapter} from '../school/recall/clock';
 import {leftFiles,editionFile} from '../school/orientation/editions';
@@ -21,7 +22,7 @@ import { HandView } from '../school/HandView';
 import { Demo } from '../school/Demo';
 import { Notebook, StudyText, BookTools } from '../school/Notebook';
 import { Intro } from '../school/Intro';
-import type { BookDetails, Chapter, Figure } from './model';
+import type { BookDetails, Chapter, Extension, Figure } from './model';
 import { bookmark, began, saveMark, type Bookmark } from './continuation';
 import { api, problem } from '../lib/api';
 import { Plate } from './Figure';
@@ -219,6 +220,7 @@ function PracticeLeaf({
   const word=useWording();
   const leaf = chapter.unit.sheets[selected - 1];
   const offset = chapter.unit.sheets.slice(0, selected - 1).reduce((n, s) => n + s.audio.length, 0);
+  const [extra, suggest] = useState<Extension>();
   const [answer, show] = useState(''),
     [busy, setBusy] = useState(false),
     [error, fail] = useState('');
@@ -252,11 +254,12 @@ function PracticeLeaf({
     fail('');
     setBusy(true);
     try {
-      const a = await api<{ answer: string }>(
+      const a = await api<{ answer: string; extra?: Extension }>(
         `/api/editions/${chapter.id}/chapters/${chapter.index}/sheets/${selected}/check`,
         {},
       );
       show(a.answer);
+      suggest(a.extra);
       setPeek(true);
     } catch (e) {
       fail(problem(e));
@@ -396,6 +399,7 @@ function PracticeLeaf({
             {word(answer)}
           </p>
         )}
+        {answer && extra && <Further extra={extra} />}
         {error && <p role="alert">{error}</p>}
       </div>
       {leaf.journal && <Journal day={leaf.journal} />}
