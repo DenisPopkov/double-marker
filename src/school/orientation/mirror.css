@@ -1,0 +1,75 @@
+/* Spatial views only. Keep notation, TAB and timelines in reading order. */
+:root[data-dm-hand='left']
+  :is(.grips svg, .board-map, .mt-box, .dm-diagram, [data-dm-reflect], .dm-spatial > svg) {
+  transform: scaleX(-1);
+}
+:root[data-dm-hand='left'] :is([data-dm-grip], [data-dm-finger], [data-dm-pick]) {
+  transform: scaleX(-1);
+  transform-box: view-box;
+  transform-origin: 87.5px 0;
+}
+:root[data-dm-hand='left'] [data-dm-finger] {
+  transform-origin: 155px 0;
+}
+:root[data-dm-hand='left'] [data-dm-pick] {
+  transform-origin: 152px 0;
+}
+:root[data-dm-hand='left']
+  :is(
+    .grips svg,
+    .board-map,
+    .mt-box,
+    .dm-diagram,
+    [data-dm-reflect],
+    .dm-spatial > svg,
+    [data-dm-grip],
+    [data-dm-finger],
+    [data-dm-pick]
+  )
+  text {
+  transform-box: fill-box;
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+:root[data-dm-hand='left'] :is(.mt-line, .neck-viewport) {
+  direction: rtl;
+}
+:root[data-dm-hand='left'] :is(.mt-line > *, .neck-grid > b, .neck-grid > small, .neck-line > *) {
+  direction: ltr;
+}
+:root[data-dm-hand='left'] :is(.neck-grid > small, .neck-line > b) {
+  right: 0;
+  left: auto;
+}
+:root[data-dm-hand='left'] .neck-jump {
+  flex-direction: row-reverse;
+}
+:root[data-dm-hand='left'] .neck-line button {
+  border-left: 1px solid #1c1a1880;
+  border-right: 0;
+}
+:root[data-dm-hand='left'] .neck-line button:first-of-type {
+  border-left: 4px solid;
+}
+:root[data-dm-hand='left'] .mt-cell[data-slot='fret'] {
+  border-left: 1.5px solid var(--ink);
+  border-right: 0;
+}
+:root[data-dm-hand='left'] .mt-cell[data-slot='open'] {
+  border-left: 4px solid var(--ink);
+  border-right: 0;
+}
+:root:not([data-dm-hand='left']) [data-dm-only='left'],
+:root[data-dm-hand='left'] [data-dm-only='right'] {
+  display: none !important;
+}
+:root[data-dm-hand='left'] .mt-visor {
+  direction: rtl;
+}
+:root[data-dm-hand='left'] .mt-visor > * {
+  direction: ltr;
+}
+:root[data-dm-hand='left'] .mt-visor .mt-tuning {
+  margin-left: 0;
+  margin-right: auto;
+}

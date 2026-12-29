@@ -640,6 +640,7 @@ const plan: Listing[] = [
   },
   ...newBooks,
 ];
+const readingSizes:Record<string,[number,number]> = JSON.parse(import.meta.env?.PUBLIC_PDF_SIZES||'{}');
 export const books: Book[] = plan.map((item): Book => {
   const fact = (facts as Record<string, BookDetails>)[item.id];
   if (!fact) return { ...item, summary: '', audience: '', contents: [], pages: 0, status: 'hidden' };
@@ -653,7 +654,7 @@ export const books: Book[] = plan.map((item): Book => {
     contents: fact.contents,
     pages: fact.pages,
     status: 'ready',
-    facts: fact,
+    facts: readingSizes[item.id] ? {...fact,bytes:readingSizes[item.id][0],paperBytes:readingSizes[item.id][1]} : fact,
   };
 });
 export const editions: Book[] = books.filter((book) => book.facts);

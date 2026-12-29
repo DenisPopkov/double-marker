@@ -1,8 +1,10 @@
+import {useWording} from '../orientation/useLeft';
 import { useState } from 'react';
 import { useContent } from './data';
 import { due, number, period, recordAt, titleOf, type Volume, type Syllabus } from './model';
 type Props = { books: Volume[]; plan: Syllabus; mark: (i: number) => void; print: (i: number) => void };
 export function Pupil({ books, plan, mark, print }: Props) {
+  const word=useWording();
   const done = plan.steps.filter((s) => s.done).length;
   const [active, pick] = useState(() =>
     Math.max(
@@ -32,7 +34,7 @@ export function Pupil({ books, plan, mark, print }: Props) {
             <li key={i}>
               <button aria-current={i === active ? 'step' : undefined} onClick={() => pick(i)}>
                 <b>{s.done ? '✓' : number(i + 1)}</b>
-                <span>{recordAt(books, s)!.title}</span>
+                <span>{word(recordAt(books, s)!.title)}</span>
               </button>
             </li>
           ))}
@@ -42,7 +44,7 @@ export function Pupil({ books, plan, mark, print }: Props) {
             {period(item, active)}
             {item.due ? ' · до ' + due(item.due) : ''}
           </p>
-          <h3>{info.title}</h3>
+          <h3>{word(info.title)}</h3>
           <a className="tc-line" href={info.url}>
             {item.book.toUpperCase()} · {info.book.title} · Глава {item.chapter} · С. {info.page} ↗
           </a>
@@ -59,7 +61,7 @@ export function Pupil({ books, plan, mark, print }: Props) {
           )}
           {!message && !lesson && <p role="status">Открываем главу…</p>}
           <h4>Домашнее задание</h4>
-          <p className="tc-break">{item.task.trim() || lesson?.tryIt}</p>
+          <p className="tc-break">{item.task.trim() || (lesson&&word(lesson.tryIt))}</p>
           <div className="tc-actions">
             <a href={info.url + '&listen=1#audiobook'} className="tc-line">
               Слушать главу ↗
@@ -77,7 +79,7 @@ export function Pupil({ books, plan, mark, print }: Props) {
           {question && (
             <div className="tc-source">
               <strong>{question.ear ? 'Вопрос на слух' : 'Проверьте себя'}</strong>
-              <p>{question.ask}</p>
+              <p>{word(question.ask)}</p>
               <a className="tc-line" href={info.url + '&task=' + item.quiz}>
                 Ответить в книге ↗
               </a>

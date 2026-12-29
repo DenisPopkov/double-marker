@@ -1,6 +1,7 @@
 ---
 import {localPath} from '../../lib/host';
 import '../../styles/global.css';
+import '../../school/orientation/mirror.css';
 import { brand } from '../../config/brand';
 import { meta } from '../../config/seo';
 import Stand from '../learn/Stand.astro';
@@ -82,7 +83,7 @@ const seo = meta(Astro.props.canonical || localPath(Astro.url.pathname), title |
     ) : (
       <Header />
     )}
-    {lang==='ru'&&/^\/(?:lessons|read|tools|academy|school|chords|scales|programs|theory)\//.test(localPath(Astro.url.pathname))&&<Stand/>}
+    {lang==='ru'&&/^\/(?:lessons|read|tools|academy|school|chords|scales|programs|theory|challenges|diagnostic|learn|guides|downloads|library|books|packs)\//.test(localPath(Astro.url.pathname))&&<Stand/>}
     <main id="content">
       <slot />
     </main>
@@ -90,6 +91,7 @@ const seo = meta(Astro.props.canonical || localPath(Astro.url.pathname), title |
       <footer class="english dark">
         <div class="wrap">
           <span>Double Marker · Guitar practice</span>
+          <button type="button" hidden data-dm-view>Reading settings</button>
           <a href="#top" class="text-cta">
             Back to top ↑
           </a>
@@ -100,7 +102,9 @@ const seo = meta(Astro.props.canonical || localPath(Astro.url.pathname), title |
     )}
     <script>
       import { observeHand } from '../../school/profile';
+      import {viewSettings} from '../../school/orientation/settings';
       observeHand();
+      viewSettings();
       import {trackReturn} from '../../pathway/resume';
       trackReturn();
       import {initLens} from '../../pathway/lens';

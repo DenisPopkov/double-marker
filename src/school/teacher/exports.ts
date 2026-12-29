@@ -1,3 +1,4 @@
+import mirror from '../orientation/mirror.css?inline';
 import base from '../../academy/figure.css?inline';
 import print from './paper.css?inline';
 import { canonical } from './model';
@@ -25,7 +26,7 @@ export function savePages(node: HTMLElement, teacher: boolean) {
   }
   const title = teacher ? 'Для преподавателя' : 'Занятия по гитаре';
   const content =
-    '<!doctype html><html lang="ru"><head><meta charset="utf-8">' +
+    '<!doctype html><html lang="ru" data-dm-hand="'+(document.documentElement.dataset.dmHand==='left'?'left':'right')+'"><head><meta charset="utf-8">' +
     "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">" +
     '<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' +
@@ -34,7 +35,7 @@ export function savePages(node: HTMLElement, teacher: boolean) {
     '*{box-sizing:border-box}body{background:#ece8dd;margin:0;--body:Arial,sans-serif;--display:Arial,sans-serif;--mono:monospace} .tc-paper :is(figure,p,h1,h2,h3,h4,ul,ol){margin:0} .tc-print-wrap{padding:20px 14px} @media print{body{background:#fff}.tc-print-wrap{padding:0}}' +
     base +
     '\n' +
-    print +
+    print + mirror +
     '</style></head><body><main class="tc-print-wrap">' +
     copy.outerHTML +
     '</main></body></html>';

@@ -16,8 +16,9 @@ export const plugs = [
 export function GuitarDrawing() {
   return (
     <svg
+      data-dm-reflect=""
       viewBox="0 0 744 302"
-      aria-label="Акустическая гитара. Головка справа, подставка на корпусе слева. Струны протянуты между ними."
+      aria-label="Акустическая гитара. Струны протянуты от колков на головке грифа до подставки на корпусе."
       role="img"
     >
       <defs>
@@ -158,6 +159,7 @@ export function PlugDrawing({
 export function FingerDrawing() {
   return (
     <svg
+      data-dm-reflect=""
       viewBox="0 0 700 240"
       role="img"
       aria-label="Струна прижата кончиком пальца рядом с металлической ладовой проволокой со стороны головки грифа."
@@ -192,10 +194,10 @@ export function FingerDrawing() {
           Лад
         </text>
         <text x="10" y="226">
-          ← К головке
+          К головке
         </text>
         <text x="689" y="226" textAnchor="end">
-          К корпусу →
+          К корпусу
         </text>
       </g>
     </svg>

@@ -1,3 +1,4 @@
+import {useLeft} from '../orientation/useLeft';
 import { useState, useRef, useEffect } from 'react';
 import { api, problem, ApiError } from '../../lib/api';
 import type { Entry as Example } from '../practice/model';
@@ -67,7 +68,8 @@ export function Offline() {
   const pass = useRef<HTMLInputElement>(null),
     repeat = useRef<HTMLInputElement>(null);
   const edition = editions.find((p) => id(p) === current) ?? editions[0];
-  const selection = edition ? choices(edition) : [];
+  const left=useLeft();
+  const selection = edition ? choices(edition,left) : [];
   if (edition && clips[0]?.id === edition.book) selection.push(...clips.map((c) => sound(edition.book, c)));
   const file = selection.find((x) => x.part === part) ?? selection[0];
   function forget() {
@@ -528,7 +530,7 @@ export function Offline() {
                           )}
                           <a
                             className="of-export"
-                            href={file.url}
+                            data-orientation-fixed="" href={file.url}
                             download={edition.book + '-' + file.part + '.' + file.kind}
                           >
                             Скачать {file.kind.toUpperCase()}

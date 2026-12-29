@@ -1,3 +1,5 @@
+import {useLeft} from './orientation/useLeft';
+import {written} from './orientation/text';
 import hints from '../data/term-hints.json';
 import { Voice } from './glossary/Voice';
 import { urlFor } from './glossary/model';
@@ -193,6 +195,8 @@ export function StudyText({ chapter, section, text }: { chapter: Chapter; sectio
   const [selection, select] = useState<[number, number]>();
   const [term, explain] = useState<Term>();
   const box = useRef<HTMLSpanElement>(null);
+  const mirrored=useLeft();
+  const passage=written(text,mirrored);
   const ranges = note.highlights[section] ?? [];
   const terms = chapter.unit.project?.terms ?? [];
   const elements: React.ReactNode[] = [];
@@ -201,14 +205,14 @@ export function StudyText({ chapter, section, text }: { chapter: Chapter; sectio
     const [start, end] = range;
     if (start < p || end > text.length) continue;
     elements.push(
-      <span key={p + 'text'}>{annotated(text.slice(p, start), terms, explain)}</span>,
+      <span key={p + 'text'}>{annotated(passage.slice(p, start), terms, explain)}</span>,
       <mark id={refId(section, start)} data-ink={inkOf(range)} tabIndex={-1} key={p + 'mark'}>
-        {annotated(text.slice(start, end), terms, explain)}
+        {annotated(passage.slice(start, end), terms, explain)}
       </mark>,
     );
     p = end;
   }
-  elements.push(<span key={p + 'text'}>{annotated(text.slice(p), terms, explain)}</span>);
+  elements.push(<span key={p + 'text'}>{annotated(passage.slice(p), terms, explain)}</span>);
   function capture() {
     const s = window.getSelection();
     if (
@@ -228,12 +232,12 @@ export function StudyText({ chapter, section, text }: { chapter: Chapter; sectio
     before.setEnd(range.startContainer, range.startOffset);
     const left = before.toString().length,
       right = left + range.toString().length;
-    if (right > left && right <= text.length) select([left, right]);
+    if (right > left && right <= passage.value.length && passage.source(right)>passage.source(left)) select([passage.source(left), passage.source(right)]);
   }
   useEffect(() => {
     document.addEventListener('selectionchange', capture);
     return () => document.removeEventListener('selectionchange', capture);
-  }, [text]);
+  }, [text,mirrored]);
   useEffect(() => {
     if (!location.hash.startsWith('#ink-' + section + '-')) return;
     const frame = requestAnimationFrame(() => {

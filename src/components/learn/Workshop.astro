@@ -8,7 +8,7 @@ interface Props {
   id: string;
 }
 const { id } = Astro.props;
-const f = studyFor(id);
+const f = studyFor(id, true);
 const lesson = lessonById(id);
 const book = packByTopic(lesson.topic.id);
 const answerPage = workbookStart(book.items.length, lesson.position - 1) + 2;

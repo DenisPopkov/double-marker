@@ -49,7 +49,7 @@ export const defaults: Profile = { minutes: 15, goal: 'start', hand: 'right', in
 export function profile(): Profile {
   const p = readLocal<Partial<Profile>>(profileKey, {}),
     intro = readLocal<{ instrument?: Profile['instrument']; left?: boolean }>('dm.intro.v1', {});
-  const hand = p.hand ?? (intro.left ? 'left' : 'right'),
+  const hand = transient ?? p.hand ?? (intro.left ? 'left' : 'right'),
     instrument =
       p.instrument ??
       (intro.instrument === 'electric' || intro.instrument === 'acoustic' ? intro.instrument : 'none');
@@ -94,23 +94,38 @@ export function favorites() {
       ].slice(-500)
     : [];
 }
-export function setHand(left: boolean) {
-  const next = { ...profile(), hand: left ? 'left' : 'right' };
-  storeLocal(profileKey, next);
-  document.documentElement.dataset.dmHand = next.hand;
+let transient: Profile['hand'] | undefined;
+function announce(hand:Profile['hand']){
+  if (document.documentElement.dataset.dmHand === hand) return;
+  document.documentElement.dataset.dmHand = hand;
   window.dispatchEvent(new Event('dm:hand'));
 }
+export function setHand(left: boolean) {
+  const hand = left ? 'left' : 'right';
+  transient = undefined;
+  const saved=storeLocal(profileKey, { ...profile(), hand });
+  if(!saved) transient=hand;
+  const intro=readLocal<{left?:boolean}|null>('dm.intro.v1',null);
+  if(intro && typeof intro==='object' && !Array.isArray(intro) && intro.left!==left)
+    storeLocal('dm.intro.v1',{...intro,left});
+  announce(hand);
+  return saved;
+}
 export function observeHand() {
-  const load = () => {
-    document.documentElement.dataset.dmHand = profile().hand;
-  };
+  const load = () => announce(profile().hand);
+  const restore = () => {transient=undefined; load()};
   load();
-  window.addEventListener('dm:learn', load);
-  window.addEventListener('dm:sync', load);
-  window.addEventListener('storage', load);
+  window.addEventListener('pageshow', load);
+  window.addEventListener('dm:learn', (e) => {
+    const key = (e as CustomEvent).detail?.key;
+    if(!key||key===profileKey) restore();
+    else if(key==='dm.intro.v1')load();
+  });
+  window.addEventListener('dm:sync', restore);
+  window.addEventListener('storage', (event)=>{ if(!event.key||event.key===profileKey||event.key==='dm.intro.v1')restore()});
   window.addEventListener('dm:intro', (e) => {
     const v = (e as CustomEvent).detail;
-    if (v && profile().hand !== (v.left ? 'left' : 'right')) setHand(v.left);
+    if (typeof v?.left === 'boolean' && profile().hand !== (v.left ? 'left' : 'right')) setHand(v.left);
     else load();
   });
 }

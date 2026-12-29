@@ -46,6 +46,10 @@
 
 [Откройте главу про интервалы](https://denispopkov.github.io/double-marker/read/intervaly/?chapter=1). На панели «Вид текста» выберите тему, шрифт и интервал. Выделите фразу и нажмите на цвет. [Все заметки](https://denispopkov.github.io/double-marker/school/notes/) можно отфильтровать, распечатать и забрать в TXT. [Как работают пометки и перенос](docs/academy/reader.md).
 
+## Если гриф смотрит вправо
+
+Откройте [Am](https://denispopkov.github.io/double-marker/chords/am/), нажмите **Вид → Леворукая гитара** и сыграйте аккорд по схеме. В этой постановке шестая струна справа. [Памятка для левшей](docs/academy/left.md) · [Выбор PDF](https://denispopkov.github.io/double-marker/downloads/#left-handed) · [100 книг и 14 тетрадей одной папкой](https://github.com/DenisPopkov/double-marker/releases/download/left-100/DoubleMarker-Left.zip).
+
 ## Посмотрите на руки
 
 В [пяти видеоразборах](https://denispopkov.github.io/double-marker/school/hands/) можно остановиться у нужного лада, посмотреть на кисть с трёх сторон и повторить движение вчетверо медленнее. Закрепите один кадр рядом с другим или откройте две собственные записи с общей шкалой времени.
@@ -220,6 +224,7 @@ npm start
 | `npm run check` | Типы и шаблоны Astro |
 | `npm test` | Задания, нотные события, звуковые примеры и учебные данные |
 | `npm run test:api` | Упражнения, ответы, загрузку и возобновление скачиваний |
+| `npm run verify:left` | [Издания для левшей](docs/academy/left.md), пагинация и размеры файлов |
 | `npm run verify:hands` | [13 живых видео](docs/academy/angles.md), 39 остановок и три ракурса каждого движения |
 | `npm run verify:terms` | [Словарь](docs/academy/glossary.md) и все 365 записей определений |
 | `npm run verify:courses` | [Распакованные курсы](docs/academy/courses.md) в двух браузерах без сети |

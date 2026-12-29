@@ -50,7 +50,7 @@ function chordSheet(names: OpenChord[], title: string): StudyDiagram {
           );
         })
         .join('');
-      return `<g transform="translate(${22 + 220 * i},0)">${label(87, 34, name, 35)}${lines}${strings}</g>`;
+      return `<g transform="translate(${22 + 220 * i},0)"><g data-dm-grip="">${label(87, 34, name, 35)}${lines}${strings}</g></g>`;
     })
     .join('');
   const description =
@@ -67,7 +67,7 @@ function chordSheet(names: OpenChord[], title: string): StudyDiagram {
   return {
     title,
     legend:
-      'Слева шестая струна, справа первая. Кружок означает открытую струну, крестик — пропуск. 1 — указательный палец, 2 — средний, 3 — безымянный.',
+      'Толстая линия по краю — шестая струна, тонкая — первая. Кружок означает открытую струну, крестик — пропуск. 1 — указательный палец, 2 — средний, 3 — безымянный.',
     description: 'Лады от толстой струны к тонкой. ' + description,
     svg: plate(
       244,

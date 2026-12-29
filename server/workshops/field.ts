@@ -25,8 +25,7 @@ function cells(value: string, n: number) {
   return parts;
 }
 
-// Keep authored questions and the answer key on the server. Only a reader
-// with the lesson entitlement receives the worked examples and exercise.
+// Print and web share the same answer order and question key.
 export function series(topic: TopicId) {
   return (
     number: number,

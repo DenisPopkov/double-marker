@@ -2,7 +2,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {chordTypes,chordType,inversion,shapeText} from '../music/chords';
 import {note,type Point} from '../academy/model';
 import {formula,readRoot,roots as spellings} from '../music/theory';
-import {profile} from '../school/profile';
+import {profile,setHand} from '../school/profile';
 import {ChordDiagram} from '../school/harmony/figures';
 import {sequencePlayer,type Attack} from '../music/sequence';
 import {atlas,roots,matches,difficulty,bridge,comfortable,type Form} from './grips';
@@ -26,8 +26,8 @@ export function Atlas({total}:{total:number}){
  const [left,flip]=useState(false),[bpm,speed]=useState(66),[index,target]=useState(0),[player]=useState(sequencePlayer),[playing,play]=useState(''),[error,warn]=useState('');
  useEffect(()=>{
  const q=new URLSearchParams(location.search);set([readRoot(q.get('root'),'C'),chordTypes.find(x=>x.id===q.get('type'))?.id??'major']);choose(q.get('shape')||'');
- const align=()=>flip(profile().hand==='left');align();window.addEventListener('dm:learn',align);
- return()=>{player.release();window.removeEventListener('dm:learn',align)}
+ const align=()=>flip(profile().hand==='left');align();window.addEventListener('dm:hand',align);
+ return()=>{player.release();window.removeEventListener('dm:hand',align)}
  },[player]);
  const options=useMemo(()=>atlas(root,id),[root,id]),other=useMemo(()=>atlas(next,kind),[next,kind]);
  const visible=options.filter(f=>(!bass||f.bass.note===bass)&&
@@ -88,7 +88,7 @@ export function Atlas({total}:{total:number}){
  <div className="ax-labels">{tones.map(t=><span key={t.pc}>{t.note} <small>{t.degree}</small></span>)}</div>
  {current?<><h3>{current.name} · {inversion(current.bass)}</h3>
  <p>Струны от шестой к первой. × — пропуск, 0 — открытая. Цифры на цветных метках обозначают пальцы от указательного до мизинца.</p>
- <div className="actions"><button type="button" className="btn mini ink" onClick={()=>strike(current)}>▶ Аккорд</button><button type="button" className="btn mini line" onClick={()=>strike(current,true)}>По струнам</button><button type="button" className="btn mini line" onClick={()=>flip(!left)} aria-pressed={left}>Для левшей</button></div>
+ <div className="actions"><button type="button" className="btn mini ink" onClick={()=>strike(current)}>▶ Аккорд</button><button type="button" className="btn mini line" onClick={()=>strike(current,true)}>По струнам</button><button type="button" className="btn mini line" onClick={()=>setHand(!left)} aria-pressed={left}>Для левшей</button></div>
  <div className="ax-notes">{current.shape.map((f,i)=>f===null?null:<button type="button" key={i} onClick={()=>{const midi=[40,45,50,55,59,64][i]+f;hear([{start:0,length:1,notes:[midi]}],1,note(midi))}}> {6-i} · {note([40,45,50,55,59,64][i]+f)}</button>)}</div>
  {hint&&<button type="button" className="text-cta" onClick={()=>{unfilter();choose(hint.key)}}>Вариант без баррэ · {hint.name} · {shapeText(hint.shape)} ↗</button>}
  </>:<><p role="status">С этим басом или ограничением нет формы. Можно сыграть те же звуки в другой позиции.</p><button className="btn mini ink" type="button" onClick={unfilter}>Показать все формы</button></>}

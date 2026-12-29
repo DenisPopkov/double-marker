@@ -1,4 +1,4 @@
-import {labVisuals} from '../../src/data/lab-plates';
+import { labVisuals } from '../../src/data/lab-plates';
 import { renderToStaticMarkup } from 'react-dom/server';
 import sharp from 'sharp';
 import {
@@ -30,7 +30,12 @@ export function drawing(id: string) {
   if (art)
     return renderToStaticMarkup(
       <div className="drawing">
-        <div role="img" aria-label={art.description} dangerouslySetInnerHTML={{ __html: art.svg }} />
+        <div
+          className={id === 'sound-08' || id === 'harmony-01' ? 'dm-spatial' : undefined}
+          role="img"
+          aria-label={art.description}
+          dangerouslySetInnerHTML={{ __html: art.svg }}
+        />
         <div>
           <b>{art.title}</b>
           <p>{art.legend}</p>
@@ -115,7 +120,7 @@ export function drawing(id: string) {
     const [key, alt, caption] = photo;
     return renderToStaticMarkup(
       <div className={'drawing shot shot-' + key}>
-        <img loading="eager" alt={alt} src={pictures[key]} />
+        <img data-dm-reflect={key !== 'boss' ? '' : undefined} loading="eager" alt={alt} src={pictures[key]} />
         <p>{caption}</p>
       </div>,
     );

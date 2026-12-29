@@ -1,3 +1,5 @@
+import { useLeft } from '../orientation/useLeft';
+import { leftFiles } from '../orientation/editions';
 import { useEffect, useRef, useState } from 'react';
 import { fileSize } from '../../lib/file-size';
 import { readLocal, storeLocal } from '../local';
@@ -43,6 +45,7 @@ export function Narration({
   exercise,
 }: Props) {
   const key = voiceKey(id);
+  const left = useLeft() && !!leftFiles(id.toLowerCase());
   const media = useRef<HTMLAudioElement>(null);
   const card = useRef<HTMLElement>(null);
   const [saved, setSaved] = useState(() => restoreVoice(voice, readLocal<Place | null>(key, null), chapter));
@@ -330,6 +333,7 @@ export function Narration({
           Аудиокнига · {playTime(voice.duration)} <span aria-hidden="true">{expanded ? '−' : '+'}</span>
         </button>
       </div>
+      {left && <p>Диктор читает исходное издание. Для леворукой гитары сверяйте движения рук с текстом и схемами на странице.</p>}
       {blind && !playing && <p>Озвучка включает разбор задания на слух.</p>}
       {link && (
         <button type="button" className="rd-resume" onClick={() => request(saved.position)}>

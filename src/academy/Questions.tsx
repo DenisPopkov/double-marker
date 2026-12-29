@@ -1,3 +1,4 @@
+import {useWording} from '../school/orientation/useLeft';
 import { useEffect, useState } from 'react';
 import { SavePractice } from '../school/SavePractice';
 import type { Chapter, Answer } from './model';
@@ -33,6 +34,7 @@ export function Questions({ chapter, k, player, saved, checked, save, go, back }
   const position = (chapter.index - 1) * 2 + k;
   const last = chapter.index === chapter.count && k === chapter.unit.tasks.length;
 
+  const word=useWording();
   async function request(action: 'check' | 'reveal' | 'hint', signal?: AbortSignal) {
     if (busy || (action === 'check' && choice < 0)) return;
     fail('');
@@ -70,7 +72,7 @@ export function Questions({ chapter, k, player, saved, checked, save, go, back }
       <p className="eyebrow">
         {last ? 'Финальная проверка' : 'Задание ' + position + ' из ' + chapter.count * 2}
       </p>
-      <h3 tabIndex={-1}>{question.ask}</h3>
+      <h3 tabIndex={-1}>{word(question.ask)}</h3>
       <SavePractice item={chapter.id + '.' + chapter.index + '.q' + k} />
       {question.ear && (
         <div className="by-ear">
@@ -105,21 +107,21 @@ export function Questions({ chapter, k, player, saved, checked, save, go, back }
                 save(i, false);
               }}
             />
-            <span>{value}</span>
+            <span>{word(value)}</span>
           </label>
         ))}
       </fieldset>
       {hints.length > 0 && (
         <ol className="ac-hints">
           {hints.map((h) => (
-            <li key={h}>{h}</li>
+            <li key={h}>{word(h)}</li>
           ))}
         </ol>
       )}
       {feedback && (
         <div className={'ac-eval ' + (feedback.right ? 'good' : 'retry')} role="status">
-          <strong>{feedback.right ? 'Верно!' : 'Ответ — ' + feedback.correct}</strong>
-          <p>{feedback.why}</p>
+          <strong>{feedback.right ? 'Верно!' : 'Ответ — ' + word(feedback.correct)}</strong>
+          <p>{word(feedback.why)}</p>
         </div>
       )}
       {error && <p role="alert">{error}</p>}

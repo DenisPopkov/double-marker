@@ -1,3 +1,4 @@
+import { leftFiles } from '../src/school/orientation/editions';
 import { academySet } from '../src/data/academy-sets';
 import { constants } from 'node:fs';
 import { open } from 'node:fs/promises';
@@ -39,6 +40,18 @@ const formats: Record<string, Route> = {
     name: id + '-audio.zip',
     expected: bookForProduct(id)?.facts?.audioBytes,
   }),
+  'left.pdf': (id) =>
+    leftFiles(id)
+      ? { path: 'private/left/' + id + '-left.pdf', name: id + '-left.pdf', expected: leftFiles(id)![0] }
+      : undefined,
+  'left-print.pdf': (id) =>
+    leftFiles(id)?.[1]
+      ? {
+          path: 'private/left/' + id + '-left-print.pdf',
+          name: id + '-left-print.pdf',
+          expected: leftFiles(id)![1],
+        }
+      : undefined,
   'print.pdf': (id) => ({
     path: 'private/paper/' + id + '-print.pdf',
     name: id + '-print.pdf',
@@ -98,7 +111,7 @@ export function registerMaterials(app: FastifyInstance) {
       ...throttle(200),
       handler: async (req, reply) => {
         const { id } = req.params;
-        if (kind !== 'file' && !bookForProduct(id)) throw missing();
+        if (kind !== 'file' && kind !== 'left.pdf' && !bookForProduct(id)) throw missing();
         const spec = resource(id);
         if (!spec) throw missing();
         return send(req, reply, spec);

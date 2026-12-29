@@ -1,3 +1,4 @@
+import {useWording} from '../orientation/useLeft';
 import { useRef, useState } from 'react';
 import { Plate } from '../../academy/Figure';
 import {
@@ -73,6 +74,7 @@ function Overview({
   position,
   total,
 }: PageProps & { steps: Step[]; position: number; total: number }) {
+  const word=useWording();
   return (
     <article className="tc-page tc-map">
       <Head title="План занятий" index={number(position + 1) + ' / ' + number(total)} name={name} />
@@ -89,7 +91,7 @@ function Overview({
                   {period(s, start + k)} · {taskLine(s)}
                 </small>
                 <a href={canonical + entry.url} target="_blank" rel="noreferrer">
-                  {entry.title}
+                  {word(entry.title)}
                 </a>
                 <p>
                   {s.book.toUpperCase()} · {entry.book.title} · Глава {s.chapter} · С. {entry.page}
@@ -114,11 +116,12 @@ function Page({
   content,
   teacher,
 }: PageProps & { s: Step; content: Content; teacher: boolean }) {
+  const word=useWording();
   const entry = recordAt(books, s)!,
     unit = content.chapter.unit,
     question = s.quiz ? unit.tasks[s.quiz - 1] : undefined;
   const answer = content.answer;
-  const task = s.task.trim() || unit.tryIt;
+  const task = s.task.trim() || word(unit.tryIt);
   const check = s.pass.trim();
   const title = teacher ? 'Проверка' : 'Домашнее задание';
   const ask = question && question.ask.length + question.choices.join('').length;
@@ -131,7 +134,7 @@ function Page({
           <small>
             {titleOf(plan)} · {period(s, i)}
           </small>
-          <h3>{entry.title}</h3>
+          <h3>{word(entry.title)}</h3>
           <a href={canonical + entry.url} target="_blank" rel="noreferrer">
             {s.book.toUpperCase()} · {entry.book.title} · Глава {s.chapter} · С. {entry.page}
           </a>
@@ -146,7 +149,7 @@ function Page({
       {teacher ? (
         <div className="tc-job">
           <h4>Разбор из книги</h4>
-          <p>{unit.example}</p>
+          <p>{word(unit.example)}</p>
         </div>
       ) : (
         <Plate fig={unit.figure} />
@@ -160,17 +163,17 @@ function Page({
       {question && (
         <div className="tc-question">
           <h4>{question.ear ? 'Включите запись по QR-коду и ответьте' : 'Контрольный вопрос'}</h4>
-          <p>{question.ask}</p>
+          <p>{word(question.ask)}</p>
           {teacher && answer ? (
             <div className="tc-key">
-              <strong>{answer.correct}</strong>
-              <p>{answer.why}</p>
+              <strong>{word(answer.correct)}</strong>
+              <p>{word(answer.why)}</p>
             </div>
           ) : (
             <ol>
               {question.choices.map((v, k) => (
                 <li key={k}>
-                  <b>{'АБВГДЕЖЗ'[k] ?? k + 1}.</b> {v}
+                  <b>{'АБВГДЕЖЗ'[k] ?? k + 1}.</b> {word(v)}
                 </li>
               ))}
             </ol>
@@ -191,6 +194,7 @@ function Page({
 }
 
 export function Papers({ plan, books, only }: Props) {
+  const word=useWording();
   const [mode, select] = useState<Mode>(only === undefined ? 'learner' : 'exercises');
   const [start, from] = useState(only ?? 0);
   const [end, to] = useState(only ?? Math.min(plan.steps.length - 1, 49));
@@ -208,7 +212,7 @@ export function Papers({ plan, books, only }: Props) {
   const exportable = !pending && !problem && !busy;
   const choose = plan.steps.map((s, i) => (
     <option value={i} key={i}>
-      {number(i + 1)} · {recordAt(books, s)!.title}
+      {number(i + 1)} · {word(recordAt(books, s)!.title)}
     </option>
   ));
   async function output(html: boolean) {

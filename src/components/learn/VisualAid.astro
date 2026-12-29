@@ -25,7 +25,7 @@ const cables = cableExamples.includes(id);
 {diagram && (
   <figure class="chart">
     <p class="label">{diagram.title}</p>
-    <div class="illustration" role="img" aria-label={diagram.description} set:html={diagram.svg} />
+    <div class:list={["illustration",{"dm-spatial":id==="sound-08"||id==="harmony-01"}]} role="img" aria-label={diagram.description} set:html={diagram.svg} />
     <figcaption>{diagram.legend}</figcaption>
   </figure>
 )}
@@ -34,6 +34,7 @@ const cables = cableExamples.includes(id);
 {photo && (
   <figure class="image">
     <img
+      data-dm-reflect={key!=="boss"?"":undefined}
       src={'/assets/' + key + '-' + small + '.avif'}
       srcset={
         '/assets/' +

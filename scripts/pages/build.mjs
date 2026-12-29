@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 
@@ -19,6 +20,12 @@ const env = {
   SEARCH_INDEXABLE: 'false',
   ASTRO_TELEMETRY_DISABLED: '1',
 };
+const packed = spawnSync(process.execPath, ['--import', 'tsx', 'scripts/pages/compact.ts'], {
+  env,
+  stdio: 'inherit',
+});
+if (packed.status !== 0) process.exit(packed.status ?? 1);
+env.PUBLIC_PDF_SIZES = readFileSync('.work/pages-bytes.json', 'utf8');
 for (const args of [
   [resolve('node_modules/astro/bin/astro.mjs'), 'build'],
   ['--import', 'tsx', 'scripts/pages/export.ts'],

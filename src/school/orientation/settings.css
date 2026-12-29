@@ -1,0 +1,120 @@
+.stand-entry .wrap [data-dm-view] {
+  margin-left: auto;
+  padding-inline: 10px;
+  position: relative;
+}
+.stand-entry .wrap {
+  column-gap: 16px;
+  flex-wrap: wrap;
+}
+.stand-entry .wrap [data-dm-view][data-left='true']::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--yellow);
+  border-radius: 50%;
+  position: absolute;
+  top: 7px;
+  right: 2px;
+}
+footer [data-dm-view] {
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  min-height: 32px;
+}
+footer [data-dm-view]:hover {
+  color: var(--yellow);
+}
+.dm-read-settings {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 490px);
+  max-height: 90dvh;
+  max-width: 94vw;
+  overflow: auto;
+  background: #faf6eb;
+  color: #141414;
+  border: 2px solid currentColor;
+  padding: clamp(16px, 4vw, 32px);
+  border-radius: 8px;
+  font: 500 17px/1.52 var(--body);
+  overscroll-behavior: contain;
+}
+.dm-read-settings::backdrop {
+  background: #09090bba;
+}
+.dm-read-settings header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.dm-read-settings h2 {
+  font: 800 1.45em/1.12 var(--body);
+  letter-spacing: -0.03em;
+  text-transform: none;
+}
+.dm-read-settings header button {
+  display: grid;
+  place-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  color: inherit;
+  font: 500 30px/1 var(--body);
+  border: 1px solid;
+  border-radius: 50%;
+}
+.dm-read-settings :is(section, .dm-view-message:not(:empty)) {
+  margin-block: 18px;
+}
+.dm-read-settings section {
+  border-top: 1px solid #17171955;
+  padding-top: 10px;
+}
+.dm-read-settings label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 48px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.dm-read-settings input {
+  accent-color: #171718;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.dm-read-settings p + p {
+  margin-top: 0.6em;
+}
+.dm-read-settings .btn {
+  width: 100%;
+}
+@media (max-width: 560px) {
+  .stand-entry .wrap {
+    column-gap: 5px;
+  }
+  .stand-entry .wrap [data-dm-view] {
+    margin: auto;
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 380px) {
+  .stand-entry .wrap #open-stand svg {
+    display: none;
+  }
+  .stand-entry .wrap [data-dm-view] {
+    gap: 4px;
+  }
+}
+@media print {
+  .dm-read-settings,
+  [data-dm-view] {
+    display: none !important;
+  }
+}

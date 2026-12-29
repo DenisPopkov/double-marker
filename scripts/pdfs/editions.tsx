@@ -1,3 +1,6 @@
+import { packedPDFBytes } from './compact';
+import { leftEdition } from './left';
+import { PrintedSide } from '../../src/school/orientation/useLeft';
 import { byTerm, byBook, code } from '../../src/school/atlas/directory';
 import { chapterLinks } from '../../src/school/atlas/links';
 import React, { type ReactNode } from 'react';
@@ -73,7 +76,7 @@ function Print({
   const content = (n: number, children: ReactNode, extra = '') => (
     <article key={n} id={'p' + n} className={extra}>
       <header>
-        <b>Двойная метка</b>
+        <b>{leftOnly ? 'Двойная метка · для левшей' : 'Двойная метка'}</b>
         <span>
           {book.id} / {w.series} · {sample ? 'Фрагмент' : book.level}
         </span>
@@ -155,7 +158,14 @@ function Print({
             <Plate fig={trialPage.fig} />
             <div className="block">
               <h3>Попробуйте сами</h3>
-              <p>{trialPage.ask}</p>
+              <p>
+                {leftOnly
+                  ? trialPage.ask.replace(
+                      'Слева шестая струна, справа первая.',
+                      'Справа шестая струна, слева первая.',
+                    )
+                  : trialPage.ask}
+              </p>
             </div>
             <div className="answer-space" />
             <small>Запишите ответ и его обоснование. Разворот можно распечатать отдельно.</small>
@@ -388,7 +398,7 @@ function Print({
             </div>
           )}
         </>,
-        w.id==='P100'?'lesson atlas-lesson':'lesson',
+        w.id === 'P100' ? 'lesson atlas-lesson' : 'lesson',
       );
     }
     if (kind === 'sheet') {
@@ -595,6 +605,14 @@ function WorkbookSample({ pack: p }: { pack: Pack }) {
   );
 }
 
+const thumbOnly = process.argv.includes('--left-previews');
+const leftOnly = process.argv.includes('--left') || thumbOnly;
+if (leftOnly) {
+  if (process.argv.slice(2).some((k) => k.startsWith('--') && k !== '--left' && k !== '--left-previews'))
+    throw Error('Передайте --left отдельно');
+  await mkdir('private/left', { recursive: true, mode: 0o700 });
+}
+const mirrorCss = leftOnly ? await readFile('src/school/orientation/mirror.css', 'utf8') : '';
 const proof = process.argv.includes('--proof');
 if (proof) await mkdir('.work/proofs', { mode: 0o700, recursive: true });
 const browser = await chromium.launch({
@@ -614,16 +632,25 @@ await mkdir('public/samples', { recursive: true });
 const allAudio = process.argv.includes('--audio');
 const paperOnly = process.argv.includes('--paper');
 if (!proof) await mkdir('private/paper', { recursive: true, mode: 0o700 });
-const selections = process.argv.slice(2).filter((k) => k !== '--proof' && k !== '--audio' && k !== '--paper');
+const selections = process.argv
+  .slice(2)
+  .filter(
+    (k) => k !== '--left-previews' && k !== '--left' && k !== '--proof' && k !== '--audio' && k !== '--paper',
+  );
 const facts: Record<string, BookDetails> = JSON.parse(await readFile('src/data/release-facts.json', 'utf8'));
 async function makePDF(content: ReactNode, path: string, title: string, show?: string, print?: string) {
-  const html = renderToStaticMarkup(content);
+  const html = renderToStaticMarkup(
+    leftOnly ? <PrintedSide.Provider value={true}>{content}</PrintedSide.Provider> : content,
+  );
   await page.setContent(
-    '<!doctype html><html lang="ru"><head><meta charset="UTF-8"><title>' +
+    '<!doctype html><html lang="ru"' +
+      (leftOnly ? ' data-dm-hand="left"' : '') +
+      '><head><meta charset="UTF-8"><title>' +
       title +
       '</title><style>' +
       fonts +
       css +
+      mirrorCss +
       '</style></head><body>' +
       html +
       '</body></html>',
@@ -656,12 +683,21 @@ async function makePDF(content: ReactNode, path: string, title: string, show?: s
         }
       }
     }
-    const errors:string[]=[];
+    const errors: string[] = [];
     for (const [i, e] of articles.entries()) {
       const matter = e.querySelector('.matter')!;
       const end = e.getBoundingClientRect().bottom - 98;
       if (matter.getBoundingClientRect().bottom > end) e.classList.add('compact');
       if (matter.getBoundingClientRect().bottom > end) e.classList.add('tight');
+      if (
+        matter.getBoundingClientRect().bottom > end + 6 &&
+        document.documentElement.dataset.dmHand === 'left'
+      ) {
+        const header = e.querySelector<HTMLElement>('header b')!;
+        header.style.cssText = 'font-size:19px;white-space:nowrap;line-height:1.48';
+        const tag = e.querySelector<HTMLElement>('.matter .tag');
+        if (tag) tag.style.marginBlock = '10px 6px';
+      }
       if (matter.getBoundingClientRect().bottom > end + 6)
         errors.push(
           document.title +
@@ -670,7 +706,9 @@ async function makePDF(content: ReactNode, path: string, title: string, show?: s
             ' низ ' +
             Math.round(matter.getBoundingClientRect().bottom - end),
         );
-      for (const item of e.querySelectorAll<HTMLElement>('.matter,.press-plate,.chart-pan,td,th,.grips>div,.atlas-links,.path-refs, .atlas-links>a')) {
+      for (const item of e.querySelectorAll<HTMLElement>(
+        '.matter,.press-plate,.chart-pan,td,th,.grips>div,.atlas-links,.path-refs, .atlas-links>a',
+      )) {
         if (item.scrollWidth > item.clientWidth + 4)
           errors.push(
             document.title +
@@ -683,9 +721,21 @@ async function makePDF(content: ReactNode, path: string, title: string, show?: s
           );
       }
     }
-    if(errors.length)throw Error(errors.join('\n'));
+    if (errors.length) throw Error(errors.join('\n'));
     return articles.length;
   });
+  if (thumbOnly && show) {
+    const folder = 'public/assets/left-preview/' + show;
+    await mkdir(folder, { recursive: true });
+    for (let i = 0; i < 2; i++) {
+      const bitmap = await page.locator('article').nth(i).screenshot();
+      await sharp(bitmap)
+        .webp({ quality: 88 })
+        .toFile(folder + '/' + (i + 1) + '.webp');
+    }
+    console.log(folder);
+    return { pages: n, bytes: 0 };
+  }
   let bytes: Buffer;
   if (path.startsWith('public/previews/')) {
     // Compose two fresh bitmaps from purpose-made sample markup. No source PDF
@@ -702,6 +752,7 @@ async function makePDF(content: ReactNode, path: string, title: string, show?: s
     bytes = Buffer.from(await pages.save({ useObjectStreams: false }));
   } else
     bytes = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
+  if (leftOnly) bytes = Buffer.from(await packedPDFBytes(bytes));
   const check = await PDFDocument.load(bytes);
   if (check.getPageCount() !== n) throw Error(path + ' лишняя страница');
   if (proof) {
@@ -765,6 +816,30 @@ try {
       book = bookById(code as BookId);
     if (selections.length && !selections.includes(id)) continue;
     checkBook(work);
+    if (leftOnly) {
+      const version = leftEdition(work);
+      if (!version) continue;
+      await prepare(coverFor(book).image);
+      if (thumbOnly) {
+        await makePDF(
+          <Print book={book} work={version} sample={!inStart(id)} />,
+          '',
+          code + ' · ' + book.title,
+          id,
+        );
+        continue;
+      }
+      for (const paper of [false, true]) {
+        const file = 'private/left/' + id + '-left' + (paper ? '-print' : '') + '.pdf';
+        const generated = await makePDF(
+          <Print book={book} work={version} paper={paper} />,
+          file,
+          code + ' · ' + book.title + ' · Для левшей' + (paper ? ' · Печать' : ''),
+        );
+        if (generated.pages !== paginate(work).length) throw Error('Проверьте страницы адаптации ' + code);
+      }
+      continue;
+    }
     const paper = async () => {
       const generated = await makePDF(
         <Print book={book} work={work} paper />,
@@ -836,7 +911,7 @@ try {
       await writeFile(checkpoint, JSON.stringify(facts, null, 2) + '\n');
     }
   }
-  for (const p of packs) {
+  for (const p of leftOnly ? [] : packs) {
     if (
       allAudio ||
       paperOnly ||
@@ -854,7 +929,8 @@ try {
   }
   const path = 'src/data/release-facts.json';
   const json = JSON.stringify(Object.fromEntries(works.map((w) => [w.id, facts[w.id]]).filter((e) => e[1])));
-  if (!proof) await writeFile(path, await format(json, { ...(await resolveConfig(path)), filepath: path }));
+  if (!proof && !leftOnly)
+    await writeFile(path, await format(json, { ...(await resolveConfig(path)), filepath: path }));
 } finally {
   await browser.close();
 }

@@ -312,7 +312,7 @@ export function challengeRound(config: RoundConfig): Prompt[] {
           id: code,
           shape,
           ask: 'Как называется аккорд?',
-          caption: 'Основной тон в басу. Слева шестая струна.',
+          caption: 'Основной тон в басу. Начните с шестой струны.',
           pitches: sounds.map((p) => p.midi),
           answer,
           choices: choices(answer, options),

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, useRef } from 'react';
 import { russian, wrap } from '../../music/theory';
 import { shapeText } from '../../music/chords';
-import { profile } from '../profile';
+import { profile, setHand } from '../profile';
 import { useProject } from './session';
 import { useTransport } from './transport';
 import { patterns, type Pattern } from './playback';
@@ -582,7 +582,7 @@ export function Harmony() {
                     ? 'Один номер на нескольких струнах означает баррэ.'
                     : 'Эта форма без баррэ.'}
                 </p>
-                <button type="button" className="dm-under" aria-pressed={left} onClick={() => setLeft(!left)}>
+                <button type="button" className="dm-under" aria-pressed={left} onClick={() => setHand(!left)}>
                   {left ? 'Вернуть схему' : 'Отразить схему'}
                 </button>
               </div>

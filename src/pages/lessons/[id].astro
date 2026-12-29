@@ -116,7 +116,7 @@ const initial = flows[0];
             </figure>
           )}
           <Listening id={id} />
-          {hands && <HandView set={hands} client:visible />}
+          {hands && <HandView set={hands} client:load />}
           <section class="practice" id="practice">
             <p class="label">Практика · Три шага</p>
             <h2 class="subhead">Попробуйте сами</h2>

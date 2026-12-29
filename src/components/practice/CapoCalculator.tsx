@@ -1,3 +1,4 @@
+import {useLeft} from '../../school/orientation/useLeft';
 import { useLayoutEffect, useState, useRef } from 'react';
 import { capoSettings, capoResult, type CapoSettings } from '../../music/keys';
 import { chordTypes, shapeText } from '../../music/chords';
@@ -15,6 +16,7 @@ const queries = [
   ['fret', 'На какой лад поставить?'],
 ] as const;
 export default function CapoCalculator() {
+  const left=useLeft();
   const panel = useRef<HTMLDivElement>(null);
   const [settings, set] = useState(() => capoSettings(new URLSearchParams()));
   useLayoutEffect(() => set(capoSettings(new URLSearchParams(location.search))), []);
@@ -141,7 +143,7 @@ export default function CapoCalculator() {
             )}
             {first && (
               <p className="mt-hint">
-                Слева шестая струна. Лады считаем от зажима. Крестик — струну пропустить, ноль — не прижимать
+                {left?'Справа':'Слева'} шестая струна. Лады считаем от зажима. Крестик — струну пропустить, ноль — не прижимать
                 пальцем. Например, лад 2 на схеме соответствует {place + 2}-му ладу гитары.
               </p>
             )}

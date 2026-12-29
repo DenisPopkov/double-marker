@@ -77,7 +77,7 @@ const extra = resources.filter(
           </ul>
           <small class="format">
             PDF · {info.pages} стр. ·{' '}
-            <span data-file-size title={info.bytes + ' байт'}>
+            <span data-file-size data-dm-bytes={id} title={info.bytes + ' байт'}>
               {fileSize(info.bytes)}
             </span>
           </small>
@@ -184,7 +184,7 @@ const extra = resources.filter(
           </ol>
           <a class="text-cta" href={pdf} download>
             <Icon name="download" size={18} />
-            <span>Скачать книгу · PDF {fileSize(info.bytes)}</span>
+            <span>Скачать книгу · PDF <span data-dm-bytes={id}>{fileSize(info.bytes)}</span></span>
           </a>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import {profile,setHand} from './profile';
 import { useEffect, useId, useRef, useState } from 'react';
 import { createPluck, type SoundOption } from '../music/strings';
 import { IntroArt, IntroMark } from './intro-art';
@@ -58,10 +59,21 @@ export function Intro({ stopChapter, chapterPlaying }: Props) {
   const neck = left ? 'правую' : 'левую';
   const completed = state.completedWith === 'none' ? 'Пройдено на слух' : 'Пройдено с гитарой';
 
+  useEffect(()=>{
+    const sync=()=>{
+      const left=profile().hand==='left';
+      if(left!==latest.current.left) {
+        latest.current={...latest.current,left}; display(latest.current)
+      }
+    };
+    sync();window.addEventListener('dm:hand',sync);
+    return ()=>window.removeEventListener('dm:hand',sync)
+  },[]);
   function change(patch: Partial<IntroState>) {
     const updated = { ...latest.current, ...patch };
     latest.current = updated;
     display(updated);
+    if(patch.left!==undefined) setHand(patch.left);
     remember(saveIntro(updated));
   }
   function silence() {

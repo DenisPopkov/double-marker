@@ -1,0 +1,213 @@
+---
+import { packs } from '../../data/packs';
+import { editions, sku } from '../../data/catalog';
+import { leftFiles, editionFile } from '../../school/orientation/editions';
+import { fileSize } from '../../lib/file-size';
+const workshops = packs.filter((p) => leftFiles(p.id));
+const collection = editions.filter((b) => leftFiles(sku(b)));
+---
+
+<details id="left-handed" class="dm-left-collection">
+  <summary>
+    Издания для левшей{' '}
+    <span>
+      {collection.length} книг и {workshops.length} тетрадей
+    </span>
+  </summary>
+  <p>
+    В этих книгах мы развернули схемы и уточнили, какой рукой играть. Порядок нот, номера струн, задания и
+    номера страниц сохранились. Остальные {editions.length - collection.length} книги одинаковы для обеих
+    постановок.
+  </p>
+  <p>
+    Чтобы изменить схемы в самой школе, откройте «Вид» и выберите «Леворукая гитара». В ZIP-архивах общего
+    каталога остаются исходные издания.
+  </p>
+  <p>
+    <a
+      class="btn ink"
+      href="https://github.com/DenisPopkov/double-marker/releases/download/left-100/DoubleMarker-Left.zip"
+    >
+      Вся полка для левшей · ZIP, 328 МБ ↓
+    </a>
+  </p>
+  <p>
+    Распакуйте папку и откройте <strong>index.html</strong>. Поиск, все 100 книг в двух версиях и 14 тетрадей
+    работают без подключения к сети.
+  </p>
+  <details class="dm-left-packs">
+    <summary>Тетради по темам и уровням</summary>
+    {workshops.map((p) => (
+      <div class="dm-left-choice">
+        <b>{p.title}</b>
+        <a
+          data-orientation-fixed=""
+          href={editionFile(p.id, true)}
+          download
+          aria-label={'Тетрадь для левшей · ' + p.title + ' · PDF'}
+        >
+          Скачать PDF <small>{fileSize(leftFiles(p.id)![0])} ↓</small>
+        </a>
+      </div>
+    ))}
+  </details>
+  <label hidden>
+    Поиск книг по номеру или названию
+    <input type="search" placeholder="Например, баррэ" maxlength="90" autocomplete="off" />
+  </label>
+  <p class="dm-left-count" role="status"></p>
+  <div>
+    {collection.map((b) => {
+      const id = sku(b);
+      return (
+        <div class="dm-left-choice">
+          <b>
+            {b.id} · {b.title}
+          </b>
+          {[false, true].map((paper, n) => (
+            <a
+              download
+              data-orientation-fixed=""
+              href={editionFile(id, true, paper)}
+              aria-label={
+                b.id + ' · ' + b.title + ' для левшей · ' + (paper ? 'для печати' : 'цветная книга') + ' · PDF'
+              }
+            >
+              {paper ? 'Для печати' : 'Цветной PDF'} <small>{fileSize(leftFiles(id)![n])} ↓</small>
+            </a>
+          ))}
+        </div>
+      );
+    })}
+  </div>
+</details>
+<script>
+  const section = document.querySelector<HTMLDetailsElement>('#left-handed')!;
+  const field = section.querySelector('input')!;
+  const rows = Array.from(section.querySelectorAll<HTMLElement>(':scope > div > .dm-left-choice'));
+  const output = section.querySelector<HTMLElement>('[role=status]')!;
+  const clean = (s: string) =>
+    s
+      .trim()
+      .toLowerCase()
+      .replaceAll('ё', 'е')
+      .replace(/^р(?=\s*\d)/u, 'p')
+      .replace(/^p\s+(?=\d)/u, 'p');
+  const names = rows.map((el) => clean(el.querySelector('b')!.textContent!));
+  section.querySelector('label')!.hidden = false;
+  function find() {
+    const key = clean(field.value);
+    let total = 0;
+    rows.forEach((el, i) => {
+      el.hidden = !names[i].includes(key);
+      if (!el.hidden) total++;
+    });
+    output.textContent = total
+      ? 'Показано книг — ' + total
+      : 'Совпадений нет. Попробуйте номер книги или часть названия.';
+  }
+  function anchor() {
+    if (location.hash === '#left-handed') section.open = true;
+  }
+  anchor();
+  find();
+  field.addEventListener('input', find);
+  window.addEventListener('hashchange', anchor);
+</script>
+<style>
+  .dm-left-collection {
+    padding: clamp(15px, 2.8vw, 32px);
+    border: 1.5px solid;
+    border-radius: 6px;
+    margin: 26px 0 36px;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  summary {
+    font: 800 clamp(19px, 2.4vw, 29px)/1.2 var(--body);
+    cursor: pointer;
+  }
+  .dm-left-packs {
+    margin: 20px 0;
+  }
+  .dm-left-packs summary {
+    font-size: 18px;
+    color: var(--blue);
+    padding: 10px 0;
+  }
+  .dm-left-packs a {
+    grid-column: -2/-1;
+  }
+  summary span {
+    font: 600 0.72em var(--mono);
+    color: var(--blue);
+    display: inline-block;
+    margin-inline-start: 0.4em;
+  }
+  .dm-left-collection p {
+    font: 500 17px/1.55 var(--body);
+    margin: 18px 0;
+    max-width: 80ch;
+  }
+  a.btn {
+    white-space: normal;
+    height: auto;
+    min-height: 48px;
+    line-height: 1.35;
+    padding-block: 12px;
+  }
+  label {
+    font: 600 16px/1.4 var(--body);
+  }
+  input {
+    font: inherit;
+    display: block;
+    border: 1.5px solid currentColor;
+    min-height: 46px;
+    margin-top: 8px;
+    width: min(580px, 100%);
+    color: inherit;
+    background: transparent;
+    padding: 10px;
+  }
+  .dm-left-choice:not([hidden]) {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) 225px 225px;
+    gap: 12px;
+    border-top: 1px solid #1a1b1c30;
+    padding-block: 10px;
+  }
+  .dm-left-choice a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    border: 1.4px solid currentColor;
+    font-weight: 600;
+    color: var(--blue);
+    padding: 8px 10px;
+  }
+  .dm-left-choice a:hover {
+    color: white;
+    background: var(--blue);
+  }
+  .dm-left-choice small {
+    font: 500 13px var(--mono);
+  }
+  @media (max-width: 940px) {
+    .dm-left-choice:not([hidden]) {
+      grid-template-columns: 1fr 1fr;
+    }
+    .dm-left-choice b {
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 610px) {
+    .dm-left-choice:not([hidden]) {
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+  }
+</style>

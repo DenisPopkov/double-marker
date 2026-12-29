@@ -1,3 +1,5 @@
+import {useLeft} from '../../school/orientation/useLeft';
+import {leftFiles} from '../../school/orientation/editions';
 import { publicBase } from '../../lib/host';
 import { PdfLeaf } from './PdfLeaf';
 import { useState } from 'react';
@@ -7,6 +9,7 @@ export interface PrintBook {
 }
 function Page({ book, page }: { book: PrintBook; page: number }) {
   const [error, setError] = useState('');
+  const left=useLeft() && !!leftFiles(book.id);
   const leaf = book.pages[page];
   if (!leaf)
     return (
@@ -14,7 +17,7 @@ function Page({ book, page }: { book: PrintBook; page: number }) {
         <b>••</b>Двойная метка
       </div>
     );
-  if(publicBase)return <PdfLeaf key={page} id={book.id} n={page+1} title={leaf.title}/>;
+  if(publicBase||left)return <PdfLeaf key={page+String(left)} left={left} id={book.id} n={page+1} title={leaf.title}/>;
   const src = `/api/editions/${book.id}/pages/${page + 1}.webp`;
   if (error === src)
     return (

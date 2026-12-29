@@ -13,7 +13,7 @@ function NotePlate({ point }: { point: Position }) {
   const x = (n: number) => 52 + 43 * n;
   const y = (n: number) => 44 + 28 * (n - 1);
   return (
-    <svg className="cg-plate" viewBox="0 0 296 205" role="img" aria-label={positionText(point)}>
+    <svg data-dm-reflect="" className="cg-plate" viewBox="0 0 296 205" role="img" aria-label={positionText(point)}>
       <g stroke="currentColor">
         {frets.map((n, i) => (
           <path key={n} d={'M' + (x(i) + 21.5) + ' 31v166'} strokeWidth={i ? 1 : 3} />

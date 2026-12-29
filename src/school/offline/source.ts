@@ -1,3 +1,4 @@
+import {editionFile,leftFiles} from '../orientation/editions';
 import {siteUrl,studyFetch} from '../../lib/host';
 import { api } from '../../lib/api';
 import type { Entry as Example } from '../practice/model';
@@ -9,14 +10,15 @@ export async function available(signal: AbortSignal): Promise<Edition[]> {
   const list = await api<IndexEntry[]>('/api/editions', undefined, signal);
   return list.map(({ id, title, kind }) => ({ book: id, title, version: 1, practice: kind === 'book' }));
 }
-export function choices(book: Edition): Choice[] {
+export function choices(book: Edition,left=false): Choice[] {
   const id = book.book;
+  const sided=!!leftFiles(id)&&left;
   const items: Choice[] = [
     {
-      part: 'book',
+      part: sided?'book-left':'book',
       kind: 'pdf',
-      title: 'Электронное издание',
-      url: '/api/editions/' + id + '/file',
+      title: sided?'Электронное издание для левшей':'Электронное издание',
+      url: editionFile(id,sided),
     },
   ];
   if (book.practice)
@@ -27,7 +29,7 @@ export function choices(book: Edition): Choice[] {
         title: 'Тетрадь для практики',
         url: '/api/editions/' + id + '/notebook.pdf',
       },
-      { part: 'print', kind: 'pdf', title: 'Версия для печати', url: '/api/editions/' + id + '/print.pdf' },
+      { part: sided?'print-left':'print', kind: 'pdf', title: sided?'Для печати · для левшей':'Версия для печати', url: editionFile(id,sided,true) },
     );
   return items;
 }

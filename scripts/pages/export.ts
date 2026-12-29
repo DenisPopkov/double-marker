@@ -1,3 +1,5 @@
+import { leftFiles } from '../../src/school/orientation/editions';
+import { compactPDF } from '../pdfs/compact';
 import { copyFile, cp, glob, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { strict as assert } from 'node:assert';
@@ -95,11 +97,30 @@ for (const { id, kind } of formatIndex) {
     const facts = book.facts!;
     assert.equal((await stat(sourcePDF(book))).size, facts.bytes);
     assert.equal((await stat('private/paper/' + id + '-print.pdf')).size, facts.paperBytes);
-    await copy(sourcePDF(book), dir + 'book.pdf');
-    await copy('private/paper/' + id + '-print.pdf', dir + 'print.pdf');
+    const sizes = JSON.parse(process.env.PUBLIC_PDF_SIZES!)[book.id];
+    const original = await compactPDF(sourcePDF(book));
+    const printed = await compactPDF('private/paper/' + id + '-print.pdf');
+    assert.deepEqual([original.length, printed.length], sizes);
+    await emit(dir + 'book.pdf', original);
+    await emit(dir + 'print.pdf', printed);
+    const other = leftFiles(id);
+    if (other)
+      for (const [i, name] of ['left.pdf', 'left-print.pdf'].entries()) {
+        const path: string = 'private/left/' + id + '-' + name;
+        assert.equal((await stat(path)).size, other[i]);
+        await copy(path, dir + name);
+      }
     await copy('private/notebooks/' + id + '.pdf', dir + 'notebook.pdf');
     if (['p45', 'p46'].includes(id)) await copy('private/tracks/' + id + '.zip', dir + 'tracks.zip');
-  } else await copy('private/workbooks/' + id + '.pdf', dir + 'book.pdf');
+  } else {
+    await copy('private/workbooks/' + id + '.pdf', dir + 'book.pdf');
+    const other = leftFiles(id);
+    if (other) {
+      const file = 'private/left/' + id + '-left.pdf';
+      assert.equal((await stat(file)).size, other[0]);
+      await copy(file, dir + 'left.pdf');
+    }
+  }
   const sample = listeningSample(id);
   assert(sample, id);
   const { clip, timbre } = sample;

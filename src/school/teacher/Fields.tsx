@@ -1,3 +1,4 @@
+import {useWording} from '../orientation/useLeft';
 import { useState } from 'react';
 import { useContent } from './data';
 import { recordAt, type Step, type Volume } from './model';
@@ -44,6 +45,7 @@ function Count({
   );
 }
 export function Fields({ books, s, index, patch, print }: Props) {
+  const word=useWording();
   const { data, message, reload } = useContent([s], false);
   const lesson = data[0]?.chapter.unit,
     entry = recordAt(books, s)!;
@@ -104,7 +106,7 @@ export function Fields({ books, s, index, patch, print }: Props) {
       </label>
       {lesson ? (
         <div className="tc-source">
-          <strong>Из книги</strong> {lesson.tryIt}
+          <strong>Из книги</strong> {word(lesson.tryIt)}
           <div>
             {s.task.trim() ? (
               <button className="tc-line" onClick={() => patch({ task: '' })}>
@@ -145,7 +147,7 @@ export function Fields({ books, s, index, patch, print }: Props) {
       </label>
       {question && (
         <p className="tc-source">
-          {question.ask}{' '}
+          {word(question.ask)}{' '}
           <a className="tc-line" href={entry.url + '&task=' + s.quiz} target="_blank" rel="noreferrer">
             Открыть вопрос ↗
           </a>

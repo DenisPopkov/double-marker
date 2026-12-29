@@ -1,4 +1,5 @@
 ---
+import LeftFiles from '../../components/books/LeftFiles.astro';
 import { editions } from '../../data/catalog';
 import { stat } from 'node:fs/promises';
 import Site from '../../components/layout/Site.astro';
@@ -106,6 +107,7 @@ const illustrations = ['cut-p42', 'etch-hands', 'cut-p21', 'etch-rhythm', 'etch-
           материалы для печати вы найдёте на странице книги.
         </p>
       </div>
+      <LeftFiles/>
       <ul>
         {smaller.map((f, i) => (
           <li>

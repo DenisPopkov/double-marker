@@ -1,3 +1,5 @@
+import {editionFile} from '../../school/orientation/editions';
+import {leftText} from '../../school/orientation/text';
 import { useEffect, useRef, useState } from 'react';
 import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
@@ -5,27 +7,28 @@ import { siteUrl } from '../../lib/host';
 
 // Each reader has its own document. Keep a single download across page turns.
 const cache = new Map<string, Promise<PDFDocumentProxy>>();
-function bookFile(id: string) {
-  const saved = cache.get(id);
+function bookFile(path: string) {
+  const saved = cache.get(path);
   if (saved) return saved;
   const doc = import('pdfjs-dist/legacy/build/pdf.mjs')
     .then((pdf) => {
       pdf.GlobalWorkerOptions.workerSrc = siteUrl(workerUrl);
       return pdf.getDocument({
-        url: siteUrl('/api/editions/' + id + '/file'),
+        url: siteUrl(path),
         useWasm: false,
         useWorkerFetch: false,
         isOffscreenCanvasSupported: false,
       }).promise;
     })
     .catch((error) => {
-      cache.delete(id);
+      cache.delete(path);
       throw error;
     });
-  cache.set(id, doc);
+  cache.set(path, doc);
   return doc;
 }
-export function PdfLeaf({ id, n, title }: { id: string; n: number; title: string }) {
+export function PdfLeaf({ id, n, title, left=false }: { left?:boolean; id: string; n: number; title: string }) {
+  const path=editionFile(id,left);
   const ref = useRef<HTMLCanvasElement>(null);
   const [retry, again] = useState(0);
   const [state, set] = useState<'loading' | 'ready' | 'failed'>('loading');
@@ -35,7 +38,7 @@ export function PdfLeaf({ id, n, title }: { id: string; n: number; title: string
       task: RenderTask | undefined;
     set('loading');
     void (async () => {
-      const file = await bookFile(id);
+      const file = await bookFile(path);
       if (closed) return;
       const leaf = await file.getPage(n);
       if (closed) return;
@@ -52,7 +55,7 @@ export function PdfLeaf({ id, n, title }: { id: string; n: number; title: string
       closed = true;
       task?.cancel();
     };
-  }, [id, n, retry]);
+  }, [path, n, retry]);
   return (
     <>
       <canvas
@@ -60,7 +63,7 @@ export function PdfLeaf({ id, n, title }: { id: string; n: number; title: string
         style={{ display: state === 'ready' ? 'block' : 'none' }}
         ref={ref}
         role="img"
-        aria-label={'Стр. ' + n + '. ' + title}
+        aria-label={'Стр. ' + n + '. ' + (left?leftText(title):title)}
       />
       {state !== 'ready' && (
         <div className="dm-end" role="status">
@@ -70,7 +73,7 @@ export function PdfLeaf({ id, n, title }: { id: string; n: number; title: string
               <button type="button" onClick={() => again((x) => x + 1)}>
                 Повторить
               </button>
-              <a href={'/api/editions/' + id + '/file'}>Скачать PDF</a>
+              <a href={path}>Скачать PDF</a>
             </>
           ) : (
             <>Открываем страницу {n}…</>

@@ -55,6 +55,8 @@ const sheets = ['/previews/' + id + '/1.webp', '/previews/' + id + '/2.webp'];
   </dialog>
 </div>
 <script>
+  import {siteUrl} from '../../lib/host';
+  import {leftFiles} from '../../school/orientation/editions';
   for (const root of document.querySelectorAll<HTMLElement>('[data-proof]')) {
     const dialog = root.querySelector<HTMLDialogElement>('dialog')!;
     const pages = [...root.querySelectorAll<HTMLButtonElement>('[data-sheet]')];
@@ -83,6 +85,18 @@ const sheets = ['/previews/' + id + '/1.webp', '/previews/' + id + '/2.webp'];
           { duration: 220 },
         );
     };
+    const id=root.dataset.proof!;
+    if(leftFiles(id)?.[1]){
+      const update=()=>{
+        const dir=document.documentElement.dataset.dmHand==='left'?'/assets/left-preview/':'/previews/';
+        pages.forEach((el,n)=>{
+          const image=el.querySelector('img')!, path=siteUrl(dir+id+'/'+(n+1)+'.webp');
+          if(image.getAttribute('src')!==path)image.src=path;
+        });
+        if(dialog.open)turn(pos)
+      };
+      window.addEventListener('dm:hand',update);update();
+    }
     function open(index: number) {
       turn(index);
       if (!dialog.open) dialog.showModal();

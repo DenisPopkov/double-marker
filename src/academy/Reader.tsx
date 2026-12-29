@@ -1,3 +1,6 @@
+import {leftFiles,editionFile} from '../school/orientation/editions';
+import {useLeft} from '../school/orientation/useLeft';
+import {useWording} from '../school/orientation/useLeft';
 import { Narration } from '../school/reader/Narration';
 import { Appearance } from '../school/reader/Appearance';
 import { LibraryMap } from '../school/atlas/LibraryMap';
@@ -131,6 +134,7 @@ function SheetPane({
   player: Player;
   onQuiz: () => void;
 }) {
+  const word=useWording();
   const list = chapter.unit.sheets;
   const selected = Math.min(mark.sheet || 1, list.length);
   const root = useRef<HTMLDivElement>(null);
@@ -157,7 +161,7 @@ function SheetPane({
           >
             {list.map((v, i) => (
               <option key={i} value={i + 1}>
-                {page(i + 1) || i + 1} · {v.title}
+                {page(i + 1) || i + 1} · {word(v.title)}
               </option>
             ))}
           </select>
@@ -209,6 +213,7 @@ function PracticeLeaf({
   book: BookDetails;
   form?: number;
 }) {
+  const word=useWording();
   const leaf = chapter.unit.sheets[selected - 1];
   const offset = chapter.unit.sheets.slice(0, selected - 1).reduce((n, s) => n + s.audio.length, 0);
   const [answer, show] = useState(''),
@@ -277,8 +282,8 @@ function PracticeLeaf({
   return (
     <section className="ac-sheet-body">
       <header>
-        <p className="eyebrow">{leaf.section}</p>
-        <h3>{leaf.title}</h3>
+        <p className="eyebrow">{word(leaf.section)}</p>
+        <h3>{word(leaf.title)}</h3>
         <SavePractice item={chapter.id + '.' + chapter.index + '.' + selected} />
         <p>
           <StudyText chapter={chapter} section={'s' + selected + '-intro'} text={leaf.intro} />
@@ -384,7 +389,7 @@ function PracticeLeaf({
         </button>
         {answer && (
           <p className="ac-note" data-sheet-answer>
-            {answer}
+            {word(answer)}
           </p>
         )}
         {error && <p role="alert">{error}</p>}
@@ -403,6 +408,7 @@ function Section({
   arrival,
   narrated,
 }: { narrated?: boolean; chapter: Chapter; mark: Bookmark; write: SetMark; arrival?: Destination } & Props) {
+  const word=useWording();
   const { unit, id, index, count } = chapter;
   const lesson = book.videoLessons?.[index];
   const player = usePlayer(chapter);
@@ -531,7 +537,7 @@ function Section({
               <p className="eyebrow">
                 Раздел {pad(index)} / {pad(count)} · {book.series}
               </p>
-              <h2>{unit.title}</h2>
+              <h2>{word(unit.title)}</h2>
             </header>
             <p className="ac-intro">
               {blindMeter && !shown ? (
@@ -777,6 +783,7 @@ function Section({
 }
 
 export function Reader(props: Props) {
+  const sided=useLeft()&&!!leftFiles(props.book.id);
   const [print, setPrint] = useState<boolean | null>(null);
   useEffect(() => setPrint(new URLSearchParams(location.search).get('view') === 'print'), []);
   if (print === null)
@@ -795,13 +802,15 @@ export function Reader(props: Props) {
     <section className="ac-print" data-reader={props.book.id}>
       <nav>
         <a href={`/read/${props.book.slug}/`}>← К разбору и заданиям</a>
-        <span>Версия для печати</span>
+        <span>Версия для печати{sided?' · для левшей':''}</span>
       </nav>
       <PrintReader book={props.book} />
     </section>
   );
 }
 function Study({ book, next }: Props) {
+  const sided=useLeft()&&!!leftFiles(book.id);
+  const label=useWording();
   const [mark, setMark] = useState<Bookmark | null>(null);
   const [chapter, receive] = useState<Chapter | null>(null);
   const [resume, setResume] = useState<Bookmark | null>(null);
@@ -969,9 +978,9 @@ function Study({ book, next }: Props) {
           {book.contents.map((s, i) => (
             <button
               key={s}
-              title={s}
+              title={label(s)}
               type="button"
-              aria-label={'Раздел ' + (i + 1) + '. ' + s}
+              aria-label={'Раздел ' + (i + 1) + '. ' + label(s)}
               aria-current={number === i + 1 ? 'step' : undefined}
               onClick={() => write({ chapter: i + 1, task: 1, panel: 'read', finished: false }, true)}
             >
@@ -985,11 +994,11 @@ function Study({ book, next }: Props) {
       </header>
       <div className="ac-files">
         <span>
-          {book.pages} стр. · {book.tracks} WAV
+          {book.pages} стр. · {book.tracks} WAV{sided?' · для левшей':''}
         </span>
         {book.paperBytes && (
-          <a href={'/api/editions/' + id + '/print.pdf'} download>
-            Для печати · PDF {fileSize(book.paperBytes)}
+          <a href={editionFile(id,sided,true)} download>
+            Для печати · PDF {fileSize(sided?leftFiles(id)![1]:book.paperBytes)}
           </a>
         )}
         {chapter?.unit.project?.demo && (
@@ -1076,7 +1085,7 @@ function Study({ book, next }: Props) {
             <button className="btn ink" onClick={() => attempt((n) => n + 1)}>
               Повторить
             </button>
-            <a className="ac-text" href={'/api/editions/' + id + '/file'} download>
+            <a className="ac-text" href={editionFile(id,sided)} download>
               Скачать PDF
             </a>
           </div>

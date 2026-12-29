@@ -18,6 +18,13 @@
     "test:api": "vitest run --config vitest.api.config.ts",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "pdf": "npm run pdf:editions",
+    "books:left": "tsx scripts/pdfs/left-library.ts",
+    "prepare:left": "npm run pdf:left && npm run pdf:left-workbooks && npm run pdf:left-index && npm run pdf:left-previews",
+    "pdf:left-previews": "tsx scripts/pdfs/editions.tsx --left-previews",
+    "verify:left": "tsx scripts/pdfs/left-index.ts --verify",
+    "pdf:left-index": "tsx scripts/pdfs/left-index.ts",
+    "pdf:left-workbooks": "tsx scripts/pdfs/workbooks.ts --left",
+    "pdf:left": "tsx scripts/pdfs/editions.tsx --left",
     "pdf:editions": "tsx scripts/pdfs/editions.tsx",
     "books:tracks": "tsx scripts/pdfs/tracks.ts",
     "books:library": "npm run books:workbooks && npm run books:tracks && tsx scripts/pdfs/library.ts",
@@ -55,7 +62,7 @@
     "books:demos": "tsx scripts/pdfs/demos.ts",
     "marketing:check-local": "node scripts/local/check-quiet.mjs",
     "start": "tsx server/start.ts",
-    "prepare:library": "npm run pdf:packs && npm run pdf:editions && npm run books:notebooks && npm run books:demos && npm run books:studies && npm run books:study-library && npm run books:library",
+    "prepare:library": "npm run pdf:packs && npm run pdf:editions && npm run prepare:left && npm run books:notebooks && npm run books:demos && npm run books:studies && npm run books:study-library && npm run books:library",
     "build:pages": "node scripts/pages/build.mjs"
   },
   "dependencies": {

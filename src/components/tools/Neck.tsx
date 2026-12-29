@@ -1,3 +1,4 @@
+import {useLeft} from '../../school/orientation/useLeft';
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type CSSProperties } from 'react';
 import { noteAt, formatNote, inlaysAt, MAX_FRET, STRINGS, type Position } from '../../music/guitar';
 import { positionText, windowAt } from '../../music/theory';
@@ -21,6 +22,7 @@ type Props = {
 const windows = Array.from({ length: MAX_FRET - 4 }, (_, i) => i + 1);
 
 export function Neck({ first, setFirst, shape, mark, pick, mute, readout }: Props) {
+  const left=useLeft();
   const board = useRef<HTMLDivElement>(null);
   const [cursor, setCursor] = useState([1, 0]);
   const moveFocus = useRef(false);
@@ -37,10 +39,10 @@ export function Neck({ first, setFirst, shape, mark, pick, mute, readout }: Prop
     let f = fret,
       s = string;
     switch (event.key) {
-      case 'ArrowRight':
+      case left ? 'ArrowLeft' : 'ArrowRight':
         f = f === 0 ? first : f + 1;
         break;
-      case 'ArrowLeft':
+      case left ? 'ArrowRight' : 'ArrowLeft':
         f--;
         break;
       case 'ArrowUp':
@@ -127,7 +129,7 @@ export function Neck({ first, setFirst, shape, mark, pick, mute, readout }: Prop
           disabled={first === 1}
           onClick={() => setFirst(windowAt(first - 5))}
         >
-          ←
+          {left?'→':'←'}
         </button>
         <select aria-label="Диапазон ладов" value={first} onChange={(e) => setFirst(+e.target.value)}>
           {windows.map((n) => (
@@ -142,7 +144,7 @@ export function Neck({ first, setFirst, shape, mark, pick, mute, readout }: Prop
           disabled={last === MAX_FRET}
           onClick={() => setFirst(windowAt(first + 5))}
         >
-          →
+          {left?'←':'→'}
         </button>
         <span className="mt-tuning">E₂ A₂ D₃ G₃ B₃ E₄</span>
       </div>

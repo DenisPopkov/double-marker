@@ -1,3 +1,4 @@
+import {useWording} from '../orientation/useLeft';
 import { useEffect, useState, useMemo, useRef } from 'react';
 import { countText } from '../../data/topics';
 import { download } from '../practice/recording';
@@ -40,6 +41,7 @@ const summary = (v: Syllabus) =>
   countText(v.steps.length, 'занятие', 'занятия', 'занятий') + ' · ' + homeworkTime(v) + ' мин';
 const blankPlan = (p: Syllabus) => !p.title && !p.goal && !p.group && !p.steps.length;
 export function Teacher({ books, samples }: Props) {
+  const word=useWording();
   const [desk, set] = useState(emptyDesk),
     [active, open] = useState(-1);
   const [seed, choose] = useState<Selection>();
@@ -543,7 +545,7 @@ export function Teacher({ books, samples }: Props) {
                                 <small>
                                   {period(s, i)} · {s.sessions} × {s.minutes} мин
                                 </small>
-                                <strong>{record.title}</strong>
+                                <strong>{word(record.title)}</strong>
                               </span>
                             </button>
                             <div role="group" aria-label={'Занятие ' + (i + 1)}>

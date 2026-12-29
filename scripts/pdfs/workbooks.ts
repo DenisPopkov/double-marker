@@ -105,7 +105,7 @@ async function cover(pack: Pack) {
       : '';
   return `<section class="sheet cover">
     <img src="${await plate(pack)}" alt="">
-    <header>${imprint}<span>Рабочая тетрадь · Ред. ${workbookRevision}</span><span class="tag">${serial(pack)}</span></header>
+    <header>${imprint}<span>Рабочая тетрадь · ${left ? 'Для левшей' : 'Ред. ' + workbookRevision}</span><span class="tag">${serial(pack)}</span></header>
     <h1><span>${text(pack.title)}</span></h1>
     <div class="seal ${corner}">
       <svg viewBox="0 0 140 140" aria-hidden="true"><polygon points="${burst}"/></svg>
@@ -181,7 +181,7 @@ function worksheet(pack: Pack, lesson: Lesson, number: number, returnIndex: numb
 }
 
 function extension(lesson: Lesson, number: number, returnIndex: number, start: number, total: number) {
-  const f = studyFor(lesson.id);
+  const f = studyFor(lesson.id, left);
   const head = (type: string, title: string, part: number) =>
     `<header>${imprint}<span>${text(lesson.topic.short)} / ${two(number)} · ${part} из 3</span></header>
      <main><div class="headline"><div class="counter"><span class="tag">${type}</span><b>${two(number)}</b></div>
@@ -335,9 +335,12 @@ function includeSpaceGlyphs(pdf: Buffer) {
   }
 }
 
+const left = process.argv.includes('--left');
+const sideStyles = left ? await readFile('src/school/orientation/mirror.css', 'utf8') : '';
 const proof = process.argv.includes('--proof');
-const destination = proof ? '.work/workbook-proofs' : 'private/workbooks';
-const selected = process.argv.slice(2).filter((argument) => argument !== '--proof');
+if (left && proof) throw Error('Укажите один вариант тетради');
+const destination = left ? 'private/left' : proof ? '.work/workbook-proofs' : 'private/workbooks';
+const selected = process.argv.slice(2).filter((argument) => argument !== '--proof' && argument !== '--left');
 const queue = selected.length ? packs.filter((pack) => selected.includes(pack.id)) : packs;
 if (queue.length !== new Set(selected.length ? selected : packs.map((pack) => pack.id)).size)
   throw new Error('Неизвестный номер тетради');
@@ -352,6 +355,8 @@ const browser = await chromium.launch({ executablePath });
 try {
   await mkdir(destination, { recursive: true });
   for (const pack of queue) {
+    if (left && !pack.items.some((l) => /data-dm-(?:reflect|grip|pick|finger)|dm-spatial/.test(drawing(l.id))))
+      continue;
     const n = pack.items.length;
     if (!n) throw new Error('Пустая тетрадь ' + pack.id);
     const nIndexes = workbookTocPages(n);
@@ -372,14 +377,14 @@ try {
     ];
     const page = await browser.newPage({ viewport: { width: 794, height: 1123 }, offline: true });
     await page.emulateMedia({ media: 'print' });
-    await page.setContent(`<!doctype html><html lang="ru"><head><meta charset="utf-8">
+    await page.setContent(`<!doctype html><html lang="ru"${left ? ' data-dm-hand="left"' : ''}><head><meta charset="utf-8">
       <title>${text(brand.name)} / ${pack.number} / ${text(pack.title)}</title>
-      <style>${faces.join('\n')}${styles}:root{--tint:${pack.tint}}</style></head>
+      <style>${faces.join('\n')}${styles}${sideStyles}:root{--tint:${pack.tint}}</style></head>
       <body>${pages.join('')}</body></html>`);
     const sheets = await fit(page);
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
     includeSpaceGlyphs(pdf);
-    const path = destination + '/' + pack.id + '.pdf';
+    const path = destination + '/' + pack.id + (left ? '-left' : '') + '.pdf';
     const printed = pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length;
     if (sheets !== total || printed !== total) throw new Error(`${pack.id} / ${printed} стр. вместо ${total}`);
     await writeFile(path, pdf);

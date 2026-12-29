@@ -1,3 +1,4 @@
+import {useLeft} from '../../school/orientation/useLeft';
 import { useLayoutEffect, useState } from 'react';
 import type { chordResource, ChordPage } from '../../data/chord-pages';
 import { analyzeShape, readShape, shapeText } from '../../music/chords';
@@ -18,6 +19,7 @@ type Props = {
 const fingerNames = ['', 'Указательный', 'Средний', 'Безымянный', 'Мизинец'];
 
 export default function ChordSheet({ sheet, focus, plain, compare }: Props) {
+  const left=useLeft();
   const { name, meta, forms, tones } = sheet;
   const [which, setWhich] = useState(0);
   const [string, setString] = useState(focus);
@@ -92,7 +94,7 @@ export default function ChordSheet({ sheet, focus, plain, compare }: Props) {
             {form.instruction}
           </p>
           <p className="mt-hint">
-            Слева шестая струна. ○ — открытая, × — пропустить. В точках указаны пальцы от указательного до
+            {left?'Справа':'Слева'} шестая струна. ○ — открытая, × — пропустить. В точках указаны пальцы от указательного до
             мизинца. Нажмите на струну, чтобы проверить её отдельно.
           </p>
           <h2>Состав и формула</h2>

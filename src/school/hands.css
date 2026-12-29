@@ -69,15 +69,7 @@
 [data-dm-hand='left'] .dm-mirror {
   display: inline;
 }
-[data-dm-hand='left'] .dm-hands :is(img, video),
-[data-dm-hand='left'] .ac-reader :is(.grips svg, .board-map) {
-  transform: scaleX(-1);
-}
-[data-dm-hand='left'] .ac-reader :is(.grips svg, .board-map) text {
-  transform-box: fill-box;
-  transform: scaleX(-1);
-  transform-origin: center;
-}
+[data-dm-hand='left'] .dm-hands :is(img, video){ transform:scaleX(-1) }
 @media (max-width: 960px) {
   .dm-hands figure {
     grid-template-columns: minmax(0, 1fr);

@@ -182,7 +182,16 @@
     border-top: 1px solid #bbb;
     padding-top: 8pt;
   }
-  #content .reading .chart ~ figure.image {
+  /* Retain a reference photograph and its credit when it is the only visual. */
+  #content .reading:not(:has(> figure:not(.listen,.field-photo):not(.hand-print))) > figure.field-photo:not(.field-fold *) {
+    display:grid!important;
+    grid-template-columns: 45% 1fr;
+  }
+  #content .reading figure.field-photo img{max-width:100%;max-height:95pt}
+  #content .reading figure.field-photo small{margin-top:3pt;font-size:8.6pt}
+  #content .reading:has(> .hand-print) > .chart,
+  #content .reading .chart ~ figure.finger,
+  #content .reading .chart ~ figure.image:not(.hand-print) {
     display: none !important;
   }
   #content .reading figure > :is(.illustration, svg, img, ol) {
@@ -195,6 +204,7 @@
     width: 100%;
     max-height: 114pt;
   }
+  #content .reading figure.hand-print img{max-height:95pt}
   #content .reading figure.image {
     grid-template-columns: auto 1fr;
   }

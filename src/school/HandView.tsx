@@ -1,18 +1,12 @@
-import { useState, useEffect, useRef } from 'react';
-import { profile, setHand } from './profile';
+import { useState, useRef } from 'react';
+import {useLeft} from './orientation/useLeft';
+import { setHand } from './profile';
 import type { HandPhoto } from './hand-photos';
 import './hands.css';
 type HandVideo = HandPhoto & { poster: string; seconds: number };
 export type PictureSet = { photos: HandPhoto[]; videos?: HandVideo[] };
 export function Handed() {
-  const [left, set] = useState(false);
-  useEffect(() => {
-    const update = () => set(document.documentElement.dataset.dmHand === 'left' || profile().hand === 'left');
-    update();
-    const keys = ['dm:learn', 'dm:intro', 'dm:sync', 'storage', 'dm:hand'];
-    keys.forEach((k) => window.addEventListener(k, update));
-    return () => keys.forEach((k) => window.removeEventListener(k, update));
-  }, []);
+  const left=useLeft();
   return (
     <button
       className="dm-left"
@@ -20,7 +14,6 @@ export function Handed() {
       type="button"
       onClick={() => {
         setHand(!left);
-        set(!left);
       }}
     >
       {left ? '✓ ' : ''}Для левшей

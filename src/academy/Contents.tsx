@@ -1,3 +1,4 @@
+import {useWording} from '../school/orientation/useLeft';
 import {siteUrl} from '../lib/host';
 import { useState } from 'react';
 import type { BookDetails } from './model';
@@ -14,6 +15,7 @@ export function Contents({
   go: (p: Destination) => void;
   close: () => void;
 }) {
+  const word=useWording();
   const [query, search] = useState('');
   const [limit, more] = useState(18);
   const results = locate(book, query);
@@ -62,7 +64,7 @@ export function Contents({
               aria-current={current === p.chapter ? 'step' : undefined}
               onClick={() => go(p)}
             >
-              <b>{number}</b> {p.title}
+              <b>{number}</b> {word(p.title)}
               <small>стр. {p.page}</small>
             </button>
           );
@@ -70,7 +72,7 @@ export function Contents({
           <div className="ac-found" key={p.page}>
             {p.printOnly ? (
               <a className="ac-page-only" href={link(p)}>
-                {p.title}
+                {word(p.title)}
                 <small>стр. {p.page} ↗</small>
               </a>
             ) : (
@@ -81,7 +83,7 @@ export function Contents({
                       {p.code ? 'Запись ' + p.code + ' · ' : ''}Глава {number}
                       {p.leaf ? ' · Лист ' + p.leaf : ''}
                     </small>
-                    {p.title}
+                    {word(p.title)}
                   </span>
                 </button>
                 <a href={link(p)} aria-label={'Открыть страницу ' + p.page + ' в PDF'}>

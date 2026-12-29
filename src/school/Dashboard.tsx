@@ -9,7 +9,7 @@ import { readNote, noteKey } from './notes';
 import { monthState, readLocal, today, storeLocal } from './local';
 import {
   profile,
-  profileKey,
+  profileKey, setHand,
   practiceLog,
   logKey,
   skills,
@@ -172,6 +172,7 @@ export function Dashboard() {
       review(practiceLog());
       refreshLocal((n) => n + 1);
     };
+    const align=()=>set(old=>({...old,hand:profile().hand}));
     const jump = () => {
       view(Math.max(0, hashes.indexOf(location.hash.slice(1))));
     };
@@ -182,11 +183,13 @@ export function Dashboard() {
     };
     load();
     jump();
+    window.addEventListener('dm:hand',align);
     window.addEventListener('hashchange', jump);
     window.addEventListener('pageshow', restore);
     window.addEventListener('dm:sync', load);
     window.addEventListener('storage', load);
     return () => {
+      window.removeEventListener('dm:hand',align);
       window.removeEventListener('hashchange', jump);
       window.removeEventListener('pageshow', restore);
       window.removeEventListener('dm:sync', load);
@@ -218,7 +221,7 @@ export function Dashboard() {
     setSkill(goalSkills[p.goal]);
     step(0);
     tell('');
-    if (!storeLocal(profileKey, p)) tell('Браузер не сохранил настройки. Они действуют до перезагрузки.');
+    if (!(patch.hand ? setHand(patch.hand==='left') : storeLocal(profileKey, p))) tell('Браузер не сохранил настройки. Они действуют до перезагрузки.');
   }
   function complete() {
     if (!quality || !Number.isInteger(used) || used < 1 || used > 240) return;

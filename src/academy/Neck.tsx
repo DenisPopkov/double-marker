@@ -1,3 +1,4 @@
+import {useLeft} from '../school/orientation/useLeft';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { note, pitch, standard, dropD, dadgad, type Point, type Lab, type Figure } from './model';
 import { createPluck } from '../music/strings';
@@ -17,6 +18,7 @@ export function Neck({
   player: Player;
   retune?: boolean;
 }) {
+  const left=useLeft();
   const refTone = lab.reference;
   const compare = refTone ? pitch(...refTone) : 0;
   const [tune, change] = useState(0);
@@ -39,16 +41,17 @@ export function Neck({
   useEffect(() => {
     const area = board.current!;
     const refresh = () =>
-      edge([area.scrollLeft > 1, area.scrollLeft + area.clientWidth < area.scrollWidth - 1]);
+      edge([Math.abs(area.scrollLeft) > 1, Math.abs(area.scrollLeft) + area.clientWidth < area.scrollWidth - 1]);
     const observer = new ResizeObserver(refresh);
     observer.observe(area);
+    area.scrollLeft=0;
     area.addEventListener('scroll', refresh);
     refresh();
     return () => {
       observer.disconnect();
       area.removeEventListener('scroll', refresh);
     };
-  }, []);
+  }, [left]);
   const plucker = useRef<ReturnType<typeof createPluck> | null>(null);
   useEffect(() => () => plucker.current?.release(), []);
   useEffect(() => {
@@ -100,8 +103,8 @@ export function Neck({
       {
         ArrowUp: [-1, 0],
         ArrowDown: [1, 0],
-        ArrowRight: [0, 1],
-        ArrowLeft: [0, -1],
+        ArrowRight: [0, left?-1:1],
+        ArrowLeft: [0, left?1:-1],
         Home: [0, -f],
         End: [0, fig.max - f],
       } as Record<string, [number, number]>
@@ -166,13 +169,13 @@ export function Neck({
       {edges.some(Boolean) && (
         <div className="neck-jump">
           <button disabled={!edges[0]} onClick={() => board.current?.scrollTo({ left: 0 })}>
-            ← К порожку
+            {left?'К порожку →':'← К порожку'}
           </button>
           <button
             disabled={!edges[1]}
-            onClick={() => board.current?.scrollTo({ left: board.current.scrollWidth })}
+            onClick={() => board.current?.scrollTo({ left: (left?-1:1)*board.current.scrollWidth })}
           >
-            К ладу {fig.max} →
+            {left?'← ':''}К ладу {fig.max}{left?'':' →'}
           </button>
         </div>
       )}

@@ -17,7 +17,7 @@ const anchor = string !== undefined && fret !== undefined ? noteAt(string, fret)
   <p class="task">{task}</p>
   {anchor && (
     <figure>
-      <svg
+      <svg data-dm-reflect=""
         role="img"
         aria-label={'Начальная позиция. Струна ' + anchor.string + ', лад ' + anchor.fret}
         viewBox="29 0 551 305"

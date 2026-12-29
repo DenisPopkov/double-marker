@@ -1,3 +1,4 @@
+import { leftFiles } from '../../src/school/orientation/editions';
 import { shots, sessions, license } from '../../src/school/hands/scenes';
 import { courseRoot, courseUrl } from '../../src/lib/courses';
 import { academySets, setLink } from '../../src/data/academy-sets';
@@ -133,6 +134,12 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
       .map(([, href]) => new URL(href).href),
   );
   const schoolSources = new Map<string, Set<string>>([
+    [
+      '/downloads/',
+      new Set([
+        'https://github.com/DenisPopkov/double-marker/releases/download/left-100/DoubleMarker-Left.zip',
+      ]),
+    ],
     ['/school/hands/', new Set([license, ...shots.map((s) => s.source), ...sessions.map((s) => s.reference)])],
     ['/school/courses/', new Set([...academySets.map((s) => courseUrl(s.id)), courseRoot + 'SHA256SUMS.txt'])],
     ...academySets.map((s) => [setLink(s.id), new Set([courseUrl(s.id)])] as [string, Set<string>]),
@@ -277,6 +284,19 @@ test('локальные ссылки и якоря', async ({ page, baseURL }) 
           expect(r.status(), route).toBe(200);
           expect(r.headers()['content-type'], route).toContain(type);
           expect(Number(r.headers()['content-length']), route).toBe(bytes);
+        }
+        continue;
+      }
+      const mirror = route.match(/^\/api\/editions\/([a-z0-9-]+)\/(left(?:-print)?\.pdf)$/);
+      if (mirror) {
+        const [, id, name] = mirror;
+        const expected = leftFiles(id)?.[Number(name === 'left-print.pdf')];
+        expect((await stat('private/left/' + id + '-' + name)).size, route).toBe(expected);
+        if (['p01', 'p50', 'hands', 'level-2'].includes(id)) {
+          const response = await request.head(route);
+          expect(response.status(), route).toBe(200);
+          expect(response.headers()['content-type']).toContain('application/pdf');
+          expect(Number(response.headers()['content-length'])).toBe(expected);
         }
         continue;
       }

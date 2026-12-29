@@ -65,7 +65,7 @@ const grouped = topics
               <li>Основа · {duration(totalMinutes(items))}</li>
               <li>
                 PDF · <span data-workbook-pages={pack.id}>{workbookPages(pack)}</span> стр. ·{' '}
-                <span data-file-size>{fileSize(statSync('private/workbooks/' + id + '.pdf').size)}</span>
+                <span data-file-size data-dm-bytes={id}>{fileSize(statSync('private/workbooks/' + id + '.pdf').size)}</span>
               </li>
             </ul>
             <div class="actions reading">

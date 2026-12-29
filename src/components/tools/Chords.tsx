@@ -1,3 +1,4 @@
+import {useLeft} from '../../school/orientation/useLeft';
 import { useLayoutEffect, useMemo, useState } from 'react';
 import { integer, practicePath } from '../../music/practice';
 import ShareLink from '../practice/ShareLink';
@@ -261,6 +262,7 @@ function Diagram({ item }: { item: Voicing }) {
 }
 
 export function ChordBuilder() {
+  const left=useLeft();
   const [root, setRoot] = useState('C');
   const [id, setId] = useState('major');
   const [filter, setFilter] = useState('all');
@@ -426,7 +428,7 @@ export function ChordBuilder() {
         <h2>Аппликатуры</h2>
 <a className="mt-link" href={practicePath('/school/chords/',{root,type:id})}>Подробнее о пальцах, сложности и переходах ↗</a>
         <p className="mt-hint">
-          Слева шестая струна. Кружок — открытая, крестик — пропуск. Число сбоку указывает первый лад схемы.
+          {left?'Справа':'Слева'} шестая струна. Кружок — открытая, крестик — пропуск. Число сбоку указывает первый лад схемы.
         </p>
         {!current && (
           <p>В пределах четырёх ладов не нашлось полного состава. Попробуйте другую позицию или ноту в басу.</p>

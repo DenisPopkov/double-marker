@@ -1,3 +1,6 @@
+import {useLeft} from '../school/orientation/useLeft';
+import {leftText} from '../school/orientation/text';
+import {geometry,flipPath,flipX} from '../school/orientation/drawings';
 import { bodyHit, bodyNames } from '../music/body';
 import { tabPoint, explainTouch, harmonic, intervalOf } from '../music/partials';
 import { strokes } from './strokes';
@@ -24,6 +27,9 @@ export function Plate({
   selected?: number;
   indexLink?: (page: number, form: number) => string | undefined;
 }) {
+  const left=useLeft();
+  const word=left?leftText:(s:string)=>s;
+  const axis=left && fig.kind==='table' && fig.drawing ? geometry(fig.drawing):undefined;
   return (
     <figure className={'press-plate is-' + fig.kind}>
       <figcaption>{fig.name}</figcaption>
@@ -125,9 +131,11 @@ export function Plate({
       {fig.kind === 'table' && (
         <div className="chart-pan" tabIndex={0} role="region" aria-label={fig.name}>
           {fig.drawing && !blank && (
-            <svg viewBox="0 0 660 158" className="study-drawing" role="img" aria-label={fig.drawing.alt}>
-              {fig.drawing.paths.map(([d, s, f = 6, w = 2], i) => (
-                <path
+            <svg viewBox="0 0 660 158" className="study-drawing" role="img" data-reversed={axis?'spatial':undefined} aria-label={word(fig.drawing.alt)}>
+              {fig.drawing.paths.map(([d, s, f = 6, w = 2], i) => axis?.split && i===14 ? (
+                <g key={i}>{d.split('M').slice(1).map((piece,n)=><path key={n} transform={flipPath(n===0?505:178)} d={'M'+piece} stroke={ink[s]} fill={ink[f]} strokeWidth={w} strokeLinejoin="round" strokeLinecap="round"/>)}</g>
+              ) : (
+                <path transform={axis?flipPath(axis.path(i)):undefined}
                   key={i}
                   d={d}
                   stroke={ink[s]}
@@ -138,8 +146,8 @@ export function Plate({
                 />
               ))}
               {fig.drawing.labels.map(([x, y, v, c = 0], i) => (
-                <text key={i} x={x} y={Math.max(19, y)} fontSize={17} fontWeight={650} fill={ink[c]}>
-                  {v}
+                <text key={i} x={axis?flipX(axis.label(i),x):x} y={Math.max(19, y)} fontSize={17} fontWeight={650} fill={ink[c]}>
+                  {word(v)}
                 </text>
               ))}
             </svg>
@@ -148,7 +156,7 @@ export function Plate({
             <thead>
               <tr>
                 {fig.cols.map((c, i) => (
-                  <th key={i}>{c}</th>
+                  <th key={i}>{word(c)}</th>
                 ))}
               </tr>
             </thead>
@@ -179,7 +187,7 @@ export function Plate({
                                 </Fragment>
                               );
                             })
-                          : c}
+                          : word(c)}
                     </td>
                   ))}
                 </tr>

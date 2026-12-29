@@ -7,6 +7,7 @@ npx tsx scripts/voice/check.ts --text
 DM_READER_URL=https://denispopkov.github.io/double-marker npm run books:notebooks
 DM_LIBRARY_VOLUMES=1 npm run books:library
 DM_LIBRARY_VOLUMES=1 npm run verify:downloads
+npm run verify:left
 npm run build
 PUBLIC_SITE_URL=https://denispopkov.github.io \
 PUBLIC_PAGES_BASE=/double-marker \
@@ -26,3 +27,9 @@ npm run build:pages
 - Сборка не создаёт публикаций или задач по расписанию. В учебных страницах оставлена директива `noindex, nofollow`.
 
 Проверяйте в браузере главную страницу, вход в главу, ответ и подсказку, озвучку с изменением темпа, появление листа PDF и запуск автономной полки. Для проверки переноса на другой адрес выгрузите тестовые отметки отдельным файлом.
+
+## Издания для левшей и размер сайта
+
+Команда `npm run prepare:library` включает `npm run prepare:left`. Если исходная библиотека собрана ранее, можно отдельно [собрать адаптированные PDF](academy/left.md). Выгрузка для Pages сверяет каждый файл с индексом. Расположение отдельной полки в GitHub Releases задано в `src/components/books/LeftFiles.astro`.
+
+Чтобы обе постановки поместились на Pages, `scripts/pages/compact.ts` объединяет потоки с одинаковым словарём и байтами и упаковывает таблицы PDF. Все 200 исходных файлов остаются в библиотеке на диске. Сайт получает точные размеры своих копий при сборке. Кэш `.work/compact` можно удалить после экспорта. Он восстанавливается из PDF и проверяется по SHA-256.
