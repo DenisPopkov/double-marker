@@ -28,3 +28,13 @@ it('обновляет два полных тома независимо от у
   expect(map('/api/editions/p100/audio.zip')).toBe('/downloads/p100-audio.zip');
   expect(map('/api/downloads/complete-other.zip')).toBe('/school/api/downloads/complete-other.zip');
 });
+
+it('обновляет видеопрактикум без переноса томов, книг и программ', () => {
+  const route = (s: string, base = '/school') => mapSiteUrl(s, base, '/files', '/library', '/video');
+  const practice = '/api/downloads/studies.zip';
+  expect(route(practice)).toBe('/video/DoubleMarker-Studies.zip');
+  expect(route(practice, '')).toBe(practice);
+  expect(route('/api/downloads/complete-b.zip')).toBe('/library/DoubleMarker-Complete-B.zip');
+  expect(route('/api/downloads/books.zip')).toBe('/files/DoubleMarker-Books.zip');
+  expect(route('/api/school/programs/first-set/files.zip')).toBe('/files/DoubleMarker-first-set.zip');
+});

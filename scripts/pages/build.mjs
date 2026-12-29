@@ -8,12 +8,15 @@ const repository = 'https://github.com/DenisPopkov/double-marker/releases/downlo
 const release = process.env.PUBLIC_RELEASE ?? repository + 'school-500';
 const volumes =
   process.env.PUBLIC_VOLUMES ?? (release === repository + 'school-500' ? repository + 'library-100' : release);
+const studies =
+  process.env.PUBLIC_STUDIES ?? (release === repository + 'school-500' ? repository + 'practice-400' : release);
 const assetRoot = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\/[\w.-]+$/;
 if (
   !/^\/[\w.-]+$/.test(base) ||
   !/^https:\/\/[\w.-]+$/.test(site) ||
   !assetRoot.test(release) ||
-  !assetRoot.test(volumes)
+  !assetRoot.test(volumes) ||
+  !assetRoot.test(studies)
 )
   throw Error('Проверьте адреса публикации');
 const env = {
@@ -22,6 +25,7 @@ const env = {
   PUBLIC_PAGES_BASE: base,
   PUBLIC_RELEASE: release,
   PUBLIC_VOLUMES: volumes,
+  PUBLIC_STUDIES: studies,
   SEARCH_INDEXABLE: 'false',
   ASTRO_TELEMETRY_DISABLED: '1',
 };
