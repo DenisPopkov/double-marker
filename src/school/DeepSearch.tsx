@@ -67,6 +67,12 @@ export function DeepSearch() {
         </button>
       </div>
     );
+  if (result?.exact && !result.hits.length)
+    return (
+      <p className="dm-deep dm-query" role="status">
+        Такого номера нет. Проверьте книгу, главу или страницу. Например, «P04 гл. 1» или «P04 с. 25».
+      </p>
+    );
   if (!result?.hits.length) return null;
   return (
     <section className="dm-deep">

@@ -1,3 +1,4 @@
+import { findReference, normalizeQuery as norm, referenceResult } from './find-reference';
 import { pointers, keyForGuide } from './search-guides';
 import { doctorIndex } from './doctor';
 import { works } from '../press';
@@ -41,13 +42,6 @@ const exclude = new Set(
     ' ',
   ),
 );
-const norm = (x: string) =>
-  x
-    .normalize('NFKC')
-    .toLocaleLowerCase('ru')
-    .replaceAll('ё', 'е')
-    .replace(/[^а-яa-z0-9+#♯♭/-]+/gi, ' ')
-    .trim();
 function stem(w: string) {
   if (w.length < 5) return w;
   return w
@@ -155,30 +149,12 @@ const issues = doctorIndex.map((d) => ({
   label: norm(d.title),
 }));
 export function lookUp(text: string, limit = 8): SearchResult {
+  const ref = findReference(text);
+  if (ref) return referenceResult(ref, bookForProduct(ref.book)?.facts);
   const query = norm(text);
-  const ref = query.match(/^[pрп]\s*0?(100|[1-9]\d?)\s+(?:(?:с|стр|страница)\s*)?(\d{1,4})$/u);
-  const exact = !!ref;
+  const exact = false;
   const q = tokens(query).slice(0, 14),
     scores = new Map<number, number>();
-  if (ref) {
-    const id = 'p' + ref[1].padStart(2, '0'),
-      n = Number(ref[2]),
-      b = bookForProduct(id);
-    if (!b || n < 1 || n > b.pages) return { hits: [], exact };
-    return {
-      hits: [
-        {
-          id,
-          title: b.title,
-          href: readPath(b) + '?view=print&paper=' + n,
-          kind: 'page',
-          label: b.id + ' · с. ' + n,
-          preview: 'Открыть печатную страницу в читалке',
-        },
-      ],
-      exact,
-    };
-  }
   if (!q.length) return { hits: [], exact };
   for (const term of q) {
     const weights = new Map<number, number>();

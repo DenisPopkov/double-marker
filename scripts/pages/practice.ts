@@ -1,3 +1,5 @@
+import { findReference, referenceResult } from '../../server/school/find-reference';
+import type { BookDetails } from '../../src/academy/model';
 import { findEndpoint } from '../../server/school/find-endpoint';
 import { explicitChapter } from '../../server/school/coach-reference';
 import { coachEndpoint, readSection } from '../../server/school/coach-section';
@@ -14,8 +16,12 @@ export function practice(query: Query, source?: Package) {
   if (query.url.pathname === '/api/school/find') {
     const matches = source?.name === 'questions' && source.matches;
     findEndpoint(app, (topic) => {
-      if (!matches || !Object.hasOwn(matches, topic)) throw missing();
-      return matches[topic];
+      if (matches && Object.hasOwn(matches, topic)) return matches[topic];
+      const ref = findReference(topic);
+      if (!ref || source?.name !== ref.book) throw missing();
+      const book = source.pages['/api/editions/' + ref.book] as BookDetails | undefined;
+      if (!book || book.id !== ref.book || !book.slug || !book.contents || !book.pages) throw missing();
+      return referenceResult(ref, book);
     });
     return handle(query);
   }

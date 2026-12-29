@@ -1,3 +1,4 @@
+import { findReference } from '../../server/school/find-reference';
 import { searchTopics, type SearchResult } from '../../src/school/results';
 import { explicitChapter } from '../../server/school/coach-reference';
 import type { ChapterDetails } from '../../server/school/coach-section';
@@ -35,12 +36,11 @@ export function groupFor({ url, method, body }: Query): RequestGroup | undefined
     try {
       const input = JSON.parse(body);
       if (path === '/api/school/find') {
-        if (
-          typeof input?.query === 'string' &&
-          Object.keys(input).length === 1 &&
-          searchTopics.includes(input.query.trim())
-        )
-          return { name: 'questions', action: true };
+        if (typeof input?.query !== 'string' || Object.keys(input).length !== 1) return;
+        const q = input.query.trim();
+        if (searchTopics.includes(q)) return { name: 'questions', action: true };
+        const ref = findReference(q);
+        if (ref && /^p(?:0[1-9]|[1-9][0-9]|100)$/.test(ref.book)) return { name: ref.book, action: true };
         return;
       }
       if (typeof input?.query === 'string' && !Object.hasOwn(input, 'context')) {

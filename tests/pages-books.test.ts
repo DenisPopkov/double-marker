@@ -1,3 +1,4 @@
+import { bookForProduct } from '../src/data/catalog';
 import { lookUp } from '../server/school/find';
 import { searchTopics } from '../src/school/results';
 import { chapterDetails, answer } from '../server/school/coach';
@@ -176,4 +177,20 @@ it('Разбор получает только код выбранной кни�
     expect((await practice(build(context, 'x'), source)).status).toBe(400);
     expect((await practice(build({ book: 'p02', chapter: 1 }), source)).status).toBe(404);
   }
+});
+
+it('Для номера главы или страницы достаточно одного тома с проверенным адресом', async () => {
+  const book = bookForProduct('p100')!.facts!;
+  const data = { name: book.id, v: version, pages: { '/api/editions/p100': book } };
+  const request = (query: string) => ({ ...get('/api/school/find', 'POST'), body: JSON.stringify({ query }) });
+  for (const q of ['Р100 гл. 33', 'p100 глава 33', 'P100 с. 163', 'П100 200', 'П100 гл. 34', 'P100 201']) {
+    expect(groupFor(request(q))).toEqual({ name: 'p100', action: true });
+    const reply = await practice(request(q), data);
+    expect(reply.status).toBe(200);
+    expect(reply.value).toEqual(lookUp(q));
+  }
+  for (const q of ['Р101 гл. 33', 'P100 с. 55 ноты', 'P100/глава/2', 'constructor', 'P00 с.1'])
+    expect(groupFor(request(q))).toBeUndefined();
+  expect((await practice(request('P04 с. 25'), data)).status).toBe(404);
+  expect((await practice(request('Р100 гл. 1'), { ...data, pages: {} })).status).toBe(404);
 });

@@ -69,3 +69,24 @@ it('Контекстный запрос относится к выбранной
   expect(answer('Какой кабель нужен для электрогитары?').card?.body).toContain('6,35');
   expect(answer('Для чего нужен процессор?').card?.body).toContain('обработки в одном приборе');
 });
+
+it('Точная ссылка ведёт к главе своей книги, а номер без подписи обозначает страницу', () => {
+  for (const query of ['Р100 гл. 33', 'p100 глава 033', 'П100, главу 33', 'P 100 · гл 33']) {
+    const found = lookUp(query);
+    expect(found.exact).toBe(true);
+    expect(found.hits).toHaveLength(1);
+    expect(found.hits[0]).toMatchObject({
+      id: 'p100',
+      title: 'Из комнаты на сцену',
+      href: '/read/entsiklopediya-gitarista/?chapter=33',
+      label: 'P100 · глава 33 · с. 163',
+    });
+  }
+  for (const query of ['Р100 33', 'Р100 стр. 33', 'р100 с.33']) {
+    expect(lookUp(query).hits[0].href).toBe('/read/entsiklopediya-gitarista/?view=print&paper=33');
+  }
+  for (const query of ['Р100 гл.34', 'р100 гл. 0', 'P101 глава 1', 'П00 с.5', 'P01 стр 25']) {
+    expect(lookUp(query)).toEqual({ hits: [], exact: true });
+  }
+  expect(lookUp('почему дребезжат струны').exact).toBe(false);
+});

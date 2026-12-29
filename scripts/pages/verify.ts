@@ -66,6 +66,9 @@ for (const file of await readdir(directory)) {
   const id = work.id.toLowerCase();
   const prefix = '/api/editions/' + id + '/chapters/';
   assert.equal(data.chapters.length, work.units.length);
+  const info = data.pages['/api/editions/' + id] as { pages: number };
+  for (let page = 1; page <= info.pages; page++)
+    await check(data, '/api/school/find', { query: work.id + ' с. ' + page });
   for (const [i, unit] of work.units.entries()) {
     const path = prefix + (i + 1);
     for (const query of [
@@ -76,6 +79,7 @@ for (const file of await readdir(directory)) {
       'Как сварить компот?',
     ])
       await check(data, '/api/school/coach', { query, context: { book: id, chapter: i + 1 } });
+    await check(data, '/api/school/find', { query: work.id + ' гл. ' + (i + 1) });
     await check(data, '/api/school/coach', { query: work.id + ' гл. ' + (i + 1) });
     const { tasks, sheets } = (data.pages[path] as import('../../src/academy/model').Chapter).unit;
     for (const row of [...tasks, ...sheets])

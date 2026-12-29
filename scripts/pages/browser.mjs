@@ -135,6 +135,18 @@ try {
       assert(topics.every((n) => n > 0));
       assert.equal(seen.filter((s) => s === 'study/questions.bin').length, 1);
       assert(!seen.includes('school-full.js'));
+      const destinations = await p.evaluate(async () => {
+        const requests = ['Р100 гл. 33', 'Р04 с. 25', 'П100 глава 34'].map((query) =>
+          window.task('/api/school/find', { query }),
+        );
+        return (await Promise.all(requests)).map((r) => r.hits[0]?.href ?? null);
+      });
+      assert.deepEqual(destinations, [
+        '/read/entsiklopediya-gitarista/?chapter=33',
+        '/read/intervaly/?view=print&paper=25',
+        null,
+      ]);
+      assert(!seen.includes('school-full.js'));
       const audio = await p.evaluate(async (path) => {
         const [ans, wav, a, t, s, program, r] = await Promise.all([
           task(path + '/answers/1', { reveal: true }),

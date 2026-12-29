@@ -94,3 +94,24 @@ test('Поиск внутри глав можно повторить, смени
   await expect(page.locator('[data-found]')).toContainText('Все материалы');
   await noOverflow(page);
 });
+
+test('Общий поиск различает номер главы и печатную страницу, ошибочный номер можно заменить', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/search/?q=' + encodeURIComponent('Р100 гл. 33'));
+  const hit = page.locator('.dm-deep a');
+  const topic = page.locator('#topic');
+  await expect(hit).toHaveCount(1);
+  await expect(hit).toContainText('Из комнаты на сцену');
+  await expect(hit).toHaveAttribute('href', '/read/entsiklopediya-gitarista/?chapter=33');
+  await noOverflow(page);
+  await topic.fill('p100 глава 34');
+  await expect(page.locator('.dm-query')).toContainText('Такого номера нет');
+  await expect(page.locator('.dm-deep a')).toHaveCount(0);
+  await expect(page.locator('.find .empty')).toBeHidden();
+  await topic.fill('П100 33');
+  await expect(hit).toHaveAttribute('href', '/read/entsiklopediya-gitarista/?view=print&paper=33');
+  await expect(hit).toContainText('Печатную страницу', { ignoreCase: true });
+  await noOverflow(page);
+});
