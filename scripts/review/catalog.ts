@@ -10,15 +10,7 @@ import { resources } from '../../server/reading-list';
 import { workById } from '../../server/press';
 import { audioIndex } from '../../server/press/pagination';
 import { academySets } from '../../src/data/academy-sets';
-
-type Cell = string | number;
-function cell(value: Cell) {
-  const raw = String(value)
-    .replace(/[\r\n]+/g, ' ')
-    .trim();
-  if (/^[=+@-]/.test(raw)) throw Error('Недопустимая формула в CSV');
-  return '"' + raw.replaceAll('"', '""') + '"';
-}
+import { csv, type Cell } from './csv';
 
 // CLI only. Parse one book at a time without yielding after every hundred objects.
 const pdfOptions = { parseSpeed: ParseSpeeds.Fastest, updateMetadata: false };
@@ -162,5 +154,5 @@ export async function ledger() {
       false,
     );
   }
-  return '\uFEFF' + rows.map((row) => row.map(cell).join(';')).join('\r\n') + '\r\n';
+  return csv(rows);
 }

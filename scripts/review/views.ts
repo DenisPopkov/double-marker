@@ -7,107 +7,8 @@ import { counted, shelfLine } from './titles';
 
 import { bookForProduct } from '../../src/data/catalog';
 import { bookPath, readPath } from '../../src/data/presentation';
-export const learning = {
-  intro15: 'Первые 15 минут с гитарой',
-  hands: 'Хват медиатора и постановка рук',
-  month: 'План и упражнение первого дня',
-  plan: 'Кабинет · что сыграть сегодня',
-  results: 'Карта по шести направлениям',
-  doctor: 'Диагностика · струна дребезжит',
-  book24: 'Вторая серия · карточка P24',
-  book47: 'Мастерская · разбор P47',
-  book48: 'Путь сигнала · разбор P48',
-  rehearse: 'Репетиция · движение по табулатуре',
-  harmony: 'Гармония · последовательность аккордов',
-  drills: 'Тренажёры ритма и слуха',
-  tuner: 'Тюнер · подготовка к настройке',
-  strings: 'Струна · модель колебаний',
-  pedals: 'Эффекты · порядок включения',
-  sound: 'Путь сигнала и курс по звуку',
-  equipment: 'Комплект для репетиции',
-  band: 'Авторский репертуар · размер 7/8',
-  composer: 'Студия · авторская партия',
-  mix: 'Студия · каналы и панорама',
-  coach: 'Помощник · ответ с источником',
-  offline: 'Личная полка на устройстве',
-  programs: 'Программы занятий',
-  course: 'Моя первая гитара · план и файлы',
-  programMap: 'Годовой план «Полной академии»',
-  programMaterials: 'Поиск материалов программы',
-  downloads: 'Библиотека для скачивания',
-  saved: 'Моя полка · сохранённые издания',
-  started: 'Моя полка · начатые книги',
-  resume: 'Перенос прогресса между устройствами',
-};
-export const sizes = [
-  [1440, 900],
-  [768, 1024],
-  [390, 844],
-] as const;
-export const labels: Record<string, string> = {
-  ...learning,
-  home: 'Главная целиком',
-  first: 'Главная на первом экране',
-  begin: 'Две книги для первых занятий',
-  feature: 'Разворот Fmaj7',
-  selection: 'Подборка главной',
-  gear: 'Оборудование',
-  catalog: 'Каталог · начало',
-  catalogEnd: 'Каталог · продолжение',
-  filters: 'Начало каталога и фильтры',
-  start: 'С чего начать',
-  p01: 'P01 · Найти высоту',
-  p02: 'P02 · Прочитать такт',
-  reader: 'Читалка P01 · унисон',
-  bar: 'Синхронная запись P02',
-  duration: 'Такт с половинной паузой',
-  subdivision: 'Деление первой доли на четыре',
-  video: 'Видео и возврат к такту',
-  practice: 'Практика на грифе',
-  lower: 'Та же буква, другая октава',
-  correct: 'Ещё одна A3',
-  quiz: 'Задание с проверкой',
-  book: 'Интервалы на грифе · вся книга',
-  bookHead: 'Книга и действия читателя',
-  sample: 'Просмотр разворота',
-  interval: 'Чтение P04',
-  chord: 'Сравнение F и Fmaj7',
-  lab: 'Пять вариантов от фа',
-  feedback: 'Разбор ответа',
-  locator: 'Поиск по коду записи из книги',
-  circle: 'P03 · Контурный квинтовый круг',
-  route: 'P05 · Карта для самопроверки',
-  triad: 'P06 · Три голоса Cm',
-  major: 'P08 · Последняя тоника',
-  progression: 'P10 · Граница фразы',
-  capo: 'P11 · Выбор позиции каподастра',
-  edit: 'P18 · Сокращение фразы',
-  slide: 'P22 · Движение от ноты к ноте',
-  atlas: 'P20 · Три формы ля минора',
-  atlasCard: 'P20 · Карточка с аппликатурами',
-  journal: 'P21 · Тренировка и дневник',
-  calendar: 'P21 · Три цикла по 30 дней',
-  melody: 'P15 · Проверка слуховой записи',
-  piano: 'P16 · Две гармонизации',
-  solo: 'P17 · Ансамбль и партия солиста',
-  daily: 'P14 · Соло и аккомпанемент',
-  mode: 'P13 · Опора и лад',
-  moves: 'P09 · Стык двух позиций',
-  dictation: 'Сетка диктанта до подсказки',
-  pulse: 'Группировка на слух',
-  arrange: 'Восемь тактов · меняем припев',
-  duet: 'Два голоса в разных позициях',
-  search: 'Поиск по названию',
-  tools: 'Инструменты для занятий',
-  wbCard: 'Т01 · Тетрадь и материалы',
-  wbPreview: 'Т01 · Отдельный образец задания',
-  wbIntro: 'Т03 · Как держать медиатор',
-  wbCase: 'Т01 · Частота и число колебаний',
-  wbTask: 'Т01 · Повторная попытка без решения',
-  wbAnswer: 'Т01 · Проверка и объяснение ответа',
-  wbGear: 'Т10 · Выбор точки съёма микрофоном',
-  wbLevel: 'У01 · Те же уроки по уровню',
-};
+import { labels, highlights, sizes } from './labels';
+
 export type Write = (path: string, bytes: Uint8Array) => void;
 async function capture(page: Page, width: number, base: string, write: Write) {
   const issues: string[] = [];
@@ -160,11 +61,28 @@ async function capture(page: Page, width: number, base: string, write: Write) {
       );
     }
     if (id === 'catalog') {
-      // Split the 58-title shelf at every width. WebP is limited to 16,383 px.
-      const half = Math.ceil(size.height / 2);
-      const h = half + 90;
-      await add(id, sharp(buffer).extract({ left: 0, top: 0, width, height: h }));
-      await add('catalogEnd', sharp(buffer).extract({ left: 0, top: size.height - h, width, height: h }));
+      // Keep entire rows together. WebP limits either dimension to 16,383 px.
+      const rows = await page
+        .locator('[data-entry-book]:visible')
+        .evaluateAll((cards) =>
+          Array.from(new Set(cards.map((c) => Math.floor(c.getBoundingClientRect().top)))).sort(
+            (a, b) => a - b,
+          ),
+        );
+      const cuts = [
+        0,
+        ...[1, 2].map((n) => {
+          const target = (size.height! * n) / 3;
+          return rows.reduce((best, y) => (Math.abs(target - y) < Math.abs(target - best) ? y : best));
+        }),
+        size.height,
+      ];
+      for (const [i, key] of [id, 'catalogMiddle', 'catalogEnd'].entries()) {
+        const top = Math.max(0, cuts[i] - 8);
+        const height = cuts[i + 1] - top;
+        if (height <= 8 || height > 16383) throw Error('Проверьте границы каталога ' + key);
+        await add(key, sharp(buffer).extract({ left: 0, top, width, height }));
+      }
     } else if (id !== '-') await add(id, sharp(buffer));
     for (const [key, selector] of Object.entries(parts)) {
       if (selector === 'viewport') {
@@ -190,6 +108,7 @@ async function capture(page: Page, width: number, base: string, write: Write) {
   await open('/', '[data-poster]');
   await shot('home', {
     first: 'viewport',
+    choose: '#play-here',
     begin: '#begin',
     feature: '.feature',
     selection: '#library',
@@ -248,7 +167,7 @@ async function capture(page: Page, width: number, base: string, write: Write) {
   await expect(page.locator('[data-done]')).toHaveText('1');
   await shot('course');
   await open('/programs/all-set/', '[data-find] input');
-  await page.locator('[data-find] input').fill('Энциклопедия');
+  await page.locator('[data-find] input').fill('Энциклопедия оборудования');
   await expect(page.locator('[data-title-ref]:visible')).toHaveCount(1);
   await expect(page.locator('[data-title-ref=p48]')).toBeVisible();
   await shot('-', { programMap: '#program', programMaterials: '#materials' });
@@ -402,6 +321,14 @@ async function capture(page: Page, width: number, base: string, write: Write) {
   await shot('-', { offline: '.of-content' });
   await open('/school/#sync', '.dm-sync');
   await shot('-', { resume: '.dm-sync' });
+  for (const [key, , url, wait, section] of highlights) {
+    await open(url, wait);
+    if (key === 'kits') {
+      await page.locator('.ck-choice input[name=topic]').fill('Моя первая гитара');
+      await expect(page.locator('.ck-cell:visible')).toHaveCount(1);
+    }
+    await shot('-', { [key]: section });
+  }
   if (issues.length) throw Error('Браузер · ' + issues.join(' | '));
 }
 export async function screenshots(base: string, write: Write) {

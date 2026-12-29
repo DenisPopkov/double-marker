@@ -32,6 +32,8 @@ it('Подсчёт включает уроки один раз, программ
   const extra = editions.slice(48).reduce((n, b) => n + b.contents.length, 0);
   expect(shelfLine()).toMatchObject({
     count: editions.length + 10,
+    lessons: 500,
+    practicefilms: 400,
     workbooks: 10,
     editions: editions.length,
     programs: academySets.length,

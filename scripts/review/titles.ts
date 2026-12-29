@@ -1,5 +1,6 @@
 import baseline from '../../docs/academy/baseline-pages.json' with { type: 'json' };
 import { academySets } from '../../src/data/academy-sets';
+import { allLessons, videoLessons } from '../../src/data/studies';
 import { bookshelf } from '../../src/data/shelf';
 import { editions } from '../../src/data/catalog';
 import { topicPacks, workbookPages } from '../../src/data/packs';
@@ -17,6 +18,8 @@ export function shelfLine() {
   const questions = editions.reduce((s, b) => s + b.facts!.tasks, 0);
   return {
     before,
+    lessons: allLessons.length,
+    practicefilms: videoLessons.length,
     count,
     pages,
     topicpages,

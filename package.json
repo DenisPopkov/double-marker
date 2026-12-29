@@ -37,6 +37,7 @@
     "test:e2e": "npm run build && playwright test",
     "audit:pages": "npm run build && tsx scripts/audit.ts",
     "review:site": "npm run build && tsx scripts/review-site.ts",
+    "review:guide": "tsx scripts/review/guide.ts",
     "screenshots": "npm run review:site",
     "format:check": "prettier --check src scripts tests server *.ts *.mjs",
     "dev:web": "npm run dev",

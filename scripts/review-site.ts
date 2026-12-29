@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { safari } from './review/safari';
 import { mkdtemp, readFile, rename, rm, writeFile, mkdir } from 'node:fs/promises';
 import sharp from 'sharp';
@@ -5,7 +6,8 @@ import { join, dirname } from 'node:path';
 import { unzipSync, zipSync, strToU8 } from 'fflate';
 import { serveLibrary } from '../tests/support/library';
 import { ledger } from './review/catalog';
-import { screenshots, labels, sizes } from './review/views';
+import { screenshots } from './review/views';
+import { labels, sizes } from './review/labels';
 import { gallery } from './review/gallery';
 import { counted, shelfLine } from './review/titles';
 import { guide } from './review/directory';
@@ -33,12 +35,17 @@ for (const [w] of sizes)
   for (const id in labels) if (!files['after/' + w + '/' + id + '.webp']) throw Error('Пропущен экран ' + id);
 for (const [, key] of safari) {
   const file = '1170-' + key + '.webp';
-  add('safari/' + file, await readFile('docs/academy/safari/' + file));
+  const path = join('docs/academy/safari', file);
+  if (existsSync(path)) add('safari/' + file, await readFile(path));
 }
+const ios = Object.keys(files).some((name) => name.startsWith('safari/'));
 const counts = shelfLine();
 const text = await readFile('docs/academy/review.md', 'utf8');
 const row: Record<string, number | string> = {
   ...counts,
+  gallery: '[галерее](index.html)',
+  catalog: '[реестре](catalog.csv)',
+  devices: ios ? ' Дополнительно включены снимки из Safari на симуляторе iPhone.' : '',
   images: counted(Object.keys(files).length - 1, 'снимок', 'снимка', 'снимков'),
   practice: counted(counts.sheets, 'практический лист', 'практических листа', 'практических листов'),
   quiz: counted(counts.questions, 'вопрос', 'вопроса', 'вопросов'),
